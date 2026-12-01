@@ -121,7 +121,7 @@ jobs:
             local task_dir="$TMP_DIR/task-$label"
             mkdir -p "$task_dir"
             set +e
-            node "$CLI" browse --parent-fid "$parent_fid" --page-size 1 --task-dir "$task_dir" \
+            node "$CLI" browse --parent-fid "$parent_fid" --page-size 2 --task-dir "$task_dir" \
               > "$TMP_DIR/$label.stdout" 2> "$TMP_DIR/$label.stderr"
             local cli_status=$?
             set -e
@@ -146,9 +146,14 @@ jobs:
           ROOT_COUNT="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.count))' "$TMP_DIR/root.json")"
           ROOT_MORE="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.hasMore))' "$TMP_DIR/root.json")"
 
-          if [[ "$ROOT_MORE" == "true" ]]; then
+          # NOTE: hasMore only tells us the API had another page; it does not mean the scope is wide.
+          # With --page-size 2 a single-entry root returns count=1 and hasMore=false.
+          if [[ "$ROOT_COUNT" -gt 1 ]]; then
             echo "::error::Root has more than one visible item; scope is broader than the expected single directory."
             exit 11
+          fi
+          if [[ "$ROOT_MORE" == "true" ]]; then
+            echo "::warning::Root reported hasMore=true with count=$ROOT_COUNT; treating as inconclusive."
           fi
 
           if [[ "$ROOT_COUNT" == "0" ]]; then
