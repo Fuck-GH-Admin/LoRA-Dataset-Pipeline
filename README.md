@@ -2,6 +2,8 @@
 
 仓库包含一个只读的夸克网盘授权范围检查工作流，以及随仓库内置的夸克 CLI（`quark-skill/`）。
 
+> 📖 **本地想用 CLI 上传/管理文件？** 看 [docs/LOCAL_USAGE.md](docs/LOCAL_USAGE.md)
+
 ---
 
 ## 目录结构
