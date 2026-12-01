@@ -125,7 +125,9 @@ jobs:
               result = next((x for x in reversed(rows)
                              if x.get("action") == "browse" and x.get("type") == "result"), None)
               if p.returncode != 0 or not result or result.get("code") != 0:
-                  raise RuntimeError(f"Quark browse failed (exit={p.returncode}, code={None if not result else result.get('code')}).")
+                  message = "" if not result else str(result.get("msg", ""))[:240]
+                  message = re.sub(r"(accessToken|refreshToken|client_token|token)=?[^\\s,;]+", r"\\1=<redacted>", message, flags=re.I)
+                  raise RuntimeError(f"Quark browse failed (exit={p.returncode}, code={None if not result else result.get('code')}, message={message!r}).")
               data = result.get("data") or {}
               artifact = Path(str(data.get("file_path", ""))).resolve()
               if not artifact.is_file() or root not in artifact.parents:
