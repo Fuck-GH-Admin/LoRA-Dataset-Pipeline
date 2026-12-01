@@ -44,6 +44,8 @@ jobs:
           DOWNLOADS="$TMP_ROOT/downloads"
           ARTIFACT_DIR="$TMP_ROOT/artifact"
           mkdir -p "$TMP_ROOT" "$PAYLOAD" "$DOWNLOADS" "$ARTIFACT_DIR" "$DSH_HOME"
+          printf '%s' 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQm9qQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FZOEFNSUlCaWdLQ0FZRUE0UjJ6MEhQa0YvRk9mOWR5dGhzWgpaWXBLNFBwRUNFZGNBOUVXVmhqTk44akxRMVVQU2EyWUpmb3p5emcvazhGZTV0WitFL2tPbjgxY2c2Q1J2bkxoCldyaXNIWFV3MlZabUgvZlJqZmRYRTg4TVNCNy82MDBJOXZaTG5KK3F5Y0k0cDVPdWJxT0NUeFJDNElZU3psbUMKMEZzSHk5Wk1GbkVsOSt2V2V0bit3UkNUaHVJOEtEalM1bFJ3T3krODV4TUZybXUzOHhoSHhiUXR0dmZzaUhWTgpwUVYzVlEvVTlES01reklaL1VuQ2VwRjl6eUJ3Mld2TXZXUXNCOW5sR2VUdmx2aWNxamhuc2QybTFVUTkyenNBCkFUMlY4ZHF1cjZMb1pYOWk4Z1pkT2Evd2c5citndnBWbnRwckkrWjlrb0ErVFFhdnRxZHRYR2pEYmNIa3lldnoKSGZLMkIxT2VkZ0M5Qm1UNEpFUXFrYS8yNk4rZ2wvQXo3KzR5RkQwNUNCMGZvNmhyU3QxSzBML1FpR0tyNWlFbwpXVmRWcnUrSyt4aTF5alByTE9CNUt2cndmN3VFT1dYYXhnSy9hNjlNNHlwcDQ4eWRocGFvZ2JHOWlndVlhdHBRCjhnQkZIWHJRU0k5ek11VkVoVGtkRGxiektFTXVEd2pxVmJPSnVGQXR0djZmQWdNQkFBRT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==' | base64 --decode > "$TMP_ROOT/public.pem"
+          openssl pkey -pubin -in "$TMP_ROOT/public.pem" -noout
 
           if [[ -z "$QUARK_CONFIG_B64" ]]; then
             echo "::error::Missing QUARK_CONFIG_B64 secret."
@@ -323,18 +325,7 @@ jobs:
           rm -rf "$TMP_ROOT/bundle/repository/quark-skill/deepseek"
           cp -a "$PAYLOAD/." "$TMP_ROOT/bundle/"
 
-          cat > "$TMP_ROOT/public.pem" <<'PUB'
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA4R2z0HPkF/FOf9dythsZ
-          ZYpK4PpECEdcA9EWVhjNN8jLQ1UPSa2YJfozyzg/k8Fe5tZ+E/kOn81cg6CRvnLh
-          WrisHXUw2VZmH/fRjfdXE88MSB7/600I9vZLnJ+qycI4p5OubqOCTxRC4IYSzlmC
-          0FsHy9ZMFnEl9+vWetn+wRCThuI8KDjS5lRwOy+85xMFrmu38xhHxbQttvfsiHVN
-          pQV3VQ/U9DKMkzIZ/UnCepF9zyBw2WvMvWQsB9nlGeTvlvicqjhnsd2m1UQ92zsA
-          AT2V8dqur6LoZX9i8gZdOa/wg9r+gvpVntprI+Z9koA+TQavtqdtXGjDbcHkyevz
-          HfK2B1OedgC9BmT4JEQqka/26N+gl/Az7+4yFD05CB0fo6hrSt1K0L/QiGKr5iEo
-          WVdVru+K+xi1yjPrLOB5Kvrwf7uEOWXaxgK/a69M4ypp48ydhpaogbG9iguYatpQ
-          8gBFHXrQSI9zMuVEhTkdDlbzKEMuDwjqVbOJuFAttv6fAgMBAAE=
-          PUB
+
 
           tar -czf "$TMP_ROOT/bundle.tar.gz" -C "$TMP_ROOT/bundle" .
 
@@ -346,7 +337,7 @@ jobs:
           openssl enc -aes-256-cbc -K "$ENC_KEY_HEX" -iv "$IV_HEX" \
             -in "$TMP_ROOT/bundle.tar.gz" -out "$ARTIFACT_DIR/bundle.tar.enc"
 
-          openssl pkeyutl -encrypt -pubin -inkey "$TMP_ROOT/public.pem" \
+          openssl pkeyutl -encrypt -pubin -keyform PEM -inkey "$TMP_ROOT/public.pem" \
             -in "$TMP_ROOT/key.bin" -out "$ARTIFACT_DIR/key.enc" \
             -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
 
