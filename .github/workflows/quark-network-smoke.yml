@@ -1,0 +1,57 @@
+name: Quark network smoke test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/quark-network-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quark-network-smoke
+  cancel-in-progress: true
+
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check runner and Node.js
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "runner=ubuntu-latest"
+          node --version
+          npm --version
+
+      - name: Check Quark API DNS and HTTPS reachability
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const dns = require('node:dns').promises;
+          (async () => {
+            const host = 'open-api-drive.quark.cn';
+            const addresses = await dns.lookup(host, { all: true });
+            if (!addresses.length) throw new Error('DNS returned no addresses');
+            console.log(`dns=ok records=${addresses.length}`);
+          })().catch((err) => {
+            console.error(`dns=failed reason=${err.code || err.name}`);
+            process.exit(1);
+          });
+          NODE
+
+          code="$(curl --silent --show-error --output /dev/null \
+            --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 20 \
+            https://open-api-drive.quark.cn/ || true)"
+
+          if [[ -z "$code" || "$code" == "000" ]]; then
+            echo "https=failed"
+            exit 1
+          fi
+
+          echo "https=reachable http_status=$code"
+          echo "No account credentials were used; this test checks network reachability only."
