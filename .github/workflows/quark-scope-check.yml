@@ -131,6 +131,12 @@ jobs:
             code="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.code ?? ""))' "$TMP_DIR/$label.json")"
             if [[ "$ok" != "true" ]]; then
               echo "::error::Quark browse failed (CLI exit $cli_status, result code $code)."
+              echo "----- CLI stderr (sanitized) -----"
+              sed -E 's/(accessToken|refreshToken)[^,}]*/\1=REDACTED/g' "$TMP_DIR/$label.stderr" | head -40 || true
+              echo "----- CLI stdout tail -----"
+              sed -E 's/(accessToken|refreshToken)[^,}]*/\1=REDACTED/g' "$TMP_DIR/$label.stdout" | tail -10 || true
+              echo "----- config keys -----"
+              node -e 'const c=require(process.argv[1]); const uid=c.currentUserId; console.log("uid="+(uid?uid.slice(0,8)+"...":"MISSING"), "hasCfg="+!!c[uid], "dev="+(c.deviceId||"").slice(0,8));' "$TMP_DIR/config.json" || true
               exit 10
             fi
           }
