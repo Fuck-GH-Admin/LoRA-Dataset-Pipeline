@@ -1,0 +1,48 @@
+{
+    "Artist ID": "28988148",
+    "Artist Name": "木瀬樹",
+    "Image ID": 115177745,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "266149",
+        "title": "melting snow",
+        "order": 1,
+        "isWatched": true,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "125531606",
+            "title": "melting snow -epilogue-",
+            "order": 2
+        }
+    },
+    "Title": "【快楽天ビースト2月号】幼なじみと一線を超える日",
+    "Caption": "快楽天ビースト2月号に寄稿しました。<br />不良男子×真面目系女子のカップリングいちゃこら漫画です。<br /><br />Komifloで読めます→ <a href=\"/jump.php?https%3A%2F%2Fkomiflo.com%2F%23%21%2Fartists%2Fkiseitsuki%2Fref%2Fkiseitsuki\" target=\"_blank\">https://komiflo.com/#!/artists/kiseitsuki/ref/kiseitsuki</a><br />単話→<a href=\"/jump.php?https%3A%2F%2Fwani-digi.com%2Fwanilink%2Fl%2F3800\" target=\"_blank\">https://wani-digi.com/wanilink/l/3800</a><br />ワニマガジン公式→ <a href=\"/jump.php?https%3A%2F%2Fwww.wani.com%2Fproduct%2F13835%2F\" target=\"_blank\">https://www.wani.com/product/13835/</a><br />（アンケートもやってますのでよろしければ…）",
+    "Tags": [
+        "R-18",
+        "漫画",
+        "オリジナル",
+        "快楽天ビースト",
+        "カップル",
+        "エアインテーク",
+        "幼馴染",
+        "JD",
+        "創作男女5000users入り",
+        "オリジナル7500users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 12,
+    "Date": "2024-01-14T15:05:00+00:00",
+    "Resolution": "Multiple images: 12P",
+    "BookmarkCount": 8119,
+    "Link": "https://www.pixiv.net/en/artworks/115177745",
+    "Urls": [
+        "https://komiflo.com/#!/artists/kiseitsuki/ref/kiseitsuki",
+        "https://wani-digi.com/wanilink/l/3800",
+        "https://www.wani.com/product/13835/"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

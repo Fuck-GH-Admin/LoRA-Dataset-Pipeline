@@ -1,0 +1,50 @@
+{
+    "Artist ID": "1578161",
+    "Artist Name": "けんたうろす",
+    "Image ID": 66316897,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "2003",
+        "title": "ソシャゲ彼女",
+        "order": 11,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "65928756",
+            "title": "【創作４コマ】ソシャゲ彼女⑩",
+            "order": 10
+        },
+        "next": {
+            "id": "66798398",
+            "title": "【創作４コマ】ソシャゲ彼女⑫",
+            "order": 12
+        }
+    },
+    "Title": "【創作４コマ】ソシャゲ彼女⑪",
+    "Caption": "今回はほのぼの回です。<br /><br />現在発売中の講談社　少年マガジンエッジ１月号に<br />読み切り「おしかけJK渚ちゃん」<br />も掲載されていますのでそちらもどうか宜しくお願い致します…！<br /><strong><a href=\"https://www.pixiv.net/en/artworks/66292528\">illust/66292528</a></strong>",
+    "Tags": [
+        "漫画",
+        "セーラー服",
+        "オリジナル",
+        "女子高生",
+        "松野千夜",
+        "ソシャゲ彼女",
+        "おちむにゃ",
+        "烏丸龍",
+        "JK",
+        "オリジナル50000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 3,
+    "Date": "2017-12-16T13:32:00+00:00",
+    "Resolution": "Multiple images: 3P",
+    "BookmarkCount": 50091,
+    "Link": "https://www.pixiv.net/en/artworks/66316897",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/66292528"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

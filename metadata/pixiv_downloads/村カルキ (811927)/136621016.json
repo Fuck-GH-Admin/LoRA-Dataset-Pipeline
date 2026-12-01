@@ -1,0 +1,45 @@
+{
+    "Artist ID": "811927",
+    "Artist Name": "村カルキ",
+    "Image ID": 136621016,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "302636",
+        "title": "境界 -enmeshed relationship-",
+        "order": 8,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "136393175",
+            "title": "境界 -enmeshed relationship-06",
+            "order": 7
+        },
+        "next": {
+            "id": "136849811",
+            "title": "境界 -enmeshed relationship-08",
+            "order": 9
+        }
+    },
+    "Title": "境界 -enmeshed relationship-07",
+    "Caption": "『出会い』<br /><br />境界ER用アカウント<br /><a href=\"/jump.php?https%3A%2F%2Fx.com%2FkyoukaiER\" target=\"_blank\">https://x.com/kyoukaiER</a>",
+    "Tags": [
+        "境界ER",
+        "境界-enmeshedrelationship-",
+        "創作",
+        "オリジナル",
+        "人外×人間"
+    ],
+    "Image Mode": "manga",
+    "Pages": 8,
+    "Date": "2025-10-23T15:01:00+00:00",
+    "Resolution": "Multiple images: 8P",
+    "BookmarkCount": 3178,
+    "Link": "https://www.pixiv.net/en/artworks/136621016",
+    "Urls": [
+        "https://x.com/kyoukaiER"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

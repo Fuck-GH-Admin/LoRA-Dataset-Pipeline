@@ -1,0 +1,40 @@
+{
+    "Artist ID": "2119953",
+    "Artist Name": "風李たゆ",
+    "Image ID": 100163098,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "305753",
+        "title": "ATARAXIA",
+        "order": 1,
+        "isWatched": true,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "100174329",
+            "title": "Blue Star",
+            "order": 2
+        }
+    },
+    "Title": "Wunder",
+    "Caption": "",
+    "Tags": [
+        "宇宙",
+        "天使",
+        "宇宙飛行士",
+        "オリジナル",
+        "天使と人間",
+        "オリジナル10000users入り",
+        "宇宙服"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2022-08-01T13:10:00+00:00",
+    "Resolution": "2500x1248",
+    "BookmarkCount": 12849,
+    "Link": "https://www.pixiv.net/en/artworks/100163098",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

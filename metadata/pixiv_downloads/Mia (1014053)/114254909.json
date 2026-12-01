@@ -1,0 +1,41 @@
+{
+    "Artist ID": "1014053",
+    "Artist Name": "Mia",
+    "Image ID": 114254909,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "191280",
+        "title": "凛の太陽",
+        "order": 5,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "109187481",
+            "title": "凛ちゃんの太陽",
+            "order": 4
+        },
+        "next": {
+            "id": "129694941",
+            "title": "手のひらの太陽",
+            "order": 6
+        }
+    },
+    "Title": "凛の奇妙な夢",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "創作男女",
+        "オリジナル5000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 4,
+    "Date": "2023-12-15T13:55:00+00:00",
+    "Resolution": "Multiple images: 4P",
+    "BookmarkCount": 5413,
+    "Link": "https://www.pixiv.net/en/artworks/114254909",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

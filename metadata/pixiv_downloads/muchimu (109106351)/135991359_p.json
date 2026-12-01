@@ -1,0 +1,43 @@
+{
+    "Artist ID": "109106351",
+    "Artist Name": "muchimu",
+    "Image ID": 135991359,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "269053",
+        "title": "ボイロボカロ漫画",
+        "order": 20,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "135718413",
+            "title": "雪ミク",
+            "order": 19
+        },
+        "next": {
+            "id": "136066602",
+            "title": "すいみん",
+            "order": 21
+        }
+    },
+    "Title": "ふわ吸い",
+    "Caption": "（╹ᗜ╹）",
+    "Tags": [
+        "漫画",
+        "初音ミク",
+        "VOCALOID",
+        "ボカロ",
+        "HatsuneMiku",
+        "ふわぬい"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2025-10-07T11:06:00+00:00",
+    "Resolution": "1536x2048",
+    "BookmarkCount": 845,
+    "Link": "https://www.pixiv.net/en/artworks/135991359",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

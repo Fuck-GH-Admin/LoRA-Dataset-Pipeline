@@ -1,0 +1,49 @@
+{
+    "Artist ID": "1616936",
+    "Artist Name": "佐倉おりこ@単行本発売中",
+    "Image ID": 123491987,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "225791",
+        "title": "『ふしぎな猫のまち メルティア』",
+        "order": 14,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "122436456",
+            "title": "『猫メル』第１３話！",
+            "order": 13
+        },
+        "next": {
+            "id": "124365475",
+            "title": "『猫メル』第１５話！",
+            "order": 15
+        }
+    },
+    "Title": "『猫メル』第１４話！",
+    "Caption": "漫画『ふしぎな猫のまち メルティア』最新話がちゃおプラスで更新されました！<br />突然倒れてしまったマキアさんを助けるためにモコルコ動きます。<br /><br />【漫画の続きはこちらから▼】<br /><a href=\"/jump.php?https%3A%2F%2Fciao.shogakukan.co.jp%2Fcomics%2Ftitle%2F00511%2Fepisode%2F26804\" target=\"_blank\">https://ciao.shogakukan.co.jp/comics/title/00511/episode/26804</a><br />コミックス第２巻１１月２６日発売です！",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "ふしぎな猫のまちメルティア",
+        "猫メル",
+        "メルヘン",
+        "ケモミミ",
+        "猫耳",
+        "魔女っ子",
+        "オリジナル3000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 11,
+    "Date": "2024-10-19T15:01:00+00:00",
+    "Resolution": "Multiple images: 11P",
+    "BookmarkCount": 3660,
+    "Link": "https://www.pixiv.net/en/artworks/123491987",
+    "Urls": [
+        "https://ciao.shogakukan.co.jp/comics/title/00511/episode/26804"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

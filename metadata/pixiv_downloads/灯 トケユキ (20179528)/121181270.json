@@ -1,0 +1,44 @@
+{
+    "Artist ID": "20179528",
+    "Artist Name": "灯 トケユキ",
+    "Image ID": 121181270,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "233207",
+        "title": "夜に唄えば",
+        "order": 3,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "117841280",
+            "title": "青山と涼",
+            "order": 2
+        },
+        "next": {
+            "id": "101691761",
+            "title": "【短編漫画】夏のお葬式",
+            "order": 4
+        }
+    },
+    "Title": "【短編漫画】琥珀堂",
+    "Caption": "光る梅酒の試飲会へ行く話です。<br /><strong><a href=\"https://www.pixiv.net/en/artworks/117068409\">illust/117068409</a></strong>と合わせて、二人を紹介できるようなお話があったらいいなと思って描いたエピソードでした。",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "創作",
+        "オリジナル5000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 28,
+    "Date": "2024-08-04T11:40:00+00:00",
+    "Resolution": "Multiple images: 28P",
+    "BookmarkCount": 6503,
+    "Link": "https://www.pixiv.net/en/artworks/121181270",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/117068409"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

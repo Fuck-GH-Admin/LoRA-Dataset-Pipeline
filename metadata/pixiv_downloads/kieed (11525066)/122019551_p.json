@@ -1,0 +1,27 @@
+{
+    "Artist ID": "11525066",
+    "Artist Name": "kieed",
+    "Image ID": 122019551,
+    "Title": "17th",
+    "Caption": "",
+    "Tags": [
+        "动图",
+        "初音ミク",
+        "VOCALOID",
+        "初音ミク生誕祭2024",
+        "VOCALOID5000users入り",
+        "ふつくしい",
+        "Ugoira"
+    ],
+    "Image Mode": "ugoira_view",
+    "Pages": 1,
+    "Date": "2024-08-31T15:12:00+00:00",
+    "Resolution": "1280x878",
+    "BookmarkCount": 7721,
+    "Link": "https://www.pixiv.net/en/artworks/122019551",
+    "Ugoira Data": "{\"src\":\"https://i.pximg.net/img-zip-ugoira/img/2024/09/01/00/12/49/122019551_ugoira1920x1080.zip\",\"originalSrc\":\"https://i.pximg.net/img-zip-ugoira/img/2024/09/01/00/12/49/122019551_ugoira1920x1080.zip\",\"mime_type\":\"image/jpeg\",\"frames\":[{\"file\":\"000000.jpg\",\"delay\":150},{\"file\":\"000001.jpg\",\"delay\":150},{\"file\":\"000002.jpg\",\"delay\":150},{\"file\":\"000003.jpg\",\"delay\":150},{\"file\":\"000004.jpg\",\"delay\":150},{\"file\":\"000005.jpg\",\"delay\":150},{\"file\":\"000006.jpg\",\"delay\":150},{\"file\":\"000007.jpg\",\"delay\":150},{\"file\":\"000008.jpg\",\"delay\":150},{\"file\":\"000009.jpg\",\"delay\":150},{\"file\":\"000010.jpg\",\"delay\":150},{\"file\":\"000011.jpg\",\"delay\":150},{\"file\":\"000012.jpg\",\"delay\":150},{\"file\":\"000013.jpg\",\"delay\":150}]}",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "Artist ID": "2119953",
+    "Artist Name": "風李たゆ",
+    "Image ID": 100174329,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "305753",
+        "title": "ATARAXIA",
+        "order": 2,
+        "isWatched": true,
+        "isNotifying": false,
+        "prev": {
+            "id": "100163098",
+            "title": "Wunder",
+            "order": 1
+        },
+        "next": {
+            "id": "100231758",
+            "title": "I Can't Stop Loving You",
+            "order": 3
+        }
+    },
+    "Title": "Blue Star",
+    "Caption": "",
+    "Tags": [
+        "天使",
+        "宇宙飛行士",
+        "宇宙",
+        "オリジナル",
+        "天使と人間",
+        "オリジナル10000users入り",
+        "宇宙服"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2022-08-02T01:37:00+00:00",
+    "Resolution": "1768x2500",
+    "BookmarkCount": 13636,
+    "Link": "https://www.pixiv.net/en/artworks/100174329",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

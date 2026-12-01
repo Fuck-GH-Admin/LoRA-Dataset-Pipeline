@@ -1,0 +1,40 @@
+{
+    "Artist ID": "36632291",
+    "Artist Name": "XG Epee",
+    "Image ID": 92067756,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "166496",
+        "title": "布洛妮娅漫画",
+        "order": 7,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "88082084",
+            "title": "2021《追逐》4",
+            "order": 6
+        },
+        "next": {
+            "id": "93047439",
+            "title": "bronya",
+            "order": 8
+        }
+    },
+    "Title": "布洛妮娅生日快乐",
+    "Caption": "让我想起一年前的今天",
+    "Tags": [
+        "布洛妮娅",
+        "崩坏三",
+        "校服"
+    ],
+    "Image Mode": "manga",
+    "Pages": 10,
+    "Date": "2021-08-17T16:32:00+00:00",
+    "Resolution": "Multiple images: 10P",
+    "BookmarkCount": 5577,
+    "Link": "https://www.pixiv.net/en/artworks/92067756",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

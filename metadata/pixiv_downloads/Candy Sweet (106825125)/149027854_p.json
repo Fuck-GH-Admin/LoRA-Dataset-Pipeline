@@ -1,0 +1,43 @@
+{
+    "Artist ID": "106825125",
+    "Artist Name": "Candy Sweet",
+    "Image ID": 149027854,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "353497",
+        "title": "Playlist图片合集",
+        "order": 9,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "148954792",
+            "title": "梅花2",
+            "order": 8
+        },
+        "next": {
+            "id": "149103564",
+            "title": "红桃3",
+            "order": 10
+        }
+    },
+    "Title": "黑桃3",
+    "Caption": "",
+    "Tags": [
+        "女の子",
+        "少女",
+        "哥特",
+        "暗黑",
+        "堕天使",
+        "AIイラスト"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2026-08-29T10:38:00+00:00",
+    "Resolution": "1086x1448",
+    "BookmarkCount": 76,
+    "Link": "https://www.pixiv.net/en/artworks/149027854",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

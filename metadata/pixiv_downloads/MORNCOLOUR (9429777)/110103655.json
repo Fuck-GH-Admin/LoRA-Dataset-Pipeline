@@ -1,0 +1,37 @@
+{
+    "Artist ID": "9429777",
+    "Artist Name": "MORNCOLOUR",
+    "Image ID": 110103655,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "205756",
+        "title": "MORNCOLOUR短篇漫画",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": null
+    },
+    "Title": "短篇漫画《痕迹》",
+    "Caption": "搁浅的月亮<br />成为一个痕迹<br />刻在未来的回忆里",
+    "Tags": [
+        "漫画",
+        "插画",
+        "原创",
+        "風景",
+        "唯美",
+        "少女",
+        "青春",
+        "オリジナル1000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 15,
+    "Date": "2023-07-21T04:30:00+00:00",
+    "Resolution": "Multiple images: 15P",
+    "BookmarkCount": 3662,
+    "Link": "https://www.pixiv.net/en/artworks/110103655",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "Artist ID": "101500",
+    "Artist Name": "らぐほのえりか",
+    "Image ID": 90936539,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "671",
+        "title": "ちかのこ",
+        "order": 61,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "88169299",
+            "title": "ちかのこ最新話サンプル",
+            "order": 60
+        },
+        "next": null
+    },
+    "Title": "ちかのこ最新話サンプル",
+    "Caption": "6月30日にイラストマガジン「E☆2」の最新号が発売されました！<br />描き下ろしの漫画とイラストを掲載して頂いております。<br /><a href=\"/jump.php?https%3A%2F%2Fraghoblog.net%2F2021%2F07%2Fetsu71%2F\" target=\"_blank\">https://raghoblog.net/2021/07/etsu71/</a>",
+    "Tags": [
+        "漫画",
+        "ちかのこ",
+        "オリジナル",
+        "天使ポイ",
+        "花と女の子",
+        "オリジナル10000users入り",
+        "額縁",
+        "ブルマ",
+        "体育着"
+    ],
+    "Image Mode": "manga",
+    "Pages": 5,
+    "Date": "2021-07-01T08:22:00+00:00",
+    "Resolution": "Multiple images: 5P",
+    "BookmarkCount": 20216,
+    "Link": "https://www.pixiv.net/en/artworks/90936539",
+    "Urls": [
+        "https://raghoblog.net/2021/07/etsu71/"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

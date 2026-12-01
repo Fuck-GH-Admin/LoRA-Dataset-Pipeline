@@ -1,0 +1,41 @@
+{
+    "Artist ID": "1893126",
+    "Artist Name": "葉佐乃",
+    "Image ID": 131219914,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "118619",
+        "title": "儚いキミは猛攻をはじめる",
+        "order": 13,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "128997681",
+            "title": "【創作漫画】儚いキミは猛攻をはじめる⑫",
+            "order": 12
+        },
+        "next": null
+    },
+    "Title": "【創作漫画】儚いキミは猛攻をはじめる⑬",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "儚いキミは猛攻をはじめる",
+        "シャチパーカー",
+        "ほっぺにキス",
+        "ここはさとうのめいさんち",
+        "もうお前ら付き合っちゃえよ",
+        "オリジナル30000users入り",
+        "着ぐるみ"
+    ],
+    "Image Mode": "manga",
+    "Pages": 25,
+    "Date": "2025-06-05T15:04:00+00:00",
+    "Resolution": "Multiple images: 25P",
+    "BookmarkCount": 37124,
+    "Link": "https://www.pixiv.net/en/artworks/131219914",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

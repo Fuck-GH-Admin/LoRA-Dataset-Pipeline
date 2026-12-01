@@ -1,0 +1,48 @@
+{
+    "Artist ID": "109393118",
+    "Artist Name": "虎徹",
+    "Image ID": 142839312,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "334243",
+        "title": "印象に残ったシーン",
+        "order": 12,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "141049578",
+            "title": "シェリー「なれはてには、させませんっ！」",
+            "order": 11
+        },
+        "next": {
+            "id": "142134451",
+            "title": "____生きていてくれて、ありがとう。",
+            "order": 13
+        }
+    },
+    "Title": "「　　一緒に逝きましょう！　　」",
+    "Caption": "前<strong><a href=\"https://www.pixiv.net/en/artworks/141049578\">illust/141049578</a></strong>",
+    "Tags": [
+        "漫画",
+        "まのさば",
+        "魔法少女ノ魔女裁判",
+        "まのさばネタバレ",
+        "橘シェリー",
+        "遠野ハンナ",
+        "シェリハン",
+        "まのさば1000users入り"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2026-03-28T05:04:00+00:00",
+    "Resolution": "1014x1647",
+    "BookmarkCount": 4874,
+    "Link": "https://www.pixiv.net/en/artworks/142839312",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/141049578"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

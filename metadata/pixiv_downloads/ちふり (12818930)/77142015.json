@@ -1,0 +1,44 @@
+{
+    "Artist ID": "12818930",
+    "Artist Name": "ちふり",
+    "Image ID": 77142015,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "17655",
+        "title": "平和な百合の漫画",
+        "order": 5,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "74814588",
+            "title": "百合のらくがきやまんがなど",
+            "order": 4
+        },
+        "next": {
+            "id": "80183872",
+            "title": "百合まとめ6",
+            "order": 6
+        }
+    },
+    "Title": "百合まとめ５",
+    "Caption": "",
+    "Tags": [
+        "オリジナル",
+        "百合",
+        "漫画",
+        "Original",
+        "女の子",
+        "エプロンドレス",
+        "キャミソールワンピース"
+    ],
+    "Image Mode": "manga",
+    "Pages": 42,
+    "Date": "2019-10-06T06:56:00+00:00",
+    "Resolution": "Multiple images: 42P",
+    "BookmarkCount": 10769,
+    "Link": "https://www.pixiv.net/en/artworks/77142015",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "Artist ID": "2385766",
+    "Artist Name": "Batta",
+    "Image ID": 108475243,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "28818",
+        "title": "狐のお嫁ちゃん",
+        "order": 136,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "108078273",
+            "title": "『狐のお嫁ちゃんと息子ちゃん』幕間26告知",
+            "order": 135
+        },
+        "next": {
+            "id": "108881261",
+            "title": "『狐のお嫁ちゃんと息子ちゃん』幕間27告知",
+            "order": 137
+        }
+    },
+    "Title": "『狐のお嫁ちゃんと息子ちゃん』第27縁告知",
+    "Caption": "『狐のお嫁ちゃんと息子ちゃん』第27縁が更新されました。よろしくお願いします。<br />web(<a href=\"/jump.php?https%3A%2F%2Febookjapan.yahoo.co.jp%2Fbooks%2F356242%2F\" target=\"_blank\">https://ebookjapan.yahoo.co.jp/books/356242/</a>）<br />アプリ(<a href=\"/jump.php?https%3A%2F%2Febookjapan.yahoo.co.jp%2Fapp%2F\" target=\"_blank\">https://ebookjapan.yahoo.co.jp/app/</a>)<br />twitter（<a href=\"/jump.php?https%3A%2F%2Ftwitter.com%2Fmincomi_jp%2Fstatus%2F1661925164609830912\" target=\"_blank\">https://twitter.com/mincomi_jp/status/1661925164609830912</a>）",
+    "Tags": [
+        "漫画",
+        "狐のお嫁ちゃん",
+        "狐耳",
+        "狐娘",
+        "狸娘",
+        "狸耳",
+        "銃",
+        "狩猟",
+        "エアライフル",
+        "レインコート"
+    ],
+    "Image Mode": "manga",
+    "Pages": 5,
+    "Date": "2023-05-27T01:00:00+00:00",
+    "Resolution": "Multiple images: 5P",
+    "BookmarkCount": 20238,
+    "Link": "https://www.pixiv.net/en/artworks/108475243",
+    "Urls": [
+        "https://ebookjapan.yahoo.co.jp/books/356242/",
+        "https://ebookjapan.yahoo.co.jp/app/",
+        "https://twitter.com/mincomi_jp/status/1661925164609830912"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

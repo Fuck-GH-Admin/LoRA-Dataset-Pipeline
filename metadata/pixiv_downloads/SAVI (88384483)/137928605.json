@@ -1,0 +1,38 @@
+{
+    "Artist ID": "88384483",
+    "Artist Name": "SAVI",
+    "Image ID": 137928605,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "313109",
+        "title": "まほとも",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "138014996",
+            "title": "月のうさぎは、地球のファンサがわからない",
+            "order": 2
+        }
+    },
+    "Title": "月の魔女警察のバニーガール2人がアメリカ人宇宙飛行士に恋した話",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "女の子",
+        "オリジナル",
+        "バニーガール",
+        "まほとも"
+    ],
+    "Image Mode": "manga",
+    "Pages": 6,
+    "Date": "2025-11-26T14:28:00+00:00",
+    "Resolution": "Multiple images: 6P",
+    "BookmarkCount": 5443,
+    "Link": "https://www.pixiv.net/en/artworks/137928605",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

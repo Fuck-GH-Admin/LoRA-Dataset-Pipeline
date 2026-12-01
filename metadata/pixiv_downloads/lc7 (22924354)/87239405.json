@@ -1,0 +1,39 @@
+{
+    "Artist ID": "22924354",
+    "Artist Name": "lc7",
+    "Image ID": 87239405,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "104999",
+        "title": "穿越",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": null
+    },
+    "Title": "穿越 part#1",
+    "Caption": "携带着大量战争装备的地球军用空间站即将穿越虫洞",
+    "Tags": [
+        "漫画",
+        "Sci-fi",
+        "科幻",
+        "space",
+        "空間",
+        "spacecraft",
+        "Astronaut",
+        "wormhole",
+        "Delta",
+        "オリジナル5000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 4,
+    "Date": "2021-01-23T04:01:00+00:00",
+    "Resolution": "Multiple images: 4P",
+    "BookmarkCount": 7414,
+    "Link": "https://www.pixiv.net/en/artworks/87239405",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

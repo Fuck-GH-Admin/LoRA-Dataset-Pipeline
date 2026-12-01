@@ -1,0 +1,34 @@
+{
+    "Artist ID": "67815085",
+    "Artist Name": "Some1else45",
+    "Image ID": 141784994,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "310734",
+        "title": "NOBORE~Climbing Girls~",
+        "order": 8,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "141209248",
+            "title": "NOBORE#7",
+            "order": 7
+        },
+        "next": null
+    },
+    "Title": "NOBORE#8",
+    "Caption": "",
+    "Tags": [
+        "漫画"
+    ],
+    "Image Mode": "manga",
+    "Pages": 10,
+    "Date": "2026-03-01T10:52:00+00:00",
+    "Resolution": "Multiple images: 10P",
+    "BookmarkCount": 1003,
+    "Link": "https://www.pixiv.net/en/artworks/141784994",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

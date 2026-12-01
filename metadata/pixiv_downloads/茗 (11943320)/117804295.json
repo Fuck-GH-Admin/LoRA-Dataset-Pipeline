@@ -1,0 +1,47 @@
+{
+    "Artist ID": "11943320",
+    "Artist Name": "茗",
+    "Image ID": 117804295,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "234672",
+        "title": "firefly",
+        "order": 5,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "117737653",
+            "title": "流萤",
+            "order": 4
+        },
+        "next": {
+            "id": "118019467",
+            "title": "nya！",
+            "order": 6
+        }
+    },
+    "Title": "意义",
+    "Caption": "<a href=\"/jump.php?https%3A%2F%2Fx.com%2Fxiehuahua198613%2Fstatus%2F1779053722485801185\" target=\"_blank\">https://x.com/xiehuahua198613/status/1779053722485801185</a>",
+    "Tags": [
+        "漫画",
+        "崩壊スターレイル",
+        "ホタル(スターレイル)",
+        "流萤",
+        "HonkaiStarRail",
+        "崩壊:スターレイル500users入り",
+        "星ホタ"
+    ],
+    "Image Mode": "manga",
+    "Pages": 3,
+    "Date": "2024-04-13T10:34:00+00:00",
+    "Resolution": "Multiple images: 3P",
+    "BookmarkCount": 939,
+    "Link": "https://www.pixiv.net/en/artworks/117804295",
+    "Urls": [
+        "https://x.com/xiehuahua198613/status/1779053722485801185"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

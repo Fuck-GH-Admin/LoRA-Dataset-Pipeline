@@ -1,0 +1,44 @@
+{
+    "Artist ID": "3481138",
+    "Artist Name": "おの絵",
+    "Image ID": 88281213,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "102920",
+        "title": "ひめちゃんといくっち（創作）",
+        "order": 2,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "83688224",
+            "title": "和創作その１",
+            "order": 1
+        },
+        "next": {
+            "id": "92080675",
+            "title": "和創作その三",
+            "order": 3
+        }
+    },
+    "Title": "和創作その２",
+    "Caption": "ついったーです！ふぉろーしてね～twitter/oekaki_kotoris<br />1はこっち<strong><a href=\"https://www.pixiv.net/en/artworks/83688224\">illust/83688224</a></strong><br />3です　　<strong><a href=\"https://www.pixiv.net/en/artworks/92080675\">illust/92080675</a></strong>",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "ひめいく"
+    ],
+    "Image Mode": "manga",
+    "Pages": 32,
+    "Date": "2021-03-07T09:11:00+00:00",
+    "Resolution": "Multiple images: 32P",
+    "BookmarkCount": 11902,
+    "Link": "https://www.pixiv.net/en/artworks/88281213",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/83688224",
+        "https://www.pixiv.net/en/artworks/92080675"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

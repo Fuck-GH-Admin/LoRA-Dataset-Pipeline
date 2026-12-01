@@ -1,0 +1,44 @@
+{
+    "Artist ID": "45478147",
+    "Artist Name": "ユリキャノン",
+    "Image ID": 117849850,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "215793",
+        "title": "葬送のフリーレン",
+        "order": 14,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "117065410",
+            "title": "何を注文しても決して飲み物が出てこないカフェ",
+            "order": 13
+        },
+        "next": {
+            "id": "118675966",
+            "title": "魔法でクマちゃんにされてしまったフリーレン様①",
+            "order": 15
+        }
+    },
+    "Title": "【漫画】フェルンの機嫌が○○る魔法＋おまけ",
+    "Caption": "私の願望を詰め込んだお話を描きました。そしてアニメ最終回前に描いたイラストもおまけで投稿します。フリーレン様とフェルンの関係性がとにかく好きすぎる私です。",
+    "Tags": [
+        "漫画",
+        "葬送のフリーレン",
+        "フリーレン",
+        "フェルン",
+        "ゼーリエ",
+        "メトーデ",
+        "シュタルク"
+    ],
+    "Image Mode": "manga",
+    "Pages": 25,
+    "Date": "2024-04-14T15:55:00+00:00",
+    "Resolution": "Multiple images: 25P",
+    "BookmarkCount": 29673,
+    "Link": "https://www.pixiv.net/en/artworks/117849850",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

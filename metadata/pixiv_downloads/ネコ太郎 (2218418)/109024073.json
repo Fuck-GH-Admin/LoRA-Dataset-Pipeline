@@ -1,0 +1,48 @@
+{
+    "Artist ID": "2218418",
+    "Artist Name": "ネコ太郎",
+    "Image ID": 109024073,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "201692",
+        "title": "限界OLさんは悪役令嬢さまに仕えたい",
+        "order": 7,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "107142141",
+            "title": "【6話試し読み】限界OLさんは悪役令嬢さまに仕えたい",
+            "order": 6
+        },
+        "next": {
+            "id": "109959140",
+            "title": "【8話試し読み】限界OLさんは悪役令嬢さまに仕えたい",
+            "order": 8
+        }
+    },
+    "Title": "【7話試し読み】限界OLさんは悪役令嬢さまに仕えたい",
+    "Caption": "『限界OLさんは悪役令嬢さまに仕えたい』7話前後編がpixivコミックで期間限定配信中です！→<a href=\"https://comic.pixiv.net/works/8722\" target=\"_blank\">https://comic.pixiv.net/works/8722</a><br /><br />単行本第一巻大好評発売中！<br />詳細はこちらのリンクへ！→<a href=\"/jump.php?https%3A%2F%2Fwww.akitashoten.co.jp%2Fcomics%2F4253310117\" target=\"_blank\">https://www.akitashoten.co.jp/comics/4253310117</a><br /><br />最新話は各種電子書店で買える電子雑誌<br />『どこでもヤングチャンピオン』<br /><a href=\"/jump.php?https%3A%2F%2Fakitashoten.co.jp%2Fdyc%2Fe-book\" target=\"_blank\">https://akitashoten.co.jp/dyc/e-book</a><br />BookLive!の作品単体の単話売り<br /><a href=\"/jump.php?https%3A%2F%2Fbooklive.jp%2Fproduct%2Findex%2Ftitle_id%2F1204120%2Fvol_no%2F001\" target=\"_blank\">https://booklive.jp/product/index/title_id/1204120/vol_no/001</a><br />をご購入いただければ幸いです！",
+    "Tags": [
+        "漫画",
+        "限界OLさんは悪役令嬢さまに仕えたい",
+        "あくつか",
+        "百合",
+        "百合10000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 5,
+    "Date": "2023-06-14T21:05:00+00:00",
+    "Resolution": "Multiple images: 5P",
+    "BookmarkCount": 17277,
+    "Link": "https://www.pixiv.net/en/artworks/109024073",
+    "Urls": [
+        "https://comic.pixiv.net/works/8722",
+        "https://www.akitashoten.co.jp/comics/4253310117",
+        "https://akitashoten.co.jp/dyc/e-book",
+        "https://booklive.jp/product/index/title_id/1204120/vol_no/001"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

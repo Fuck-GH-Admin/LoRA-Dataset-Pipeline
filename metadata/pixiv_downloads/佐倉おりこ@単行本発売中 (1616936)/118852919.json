@@ -1,0 +1,50 @@
+{
+    "Artist ID": "1616936",
+    "Artist Name": "佐倉おりこ@単行本発売中",
+    "Image ID": 118852919,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "225791",
+        "title": "『ふしぎな猫のまち メルティア』",
+        "order": 8,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "118442292",
+            "title": "『猫メル』第７話！",
+            "order": 7
+        },
+        "next": {
+            "id": "119672178",
+            "title": "『猫メル』第９話！",
+            "order": 9
+        }
+    },
+    "Title": "『猫メル』第８話！",
+    "Caption": "漫画『ふしぎな猫のまちメルティア』最新話がちゃおプラスで更新されました！<br />モコちゃんと森で出会った子猫の話です。<br /><br />【漫画の続きはこちらから▼】<br /><a href=\"/jump.php?https%3A%2F%2Fciao.shogakukan.co.jp%2Fcomics%2Ftitle%2F00511%2Fepisode%2F22272\" target=\"_blank\">https://ciao.shogakukan.co.jp/comics/title/00511/episode/22272</a>",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "ふしぎな猫のまちメルティア",
+        "猫メル",
+        "ちゃお",
+        "ケモミミ",
+        "メルヘンファンタジー",
+        "猫耳",
+        "裸足",
+        "オリジナル1000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 10,
+    "Date": "2024-05-18T21:00:00+00:00",
+    "Resolution": "Multiple images: 10P",
+    "BookmarkCount": 2379,
+    "Link": "https://www.pixiv.net/en/artworks/118852919",
+    "Urls": [
+        "https://ciao.shogakukan.co.jp/comics/title/00511/episode/22272"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

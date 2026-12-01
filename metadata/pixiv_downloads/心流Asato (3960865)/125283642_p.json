@@ -1,0 +1,45 @@
+{
+    "Artist ID": "3960865",
+    "Artist Name": "心流Asato",
+    "Image ID": 125283642,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "256522",
+        "title": "她诠释了世间所有美好",
+        "order": 6,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "120271461",
+            "title": "芙宁娜的龙伙伴",
+            "order": 5
+        },
+        "next": {
+            "id": "127935384",
+            "title": "与心海的旅行 journey with kokomi",
+            "order": 7
+        }
+    },
+    "Title": "军师心海的生日计划",
+    "Caption": "不知不觉很多年没有在意过自己的生日了，今年已经给老婆们画了好几次庆生了，那这次就画一下和心海老婆一起过生日好了~她真可爱！如果看不懂的话可以去听心海的语音，画的就是心海生日语音的内容，手头还有心海一个稍微长一点的漫画在画，还有一张奶奶的插画，老婆太多也是种苦恼，可恶啊根本画不过来",
+    "Tags": [
+        "漫画",
+        "珊瑚宮心海",
+        "原神",
+        "空(原神)",
+        "GenshinImpact",
+        "aekomi",
+        "空心",
+        "原神1000users入り"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2024-12-17T15:02:00+00:00",
+    "Resolution": "2480x5088",
+    "BookmarkCount": 2640,
+    "Link": "https://www.pixiv.net/en/artworks/125283642",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,51 @@
+{
+    "Artist ID": "1893126",
+    "Artist Name": "葉佐乃",
+    "Image ID": 93251996,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "118619",
+        "title": "儚いキミは猛攻をはじめる",
+        "order": 4,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "91502252",
+            "title": "【創作漫画】儚いキミは猛攻をはじめる③",
+            "order": 3
+        },
+        "next": {
+            "id": "95776193",
+            "title": "【創作漫画】儚いキミは猛攻をはじめる⑤",
+            "order": 5
+        }
+    },
+    "Title": "【創作漫画】儚いキミは猛攻をはじめる④",
+    "Caption": "①→<strong><a href=\"https://www.pixiv.net/en/artworks/89245886\">illust/89245886</a></strong><br />③→<strong><a href=\"https://www.pixiv.net/en/artworks/91502252\">illust/91502252</a></strong><br /><br /><strong><a href=\"https://twitter.com/TEIGI_3\" target=\"_blank\">twitter/TEIGI_3</a></strong><br />ツイッターでのんびり描いてます。<br />夏祭りの話はツイッターにあげた時はギリギリ8月だったんです…。",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "尊い",
+        "ここに教会を建てよう",
+        "儚いキミは猛攻をはじめる",
+        "尊いの権化作品",
+        "冬川かがり",
+        "オリジナル30000users入り",
+        "目から糖分摂取"
+    ],
+    "Image Mode": "manga",
+    "Pages": 31,
+    "Date": "2021-10-05T15:40:00+00:00",
+    "Resolution": "Multiple images: 31P",
+    "BookmarkCount": 41514,
+    "Link": "https://www.pixiv.net/en/artworks/93251996",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/89245886",
+        "https://www.pixiv.net/en/artworks/91502252",
+        "https://twitter.com/TEIGI_3"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

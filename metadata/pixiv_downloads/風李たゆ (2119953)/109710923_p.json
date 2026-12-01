@@ -1,0 +1,40 @@
+{
+    "Artist ID": "2119953",
+    "Artist Name": "風李たゆ",
+    "Image ID": 109710923,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "305753",
+        "title": "ATARAXIA",
+        "order": 5,
+        "isWatched": true,
+        "isNotifying": false,
+        "prev": {
+            "id": "101727778",
+            "title": "My Special Angel",
+            "order": 4
+        },
+        "next": null
+    },
+    "Title": "Amost In Your Arms",
+    "Caption": "",
+    "Tags": [
+        "ガラス",
+        "クジラ",
+        "天使",
+        "宇宙飛行士",
+        "宇宙",
+        "オリジナル",
+        "オリジナル3000users入り"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2023-07-07T13:59:00+00:00",
+    "Resolution": "2854x1451",
+    "BookmarkCount": 3415,
+    "Link": "https://www.pixiv.net/en/artworks/109710923",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

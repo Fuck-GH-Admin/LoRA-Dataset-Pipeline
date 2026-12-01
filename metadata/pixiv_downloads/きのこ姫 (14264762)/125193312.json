@@ -1,0 +1,41 @@
+{
+    "Artist ID": "14264762",
+    "Artist Name": "きのこ姫",
+    "Image ID": 125193312,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "264965",
+        "title": "大聖騎士ルルリアと悪魔の子",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "130449885",
+            "title": "偽りの母と子",
+            "order": 2
+        }
+    },
+    "Title": "大聖騎士ルルリアと悪魔の子",
+    "Caption": "夜美月星さんとのコラボプロモーション漫画です。<br />小説はこちら<a href=\"/jump.php?https%3A%2F%2Fncode.syosetu.com%2Fn8611js%2F\" target=\"_blank\">https://ncode.syosetu.com/n8611js/</a><br />よろしくお願いします❢❢<br /><br />ご感想などをお聞かせいただければ嬉しいです。",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "天使",
+        "肋骨",
+        "オリジナル30000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 21,
+    "Date": "2024-12-14T15:31:00+00:00",
+    "Resolution": "Multiple images: 21P",
+    "BookmarkCount": 36310,
+    "Link": "https://www.pixiv.net/en/artworks/125193312",
+    "Urls": [
+        "https://ncode.syosetu.com/n8611js/"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

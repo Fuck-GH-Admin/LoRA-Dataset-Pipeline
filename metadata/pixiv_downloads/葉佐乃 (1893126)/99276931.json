@@ -1,0 +1,48 @@
+{
+    "Artist ID": "1893126",
+    "Artist Name": "葉佐乃",
+    "Image ID": 99276931,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "118619",
+        "title": "儚いキミは猛攻をはじめる",
+        "order": 7,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "97269099",
+            "title": "【創作漫画】儚いキミは猛攻をはじめる⑥",
+            "order": 6
+        },
+        "next": {
+            "id": "102800687",
+            "title": "【創作漫画】儚いキミは猛攻をはじめる⑧",
+            "order": 8
+        }
+    },
+    "Title": "【創作漫画】儚いキミは猛攻をはじめる⑦",
+    "Caption": "①→<strong><a href=\"https://www.pixiv.net/en/artworks/89245886\">illust/89245886</a></strong><br /><br />現代の女の子の私服考えるの楽しい。<br /><br /><strong><a href=\"https://twitter.com/TEIGI_3\" target=\"_blank\">twitter/TEIGI_3</a></strong><br />ツイッターでのんびり描いてます。",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "儚いキミは猛攻をはじめる",
+        "オリジナル10000users入り",
+        "白髪ロング",
+        "尊いの権化",
+        "目から糖分摂取"
+    ],
+    "Image Mode": "manga",
+    "Pages": 25,
+    "Date": "2022-06-24T15:05:00+00:00",
+    "Resolution": "Multiple images: 25P",
+    "BookmarkCount": 30311,
+    "Link": "https://www.pixiv.net/en/artworks/99276931",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/89245886",
+        "https://twitter.com/TEIGI_3"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

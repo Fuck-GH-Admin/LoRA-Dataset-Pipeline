@@ -1,0 +1,25 @@
+{
+    "Artist ID": "13552608",
+    "Artist Name": "黒年",
+    "Image ID": 106652611,
+    "Title": "曇 2β",
+    "Caption": "Formerly named 桜 2β.<br /><br />parameters<br />masterpiece&#44; best quality&#44; ultra-detailed&#44; illustration&#44; portrait&#44; 1girl&#44;(meticulous painting)&#44;(ultra-detailed:1.4)&#44;(Aestheticism Painting:1.2)&#44;(depth of field:1.2)&#44;illustration&#44;extremely detailed CG unity 8k wallpaper&#44;watercolor&#44;porcelain pattern&#44;colored ceramic patterns&#44;float color&#44;(perspective)&#44;(best quality)&#44;full body&#44;detailed hands&#44;detailed foots&#44;<br />long hair&#44; red eyes&#44; white hair&#44; white pantyhose&#44; double bun&#44;<br />underwater&#44;<br />(double exposure) &lt;lora:doubleExposureLocon_v10:1.5&gt;<br />Negative prompt: (worst quality&#44; low quality:1.4)&#44; (lip&#44; nose&#44; tooth&#44; rouge&#44; lipstick&#44; eyeshadow:1.4)&#44; ( jpeg artifacts:1.4)&#44; (depth of field&#44; bokeh&#44; blurry&#44; film grain&#44; chromatic aberration&#44; lens flare:1.0)&#44; (1boy&#44; abs&#44; muscular&#44; rib:1.0)&#44; greyscale&#44; monochrome&#44; dusty sunbeams&#44; trembling&#44; motion lines&#44; motion blur&#44; emphasis lines&#44; text&#44; title&#44; logo&#44; signature&#44;<br />Steps: 20&#44; Sampler: DPM++ SDE Karras&#44; CFG scale: 7&#44; Seed: 3181702936&#44; Size: 448x640&#44; Model hash: 209daec738&#44; Model: 9527PastelMix37&#44; Denoising strength: 0.7&#44; Hires upscale: 2&#44; Hires upscaler: Latent<br />Photoshop<br />Inpaint<br />Photoshop<br />postprocessing<br />Postprocess upscale by: 4&#44; Postprocess upscaler: R-ESRGAN 4x+ Anime6B<br />extras<br />Postprocess upscale by: 4&#44; Postprocess upscaler: R-ESRGAN 4x+ Anime6B",
+    "Tags": [
+        "AI-generated",
+        "女の子",
+        "白髪",
+        "白タイツ",
+        "星空ドレス",
+        "オリジナル"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2023-03-28T15:11:00+00:00",
+    "Resolution": "3584x5120",
+    "BookmarkCount": 58,
+    "Link": "https://www.pixiv.net/en/artworks/106652611",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

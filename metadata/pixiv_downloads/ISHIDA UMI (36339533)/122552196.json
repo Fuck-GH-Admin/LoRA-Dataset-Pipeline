@@ -1,0 +1,36 @@
+{
+    "Artist ID": "36339533",
+    "Artist Name": "ISHIDA UMI",
+    "Image ID": 122552196,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "255028",
+        "title": "102",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "123819892",
+            "title": "2",
+            "order": 2
+        }
+    },
+    "Title": "１",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "創作"
+    ],
+    "Image Mode": "manga",
+    "Pages": 15,
+    "Date": "2024-09-18T10:31:00+00:00",
+    "Resolution": "Multiple images: 15P",
+    "BookmarkCount": 76577,
+    "Link": "https://www.pixiv.net/en/artworks/122552196",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "Artist ID": "3596363",
+    "Artist Name": "わたあめ",
+    "Image ID": 105448060,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "250179",
+        "title": "ポーカーフェイスな同級生ちゃん",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "121338252",
+            "title": "ポーカーフェイスな同級生ちゃん【夏休みは嫌い】",
+            "order": 2
+        }
+    },
+    "Title": "ポーカーフェイスな同級生ちゃん",
+    "Caption": "Twitterにアップした同級生ちゃんシリーズをまとめました<br />糖度高めの漫画です",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "女の子",
+        "日常",
+        "咥えアイス",
+        "青田芽依",
+        "食べていても美少女",
+        "ラブコメ",
+        "オリジナル10000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 14,
+    "Date": "2023-02-16T15:15:00+00:00",
+    "Resolution": "Multiple images: 14P",
+    "BookmarkCount": 18749,
+    "Link": "https://www.pixiv.net/en/artworks/105448060",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

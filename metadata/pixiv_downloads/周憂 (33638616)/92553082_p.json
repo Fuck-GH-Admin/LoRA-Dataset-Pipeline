@@ -1,0 +1,30 @@
+{
+    "Artist ID": "33638616",
+    "Artist Name": "周憂",
+    "Image ID": 92553082,
+    "Title": "大華刻",
+    "Caption": "",
+    "Tags": [
+        "うごイラ",
+        "オリジナル",
+        "背景",
+        "Photoshop",
+        "背景イラスト",
+        "オリジナルイラスト",
+        "オリジナル背景",
+        "ここに行ってみたい",
+        "風景イラスト",
+        "夕暮れ"
+    ],
+    "Image Mode": "ugoira_view",
+    "Pages": 1,
+    "Date": "2021-09-06T07:22:00+00:00",
+    "Resolution": "1920x1027",
+    "BookmarkCount": 995,
+    "Link": "https://www.pixiv.net/en/artworks/92553082",
+    "Ugoira Data": "{\"src\":\"https://i.pximg.net/img-zip-ugoira/img/2021/09/06/16/22/36/92553082_ugoira1920x1080.zip\",\"originalSrc\":\"https://i.pximg.net/img-zip-ugoira/img/2021/09/06/16/22/36/92553082_ugoira1920x1080.zip\",\"mime_type\":\"image/jpeg\",\"frames\":[{\"file\":\"000000.jpg\",\"delay\":80},{\"file\":\"000001.jpg\",\"delay\":80},{\"file\":\"000002.jpg\",\"delay\":90},{\"file\":\"000003.jpg\",\"delay\":80},{\"file\":\"000004.jpg\",\"delay\":80},{\"file\":\"000005.jpg\",\"delay\":90},{\"file\":\"000006.jpg\",\"delay\":80},{\"file\":\"000007.jpg\",\"delay\":80},{\"file\":\"000008.jpg\",\"delay\":90},{\"file\":\"000009.jpg\",\"delay\":80},{\"file\":\"000010.jpg\",\"delay\":80},{\"file\":\"000011.jpg\",\"delay\":90}]}",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

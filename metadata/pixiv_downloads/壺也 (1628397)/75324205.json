@@ -1,0 +1,47 @@
+{
+    "Artist ID": "1628397",
+    "Artist Name": "壺也",
+    "Image ID": 75324205,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "45031",
+        "title": "指切りレオ",
+        "order": 3,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "59915532",
+            "title": "【試し読み】指切りレオ-中編-",
+            "order": 2
+        },
+        "next": {
+            "id": "106223053",
+            "title": "『指切りレオ』電子書籍化のお知らせ",
+            "order": 4
+        }
+    },
+    "Title": "【試し読み】指切りレオ-後編-",
+    "Caption": "ついに6年くらいの時を経て本編完結いたしました。応援いただいた皆さんに感謝。<br />これで一応ひと段落となりますが、夏コミC９６にて全話とカレン視点のサブストーリー収録した本作ろうと思ってます。たくさん言いたいことありますがそれはあとがきにでも綴ります…。お疲れさまでした。終わってないけど…<br />◆2023.12追記：中編と同様こちらは主に下巻の試し読み版としてページを限定して公開しております。たくさん読んでいただきありがとうございます。<br /><br />【書籍情報】　<br />同人誌　上巻　<a href=\"/jump.php?https%3A%2F%2Falice-books.com%2Fitem%2Fshow%2F4343-8\" target=\"_blank\">https://alice-books.com/item/show/4343-8</a><br />　　　　下巻　<a href=\"/jump.php?https%3A%2F%2Falice-books.com%2Fitem%2Fshow%2F4343-3\" target=\"_blank\">https://alice-books.com/item/show/4343-3</a><br />　　　　　　　<a href=\"https://psuke8.booth.pm/items/2116929\" target=\"_blank\">https://psuke8.booth.pm/items/2116929</a><br /><br />電子版　<a href=\"/jump.php?https%3A%2F%2Fno9.co.jp%2Ftitles%2F1374dff5-004b-409a-a85b-6e3cd98c68e6\" target=\"_blank\">https://no9.co.jp/titles/1374dff5-004b-409a-a85b-6e3cd98c68e6</a>",
+    "Tags": [
+        "創作",
+        "指切りレオ",
+        "漫画",
+        "オリジナル5000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 14,
+    "Date": "2019-06-20T15:59:00+00:00",
+    "Resolution": "Multiple images: 14P",
+    "BookmarkCount": 6712,
+    "Link": "https://www.pixiv.net/en/artworks/75324205",
+    "Urls": [
+        "https://alice-books.com/item/show/4343-8",
+        "https://alice-books.com/item/show/4343-3",
+        "https://psuke8.booth.pm/items/2116929",
+        "https://no9.co.jp/titles/1374dff5-004b-409a-a85b-6e3cd98c68e6"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

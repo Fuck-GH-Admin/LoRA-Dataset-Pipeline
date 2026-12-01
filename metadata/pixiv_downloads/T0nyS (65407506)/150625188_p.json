@@ -1,0 +1,47 @@
+{
+    "Artist ID": "65407506",
+    "Artist Name": "T0nyS",
+    "Image ID": 150625188,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "325575",
+        "title": "超かぐや姫！",
+        "order": 69,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "150554189",
+            "title": "「...？」",
+            "order": 68
+        },
+        "next": {
+            "id": "150664233",
+            "title": "😡",
+            "order": 70
+        }
+    },
+    "Title": "LOVE！",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "超かぐや姫",
+        "超かぐや姫!",
+        "百合",
+        "月見ヤチヨ",
+        "酒寄彩葉",
+        "かぐや(超かぐや姫!)",
+        "ウィンク",
+        "超かぐや姫!1000users入り",
+        "ray(楽曲)"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2026-10-08T23:00:00+00:00",
+    "Resolution": "1378x2039",
+    "BookmarkCount": 1830,
+    "Link": "https://www.pixiv.net/en/artworks/150625188",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "Artist ID": "8613235",
+    "Artist Name": "西造",
+    "Image ID": 131511276,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "285401",
+        "title": "戦う女の子と特殊部隊のおっさん",
+        "order": 3,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "130535005",
+            "title": "VS触手の妖怪",
+            "order": 2
+        },
+        "next": null
+    },
+    "Title": "VS巨大ひよこ",
+    "Caption": "戦う女の子と特殊部隊のおっさんVS巨大ひよこ",
+    "Tags": [
+        "漫画",
+        "ミリタリー",
+        "セーラー服と日本刀",
+        "ヒヨコ",
+        "やさしい世界",
+        "そうはならんやろ",
+        "特殊部隊",
+        "芸は身を助く",
+        "オリジナル10000users入り",
+        "なっとるやろがい"
+    ],
+    "Image Mode": "manga",
+    "Pages": 8,
+    "Date": "2025-06-13T10:38:00+00:00",
+    "Resolution": "Multiple images: 8P",
+    "BookmarkCount": 13618,
+    "Link": "https://www.pixiv.net/en/artworks/131511276",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

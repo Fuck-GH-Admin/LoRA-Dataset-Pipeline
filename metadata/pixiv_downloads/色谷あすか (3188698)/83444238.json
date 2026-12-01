@@ -1,0 +1,51 @@
+{
+    "Artist ID": "3188698",
+    "Artist Name": "色谷あすか",
+    "Image ID": 83444238,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "11552",
+        "title": "オリジナル",
+        "order": 7,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "86564220",
+            "title": "人外少女が敵対者と仲良くなったお話",
+            "order": 6
+        },
+        "next": {
+            "id": "86634387",
+            "title": "【新刊サンプル】創作漫画本",
+            "order": 8
+        }
+    },
+    "Title": "【新刊サンプル】創作シリアス漫画",
+    "Caption": "創作シリアス漫画1～4巻+描きおろした5巻冒頭4Pを収録した総集編を出します～！！願いを叶えるために魂を喰べる化物となった人外少女たちの、幸せと望みの間に揺れ動くお話。B5/120P/特殊装丁本です。<br /><span style=\"color:#fe3a20;\">◆通販（メロンさん）→</span><a href=\"/jump.php?https%3A%2F%2Fwww.melonbooks.co.jp%2Fdetail%2Fdetail.php%3Fproduct_id%3D698409\" target=\"_blank\">https://www.melonbooks.co.jp/detail/detail.php?product_id=698409</a><br /><br />5巻は年末か来年コミケにあわせて発行しますので、その復習として是非！<br /><br />◆作品支援<br />FANBOX：<a href=\"https://www.pixiv.net/fanbox/creator/3188698\" target=\"_blank\">https://www.pixiv.net/fanbox/creator/3188698</a><br />Fantia：<a href=\"/jump.php?https%3A%2F%2Ffantia.jp%2Ffanclubs%2F17192\" target=\"_blank\">https://fantia.jp/fanclubs/17192</a><br />◆twitter：<strong><a href=\"https://twitter.com/sikitani_asuka\" target=\"_blank\">twitter/sikitani_asuka</a></strong>",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "創作",
+        "女の子",
+        "新刊サンプル",
+        "ロリ",
+        "星空ドレス",
+        "オリジナル10000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 41,
+    "Date": "2020-08-04T10:02:00+00:00",
+    "Resolution": "Multiple images: 41P",
+    "BookmarkCount": 27474,
+    "Link": "https://www.pixiv.net/en/artworks/83444238",
+    "Urls": [
+        "https://www.melonbooks.co.jp/detail/detail.php?product_id=698409",
+        "https://www.pixiv.net/fanbox/creator/3188698",
+        "https://fantia.jp/fanclubs/17192",
+        "https://twitter.com/sikitani_asuka"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

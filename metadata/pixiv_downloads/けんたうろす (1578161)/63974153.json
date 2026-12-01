@@ -1,0 +1,51 @@
+{
+    "Artist ID": "1578161",
+    "Artist Name": "けんたうろす",
+    "Image ID": 63974153,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "2003",
+        "title": "ソシャゲ彼女",
+        "order": 7,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "63394838",
+            "title": "【創作４コマ】ソシャゲ彼女⑥",
+            "order": 6
+        },
+        "next": {
+            "id": "64595702",
+            "title": "【創作４コマ】ソシャゲ彼女⑧",
+            "order": 8
+        }
+    },
+    "Title": "【創作４コマ】ソシャゲ彼女⑦",
+    "Caption": "今年の夏もすごい暑いですね…！<br />かき氷とかアイスが食べたくなります…<br /><br /><strong><a href=\"https://www.pixiv.net/en/artworks/63394838\">illust/63394838</a></strong>←前<br /><br />最初→<strong><a href=\"https://www.pixiv.net/en/artworks/58001501\">illust/58001501</a></strong>",
+    "Tags": [
+        "漫画",
+        "オリジナル",
+        "女の子",
+        "ソシャゲ彼女",
+        "松野千夜",
+        "烏丸龍",
+        "おちむにゃ",
+        "白ワンピース",
+        "オリジナル1000users入り",
+        "素足"
+    ],
+    "Image Mode": "manga",
+    "Pages": 8,
+    "Date": "2017-07-21T08:00:00+00:00",
+    "Resolution": "Multiple images: 8P",
+    "BookmarkCount": 12191,
+    "Link": "https://www.pixiv.net/en/artworks/63974153",
+    "Urls": [
+        "https://www.pixiv.net/en/artworks/63394838",
+        "https://www.pixiv.net/en/artworks/58001501"
+    ],
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

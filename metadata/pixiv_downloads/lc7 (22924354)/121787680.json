@@ -1,0 +1,43 @@
+{
+    "Artist ID": "22924354",
+    "Artist Name": "lc7",
+    "Image ID": 121787680,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "251876",
+        "title": "HEAT DEATH 热寂",
+        "order": 1,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": null,
+        "next": {
+            "id": "121788052",
+            "title": "Chapter 1: Frontline (Part 2)",
+            "order": 2
+        }
+    },
+    "Title": "Chapter 1: Frontline (Part 1)",
+    "Caption": "As a recruited recruit&#44; I was sent to the front line. Having grown up in underground fortifications&#44; I saw the ashes-filled outside world for the first time.<br /><br />I upload it from time to time.<br /><br />Due to language issues&#44; I used Google Translate. Although there may be problems with grammar and wording&#44; I will try my best to ensure that the meaning is accurate. Please forgive me.<br /><br />作为一名应征入伍的新兵，我被派往前线。从小在地下工事中长大的我，第一次看到灰烬弥漫的外面世界。<br /><br />后启示录科幻题材，和德尔塔关系不大，非硬核向，不定期更新。",
+    "Tags": [
+        "漫画",
+        "Sci-fi",
+        "科幻",
+        "war",
+        "vehicle",
+        "战争",
+        "戦線",
+        "载具",
+        "軍隊",
+        "戦車"
+    ],
+    "Image Mode": "manga",
+    "Pages": 11,
+    "Date": "2024-08-24T07:11:00+00:00",
+    "Resolution": "Multiple images: 11P",
+    "BookmarkCount": 1162,
+    "Link": "https://www.pixiv.net/en/artworks/121787680",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

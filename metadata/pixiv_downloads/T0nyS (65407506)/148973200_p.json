@@ -1,0 +1,46 @@
+{
+    "Artist ID": "65407506",
+    "Artist Name": "T0nyS",
+    "Image ID": 148973200,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "325575",
+        "title": "超かぐや姫！",
+        "order": 58,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "148828453",
+            "title": "🔒",
+            "order": 57
+        },
+        "next": {
+            "id": "149177682",
+            "title": "秘密！",
+            "order": 59
+        }
+    },
+    "Title": "「行ってきます」",
+    "Caption": "",
+    "Tags": [
+        "漫画",
+        "超かぐや姫",
+        "百合",
+        "可愛い",
+        "かぐいろ",
+        "超かぐや姫!",
+        "超かぐや姫!1000users入り",
+        "酒寄彩葉",
+        "かぐや(超かぐや姫!)"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2026-08-28T02:57:00+00:00",
+    "Resolution": "2480x3508",
+    "BookmarkCount": 2837,
+    "Link": "https://www.pixiv.net/en/artworks/148973200",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

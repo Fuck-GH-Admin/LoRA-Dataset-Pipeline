@@ -1,0 +1,30 @@
+{
+    "Artist ID": "33638616",
+    "Artist Name": "周憂",
+    "Image ID": 93121757,
+    "Title": "愁刻",
+    "Caption": "",
+    "Tags": [
+        "うごイラ",
+        "背景イラスト",
+        "オリジナルイラスト",
+        "オリジナル背景",
+        "風景イラスト",
+        "ここに行ってみたい",
+        "背景",
+        "オリジナル",
+        "イラスト",
+        "背景画"
+    ],
+    "Image Mode": "ugoira_view",
+    "Pages": 1,
+    "Date": "2021-09-30T08:37:00+00:00",
+    "Resolution": "1920x1080",
+    "BookmarkCount": 2264,
+    "Link": "https://www.pixiv.net/en/artworks/93121757",
+    "Ugoira Data": "{\"src\":\"https://i.pximg.net/img-zip-ugoira/img/2021/09/30/17/37/14/93121757_ugoira1920x1080.zip\",\"originalSrc\":\"https://i.pximg.net/img-zip-ugoira/img/2021/09/30/17/37/14/93121757_ugoira1920x1080.zip\",\"mime_type\":\"image/jpeg\",\"frames\":[{\"file\":\"000000.jpg\",\"delay\":60},{\"file\":\"000001.jpg\",\"delay\":70},{\"file\":\"000002.jpg\",\"delay\":70},{\"file\":\"000003.jpg\",\"delay\":60},{\"file\":\"000004.jpg\",\"delay\":70},{\"file\":\"000005.jpg\",\"delay\":70},{\"file\":\"000006.jpg\",\"delay\":60},{\"file\":\"000007.jpg\",\"delay\":70},{\"file\":\"000008.jpg\",\"delay\":70},{\"file\":\"000009.jpg\",\"delay\":60},{\"file\":\"000010.jpg\",\"delay\":70},{\"file\":\"000011.jpg\",\"delay\":70},{\"file\":\"000012.jpg\",\"delay\":60},{\"file\":\"000013.jpg\",\"delay\":70},{\"file\":\"000014.jpg\",\"delay\":70}]}",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

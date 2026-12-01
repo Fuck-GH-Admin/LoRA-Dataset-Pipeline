@@ -1,0 +1,45 @@
+{
+    "Artist ID": "69841549",
+    "Artist Name": "畑乃おいも",
+    "Image ID": 137542266,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "291102",
+        "title": "猫とコーヒーときどき紅茶",
+        "order": 5,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "137233673",
+            "title": "舌チョロ🐈",
+            "order": 4
+        },
+        "next": {
+            "id": "138066903",
+            "title": "ドリップソムリエの黒猫",
+            "order": 6
+        }
+    },
+    "Title": "気になる隙間🐈🐾",
+    "Caption": "猫ちゃんの前足の隙間が気になるメイドさん<br />そっと手を近づけると…！？",
+    "Tags": [
+        "猫",
+        "ねこ",
+        "cat",
+        "メイド",
+        "女の子",
+        "猫とコーヒーときどき紅茶",
+        "猫と女の子",
+        "オリジナル5000users入り"
+    ],
+    "Image Mode": "manga",
+    "Pages": 2,
+    "Date": "2025-11-16T08:40:00+00:00",
+    "Resolution": "Multiple images: 2P",
+    "BookmarkCount": 6487,
+    "Link": "https://www.pixiv.net/en/artworks/137542266",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

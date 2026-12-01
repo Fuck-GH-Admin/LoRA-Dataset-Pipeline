@@ -1,0 +1,47 @@
+{
+    "Artist ID": "23840862",
+    "Artist Name": "100",
+    "Image ID": 101387063,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "173516",
+        "title": "hololiveRIDERS",
+        "order": 5,
+        "isWatched": false,
+        "isNotifying": false,
+        "prev": {
+            "id": "101300249",
+            "title": "ぐらちゃん×アクセルドライバー",
+            "order": 4
+        },
+        "next": {
+            "id": "101501695",
+            "title": "スバル×ファングメモリ",
+            "order": 6
+        }
+    },
+    "Title": "ねねち&ねっ子×カブトゼクター",
+    "Caption": "最近切り抜きでカブトムシをガチ目に飼育してるの知ったので",
+    "Tags": [
+        "hololiveRIDERS",
+        "ホロライブ",
+        "桃鈴ねね",
+        "ねねアルバム",
+        "ねっ子",
+        "カブトゼクター",
+        "仮面ライダーカブト",
+        "仮面ライダー",
+        "変身ベルト",
+        "ライダーベルト(仮面ライダーカブト)"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2022-09-21T10:42:00+00:00",
+    "Resolution": "3025x4521",
+    "BookmarkCount": 230,
+    "Link": "https://www.pixiv.net/en/artworks/101387063",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}

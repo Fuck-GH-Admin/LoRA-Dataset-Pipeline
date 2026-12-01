@@ -1,0 +1,43 @@
+{
+    "Artist ID": "2119953",
+    "Artist Name": "風李たゆ",
+    "Image ID": 101727778,
+    "Series Data": {
+        "seriesType": "manga",
+        "seriesId": "305753",
+        "title": "ATARAXIA",
+        "order": 4,
+        "isWatched": true,
+        "isNotifying": false,
+        "prev": {
+            "id": "100231758",
+            "title": "I Can't Stop Loving You",
+            "order": 3
+        },
+        "next": {
+            "id": "109710923",
+            "title": "Amost In Your Arms",
+            "order": 5
+        }
+    },
+    "Title": "My Special Angel",
+    "Caption": "",
+    "Tags": [
+        "創作",
+        "宇宙",
+        "宇宙飛行士",
+        "天使",
+        "宇宙服",
+        "オリジナル7500users入り"
+    ],
+    "Image Mode": "big",
+    "Pages": 1,
+    "Date": "2022-10-06T11:25:00+00:00",
+    "Resolution": "2000x1128",
+    "BookmarkCount": 9760,
+    "Link": "https://www.pixiv.net/en/artworks/101727778",
+    "titleCaptionTranslation": {
+        "workTitle": "",
+        "workCaption": ""
+    }
+}
