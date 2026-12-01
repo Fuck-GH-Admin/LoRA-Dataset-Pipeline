@@ -3,7 +3,8 @@ name: Quark read-only authorization scope check
 on:
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 concurrency:
   group: quark-readonly-scope-check
@@ -19,6 +20,13 @@ jobs:
       QK_E2E_WPK: "0"
       NO_PROXY: "localhost,127.0.0.1,::1,.quark.cn,.aliyuncs.com,.aliyun.com,.uc.cn,.ucweb.com,.taobao.com,.alicdn.com"
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            quark-skill
+          sparse-checkout-cone-mode: false
+
       - name: Read-only scope check
         shell: bash
         env:
@@ -53,29 +61,8 @@ jobs:
           }
           NODE
 
-          REQ_ID="$(date +%s%N)"
-          curl -fsSL --connect-timeout 20 --max-time 60 \
-            "https://open-api-drive.quark.cn/agent/v1/skill_config?req_id=$REQ_ID" \
-            -o "$TMP_DIR/skill-config.json"
-
-          node - "$TMP_DIR/skill-config.json" "$TMP_DIR/zip-url" <<'NODE'
-          const fs = require("node:fs");
-          const j = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-          const c = (j && j.data && j.data.config) || (j && j.config) || (j && j.data) || j || {};
-          const u = String(c.qkPan || "").trim();
-          if (!/^https:\/\/\S+$/.test(u)) {
-            process.stderr.write("Quark skill package URL missing or not HTTPS.\n");
-            process.exit(1);
-          }
-          fs.writeFileSync(process.argv[3], u);
-          NODE
-
-          curl -fsSL --connect-timeout 20 --max-time 120 \
-            -o "$TMP_DIR/skill.zip" "$(cat "$TMP_DIR/zip-url")"
-          mkdir "$TMP_DIR/unpacked"
-          unzip -q "$TMP_DIR/skill.zip" -d "$TMP_DIR/unpacked"
-
-          CLI="$(find "$TMP_DIR/unpacked" -type f -path '*/scripts/quark-drive.cjs' -print -quit)"
+          # Use the vendored CLI from this repository instead of downloading the upstream package.
+          CLI="$GITHUB_WORKSPACE/quark-skill/scripts/quark-drive.cjs"
           if [[ -z "$CLI" ]]; then
             echo "::error::Quark CLI entrypoint not found in package."
             exit 3
