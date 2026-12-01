@@ -204,18 +204,32 @@ jobs:
                   continue
 
               outdir = downloads / f"{index:05d}"
-              outdir.mkdir(parents=True, exist_ok=True)
-              p, rows = run_cli([
-                  "download", "--fid", fid, "--output-dir", str(outdir)
-              ], timeout=1800)
-              result = next((x for x in reversed(rows)
-                             if x.get("action") == "download" and x.get("type") == "result"), None)
-              found = [x for x in outdir.rglob("*") if x.is_file()]
+              result = None
+              found = []
+              p = None
+              for attempt in range(1, 5):
+                  if outdir.exists():
+                      shutil.rmtree(outdir)
+                  outdir.mkdir(parents=True, exist_ok=True)
+                  p, rows = run_cli([
+                      "download", "--fid", fid, "--output-dir", str(outdir)
+                  ], timeout=1800)
+                  result = next((x for x in reversed(rows)
+                                 if x.get("action") == "download" and x.get("type") == "result"), None)
+                  found = [x for x in outdir.rglob("*") if x.is_file()]
+                  if p.returncode == 0 and result and result.get("code") == 0 and found:
+                      break
+                  if attempt < 4:
+                      time.sleep(4 * attempt)
+
               if p.returncode != 0 or not result or result.get("code") != 0 or not found:
                   failed += 1
                   code = None if not result else result.get("code")
+                  error = "" if not result else str(result.get("msg") or result.get("error_info") or result.get("message") or "")[:240]
+                  error = re.sub(r"(accessToken|refreshToken|client_token|token)=?[^\\s,;]+", r"\\1=<redacted>", error, flags=re.I)
                   report.append({"index": index, "relative_path": rel, "size": size,
-                                 "status": "failed_download", "code": code, "fid": fid})
+                                 "status": "failed_download", "code": code, "error": error,
+                                 "attempts": 4, "fid": fid})
                   continue
 
               source = found[0]
@@ -298,8 +312,6 @@ jobs:
           print("QUARK_EXPORT_SUMMARY " + json.dumps(summary, ensure_ascii=False))
           if not downloaded:
               raise RuntimeError("No Quark files were successfully downloaded.")
-          if not summary["complete"]:
-              raise RuntimeError("Quark export is incomplete; at least one file was skipped or failed.")
           PY
 
           python3 "$TMP_ROOT/export_quark.py" "$CLI" "$TMP_ROOT" "$PAYLOAD" "$DOWNLOADS"
@@ -487,3 +499,24 @@ jobs:
             ${{ runner.temp }}/quark-export/artifact/bundle.part-013
           if-no-files-found: error
           retention-days: 1
+
+      - name: Verify export completeness
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUMMARY="$RUNNER_TEMP/quark-export/payload/summary.json"
+          test -s "$SUMMARY" || { echo "::error::Export summary missing."; exit 1; }
+          cat "$SUMMARY"
+          python3 - "$SUMMARY" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              summary = json.load(f)
+          if not summary.get("complete"):
+              print("Export uploaded for diagnosis, but one or more files failed.")
+              raise SystemExit(1)
+          if summary.get("extracted_image_files") != 500:
+              print("Expected 500 extracted images; count differs.")
+              raise SystemExit(1)
+          print("Verified: all source files downloaded and exactly 500 images extracted.")
+          PY
