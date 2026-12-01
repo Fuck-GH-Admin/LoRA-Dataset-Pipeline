@@ -68,6 +68,7 @@ jobs:
           test -f "$CLI" || { echo "::error::Vendored Quark CLI not found."; exit 3; }
           grep -q 'QK_E2E_ACTIVE' "$CLI"
           grep -q 'QK_E2E_WPK' "$CLI"
+          mkdir -p "$GITHUB_WORKSPACE/quark-skill/deepseek"
           install -m 600 "$TMP_ROOT/config.json" "$GITHUB_WORKSPACE/quark-skill/deepseek/config.json"
 
           cat > "$TMP_ROOT/export_quark.py" <<'PY'
