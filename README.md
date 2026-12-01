@@ -1,8 +1,8 @@
 # LoRA Dataset Pipeline
 
-> **数据存储规范：** [Pixiv 数据集存储与取回规范 V1](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)
+> **数据存储规范：** [Pixiv 数据集存储与取回规范 V1.1](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)
 >
-> 当前确定的分工是：GitHub 保存 PixivUtil2 原始 `db.sqlite`、原始作品 JSON 和派生索引；夸克只保存按作者组织的图片 ZIP 归档。完整 ZIP 不超过 450,000,000 bytes，传输分卷不超过 45,000,000 bytes。
+> 当前确定的分工是：GitHub 保存 PixivUtil2 原始 `db.sqlite`、原始作品 JSON 和派生索引；夸克只保存按作者组织的图片数据。普通图片完整 ZIP 不超过 450,000,000 bytes，传输分卷不超过 45,000,000 bytes；超大多页作品允许拆成多个 ZIP，Ugoira 原始帧 ZIP 独立保留并按需字节分卷。
 >
 > 注意：该文档定义的是目标存储契约；元数据批量同步、按作品 ID/Tag 定向取回、自动打包分卷和完整性校验仍需逐步实现。现有 Quark Actions 是连通性/授权检查及临时导出原型，不代表完整流水线已完成。
 
