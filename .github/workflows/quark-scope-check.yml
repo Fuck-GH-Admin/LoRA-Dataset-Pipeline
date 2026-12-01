@@ -1,0 +1,196 @@
+name: Quark read-only authorization scope check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: quark-readonly-scope-check
+  cancel-in-progress: false
+
+jobs:
+  scope-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DSH_HOME: "${{ runner.temp }}/.dsh"
+      DSH_SESSION_ID: "quark-scope-check"
+      QK_E2E_ACTIVE: "1"
+      QK_E2E_WPK: "0"
+      NO_PROXY: "localhost,127.0.0.1,::1,.quark.cn,.aliyuncs.com,.aliyun.com,.uc.cn,.ucweb.com,.taobao.com,.alicdn.com"
+      no_proxy: "localhost,127.0.0.1,::1,.quark.cn,.aliyuncs.com,.aliyun.com,.uc.cn,.ucweb.com,.taobao.com,.alicdn.com"
+    steps:
+      - name: Read-only scope check
+        shell: bash
+        env:
+          QUARK_CONFIG_B64: ${{ secrets.QUARK_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+
+          if [[ -z "${QUARK_CONFIG_B64:-}" ]]; then
+            echo "::error::Missing repository secret QUARK_CONFIG_B64."
+            exit 2
+          fi
+
+          TMP_DIR="$(mktemp -d "$RUNNER_TEMP/quark-scope.XXXXXX")"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          printf '%s' "$QUARK_CONFIG_B64" | base64 --decode > "$TMP_DIR/config.json"
+          unset QUARK_CONFIG_B64
+          chmod 600 "$TMP_DIR/config.json"
+
+          node - "$TMP_DIR/config.json" <<'NODE'
+          const fs = require("node:fs");
+          const cfg = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          const uid = cfg.currentUserId;
+          const account = uid && cfg[uid];
+          if (!account || !account.accessToken || !account.refreshToken) {
+            process.stderr.write("Invalid Quark config structure.\n");
+            process.exit(1);
+          }
+          NODE
+
+          REQ_ID="$(date +%s%N)"
+          curl -fsSL --connect-timeout 20 --max-time 60 \
+            "https://open-api-drive.quark.cn/agent/v1/skill_config?req_id=$REQ_ID" \
+            -o "$TMP_DIR/skill-config.json"
+
+          node - "$TMP_DIR/skill-config.json" "$TMP_DIR/zip-url" <<'NODE'
+          const fs = require("node:fs");
+          const j = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          const c = (j && j.data && j.data.config) || (j && j.config) || (j && j.data) || j || {};
+          const u = String(c.qkPan || "").trim();
+          if (!/^https:\/\/\S+$/.test(u)) {
+            process.stderr.write("Quark skill package URL missing or not HTTPS.\n");
+            process.exit(1);
+          }
+          fs.writeFileSync(process.argv[3], u);
+          NODE
+
+          curl -fsSL --connect-timeout 20 --max-time 120 \
+            -o "$TMP_DIR/skill.zip" "$(cat "$TMP_DIR/zip-url")"
+          mkdir "$TMP_DIR/unpacked"
+          unzip -q "$TMP_DIR/skill.zip" -d "$TMP_DIR/unpacked"
+
+          CLI="$(find "$TMP_DIR/unpacked" -type f -path '*/scripts/quark-drive.cjs' -print -quit)"
+          if [[ -z "$CLI" ]]; then
+            echo "::error::Quark CLI entrypoint not found in package."
+            exit 3
+          fi
+
+          if ! grep -q 'QK_E2E_ACTIVE' "$CLI" || ! grep -q 'QK_E2E_WPK' "$CLI"; then
+            echo "::error::This CLI package does not contain the verified telemetry-off test switches. No authenticated request was made."
+            exit 4
+          fi
+
+          VERSION="$(node "$CLI" --version 2>/dev/null | head -n 1 || true)"
+          echo "Quark CLI version: ${VERSION:-unknown}"
+
+          SKILL_DIR="$(dirname "$(dirname "$CLI")")"
+          mkdir -p "$SKILL_DIR/deepseek"
+          install -m 600 "$TMP_DIR/config.json" "$SKILL_DIR/deepseek/config.json"
+
+          cat > "$TMP_DIR/parse-browse.cjs" <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const [stdoutPath, summaryPath, tempRoot] = process.argv.slice(2);
+          const lines = fs.readFileSync(stdoutPath, "utf8").split(/\r?\n/).filter(Boolean);
+          let result = null;
+          for (const line of lines) {
+            try {
+              const value = JSON.parse(line);
+              if (value.action === "browse" && value.type === "result") result = value;
+            } catch {}
+          }
+          if (!result || result.code !== 0 || !result.data?.file_path) {
+            fs.writeFileSync(summaryPath, JSON.stringify({ ok: false, code: result?.code ?? null }));
+            process.exit(0);
+          }
+          const artifact = path.resolve(result.data.file_path);
+          const root = path.resolve(tempRoot) + path.sep;
+          if (!artifact.startsWith(root) || !fs.existsSync(artifact)) {
+            fs.writeFileSync(summaryPath, JSON.stringify({ ok: false, code: "ARTIFACT_PATH_INVALID" }));
+            process.exit(0);
+          }
+          const items = fs.readFileSync(artifact, "utf8").split(/\r?\n/).filter(Boolean).map(x => JSON.parse(x));
+          const summary = {
+            ok: true,
+            count: items.length,
+            hasMore: result.data.hasMore === true,
+            items: items.map(x => ({
+              fid: String(x.fid ?? ""),
+              isFolder: x.file_type === "0" || x.category === 0
+            }))
+          };
+          fs.writeFileSync(summaryPath, JSON.stringify(summary));
+          NODE
+
+          run_browse() {
+            local parent_fid="$1"
+            local label="$2"
+            local task_dir="$TMP_DIR/task-$label"
+            mkdir -p "$task_dir"
+            set +e
+            node "$CLI" browse --parent-fid "$parent_fid" --page-size 1 --task-dir "$task_dir" \
+              > "$TMP_DIR/$label.stdout" 2> "$TMP_DIR/$label.stderr"
+            local cli_status=$?
+            set -e
+            node "$TMP_DIR/parse-browse.cjs" "$TMP_DIR/$label.stdout" "$TMP_DIR/$label.json" "$TMP_DIR"
+            local ok code
+            ok="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.ok))' "$TMP_DIR/$label.json")"
+            code="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.code ?? ""))' "$TMP_DIR/$label.json")"
+            if [[ "$ok" != "true" ]]; then
+              echo "::error::Quark browse failed (CLI exit $cli_status, result code $code)."
+              exit 10
+            fi
+          }
+
+          run_browse "0" "root"
+
+          ROOT_COUNT="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.count))' "$TMP_DIR/root.json")"
+          ROOT_MORE="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.hasMore))' "$TMP_DIR/root.json")"
+
+          if [[ "$ROOT_MORE" == "true" ]]; then
+            echo "::error::Root has more than one visible item; scope is broader than the expected single directory."
+            exit 11
+          fi
+
+          if [[ "$ROOT_COUNT" == "0" ]]; then
+            echo "Result: root listing is empty; no files or folders are visible at the authorized root."
+            echo "::notice title=Scope check::No visible root entries. The API did not expose any file metadata."
+            exit 0
+          fi
+
+          if [[ "$ROOT_COUNT" != "1" ]]; then
+            echo "::error::Expected one visible directory; found $ROOT_COUNT root entries."
+            exit 12
+          fi
+
+          IS_FOLDER="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.items[0].isFolder))' "$TMP_DIR/root.json")"
+          if [[ "$IS_FOLDER" != "true" ]]; then
+            echo "::error::The only visible root item is not a directory."
+            exit 13
+          fi
+
+          TARGET_FID="$(node -e 'const x=require(process.argv[1]); process.stdout.write(x.items[0].fid)' "$TMP_DIR/root.json")"
+          if [[ -z "$TARGET_FID" ]]; then
+            echo "::error::Visible directory did not include a FID."
+            exit 14
+          fi
+
+          run_browse "$TARGET_FID" "selected"
+
+          CHILD_COUNT="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.count))' "$TMP_DIR/selected.json")"
+          CHILD_MORE="$(node -e 'const x=require(process.argv[1]); process.stdout.write(String(x.hasMore))' "$TMP_DIR/selected.json")"
+
+          if [[ "$CHILD_COUNT" == "0" && "$CHILD_MORE" == "false" ]]; then
+            echo "PASS: exactly one visible directory; it has zero direct children."
+            echo "::notice title=Scope check passed::Only one empty directory was visible to the Quark Skill."
+            exit 0
+          fi
+
+          echo "::error::The visible directory is not empty or has additional pages (first-page count: $CHILD_COUNT, hasMore: $CHILD_MORE). No file content was downloaded."
+          exit 15
