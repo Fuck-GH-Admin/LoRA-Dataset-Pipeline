@@ -265,6 +265,13 @@ jobs:
               ext = Path(rel).suffix.lower()
               if item.get("category") == 3 or ext in image_exts:
                   image_files.append(rel)
+          extracted_image_paths = [
+              str(path.relative_to(payload))
+              for base in (payload / "quark-files", payload / "quark-extracted")
+              if base.exists()
+              for path in base.rglob("*")
+              if path.is_file() and path.suffix.lower() in image_exts
+          ]
 
           (payload / "quark-inventory.json").write_text(
               json.dumps(inventory, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -277,6 +284,7 @@ jobs:
               "directories_visited": folder_count,
               "direct_files_found": len(files),
               "image_candidates": len(image_files),
+              "extracted_image_files": len(extracted_image_paths),
               "downloaded_files": len(downloaded),
               "downloaded_bytes": downloaded_bytes,
               "extracted_archive_images": extracted_images,
@@ -290,6 +298,8 @@ jobs:
           print("QUARK_EXPORT_SUMMARY " + json.dumps(summary, ensure_ascii=False))
           if not downloaded:
               raise RuntimeError("No Quark files were successfully downloaded.")
+          if not summary["complete"]:
+              raise RuntimeError("Quark export is incomplete; at least one file was skipped or failed.")
           PY
 
           python3 "$TMP_ROOT/export_quark.py" "$CLI" "$TMP_ROOT" "$PAYLOAD" "$DOWNLOADS"
@@ -303,16 +313,15 @@ jobs:
 
           cat > "$TMP_ROOT/public.pem" <<'PUB'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuYOImhIyIsVGKdbczDNL
-          qfLGZDATfOXXF6t5LCjUPup2KABeB79m2+R6tOu0wP3HFVePDRIcBpSzX/oZaNBy
-          UOd1h7smJL4ntbqKqAgfBLy31T5h1zMBN0UgfXqALFdglyNR8Br345hepYVzlVfE
-          0moa8UNenfN/WWeMHJuzUslb5jLmDZSQMVXoW8Th+/b2emrw0zb9Z6A5OHS1Jvjl
-          W1OP6hSYvJe3/C05Br+ziOMsUwtVqESkOXesLpdiHmCzxTxy7/GLfAgnZmii+/wH
-          PFehT1855fX1gmYwlar/TMJWTd3MOtsIZlU4QdH4X37H0cLzgPs7W+UdsBRpTr9o
-          xKabVXBuW9prlGDKJP/DONS0GFVc1ehGRD6899md8UMUFnJ75DCGkXOJeC0VwBCF
-          DjpZK4JzBDDobLJbw0qmWMuCZFmwo5m7vj/wzlQd9rgwM7ArkcgXer7luJTwnul/
-          S11YF//AXVIcfve/srxPPgVE7hZVPqTduuHmncixZ8sFAgMBAAE=
-          -----END PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA4R2z0HPkF/FOf9dythsZ
+          ZYpK4PpECEdcA9EWVhjNN8jLQ1UPSa2YJfozyzg/k8Fe5tZ+E/kOn81cg6CRvnLh
+          WrisHXUw2VZmH/fRjfdXE88MSB7/600I9vZLnJ+qycI4p5OubqOCTxRC4IYSzlmC
+          0FsHy9ZMFnEl9+vWetn+wRCThuI8KDjS5lRwOy+85xMFrmu38xhHxbQttvfsiHVN
+          pQV3VQ/U9DKMkzIZ/UnCepF9zyBw2WvMvWQsB9nlGeTvlvicqjhnsd2m1UQ92zsA
+          AT2V8dqur6LoZX9i8gZdOa/wg9r+gvpVntprI+Z9koA+TQavtqdtXGjDbcHkyevz
+          HfK2B1OedgC9BmT4JEQqka/26N+gl/Az7+4yFD05CB0fo6hrSt1K0L/QiGKr5iEo
+          WVdVru+K+xi1yjPrLOB5Kvrwf7uEOWXaxgK/a69M4ypp48ydhpaogbG9iguYatpQ
+          8gBFHXrQSI9zMuVEhTkdDlbzKEMuDwjqVbOJuFAttv6fAgMBAAE=
           PUB
 
           tar -czf "$TMP_ROOT/bundle.tar.gz" -C "$TMP_ROOT/bundle" .
@@ -340,13 +349,141 @@ jobs:
           PY
 
           cp "$PAYLOAD/summary.json" "$ARTIFACT_DIR/summary.json"
+          split -b 400m -d -a 3 "$ARTIFACT_DIR/bundle.tar.enc" "$ARTIFACT_DIR/bundle.part-"
+          for n in $(seq -w 0 13); do
+            printf -v part "bundle.part-%03d" "$((10#$n))"
+            test -f "$ARTIFACT_DIR/$part" || : > "$ARTIFACT_DIR/$part"
+          done
+          rm -f "$ARTIFACT_DIR/bundle.tar.enc"
           rm -f "$TMP_ROOT/key.bin" "$TMP_ROOT/bundle.tar.gz" "$TMP_ROOT/config.json"
           rm -rf "$GITHUB_WORKSPACE/quark-skill/deepseek"
 
-      - name: Upload encrypted temporary bundle
+      - name: Upload encrypted bundle part 000
         uses: actions/upload-artifact@v4
         with:
-          name: quark-pixiv-export-${{ github.run_id }}
-          path: ${{ runner.temp }}/quark-export/artifact/
+          name: quark-pixiv-export-${{ github.run_id }}-part-000
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-000
+            ${{ runner.temp }}/quark-export/artifact/key.enc
+            ${{ runner.temp }}/quark-export/artifact/iv.bin
+            ${{ runner.temp }}/quark-export/artifact/hmac.txt
+            ${{ runner.temp }}/quark-export/artifact/summary.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 001
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-001
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-001
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 002
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-002
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-002
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 003
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-003
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-003
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 004
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-004
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-004
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 005
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-005
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-005
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 006
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-006
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-006
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 007
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-007
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-007
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 008
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-008
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-008
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 009
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-009
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-009
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 010
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-010
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-010
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 011
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-011
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-011
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 012
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-012
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-012
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload encrypted bundle part 013
+        uses: actions/upload-artifact@v4
+        with:
+          name: quark-pixiv-export-${{ github.run_id }}-part-013
+          path: |
+            ${{ runner.temp }}/quark-export/artifact/bundle.part-013
           if-no-files-found: error
           retention-days: 1
