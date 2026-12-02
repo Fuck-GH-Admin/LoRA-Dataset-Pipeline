@@ -25,7 +25,7 @@ jobs:
       - name: Retrieve one verified artist package
         shell: bash
         env:
-          QUARK_CONFIG_B64: \${{ secrets.QUARK_CONFIG_B64 }}
+          QUARK_CONFIG_B64: ${{ secrets.QUARK_CONFIG_B64 }}
           DSH_SESSION_ID: pixiv-artist-pilot-3609935
           QK_E2E_ACTIVE: "1"
           QK_E2E_WPK: "0"
@@ -287,12 +287,12 @@ jobs:
       - name: Upload encrypted single-artist artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pixiv-artist-pilot-\${{ github.run_id }}
+          name: pixiv-artist-pilot-${{ github.run_id }}
           path: |
-            \${{ runner.temp }}/pixiv-artist-pilot/artifact/bundle.tar.enc
-            \${{ runner.temp }}/pixiv-artist-pilot/artifact/key.enc
-            \${{ runner.temp }}/pixiv-artist-pilot/artifact/iv.bin
-            \${{ runner.temp }}/pixiv-artist-pilot/artifact/hmac.txt
-            \${{ runner.temp }}/pixiv-artist-pilot/artifact/summary.json
+            ${{ runner.temp }}/pixiv-artist-pilot/artifact/bundle.tar.enc
+            ${{ runner.temp }}/pixiv-artist-pilot/artifact/key.enc
+            ${{ runner.temp }}/pixiv-artist-pilot/artifact/iv.bin
+            ${{ runner.temp }}/pixiv-artist-pilot/artifact/hmac.txt
+            ${{ runner.temp }}/pixiv-artist-pilot/artifact/summary.json
           if-no-files-found: error
           retention-days: 1
