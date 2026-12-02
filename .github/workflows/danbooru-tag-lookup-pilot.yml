@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "screening/pilot/3609935-65121848-candidates.jsonl"
+      - ".github/workflows/danbooru-tag-lookup-pilot.yml"
 
 permissions:
   contents: read
@@ -77,34 +78,35 @@ jobs:
           def resolve(name):
               if name in CACHE:
                   return CACHE[name]
+
               exact = find_exact(name)
-              if len(exact) == 1:
+              if len(exact) > 1:
+                  result = {"candidate": name, "match": "ambiguous_exact", "matches": [x.get("name") for x in exact]}
+              elif len(exact) == 1 and not exact[0].get("is_deprecated", False):
                   x = exact[0]
                   result = {
                       "candidate": name,
                       "canonical": x.get("name"),
                       "category": x.get("category"),
                       "post_count": x.get("post_count"),
-                      "deprecated": x.get("is_deprecated", False),
+                      "deprecated": False,
                       "match": "exact",
                       "danbooru_id": x.get("id")
                   }
-              elif len(exact) > 1:
-                  result = {"candidate": name, "match": "ambiguous_exact", "matches": [x.get("name") for x in exact]}
               else:
                   aliases = find_alias(name)
                   if len(aliases) == 1:
                       alias = aliases[0]
                       target = str(alias.get("consequent_name") or "")
                       canonical = find_exact(target) if target else []
-                      if len(canonical) == 1:
+                      if len(canonical) == 1 and not canonical[0].get("is_deprecated", False):
                           x = canonical[0]
                           result = {
                               "candidate": name,
                               "canonical": x.get("name"),
                               "category": x.get("category"),
                               "post_count": x.get("post_count"),
-                              "deprecated": x.get("is_deprecated", False),
+                              "deprecated": False,
                               "match": "active_alias",
                               "danbooru_id": x.get("id")
                           }
@@ -112,8 +114,20 @@ jobs:
                           result = {"candidate": name, "match": "alias_target_unresolved", "alias_target": target}
                   elif len(aliases) > 1:
                       result = {"candidate": name, "match": "ambiguous_alias", "alias_targets": [x.get("consequent_name") for x in aliases]}
+                  elif len(exact) == 1:
+                      x = exact[0]
+                      result = {
+                          "candidate": name,
+                          "canonical": x.get("name"),
+                          "category": x.get("category"),
+                          "post_count": x.get("post_count"),
+                          "deprecated": True,
+                          "match": "deprecated_unmapped",
+                          "danbooru_id": x.get("id")
+                      }
                   else:
                       result = {"candidate": name, "match": "unmatched"}
+
               CACHE[name] = result
               return result
 
@@ -122,7 +136,7 @@ jobs:
           resolved = {tag: resolve(tag) for tag in candidates}
 
           output = []
-          counts = {"exact": 0, "active_alias": 0, "unmatched": 0, "ambiguous": 0, "other": 0}
+          counts = {"exact": 0, "active_alias": 0, "deprecated_unmapped": 0, "unmatched": 0, "ambiguous": 0, "other": 0}
           for row in rows:
               results = [resolved[tag] for tag in row.get("tag_candidates", [])]
               accepted = []
