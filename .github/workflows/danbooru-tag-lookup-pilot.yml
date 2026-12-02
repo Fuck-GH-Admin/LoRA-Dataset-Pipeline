@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - "screening/pilot/3609935-65121848-candidates.jsonl"
-      - ".github/workflows/danbooru-tag-lookup-pilot.yml"
 
 permissions:
   contents: read
@@ -160,7 +159,7 @@ jobs:
 
           for item in resolved.values():
               match = item.get("match", "other")
-              if match in ("exact", "active_alias", "unmatched"):
+              if match in counts:
                   counts[match] += 1
               elif match.startswith("ambiguous"):
                   counts["ambiguous"] += 1
