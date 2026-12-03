@@ -37,7 +37,7 @@
 如果任务需要取回 Package：
 
 1. 先检查 `tasks/registry/package-cache.json` 是否已有有效共享 Artifact；必须核对 Package ID、Manifest archive SHA-256 和 Artifact 未过期。下载后再次校验实际 archive SHA-256，不能只凭文件名复用。
-2. 若无可复用 Artifact，将 `task_id + package_id + worker_session_id` 请求追加到 `tasks/registry/retrieval-queue.json` 的 `waiting`，请求包含 ticket 和租约。同一 task/package 请求只能存在一份。
+2. 若无可复用 Artifact，将 `task_id + package_id + worker_session_id` 请求追加到 `tasks/registry/retrieval-queue.json` 的 `waiting`，请求包含 ticket、requested_at、lease_expires_at 和 `started_at: null`。同一 task/package 请求只能存在一份。
 3. 所有队列修改都使用当前文件 SHA 做 CAS；遇到冲突就重新读取、重新排队，不能覆盖其他 Worker 的请求。
 4. 默认 `capacity=1`。如果 `active.length < capacity` 且 waiting 非空，任何正在检查队列的 Worker 都可以用 CAS 将 ticket 最小的队首请求移入 active 并填写 started_at；这只是发放许可，不代表自己认领了该请求。只有当自己的 request_id 出现在 active 中时，才可以启动取回工作流。
 5. 未轮到时将任务状态设为 `waiting_retrieval`，可以继续做不依赖原图的准备工作，不得忙循环或绕过队列。某个 active 请求释放后，下一次队列检查应提升新的队首请求。
