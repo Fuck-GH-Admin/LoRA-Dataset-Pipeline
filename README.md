@@ -4,7 +4,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 
 ## 0. 必读文档（所有新会话和执行代理）
 
-开始任何图片取回、标注、校订、词表查询或训练导出任务前，必须读取当前分支上的以下三份文档的完整内容，不得只读 README 或沿用旧会话中的摘要。按下列顺序阅读：
+开始任何图片取回、标注、校订、词表查询或训练导出任务前，必须读取当前分支上的以下四份文档的完整内容，不得只读 README 或沿用旧会话中的摘要。按下列顺序阅读：
 
 | 顺序 | 必读文档 | 必须掌握的内容 |
 | --- | --- | --- |
@@ -56,7 +56,18 @@ quark-skill/                 # 内置夸克 CLI（不含任何凭证）
   scripts/hash-worker.cjs
   references/                # 各命令参考文档
   SKILL.md                   # 上游技能说明
+docs/
+  TASK_REGISTRY_SPEC_V1.md   # 单一 Coordinator、多 Worker 的任务登记规范
+tasks/
+  claims/                    # 每项任务一份 claim JSON
+  templates/                 # claim 模板
+  schemas/                   # claim JSON Schema
+  results/                   # 每个 task_id 独立的结果目录
+prompts/
+  WORKER_TASK_PROMPT_TEMPLATE.md # Coordinator 填充后交给 Worker 的提示词模板
 ```
+
+任务认领格式：[claim.template.json](tasks/templates/claim.template.json) · [claim.schema.json](tasks/schemas/claim.schema.json) · [任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md)
 
 > `quark-skill/` 是本仓库的 vendored 副本，工作流直接使用它，不再从上游下载。
 > **凭证永远不进仓库**，只通过 GitHub Actions Secret 注入。
