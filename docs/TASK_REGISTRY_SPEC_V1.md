@@ -151,7 +151,7 @@ GitHub Contents API 的 SHA 冲突用于竞争控制：同一任务只有一个 
 
 - 默认 `capacity=1`，按 ticket FIFO 顺序依次取回。
 - Coordinator 只有在实际 Runner、网络和 Artifact 能力允许时，才可以提高 capacity。
-- Worker 检查是否已有可复用且未过期的 Package Artifact；必须匹配当前 Manifest archive SHA-256，不能只按文件名复用。
+- Worker 先检查 `tasks/registry/package-cache.json` 是否存在可复用且未过期的 Package Artifact；必须匹配当前 Manifest archive SHA-256，并在下载后再次校验实际 archive SHA-256，不能只按文件名复用。缓存记录包括 Artifact run_id/artifact_id、名称、大小、来源 task_id、验证时间和过期时间；更新缓存文件也必须使用当前 SHA 做 CAS。
 - 若无有效缓存，Worker 将 `task_id + package_id + worker_session_id` 请求追加到 waiting 队列，使用当前文件 SHA 做 CAS 更新；相同 task/package 请求只能存在一份。
 - 当 `active.length < capacity` 且 waiting 非空时，任何正在检查队列的 Worker 或 Coordinator 都可以用 CAS 将 ticket 最小的队首请求从 waiting 移入 active，并填写 `started_at`。这只是发放许可；只有请求所属 Worker 看到自己的 request_id 位于 active 后才可以开始取回。
 - 只有请求进入 active 列表后才允许启动共享取回工作流。未轮到时，Worker 状态为 waiting_retrieval；可以继续不依赖原图的准备工作，不得忙循环或绕过队列。完成一个 active 请求并释放后，下一次队列检查会提升新的队首请求。
@@ -208,6 +208,7 @@ Coordinator 可以有一个或多个；Worker 提示词始终只有一套。
 - 多 Coordinator 范围控制：`tasks/registry/active-scope-index.json`。
 - Worker 原子认领与目标声明：更新对应任务 JSON，使用当前 SHA。
 - 夸克 FIFO：`tasks/registry/retrieval-queue.json`。
+- 已验证 Artifact 缓存：`tasks/registry/package-cache.json`。
 - 通用 Worker 启动提示词：`prompts/WORKER_SESSION_PROMPT.md`。
 - Coordinator 启动提示词：`prompts/COORDINATOR_SESSION_PROMPT.md`。
 
