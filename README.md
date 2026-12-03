@@ -51,6 +51,8 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 .github/workflows/
   quark-scope-check.yml      # 只读授权范围检查（主用途）
   quark-network-smoke.yml    # 网络连通性冒烟测试
+scripts/
+  render_worker_prompt.py    # 从 claim JSON 自动生成完整 Worker 提示词
 quark-skill/                 # 内置夸克 CLI（不含任何凭证）
   scripts/quark-drive.cjs    # CLI 主程序（esbuild 单文件，无需 npm install）
   scripts/hash-worker.cjs
