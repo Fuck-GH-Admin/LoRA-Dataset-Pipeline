@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0",
-  "task_id": "REPLACE_WITH_UNIQUE_TASK_ID",
-  "coordinator_session_id": "REPLACE_WITH_COORDINATOR_SESSION_ID",
-  "worker_session_id": "REPLACE_WITH_WORKER_SESSION_ID",
+  "task_id": "replace-this-task-id",
+  "coordinator_session_id": "replace-coordinator-session-id",
+  "worker_session_id": "replace-worker-session-id",
   "operation": "author_batch",
   "status": "claimed",
   "tags": [
-    "author:REPLACE_WITH_AUTHOR_ID",
     "operation:author-batch",
     "schema:v1.2",
     "status:claimed",
@@ -24,22 +23,22 @@
   },
   "conflict_keys": [],
   "inputs": {
-    "base_commit": "REPLACE_WITH_MAIN_COMMIT",
-    "manifest_sha256": "REPLACE_WITH_MANIFEST_SHA256",
+    "base_commit": "0000000000000000000000000000000000000000",
+    "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "source_run_id": "pixiv-dual-20261203",
     "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
     "schema_version": "1.2"
   },
-  "output_path": "tasks/results/REPLACE_WITH_UNIQUE_TASK_ID/",
-  "created_at": "REPLACE_WITH_UTC_ISO8601",
-  "updated_at": "REPLACE_WITH_UTC_ISO8601",
-  "lease_expires_at": "REPLACE_WITH_UTC_ISO8601",
+  "output_path": "tasks/results/replace-this-task-id/",
+  "created_at": "2000-01-01T00:00:00Z",
+  "updated_at": "2000-01-01T00:00:00Z",
+  "lease_expires_at": "2000-01-02T00:00:00Z",
   "events": [
     {
-      "at": "REPLACE_WITH_UTC_ISO8601",
+      "at": "2000-01-01T00:00:00Z",
       "event": "claimed",
-      "by": "REPLACE_WITH_COORDINATOR_SESSION_ID",
-      "note": "Task scope registered; worker may begin after verifying this claim."
+      "by": "replace-coordinator-session-id",
+      "note": "Replace all example values and verify scope before committing the claim."
     }
   ]
 }
