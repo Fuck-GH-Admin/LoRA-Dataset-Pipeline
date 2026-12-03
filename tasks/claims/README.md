@@ -2,6 +2,9 @@
 
 每个新执行任务必须先由唯一 Coordinator 创建一份 claim JSON，再开始工作。
 
+- JSON Schema：`../schemas/claim.schema.json`
+- 提示词渲染：`python scripts/render_worker_prompt.py --claim tasks/claims/<task_id>.json --output /tmp/worker-prompt.md`
+
 - 文件名：`<task_id>.json`
 - 格式模板：`../templates/claim.template.json`
 - 完整规则：`../../docs/TASK_REGISTRY_SPEC_V1.md`
