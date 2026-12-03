@@ -11,7 +11,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 1 | [Pixiv 数据集存储与取回规范 V1.1](docs/STORAGE_AND_TRANSFER_SPEC_V1.md) | 原始数据位置、作品与页码主键、package 映射、分卷、哈希校验、授权及安全边界 |
 | 2 | [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md) | 已有双模型的职责、GPT 纠错/补漏/消歧/主次调整、非原创角色名称、双语输出、数据契约 |
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
-| 4 | [GPT 会话任务登记与协调规范 V1.0](docs/TASK_REGISTRY_SPEC_V1.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
+| 4 | [GPT 会话任务登记与协调规范 V1.1](docs/TASK_REGISTRY_SPEC_V1.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
 
 一个或多个 Coordinator 负责决定目标、拆分范围并发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)。Worker 启动后自行从已发布队列中认领一项任务，并在同一次原子更新中声明目标。多个 Coordinator 共用 `tasks/registry/active-scope-index.json` 做 SHA-CAS 范围冲突控制；夸克取回通过 `tasks/registry/retrieval-queue.json` FIFO 排队。普通取回/精标任务直接在 main 的唯一任务目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
