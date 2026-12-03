@@ -13,7 +13,20 @@
       "verified_at": "2026-12-03T19:08:30Z",
       "expires_at": "2026-12-04T19:07:47Z",
       "status": "available"
+    },
+    {
+      "package_id": "2830609-64552bc0137b-0001",
+      "manifest_archive_sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353",
+      "archive_sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353",
+      "artifact_run_id": 47182830386,
+      "artifact_id": 15763806470,
+      "artifact_name": "quark-package-2830609-64552bc0137b-0001-47182830386",
+      "artifact_size_bytes": 7960283,
+      "source_task_id": "infra-fifo-smoke-20261204",
+      "verified_at": "2026-12-03T19:17:00Z",
+      "expires_at": "2026-12-04T19:16:28Z",
+      "status": "available"
     }
   ],
-  "updated_at": "2026-12-03T19:08:30Z"
+  "updated_at": "2026-12-03T19:17:00Z"
 }
