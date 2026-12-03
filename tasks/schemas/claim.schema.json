@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/blob/main/tasks/schemas/claim.schema.json",
-  "title": "LoRA Dataset Pipeline Task Claim",
+  "title": "Coordinator Assignment and Worker Claim",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,21 +11,28 @@
     "worker_session_id",
     "operation",
     "status",
+    "priority",
+    "goal",
+    "worker_declaration",
     "tags",
     "scope",
     "conflict_keys",
     "inputs",
+    "output_path",
     "expected_coverage",
     "task_instructions",
-    "output_path",
     "created_at",
     "updated_at",
+    "claimed_at",
     "lease_expires_at",
-    "events"
+    "events",
+    "result_commit",
+    "report_path",
+    "blocked_reason"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "task_id": {
       "type": "string",
@@ -36,8 +43,10 @@
       "minLength": 1
     },
     "worker_session_id": {
-      "type": "string",
-      "minLength": 1
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "operation": {
       "enum": [
@@ -51,12 +60,33 @@
     },
     "status": {
       "enum": [
+        "draft",
+        "queued",
         "claimed",
         "running",
+        "waiting_retrieval",
+        "retrieving",
         "blocked",
+        "submitted",
         "completed",
         "failed",
-        "released"
+        "released",
+        "cancelled"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worker_declaration": {
+      "type": [
+        "string",
+        "null"
       ]
     },
     "tags": {
@@ -190,6 +220,13 @@
       "type": "string",
       "pattern": "^tasks/results/[a-z0-9][a-z0-9-]{2,80}/$"
     },
+    "expected_coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_instructions": {
+      "type": "string"
+    },
     "created_at": {
       "type": "string",
       "format": "date-time"
@@ -198,8 +235,18 @@
       "type": "string",
       "format": "date-time"
     },
+    "claimed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
     "lease_expires_at": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date-time"
     },
     "events": {
@@ -232,12 +279,23 @@
         }
       }
     },
-    "expected_coverage": {
-      "type": "string",
-      "minLength": 1
+    "result_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
-    "task_instructions": {
-      "type": "string"
+    "report_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   }
 }
