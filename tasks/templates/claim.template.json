@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "REPLACE_WITH_UNIQUE_TASK_ID",
+  "coordinator_session_id": "REPLACE_WITH_COORDINATOR_SESSION_ID",
+  "worker_session_id": "REPLACE_WITH_WORKER_SESSION_ID",
+  "operation": "author_batch",
+  "status": "claimed",
+  "tags": [
+    "author:REPLACE_WITH_AUTHOR_ID",
+    "operation:author-batch",
+    "schema:v1.2",
+    "status:claimed",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1"
+  ],
+  "scope": {
+    "author_ids": [],
+    "package_ids": [],
+    "work_ids": [],
+    "pages": [],
+    "complete_author": false,
+    "needs_retrieval": false,
+    "asset_types": ["image_zip"]
+  },
+  "conflict_keys": [],
+  "inputs": {
+    "base_commit": "REPLACE_WITH_MAIN_COMMIT",
+    "manifest_sha256": "REPLACE_WITH_MANIFEST_SHA256",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/REPLACE_WITH_UNIQUE_TASK_ID/",
+  "created_at": "REPLACE_WITH_UTC_ISO8601",
+  "updated_at": "REPLACE_WITH_UTC_ISO8601",
+  "lease_expires_at": "REPLACE_WITH_UTC_ISO8601",
+  "events": [
+    {
+      "at": "REPLACE_WITH_UTC_ISO8601",
+      "event": "claimed",
+      "by": "REPLACE_WITH_COORDINATOR_SESSION_ID",
+      "note": "Task scope registered; worker may begin after verifying this claim."
+    }
+  ]
+}
