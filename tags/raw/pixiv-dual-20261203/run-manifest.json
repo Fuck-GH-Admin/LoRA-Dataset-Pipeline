@@ -1,0 +1,155 @@
+{
+  "catalog_sha256": "ac9b1dda70d1566bae15af58db542dfeb1f051d1a0fe50d9bdd650ce6ddd44f0",
+  "models": {
+    "camie_v2": {
+      "repo": "Camais03/camie-tagger-v2",
+      "revision": "7d40c1b85b86ab4f607b2caf26b1b50c99db743e",
+      "input_resolution": 512,
+      "thresholds": {
+        "general": 0.492,
+        "rating": 0.492,
+        "meta": 0.492,
+        "year": 0.492,
+        "character": 0.492,
+        "artist": 0.492,
+        "copyright": 0.492
+      },
+      "native_labels": 70527,
+      "taxonomy_sha256": "de9f962eb0fd86b7e30d0af4e8c7990205200d70e955d8ecae60f87d14eae66b",
+      "weights_sha256": "81b1f1caaf84afc2e91204e1d01163487b90720f797af8b64eea331bf16b3f25",
+      "code_sha256": "c6197ec5b5ca3add4fff1a80a1fe14d49a6939c071eebaca1022314abf6ed8bb",
+      "score_semantics": "sigmoid of refined logits",
+      "preprocess": "RGB Lanczos resize, ImageNet-mean pad and normalize",
+      "backend": "pytorch-rocm",
+      "precision": "fp16",
+      "extra_per_category": 8,
+      "adapter_sha256": "87aa078ce7eb1de33ddd43d4209cefd67a9d224786eb7a380f521f81d8ca18e8",
+      "torch_version": "2.15.0+rocm10.2.0",
+      "vector_dtype": "<f2",
+      "vector_shape": [
+        32065,
+        70527
+      ]
+    },
+    "pixai_v1": {
+      "repo": "pixai-labs/pixai-tagger-v1.0",
+      "revision": "9fe10addf9326e292da8a85a98ea74cd91b41771",
+      "input_resolution": 1008,
+      "thresholds": {
+        "general": 0.17,
+        "character": 0.27,
+        "style": 0.15,
+        "copyright": 0.24,
+        "meta": 0.17,
+        "rating": 0.41
+      },
+      "native_labels": 30877,
+      "taxonomy_sha256": "f8a19b38661c37dc5fd519f2137be70f6f897972021b4ebc17b7d35a0e27b9dd",
+      "weights_sha256": "f29e475205cbcbc25b52a075840c7809d6215be15f45375113ba09c49bf90292",
+      "code_sha256": "3431279fdfff234f62664999fc1fe6bb20f1e8756f7435d0e165ebd4456f7fcd",
+      "score_semantics": "sigmoid of logits",
+      "preprocess": "white alpha composite, bilinear resize, zero-pad, normalize to [-1,1]",
+      "backend": "pytorch-rocm",
+      "precision": "fp16",
+      "extra_per_category": 8,
+      "adapter_sha256": "87aa078ce7eb1de33ddd43d4209cefd67a9d224786eb7a380f521f81d8ca18e8",
+      "torch_version": "2.15.0+rocm10.2.0",
+      "vector_dtype": "<f2",
+      "vector_shape": [
+        32065,
+        30877
+      ]
+    }
+  },
+  "created_at": "2026-12-03T05:20:04+00:00",
+  "sample": 0,
+  "image_count": 32065,
+  "rating_counts": {
+    "": 30982,
+    "R-18": 1062,
+    "R-18G": 21
+  },
+  "progress": {
+    "camie_v2": {
+      "ok": 32029,
+      "error": 36,
+      "pending": 0
+    },
+    "pixai_v1": {
+      "ok": 32029,
+      "error": 36,
+      "pending": 0
+    }
+  },
+  "schema_version": "1.0",
+  "run_id": "pixiv-dual-20261203",
+  "exported_at": "2026-12-03T12:48:28+00:00",
+  "shards": [
+    {
+      "path": "shard-0001.jsonl",
+      "rows": 2911,
+      "bytes": 16774800,
+      "sha256": "51c20aa32912aac9ce954afdb9b983632e97a92b273d42819b0b12d2dcfb5e59"
+    },
+    {
+      "path": "shard-0002.jsonl",
+      "rows": 2921,
+      "bytes": 16774833,
+      "sha256": "f7ab376046330d3f5023b6e7521dbf2783896126c0e1f42a0c0178ccd0395db4"
+    },
+    {
+      "path": "shard-0003.jsonl",
+      "rows": 2864,
+      "bytes": 16774618,
+      "sha256": "0aadece688e098c2970d666cccc76d9f3f8c9e01ae19c0f05b27a54edf56be10"
+    },
+    {
+      "path": "shard-0004.jsonl",
+      "rows": 2953,
+      "bytes": 16776185,
+      "sha256": "0a003a740ddd4582f1a3c419cd17d63efd927ab4bc1caa76e7a3d4bfc8676cca"
+    },
+    {
+      "path": "shard-0005.jsonl",
+      "rows": 2966,
+      "bytes": 16776153,
+      "sha256": "21be6d9517eb5789b4d79f44697793163f67d1a69460bf993019a56ea75ba548"
+    },
+    {
+      "path": "shard-0006.jsonl",
+      "rows": 2910,
+      "bytes": 16772175,
+      "sha256": "3a3736724b002097452fefde515919ed21257c639454203affc932587432de11"
+    },
+    {
+      "path": "shard-0007.jsonl",
+      "rows": 2943,
+      "bytes": 16771783,
+      "sha256": "ae6f450e69d046d9234e531c03c27d24150ddb02bf48ff9691863157ed7eab0a"
+    },
+    {
+      "path": "shard-0008.jsonl",
+      "rows": 2955,
+      "bytes": 16772709,
+      "sha256": "b7ee07d5acae895cb8c4e881f22621c9b673432854cbc7103bd76fbb40a69ecb"
+    },
+    {
+      "path": "shard-0009.jsonl",
+      "rows": 2911,
+      "bytes": 16770799,
+      "sha256": "c42daf18dab7d6f1deebb92322140da19dbd7234cc39b83d8ba1049bb2e4b218"
+    },
+    {
+      "path": "shard-0010.jsonl",
+      "rows": 2972,
+      "bytes": 16776839,
+      "sha256": "8205c5fd4c6c54addeeb85984f1074b72cf5249561abf446b0d1d862ba0fb0cc"
+    },
+    {
+      "path": "shard-0011.jsonl",
+      "rows": 2759,
+      "bytes": 15869495,
+      "sha256": "2a6c7c5946144aded6b5e77e9d4c91dfaa2aa231933e6499b780eb6dd58c4d8a"
+    }
+  ]
+}
