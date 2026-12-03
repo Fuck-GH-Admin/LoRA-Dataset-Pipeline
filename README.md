@@ -53,22 +53,24 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
   quark-scope-check.yml      # 只读授权范围检查（主用途）
   quark-network-smoke.yml    # 网络连通性冒烟测试
 scripts/
-  render_worker_prompt.py    # 从 claim JSON 自动生成完整 Worker 提示词
+  local_tagging/             # 本地双模型粗标工具
+  vocab/                     # Danbooru 词表工具
 quark-skill/                 # 内置夸克 CLI（不含任何凭证）
   scripts/quark-drive.cjs    # CLI 主程序（esbuild 单文件，无需 npm install）
   scripts/hash-worker.cjs
   references/                # 各命令参考文档
   SKILL.md                   # 上游技能说明
 docs/
-  TASK_REGISTRY_SPEC_V1.md   # 单一 Coordinator、多 Worker 的任务登记规范
+  TASK_REGISTRY_SPEC_V1.md   # Coordinator/Worker 任务队列与认领规范
 tasks/
-  claims/                    # 每项任务一份 claim JSON
+  claims/                    # Coordinator 发布任务；Worker 原子认领同一记录
+  registry/                  # 多 Coordinator 范围索引与取回 FIFO 队列
   templates/                 # claim 模板
-  schemas/                   # claim JSON Schema
+  schemas/                   # claim/registry JSON Schema
   results/                   # 每个 task_id 独立的结果目录
 prompts/
-  COORDINATOR_SESSION_PROMPT.md  # 唯一协调会话的启动提示词
-  WORKER_TASK_PROMPT_TEMPLATE.md # Coordinator 填充后交给 Worker 的提示词模板
+  COORDINATOR_SESSION_PROMPT.md  # Coordinator 启动提示词
+  WORKER_SESSION_PROMPT.md      # 所有 Worker 共用的启动提示词
 ```
 
 任务登记规范：[TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md) · [claim 模板](tasks/templates/claim.template.json) · [claim Schema](tasks/schemas/claim.schema.json) · [范围索引](tasks/registry/active-scope-index.json) · [取回队列](tasks/registry/retrieval-queue.json)。
