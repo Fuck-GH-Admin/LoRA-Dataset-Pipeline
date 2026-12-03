@@ -66,7 +66,7 @@ Worker 不创建其他 claim，不改动其他任务记录，不为普通标注�
 - `scope`：作者、Package、作品、图片页及是否完整作者
 - `inputs`：粗标 run_id、词表版本、数据契约版本、基线 commit 和 Manifest 哈希
 - `conflict_keys`：协调会话根据 Manifest 展开的冲突资源键
-- `output_path`
+- `output_path`、`expected_coverage`、`task_instructions`
 - `created_at`、`updated_at`、`lease_expires_at`
 - `events`：状态变更、阻塞、续期、完成与重分配的简短审计记录
 
@@ -108,6 +108,8 @@ Worker 不创建其他 claim，不改动其他任务记录，不为普通标注�
 - 单作品任务使用 `work_ids`；单页任务使用 `pages: [{"work_id": 123, "page": 0}]`。
 - `pages` 页码从 0 开始，唯一身份为 `(work_id, page)`。
 - `needs_retrieval` 仅在本任务需要实际取回尚未缓存的 Package 时为 true。
+- `expected_coverage` 用简明文字记录预期作品数、静态页数和资产类型；以 Manifest 展开结果为准。
+- `task_instructions` 记录本次任务的特定检查重点，不能覆盖全局规范或扩大 scope。
 - Ugoira 是独立资产，必须在 scope 中显式列出，不能悄悄算作静态图片页。
 
 ## 4. 冲突检测
@@ -130,7 +132,14 @@ Coordinator 在创建 claim 前，必须检查所有状态为 `claimed`、`runni
 6. 仅当两个任务的互斥资源键相交，或完整作者范围覆盖另一个任务时，才拒绝新认领。不能仅因为作者相同就禁止不同作品的安全并行。
 7. blocked 任务仍保留范围，除非 Coordinator 明确释放或重新分配；不能因暂时受阻就自动视为无人负责。
 
-冲突键必须由 Coordinator 根据当前 `metadata/package-manifest.jsonl` 展开并写入 claim。若 Manifest 不足以证明范围完整，先停止认领并解决元数据问题。
+Coordinator 按操作类型展开资源键：
+- `author_batch`：全部目标页的 `image:<work_id>:<page>`，并在需要取回时加入 `package:<package_id>`。
+- `gpt_refine` / `coarse_tagging`：所有目标页的 `image:<work_id>:<page>`。
+- `quark_retrieve`：目标 Package 的 `package:<package_id>`。
+- `vocab_sync`：`vocab:<词表目标>`。
+- `infrastructure`：每个被修改的共享资源使用 `infra:<资源路径或名称>`。
+
+Coordinator 通过 GitHub Contents API 列出 `tasks/claims/` 目录并读取有效 claim；只把 `claimed`、`running`、`blocked` 视为占用范围。已完成任务可作为缓存/结果来源，不阻止后续任务复用。失败任务可能留下部分产物，重新分配前必须先检查并记录续作/重试关系。冲突键必须根据当前 `metadata/package-manifest.jsonl` 展开并写入 claim。若 Manifest 不足以证明范围完整，先停止认领并解决元数据问题。
 
 ## 5. 状态与租约
 
@@ -152,7 +161,7 @@ Coordinator 使用固定模板生成 Worker 提示词，而不是每次手工重
 1. 选择任务范围并读取 Manifest、Catalog、粗标运行清单。
 2. 检查有效 claim 和已完成结果，展开图片页/Package 冲突键。
 3. 创建并提交 claim JSON；提交成功后才算认领成功。
-4. 将 task_id、claim 路径、Worker session ID、scope、输入版本、输出目录和具体验收要求填入 `prompts/WORKER_TASK_PROMPT_TEMPLATE.md`。
+4. 将 task_id、claim 路径、Worker session ID、scope、输入版本、输出目录和具体验收要求填入 `prompts/WORKER_TASK_PROMPT_TEMPLATE.md`；可用 `python scripts/render_worker_prompt.py --claim tasks/claims/<task_id>.json` 自动生成完整提示词。
 5. 将生成的完整提示词交给执行会话。
 6. Worker 按 claim 执行并提交结果。
 7. Coordinator 验收、更新状态，完成后再分配下一批。
