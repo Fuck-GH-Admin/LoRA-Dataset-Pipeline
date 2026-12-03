@@ -1,16 +1,19 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "task_id": "replace-this-task-id",
   "coordinator_session_id": "replace-coordinator-session-id",
-  "worker_session_id": "replace-worker-session-id",
+  "worker_session_id": null,
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "draft",
+  "priority": 50,
+  "goal": "Describe the exact deliverable and purpose assigned by the Coordinator.",
+  "worker_declaration": null,
   "tags": [
     "author:REPLACE_WITH_AUTHOR_ID",
     "package:REPLACE_WITH_PACKAGE_ID",
     "operation:author-batch",
     "schema:v1.2",
-    "status:claimed",
+    "status:draft",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1"
   ],
@@ -20,7 +23,7 @@
     "work_ids": [],
     "pages": [],
     "complete_author": false,
-    "needs_retrieval": false,
+    "needs_retrieval": true,
     "asset_types": [
       "image_zip"
     ]
@@ -34,17 +37,21 @@
     "schema_version": "1.2"
   },
   "output_path": "tasks/results/replace-this-task-id/",
+  "expected_coverage": "REPLACE_WITH_EXPECTED_WORK_AND_PAGE_COUNTS",
+  "task_instructions": "REPLACE_WITH_TASK_SPECIFIC_FOCUS_AND_ACCEPTANCE_NOTES",
   "created_at": "2000-01-01T00:00:00Z",
   "updated_at": "2000-01-01T00:00:00Z",
-  "lease_expires_at": "2000-01-02T00:00:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
   "events": [
     {
       "at": "2000-01-01T00:00:00Z",
-      "event": "claimed",
+      "event": "draft_created",
       "by": "replace-coordinator-session-id",
-      "note": "Replace all example values and verify scope before committing the claim."
+      "note": "Coordinator-created task draft; not claimable until registered and changed to queued."
     }
   ],
-  "expected_coverage": "REPLACE_WITH_EXPECTED_WORK_AND_PAGE_COUNTS",
-  "task_instructions": "REPLACE_WITH_TASK_SPECIFIC_FOCUS_AND_ACCEPTANCE_NOTES"
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null
 }
