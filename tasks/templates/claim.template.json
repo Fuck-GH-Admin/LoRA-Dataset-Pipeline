@@ -19,7 +19,9 @@
     "pages": [],
     "complete_author": false,
     "needs_retrieval": false,
-    "asset_types": ["image_zip"]
+    "asset_types": [
+      "image_zip"
+    ]
   },
   "conflict_keys": [],
   "inputs": {
@@ -40,5 +42,7 @@
       "by": "replace-coordinator-session-id",
       "note": "Replace all example values and verify scope before committing the claim."
     }
-  ]
+  ],
+  "expected_coverage": "REPLACE_WITH_EXPECTED_WORK_AND_PAGE_COUNTS",
+  "task_instructions": "REPLACE_WITH_TASK_SPECIFIC_FOCUS_AND_ACCEPTANCE_NOTES"
 }
