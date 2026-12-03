@@ -1,20 +1,71 @@
-name: Quark temporary dataset export
+name: Quark package export
 
 on:
   workflow_dispatch:
+    inputs:
+      package_ids:
+        description: "Exact package_id values, separated by commas, spaces, or newlines. Every selected package is exported in full."
+        required: true
+        type: string
   push:
+    branches:
+      - feat/quark-package-export-action
     paths:
       - ".github/workflows/quark-temp-export.yml"
+      - "scripts/quark_package_export.py"
+      - "scripts/decrypt_quark_package_artifact.py"
+      - "tests/test_quark_package_export.py"
+      - "security/quark-package-export-public.pem"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/quark-temp-export.yml"
+      - "scripts/quark_package_export.py"
+      - "scripts/decrypt_quark_package_artifact.py"
+      - "tests/test_quark_package_export.py"
+      - "security/quark-package-export-public.pem"
 
 permissions:
   contents: read
 
 concurrency:
-  group: quark-temporary-dataset-export
+  group: quark-package-export-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
+  tests:
+    name: Package export tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Compile helpers
+        run: |
+          python -m py_compile \
+            scripts/quark_package_export.py \
+            scripts/decrypt_quark_package_artifact.py
+
+      - name: Run package export tests
+        run: python -m unittest discover -s tests -p "test_quark_package_export.py" -v
+
   export:
+    name: Export selected Quark packages
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -23,491 +74,128 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Inventory and download authorized Quark files
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare Quark authorization
         shell: bash
         env:
           QUARK_CONFIG_B64: ${{ secrets.QUARK_CONFIG_B64 }}
-          DSH_SESSION_ID: quark-pixiv-temporary-export
+          DSH_HOME: ${{ runner.temp }}/quark-package-export/work/.dsh
+          DSH_SESSION_ID: quark-pixiv-package-export
           QK_E2E_ACTIVE: "1"
           QK_E2E_WPK: "0"
+          NO_PROXY: "*"
         run: |
           set -euo pipefail
           set +x
           umask 077
-
-          export DSH_HOME="$RUNNER_TEMP/.dsh"
-          export NO_PROXY="*"
           export no_proxy="*"
 
-          TMP_ROOT="$RUNNER_TEMP/quark-export"
-          PAYLOAD="$TMP_ROOT/payload"
-          DOWNLOADS="$TMP_ROOT/downloads"
-          ARTIFACT_DIR="$TMP_ROOT/artifact"
-          mkdir -p "$TMP_ROOT" "$PAYLOAD" "$DOWNLOADS" "$ARTIFACT_DIR" "$DSH_HOME"
-          printf '%s' 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQm9qQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FZOEFNSUlCaWdLQ0FZRUE0UjJ6MEhQa0YvRk9mOWR5dGhzWgpaWXBLNFBwRUNFZGNBOUVXVmhqTk44akxRMVVQU2EyWUpmb3p5emcvazhGZTV0WitFL2tPbjgxY2c2Q1J2bkxoCldyaXNIWFV3MlZabUgvZlJqZmRYRTg4TVNCNy82MDBJOXZaTG5KK3F5Y0k0cDVPdWJxT0NUeFJDNElZU3psbUMKMEZzSHk5Wk1GbkVsOSt2V2V0bit3UkNUaHVJOEtEalM1bFJ3T3krODV4TUZybXUzOHhoSHhiUXR0dmZzaUhWTgpwUVYzVlEvVTlES01reklaL1VuQ2VwRjl6eUJ3Mld2TXZXUXNCOW5sR2VUdmx2aWNxamhuc2QybTFVUTkyenNBCkFUMlY4ZHF1cjZMb1pYOWk4Z1pkT2Evd2c5citndnBWbnRwckkrWjlrb0ErVFFhdnRxZHRYR2pEYmNIa3lldnoKSGZLMkIxT2VkZ0M5Qm1UNEpFUXFrYS8yNk4rZ2wvQXo3KzR5RkQwNUNCMGZvNmhyU3QxSzBML1FpR0tyNWlFbwpXVmRWcnUrSyt4aTF5alByTE9CNUt2cndmN3VFT1dYYXhnSy9hNjlNNHlwcDQ4eWRocGFvZ2JHOWlndVlhdHBRCjhnQkZIWHJRU0k5ek11VkVoVGtkRGxiektFTXVEd2pxVmJPSnVGQXR0djZmQWdNQkFBRT0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==' | base64 --decode > "$TMP_ROOT/public.pem"
-          openssl pkey -pubin -in "$TMP_ROOT/public.pem" -noout
+          TMP_ROOT="$RUNNER_TEMP/quark-package-export"
+          mkdir -p "$TMP_ROOT" "$DSH_HOME"
 
-          if [[ -z "$QUARK_CONFIG_B64" ]]; then
-            echo "::error::Missing QUARK_CONFIG_B64 secret."
-            exit 2
-          fi
+          python3 - "$TMP_ROOT/config.json" <<'PY'
+          import base64
+          import json
+          import os
+          import sys
 
-          printf '%s' "$QUARK_CONFIG_B64" | base64 --decode > "$TMP_ROOT/config.json"
+          encoded = "".join(os.environ.get("QUARK_CONFIG_B64", "").split())
+          if not encoded:
+              print("::error::Missing QUARK_CONFIG_B64 repository secret.")
+              raise SystemExit(2)
+          try:
+              decoded = base64.b64decode(encoded, validate=True)
+              config = json.loads(decoded.decode("utf-8"))
+          except Exception:
+              print("::error::QUARK_CONFIG_B64 is not valid Base64-encoded JSON.")
+              raise SystemExit(2)
+          account_id = config.get("currentUserId")
+          account = config.get(account_id) if account_id else None
+          if not account or not account.get("accessToken") or not account.get("refreshToken"):
+              print("::error::Quark authorization config is missing required account tokens.")
+              raise SystemExit(2)
+          with open(sys.argv[1], "wb") as output:
+              output.write(decoded)
+          PY
           unset QUARK_CONFIG_B64
-          chmod 600 "$TMP_ROOT/config.json"
 
-          node - "$TMP_ROOT/config.json" <<'NODE'
-          const fs = require("node:fs");
-          const cfg = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-          const account = cfg.currentUserId && cfg[cfg.currentUserId];
-          if (!account?.accessToken || !account?.refreshToken) {
-            process.stderr.write("Invalid Quark authorization config.\n");
-            process.exit(1);
-          }
-          NODE
+          chmod 600 "$TMP_ROOT/config.json"
+          mkdir -p "$GITHUB_WORKSPACE/quark-skill/deepseek"
+          install -m 600 "$TMP_ROOT/config.json" "$GITHUB_WORKSPACE/quark-skill/deepseek/config.json"
 
           CLI="$GITHUB_WORKSPACE/quark-skill/scripts/quark-drive.cjs"
           test -f "$CLI" || { echo "::error::Vendored Quark CLI not found."; exit 3; }
           grep -q 'QK_E2E_ACTIVE' "$CLI"
           grep -q 'QK_E2E_WPK' "$CLI"
-          mkdir -p "$GITHUB_WORKSPACE/quark-skill/deepseek"
-          install -m 600 "$TMP_ROOT/config.json" "$GITHUB_WORKSPACE/quark-skill/deepseek/config.json"
 
-          cat > "$TMP_ROOT/export_quark.py" <<'PY'
-          import json, os, re, shutil, subprocess, sys, zipfile, stat
-          from pathlib import Path, PurePosixPath
+      - name: Export selected packages
+        shell: bash
+        env:
+          DSH_HOME: ${{ runner.temp }}/quark-package-export/work/.dsh
+          DSH_SESSION_ID: quark-pixiv-package-export
+          QK_E2E_ACTIVE: "1"
+          QK_E2E_WPK: "0"
+          NO_PROXY: "*"
+        run: |
+          set -euo pipefail
+          set +x
+          export no_proxy="*"
+          TMP_ROOT="$RUNNER_TEMP/quark-package-export"
+          CLI="$GITHUB_WORKSPACE/quark-skill/scripts/quark-drive.cjs"
 
-          cli = Path(sys.argv[1]).resolve()
-          root = Path(sys.argv[2]).resolve()
-          payload = Path(sys.argv[3]).resolve()
-          downloads = Path(sys.argv[4]).resolve()
-          env = os.environ.copy()
-          image_exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".avif"}
-          max_file = 50 * 1024 * 1024
-          max_total = 8 * 1024 * 1024 * 1024
-          max_depth = 8
-          max_folders = 1000
-          max_files = 2000
+          PACKAGE_IDS="$(python3 - "$GITHUB_EVENT_PATH" <<'PY'
+          import json
+          import sys
 
-          def safe_name(value):
-              value = str(value or "unnamed").replace("/", "_").replace("\\", "_")
-              value = re.sub(r"[\x00-\x1f]", "_", value)
-              if value in {"", ".", ".."}:
-                  return "unnamed"
-              return value[:180]
-
-          def run_cli(args, timeout=900):
-              p = subprocess.run(
-                  ["node", str(cli), *[str(x) for x in args]],
-                  cwd=str(cli.parent.parent),
-                  env=env,
-                  capture_output=True,
-                  text=True,
-                  timeout=timeout
-              )
-              parsed = []
-              for line in p.stdout.splitlines():
-                  try:
-                      item = json.loads(line)
-                      if isinstance(item, dict):
-                          parsed.append(item)
-                  except Exception:
-                      pass
-              return p, parsed
-
-          browse_counter = 0
-          def browse(fid):
-              global browse_counter
-              browse_counter += 1
-              task = root / "browse" / f"dir-{browse_counter:05d}"
-              task.mkdir(parents=True, exist_ok=True)
-              p, rows = run_cli([
-                  "browse", "--parent-fid", fid, "--all", "--task-dir", str(task)
-              ], timeout=900)
-              result = next((x for x in reversed(rows)
-                             if x.get("action") == "browse" and x.get("type") == "result"), None)
-              if p.returncode != 0 or not result or result.get("code") != 0:
-                  message = "" if not result else str(result.get("msg", ""))[:240]
-                  message = re.sub(r"(accessToken|refreshToken|client_token|token)=?[^\\s,;]+", r"\\1=<redacted>", message, flags=re.I)
-                  raise RuntimeError(f"Quark browse failed (exit={p.returncode}, code={None if not result else result.get('code')}, message={message!r}).")
-              data = result.get("data") or {}
-              artifact = Path(str(data.get("file_path", ""))).resolve()
-              if not artifact.is_file() or root not in artifact.parents:
-                  raise RuntimeError("Quark browse artifact missing or outside temporary directory.")
-              items = []
-              for line in artifact.read_text(encoding="utf-8").splitlines():
-                  if line.strip():
-                      items.append(json.loads(line))
-              return items
-
-          def is_folder(item):
-              return str(item.get("file_type", "")) == "0" or item.get("category") == 0
-
-          root_items = browse("0")
-          if len(root_items) != 1 or not is_folder(root_items[0]):
-              raise RuntimeError(f"Safety stop: expected exactly one authorized root directory; found {len(root_items)} item(s).")
-
-          root_item = root_items[0]
-          root_name = safe_name(root_item.get("filename"))
-          queue = [(root_item, [root_name], 0)]
-          seen_fids = set()
-          inventory = []
-          files = []
-          folder_count = 0
-
-          while queue:
-              folder, path_parts, depth = queue.pop(0)
-              fid = str(folder.get("fid") or "")
-              if not fid or fid in seen_fids:
-                  continue
-              seen_fids.add(fid)
-              folder_count += 1
-              if folder_count > max_folders or depth > max_depth:
-                  raise RuntimeError("Safety stop: directory tree exceeds configured traversal limits.")
-              children = browse(fid)
-              for item in children:
-                  name = safe_name(item.get("filename") or item.get("file_name"))
-                  rel = "/".join(path_parts + [name])
-                  record = dict(item)
-                  record["relative_path"] = rel
-                  inventory.append(record)
-                  if is_folder(item):
-                      queue.append((item, path_parts + [name], depth + 1))
-                  else:
-                      files.append((item, rel))
-                      if len(files) > max_files:
-                          raise RuntimeError("Safety stop: file count exceeds configured limit.")
-
-          if not files:
-              raise RuntimeError("No files were found beneath the authorized directory.")
-
-          total_declared = sum(int(item.get("size") or 0) for item, _ in files)
-          if total_declared > max_total:
-              raise RuntimeError("Safety stop: declared download size exceeds the 8 GiB temporary export cap.")
-
-          report = []
-          downloaded = []
-          skipped_large = 0
-          failed = 0
-          downloaded_bytes = 0
-
-          for index, (item, rel) in enumerate(files, start=1):
-              fid = str(item.get("fid") or "")
-              size = int(item.get("size") or 0)
-              if size > max_file:
-                  skipped_large += 1
-                  report.append({"index": index, "relative_path": rel, "size": size,
-                                 "status": "skipped_over_50MiB", "fid": fid})
-                  continue
-              if not fid:
-                  failed += 1
-                  report.append({"index": index, "relative_path": rel, "size": size,
-                                 "status": "failed_missing_fid"})
-                  continue
-
-              outdir = downloads / f"{index:05d}"
-              result = None
-              found = []
-              p = None
-              for attempt in range(1, 5):
-                  if outdir.exists():
-                      shutil.rmtree(outdir)
-                  outdir.mkdir(parents=True, exist_ok=True)
-                  p, rows = run_cli([
-                      "download", "--fid", fid, "--output-dir", str(outdir)
-                  ], timeout=1800)
-                  result = next((x for x in reversed(rows)
-                                 if x.get("action") == "download" and x.get("type") == "result"), None)
-                  found = [x for x in outdir.rglob("*") if x.is_file()]
-                  if p.returncode == 0 and result and result.get("code") == 0 and found:
-                      break
-                  if attempt < 4:
-                      time.sleep(4 * attempt)
-
-              if p.returncode != 0 or not result or result.get("code") != 0 or not found:
-                  failed += 1
-                  code = None if not result else result.get("code")
-                  error = "" if not result else str(result.get("msg") or result.get("error_info") or result.get("message") or "")[:240]
-                  error = re.sub(r"(accessToken|refreshToken|client_token|token)=?[^\\s,;]+", r"\\1=<redacted>", error, flags=re.I)
-                  report.append({"index": index, "relative_path": rel, "size": size,
-                                 "status": "failed_download", "code": code, "error": error,
-                                 "attempts": 4, "fid": fid})
-                  continue
-
-              source = found[0]
-              rel_path = PurePosixPath(rel)
-              target = payload / "quark-files" / Path(*[safe_name(x) for x in rel_path.parts])
-              target.parent.mkdir(parents=True, exist_ok=True)
-              if target.exists():
-                  target = target.with_name(f"{index:05d}-{target.name}")
-              shutil.move(str(source), str(target))
-              actual_size = target.stat().st_size
-              downloaded_bytes += actual_size
-              downloaded.append({
-                  "index": index, "relative_path": rel, "local_path": str(target.relative_to(payload)),
-                  "declared_size": size, "downloaded_size": actual_size, "fid": fid
-              })
-              report.append({"index": index, "relative_path": rel, "size": size,
-                             "downloaded_size": actual_size, "status": "downloaded", "fid": fid})
-
-          extracted_images = 0
-          for entry in downloaded:
-              archive = payload / entry["local_path"]
-              if archive.suffix.lower() != ".zip" or not zipfile.is_zipfile(archive):
-                  continue
-              destination = payload / "quark-extracted" / f"{entry['index']:05d}"
-              destination.mkdir(parents=True, exist_ok=True)
-              with zipfile.ZipFile(archive) as zf:
-                  for member in zf.infolist():
-                      if member.is_dir():
-                          continue
-                      mode = member.external_attr >> 16
-                      if stat.S_ISLNK(mode):
-                          continue
-                      parts = PurePosixPath(member.filename).parts
-                      if not parts or any(part in {"", ".", ".."} for part in parts):
-                          continue
-                      target = destination.joinpath(*[safe_name(x) for x in parts])
-                      if not target.resolve().is_relative_to(destination.resolve()):
-                          continue
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      with zf.open(member) as src, target.open("wb") as dst:
-                          shutil.copyfileobj(src, dst)
-                      if target.suffix.lower() in image_exts:
-                          extracted_images += 1
-
-          image_files = []
-          for item, rel in files:
-              ext = Path(rel).suffix.lower()
-              if item.get("category") == 3 or ext in image_exts:
-                  image_files.append(rel)
-          extracted_image_paths = [
-              str(path.relative_to(payload))
-              for base in (payload / "quark-files", payload / "quark-extracted")
-              if base.exists()
-              for path in base.rglob("*")
-              if path.is_file() and path.suffix.lower() in image_exts
-          ]
-
-          (payload / "quark-inventory.json").write_text(
-              json.dumps(inventory, ensure_ascii=False, indent=2), encoding="utf-8"
-          )
-          (payload / "quark-download-report.json").write_text(
-              json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
-          )
-          summary = {
-              "authorized_root_entries": len(root_items),
-              "directories_visited": folder_count,
-              "direct_files_found": len(files),
-              "image_candidates": len(image_files),
-              "extracted_image_files": len(extracted_image_paths),
-              "downloaded_files": len(downloaded),
-              "downloaded_bytes": downloaded_bytes,
-              "extracted_archive_images": extracted_images,
-              "skipped_over_50MiB": skipped_large,
-              "failed_downloads": failed,
-              "complete": skipped_large == 0 and failed == 0 and len(downloaded) == len(files)
-          }
-          (payload / "summary.json").write_text(
-              json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
-          )
-          print("QUARK_EXPORT_SUMMARY " + json.dumps(summary, ensure_ascii=False))
-          if not downloaded:
-              raise RuntimeError("No Quark files were successfully downloaded.")
+          with open(sys.argv[1], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+          inputs = event.get("inputs") or {}
+          print(inputs.get("package_ids", ""))
           PY
+          )"
+          if [[ -z "$PACKAGE_IDS" ]]; then
+            echo "::error::workflow_dispatch input package_ids is empty."
+            exit 2
+          fi
 
-          python3 "$TMP_ROOT/export_quark.py" "$CLI" "$TMP_ROOT" "$PAYLOAD" "$DOWNLOADS"
+          python3 scripts/quark_package_export.py export \
+            --manifest metadata/package-manifest.jsonl \
+            --package-ids "$PACKAGE_IDS" \
+            --cli "$CLI" \
+            --work-dir "$TMP_ROOT/work" \
+            --output-dir "$TMP_ROOT/payload"
 
-          # Include the checked-out repository, but never include the temporary Quark config.
-          mkdir -p "$TMP_ROOT/bundle/repository"
-          cp -a "$GITHUB_WORKSPACE/." "$TMP_ROOT/bundle/repository/"
-          rm -rf "$TMP_ROOT/bundle/repository/.git"
-          rm -rf "$TMP_ROOT/bundle/repository/quark-skill/deepseek"
-          cp -a "$PAYLOAD/." "$TMP_ROOT/bundle/"
+      - name: Encrypt selected packages for private recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          TMP_ROOT="$RUNNER_TEMP/quark-package-export"
+          python3 scripts/quark_package_export.py encrypt \
+            --payload-dir "$TMP_ROOT/payload" \
+            --public-key security/quark-package-export-public.pem \
+            --artifact-dir "$TMP_ROOT/artifact" \
+            --work-dir "$TMP_ROOT/work"
 
-
-
-          tar -czf "$TMP_ROOT/bundle.tar.gz" -C "$TMP_ROOT/bundle" .
-
-          openssl rand -out "$TMP_ROOT/key.bin" 64
-          openssl rand -out "$TMP_ROOT/iv.bin" 16
-          ENC_KEY_HEX="$(head -c 32 "$TMP_ROOT/key.bin" | xxd -p -c 256)"
-          IV_HEX="$(xxd -p -c 256 "$TMP_ROOT/iv.bin")"
-
-          openssl enc -aes-256-cbc -K "$ENC_KEY_HEX" -iv "$IV_HEX" \
-            -in "$TMP_ROOT/bundle.tar.gz" -out "$ARTIFACT_DIR/bundle.tar.enc"
-
-          openssl pkeyutl -encrypt -pubin -keyform PEM -inkey "$TMP_ROOT/public.pem" \
-            -in "$TMP_ROOT/key.bin" -out "$ARTIFACT_DIR/key.enc" \
-            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
-
-          cp "$TMP_ROOT/iv.bin" "$ARTIFACT_DIR/iv.bin"
-          python3 - "$TMP_ROOT/key.bin" "$TMP_ROOT/iv.bin" "$ARTIFACT_DIR/bundle.tar.enc" "$ARTIFACT_DIR/hmac.txt" <<'PY'
-          import hashlib, hmac, pathlib, sys
-          key = pathlib.Path(sys.argv[1]).read_bytes()
-          iv = pathlib.Path(sys.argv[2]).read_bytes()
-          ciphertext = pathlib.Path(sys.argv[3]).read_bytes()
-          digest = hmac.new(key[32:], iv + ciphertext, hashlib.sha256).hexdigest()
-          pathlib.Path(sys.argv[4]).write_text(digest + "\n", encoding="ascii")
-          PY
-
-          cp "$PAYLOAD/summary.json" "$ARTIFACT_DIR/summary.json"
-          split -b 400m -d -a 3 "$ARTIFACT_DIR/bundle.tar.enc" "$ARTIFACT_DIR/bundle.part-"
-          for n in $(seq -w 0 13); do
-            printf -v part "bundle.part-%03d" "$((10#$n))"
-            test -f "$ARTIFACT_DIR/$part" || : > "$ARTIFACT_DIR/$part"
-          done
-          rm -f "$ARTIFACT_DIR/bundle.tar.enc"
-          rm -f "$TMP_ROOT/key.bin" "$TMP_ROOT/bundle.tar.gz" "$TMP_ROOT/config.json"
-          rm -rf "$GITHUB_WORKSPACE/quark-skill/deepseek"
-
-      - name: Upload encrypted bundle part 000
+      - name: Upload encrypted package Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-000
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-000
-            ${{ runner.temp }}/quark-export/artifact/key.enc
-            ${{ runner.temp }}/quark-export/artifact/iv.bin
-            ${{ runner.temp }}/quark-export/artifact/hmac.txt
-            ${{ runner.temp }}/quark-export/artifact/summary.json
+          name: quark-package-export-${{ github.run_id }}
+          path: ${{ runner.temp }}/quark-package-export/artifact/
           if-no-files-found: error
           retention-days: 1
+          compression-level: 0
 
-      - name: Upload encrypted bundle part 001
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-001
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-001
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 002
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-002
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-002
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 003
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-003
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-003
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 004
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-004
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-004
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 005
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-005
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-005
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 006
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-006
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-006
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 007
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-007
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-007
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 008
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-008
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-008
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 009
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-009
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-009
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 010
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-010
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-010
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 011
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-011
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-011
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 012
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-012
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-012
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload encrypted bundle part 013
-        uses: actions/upload-artifact@v4
-        with:
-          name: quark-pixiv-export-${{ github.run_id }}-part-013
-          path: |
-            ${{ runner.temp }}/quark-export/artifact/bundle.part-013
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Verify export completeness
+      - name: Remove temporary authorization and plaintext workspace
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          SUMMARY="$RUNNER_TEMP/quark-export/payload/summary.json"
-          test -s "$SUMMARY" || { echo "::error::Export summary missing."; exit 1; }
-          cat "$SUMMARY"
-          python3 - "$SUMMARY" <<'PY'
-          import json, sys
-          with open(sys.argv[1], encoding="utf-8") as f:
-              summary = json.load(f)
-          if not summary.get("complete"):
-              print("Export uploaded for diagnosis, but one or more files failed.")
-              raise SystemExit(1)
-          if summary.get("extracted_image_files") != 500:
-              print("Expected 500 extracted images; count differs.")
-              raise SystemExit(1)
-          print("Verified: all source files downloaded and exactly 500 images extracted.")
-          PY
+          rm -rf "$GITHUB_WORKSPACE/quark-skill/deepseek"
+          rm -rf "$RUNNER_TEMP/quark-package-export/work"
+          rm -rf "$RUNNER_TEMP/quark-package-export/payload"
+          rm -f "$RUNNER_TEMP/quark-package-export/config.json"
