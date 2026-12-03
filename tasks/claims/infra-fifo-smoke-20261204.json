@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": "infra-selftest-current-session",
   "operation": "quark_retrieve",
-  "status": "waiting_retrieval",
+  "status": "retrieving",
   "priority": 100,
   "goal": "Real infrastructure-only FIFO permission -> immutable push request -> ordinary Artifact -> recovery self-test before publishing Round 01.",
   "worker_declaration": "I am the current infrastructure session, not a new Worker chat. I will retrieve only Package 2830609-64552bc0137b-0001, verify its one volume, complete ZIP and 13 page paths, publish the evidence and release the FIFO permit. I will not semantically refine any image.",
@@ -12,7 +12,7 @@
     "author:2830609",
     "package:2830609-64552bc0137b-0001",
     "operation:quark-retrieve",
-    "status:waiting_retrieval",
+    "status:retrieving",
     "schema:v1.2"
   ],
   "scope": {
@@ -127,6 +127,12 @@
       "event": "waiting_retrieval",
       "by": "infra-selftest-current-session",
       "note": "Actual FIFO ticket queued."
+    },
+    {
+      "at": "2026-12-03T19:15:00Z",
+      "event": "retrieving",
+      "by": "infra-selftest-current-session",
+      "note": "Own active permit verified; starting shared main workflow."
     }
   ],
   "result_commit": null,
