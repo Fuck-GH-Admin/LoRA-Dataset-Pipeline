@@ -11,30 +11,35 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 1 | [Pixiv 数据集存储与取回规范 V1.1](docs/STORAGE_AND_TRANSFER_SPEC_V1.md) | 原始数据位置、作品与页码主键、package 映射、分卷、哈希校验、授权及安全边界 |
 | 2 | [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md) | 已有双模型的职责、GPT 纠错/补漏/消歧/主次调整、非原创角色名称、双语输出、数据契约 |
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
+| 4 | [GPT 会话任务登记与协调规范 V1.0](docs/TASK_REGISTRY_SPEC_V1.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
+
+所有新任务由一个 Coordinator 会话统一分配。Coordinator 先检查现有认领，再创建 `tasks/claims/<task_id>.json`，并根据 [Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md)生成可直接复制的执行提示词。Worker 不得自行认领或扩大任务范围。普通取回/精标任务直接在 main 的唯一任务目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
 根据任务继续阅读实际运行清单、相应工作流与脚本；需要使用本地夸克 CLI 时另读 [LOCAL_USAGE.md](docs/LOCAL_USAGE.md)。规范描述目标与契约；实际分支代码、运行清单及可复核的测试证据用于确认当前实现状态。若文档与实现不一致，应明确指出并解决实际执行障碍，不得把计划、模拟测试或历史试点当作已验收的生产能力。
 
-### 当前执行入口与进度（2026-12-03）
+### 当前执行入口与进度（2026-12-04）
 
 | 环节 | 入口与实际状态 |
 | --- | --- |
-| 原始元数据和索引 | `metadata/db.sqlite`、`metadata/pixiv_downloads/`、`metadata/catalog.sqlite`、`metadata/package-manifest.jsonl` |
+| 原始元数据和索引 | `metadata/db.sqlite`、`metadata/pixiv_downloads/`、`metadata/catalog.sqlite`、`metadata/package-manifest.jsonl`；Manifest 当前记录 5,602 个 Package、5,439 位作者和 32,065 张静态图片页 |
 | 已有双模型粗标 | [pixiv-dual-20261203 运行清单](tags/raw/pixiv-dual-20261203/run-manifest.json)；11 个 JSONL 分片，32,065 页中两个模型各有 32,029 成功、36 失败、0 待处理 |
-| 离线 Danbooru | [版本清单](vocab/manifest.json)、[查询脚本](scripts/vocab/query.py)、[Offline Danbooru vocabulary lookup](.github/workflows/danbooru-vocab-lookup.yml)；该 Actions 已有成功运行证据，当前公开快照不含 Wiki 正文 |
-| 图片取回 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 的 `feat/quark-package-export-action` 分支提供按 `package_ids` 取回、完整性检查、加密 Artifact 与解密脚本；截至本次更新尚未合并，模拟测试通过，真实夸克取回未验收。main 的旧工作流仍有 500 张测试限制，不可作为正式任意包取回入口 |
-| GPT 校订与导出 | 规则已确定；真实完整作者批次端到端验收及确定性校验/归档仍待完成 |
+| 离线 Danbooru | [版本清单](vocab/manifest.json)、[查询脚本](scripts/vocab/query.py)、[Offline Danbooru vocabulary lookup](.github/workflows/danbooru-vocab-lookup.yml)；已有成功运行证据，当前公开快照不含 Wiki 正文 |
+| 真实夸克取回 | 测试分支已完成 Ray、ASK、出水ぽすか三个真实 Package 的夸克下载、分卷/归档校验及 Artifact 上传（Ray 成功重试、ASK 与出水ぽすか成功）；例如 [出水ぽすか Run 47165410857](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47165410857)。这些测试分支当前仍有 RSA/AES 加密中转，跨新会话解密复用尚未统一验收。main 上旧 `quark-temp-export.yml` 仍是 500 张原型，不是正式任意 Package 入口 |
+| 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 及作者测试分支包含 Package 选择、哈希校验和 `1007` browse 重试；尚未合并到 main。多 Package Artifact 体积拆分及无强制加密的共享中转仍待统一实现 |
+| GPT 校订与导出 | Ray 已有完整 21 页视觉校订结果；ASK/出水ぽすか的最终状态以各自最新 task/report 为准。V1.2 角色字典与 Caption 占位符规范已更新；V1.2 的通用导出与确定性校验实现仍需统一验收 |
+| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md) 已建立。第一阶段由单一 Coordinator 通过 GitHub 文件记录认领和生成提示词，暂不额外建设常驻服务或 claim Action |
 
-**存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；单个取回 Artifact 须留足开销并低于 512 MB 取回限制。可选择任意数量的 package，必要时分批传输，不限制作者作品数或图片张数。当前 PR 将选中的 package 放入同一个加密 Artifact，多包超限问题仍待处理；在修复前可逐包取回并在工作区汇总。Ugoira 原始帧 ZIP 按独立资产规则处理。
+**存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；取回 Artifact 必须低于当前工作区实际取回限制，必要时拆分。可选择任意数量的 Package，不限制作者作品数或图片张数。公网 Pixiv 图片默认使用普通 Artifact 和 SHA-256 完整性校验，不强制 RSA/AES 文件加密；授权凭证仍必须保密。Ugoira 原始帧 ZIP 按独立资产规则处理。
 
 ### 新会话：完整作者批次测试
 
-1. 完整阅读上述必读文档，检查当前 main、取回 PR/工作流状态、可用执行工具和实际运行清单。
-2. 从 catalog 与 package manifest 选择一位适合首次验收的作者，明确 author_id、作品数、静态图片页数、所有关联 package_id、总字节数与粗标覆盖情况；优先选择普通静态插画且全作者数据适合一次测试的作者。不能把一个作者的部分 package 宣称为完整作者；如有独立 Ugoira、缺失或不纳入静态测试的资产，明确列出。
-3. 通过按 package 取回流程下载该作者全部目标包，验证分卷、归档及图片完整性，解密仅使用已授权的安全路径。不得使用固定 500 张原型冒充任意包取回。若分支冲突、Action 调度、授权、Artifact 下载/解密或实际哈希校验阻塞，报告具体障碍；不得泄露凭证、私钥或将原图公开上传，也不得把模拟测试记为实测。
+1. Coordinator 完整阅读上述必读文档，检查当前 main、取回 PR/工作流状态、可用执行工具和实际运行清单；选择作者后先登记任务 claim 并检查范围冲突。
+2. Coordinator 从 catalog 与 package manifest 选择作者，明确 author_id、作品数、静态图片页数、所有关联 package_id、总字节数与粗标覆盖情况；创建 claim 成功后，按 Worker 提示词模板生成完整执行提示词。不能把一个作者的部分 package 宣称为完整作者；如有独立 Ugoira、缺失或不纳入静态测试的资产，明确列出。
+3. Worker 通过共享 Package 取回入口下载全部目标包，验证分卷、归档及图片完整性。公网图片使用普通 Artifact 中转和 SHA-256，不增加 RSA/AES 加密层。不得使用固定 500 张原型冒充任意包取回。若分支冲突、Action 调度、授权、Artifact 下载/解包或实际哈希校验阻塞，更新 claim 为 blocked 并报告具体障碍；不得泄露凭证或将原图公开上传，也不得把模拟测试记为实测。
 4. 使用 `(work_id, page)` 及可用的 SHA-256 关联每张实际原图、Pixiv 原始作品 JSON 与已发布的两个模型预测。作品级 Tags 是线索而不是每页标签；不重跑成功的粗标记录，不新增第三模型。
 5. GPT 直接完成整批视觉校订：先读 Pixiv Tags 和标题/简介，再看原图与粗标，保留正确标签，删除错误标签，主动消歧、修正、补漏并调整主体和次要元素。确认非原创虚构角色时必须保留规范角色名及有证据的所属作品；仅在确实无法确认时记录未决及原因。角色字段、标签分组与自然语言描述按设计规范执行。
 6. 使用固定版本 Danbooru 离线词表批量规范化，保留词表未命中/歧义及处理记录。生成英文 Danbooru Tags、英文自然语言 Caption、独立中文检索标签与中文描述。普通程序只做结构、主键、重复、哈希、类别和词表一致性等确定性校验，不再增加语义打标或模型审核层。
-7. 独立 task_id 保存校订结果及验收报告，说明作者/作品/页/package 覆盖数、成功/失败/未决、实际执行证据、词表版本及可追溯的修改记录；抽样展示至少 10 张（不足则全部）中英文结果供用户验收，同时保留完整批次结果。原始图片、原始 JSON 和已发布粗标保持不变；不得自行合并未获授权的 PR 或泄露敏感信息。
+7. Worker 将校订结果及验收报告保存到 claim 指定的 `tasks/results/<task_id>/`，说明作者/作品/页/package 覆盖数、成功/失败/未决、实际执行证据、词表版本及可追溯的修改记录；抽样展示至少 10 张（不足则全部）中英文结果供用户验收，同时保留完整批次结果。原始图片、原始 JSON 和已发布粗标保持不变；不得自行合并未获授权的 PR 或泄露敏感信息。
 
 ---
 
