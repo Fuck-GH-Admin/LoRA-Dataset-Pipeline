@@ -247,8 +247,8 @@ Actions 每次执行：checkout → 下载固定版本 Release 资产 → 校验
       "status": "confirmed"
     }
   },
-  "caption": "[c1|A white-haired girl] sits by the window while [c2|a girl in a dark hat] holds a lantern.",
-  "caption_zh": "[c2|戴深色帽子的少女]提着灯笼，[c1|白发少女]坐在窗边。"
+  "caption": "[c1|A girl] with white hair sits by the window while [c2|another girl] wearing a dark hat holds a lantern.",
+  "caption_zh": "头戴深色帽子的[c2|少女]提着灯笼，[c1|另一位少女]留着白发，坐在窗边。"
 }
 ```
 
