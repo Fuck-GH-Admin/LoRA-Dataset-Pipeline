@@ -27,7 +27,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 真实夸克取回 | 测试分支已完成 Ray、ASK、出水ぽすか三个真实 Package 的夸克下载、分卷/归档校验及 Artifact 上传（Ray 成功重试、ASK 与出水ぽすか成功）；例如 [出水ぽすか Run 47165410857](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47165410857)。这些测试分支当前仍有 RSA/AES 加密中转，跨新会话解密复用尚未统一验收。main 上旧 `quark-temp-export.yml` 仍是 500 张原型，不是正式任意 Package 入口 |
 | 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 及作者测试分支包含 Package 选择、哈希校验和 `1007` browse 重试；尚未合并到 main。多 Package Artifact 体积拆分及无强制加密的共享中转仍待统一实现 |
 | GPT 校订与导出 | Ray 已有完整 21 页视觉校订结果；ASK/出水ぽすか的最终状态以各自最新 task/report 为准。V1.2 角色字典与 Caption 占位符规范已更新；V1.2 的通用导出与确定性校验实现仍需统一验收 |
-| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md) 已建立。第一阶段由单一 Coordinator 通过 GitHub 文件记录认领和生成提示词，暂不额外建设常驻服务或 claim Action |
+| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[JSON Schema](tasks/schemas/claim.schema.json)、[Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md) 和 [提示词渲染脚本](scripts/render_worker_prompt.py) 已建立。第一阶段由单一 Coordinator 通过 GitHub 文件记录认领和生成提示词，暂不额外建设常驻服务或 claim Action |
 
 **存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；取回 Artifact 必须低于当前工作区实际取回限制，必要时拆分。可选择任意数量的 Package，不限制作者作品数或图片张数。公网 Pixiv 图片默认使用普通 Artifact 和 SHA-256 完整性校验，不强制 RSA/AES 文件加密；授权凭证仍必须保密。Ugoira 原始帧 ZIP 按独立资产规则处理。
 
@@ -68,6 +68,16 @@ prompts/
 ```
 
 任务认领格式：[claim.template.json](tasks/templates/claim.template.json) · [claim.schema.json](tasks/schemas/claim.schema.json) · [任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md)
+
+Coordinator 提交 claim 后，可直接生成可复制的 Worker 提示词：
+
+```bash
+python scripts/render_worker_prompt.py \
+  --claim tasks/claims/<task_id>.json \
+  --output /tmp/worker-prompt.md
+```
+
+打开生成的 `/tmp/worker-prompt.md`，复制给被分配的执行会话即可。
 
 > `quark-skill/` 是本仓库的 vendored 副本，工作流直接使用它，不再从上游下载。
 > **凭证永远不进仓库**，只通过 GitHub Actions Secret 注入。
