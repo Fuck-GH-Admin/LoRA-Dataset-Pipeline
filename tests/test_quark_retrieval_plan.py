@@ -1,0 +1,39 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from plan_quark_retrieval import plan, ExportError
+
+class RetrievalPlanTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.write("metadata/package-manifest.jsonl", {"package_id":"a-001","asset_type":"ugoira_archive","quark_directory":"a","archive_name":"a.zip","archive_size":1,"archive_sha256":"0"*64,"volumes":[{"number":1,"file":"a.zip","size":1,"sha256":"0"*64}]})
+        self.write("tasks/registry/retrieval-queue.json", {"active":[],"waiting":[]})
+    def write(self,path,data):
+        p=self.root/path
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps(data),encoding="utf-8")
+    def test_manual_selection(self):
+        self.assertEqual(plan("workflow_dispatch","refs/heads/main",{"inputs":{"package_ids":"a-001 a-001"}},self.root),["a-001"])
+    def test_pr_and_unrelated_push_no_export(self):
+        self.assertEqual(plan("pull_request","refs/heads/main",{},self.root),[])
+        self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":["README.md"]}},self.root),[])
+    def test_active_claim_request(self):
+        r={"request_id":"req-001","task_id":"task-001","worker_session_id":"worker-001","package_id":"a-001","ticket":1}
+        self.write("tasks/registry/retrieval-queue.json",{"active":[r],"waiting":[]})
+        self.write("tasks/claims/task-001.json",{"worker_session_id":"worker-001","status":"retrieving","scope":{"package_ids":["a-001"]}})
+        self.write("tasks/retrieval-requests/req-001.json",r)
+        event={"head_commit":{"added":["tasks/retrieval-requests/req-001.json"]}}
+        self.assertEqual(plan("push","refs/heads/main",event,self.root),["a-001"])
+        self.write("tasks/claims/task-001.json",{"worker_session_id":"other","status":"retrieving","scope":{"package_ids":["a-001"]}})
+        with self.assertRaises(ExportError):
+            plan("push","refs/heads/main",event,self.root)
+        with self.assertRaises(ExportError):
+            plan("workflow_dispatch","refs/heads/main",{"inputs":{"package_ids":"a-001"}},self.root)
+    def test_smoke(self):
+        self.write("tasks/retrieval-requests/smoke-001.json",{"mode":"coordinator_smoke","package_id":"a-001"})
+        self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":["tasks/retrieval-requests/smoke-001.json"]}},self.root),["a-001"])

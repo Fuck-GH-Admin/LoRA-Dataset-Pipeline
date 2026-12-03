@@ -1,37 +1,29 @@
-name: Quark package export
-
+name: Quark package export (shared)
 on:
   workflow_dispatch:
     inputs:
       package_ids:
-        description: "Exact package_id values, separated by commas, spaces, or newlines. Every selected package is exported in full."
+        description: "Exact package IDs (comma/space separated); one verified ordinary Artifact per package. Coordinator diagnostics only if queue is empty."
         required: true
         type: string
   push:
-    branches:
-      - feat/quark-package-export-action
+    branches: [main, feat/quark-package-export-action]
     paths:
       - ".github/workflows/quark-temp-export.yml"
       - "scripts/quark_package_export.py"
-      - "scripts/decrypt_quark_package_artifact.py"
-      - "tests/test_quark_package_export.py"
-      - "security/quark-package-export-public.pem"
+      - "scripts/plan_quark_retrieval.py"
+      - "tests/test_quark*.py"
+      - "tasks/retrieval-requests/*.json"
   pull_request:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/quark-temp-export.yml"
       - "scripts/quark_package_export.py"
-      - "scripts/decrypt_quark_package_artifact.py"
-      - "tests/test_quark_package_export.py"
-      - "security/quark-package-export-public.pem"
+      - "scripts/plan_quark_retrieval.py"
+      - "tests/test_quark*.py"
 
 permissions:
   contents: read
-
-concurrency:
-  group: quark-package-export-${{ github.run_id }}
-  cancel-in-progress: false
 
 jobs:
   tests:
@@ -60,25 +52,42 @@ jobs:
             scripts/decrypt_quark_package_artifact.py
 
       - name: Run package export tests
-        run: python -m unittest discover -s tests -p "test_quark_package_export.py" -v
+        run: python -m unittest discover -s tests -p "test_quark*.py" -v
 
-  export:
-    name: Export selected Quark packages
-    if: ${{ github.event_name == 'workflow_dispatch' }}
-    needs: tests
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: Resolve manifest and authorized queue request
+        id: plan
+        run: python scripts/plan_quark_retrieval.py
+  export:
+    if: ${{ github.ref == 'refs/heads/main' && needs.plan.outputs.packages != '[]' }}
+    needs: [plan, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package_id: ${{ fromJSON(needs.plan.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Prepare Quark authorization
         shell: bash
         env:
@@ -132,9 +141,10 @@ jobs:
           grep -q 'QK_E2E_ACTIVE' "$CLI"
           grep -q 'QK_E2E_WPK' "$CLI"
 
-      - name: Export selected packages
+      - name: Export verified package
         shell: bash
         env:
+          PACKAGE_ID: ${{ matrix.package_id }}
           DSH_HOME: ${{ runner.temp }}/quark-package-export/work/.dsh
           DSH_SESSION_ID: quark-pixiv-package-export
           QK_E2E_ACTIVE: "1"
@@ -145,47 +155,26 @@ jobs:
           set +x
           export no_proxy="*"
           TMP_ROOT="$RUNNER_TEMP/quark-package-export"
-          CLI="$GITHUB_WORKSPACE/quark-skill/scripts/quark-drive.cjs"
-
-          PACKAGE_IDS="$(python3 - "$GITHUB_EVENT_PATH" <<'PY'
-          import json
-          import sys
-
-          with open(sys.argv[1], encoding="utf-8") as event_file:
-              event = json.load(event_file)
-          inputs = event.get("inputs") or {}
-          print(inputs.get("package_ids", ""))
-          PY
-          )"
-          if [[ -z "$PACKAGE_IDS" ]]; then
-            echo "::error::workflow_dispatch input package_ids is empty."
-            exit 2
-          fi
-
           python3 scripts/quark_package_export.py export \
             --manifest metadata/package-manifest.jsonl \
-            --package-ids "$PACKAGE_IDS" \
-            --cli "$CLI" \
+            --package-ids "$PACKAGE_ID" \
+            --cli "$GITHUB_WORKSPACE/quark-skill/scripts/quark-drive.cjs" \
             --work-dir "$TMP_ROOT/work" \
             --output-dir "$TMP_ROOT/payload"
+          python3 - "$TMP_ROOT/payload" <<'PY'
+          from pathlib import Path
+          import sys
+          root = Path(sys.argv[1])
+          size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+          if size > 500_000_000:
+              raise SystemExit("Artifact payload exceeds safe workspace transfer budget")
+          PY
 
-      - name: Encrypt selected packages for private recovery
-        shell: bash
-        run: |
-          set -euo pipefail
-          set +x
-          TMP_ROOT="$RUNNER_TEMP/quark-package-export"
-          python3 scripts/quark_package_export.py encrypt \
-            --payload-dir "$TMP_ROOT/payload" \
-            --public-key security/quark-package-export-public.pem \
-            --artifact-dir "$TMP_ROOT/artifact" \
-            --work-dir "$TMP_ROOT/work"
-
-      - name: Upload encrypted package Artifact
+      - name: Upload ordinary verified package Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: quark-package-export-${{ github.run_id }}
-          path: ${{ runner.temp }}/quark-package-export/artifact/
+          name: quark-package-${{ matrix.package_id }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/quark-package-export/payload/
           if-no-files-found: error
           retention-days: 1
           compression-level: 0

@@ -224,16 +224,38 @@ class QuarkBrowser:
         self.counter += 1
         task_dir = self.work_dir / "browse" / f"dir-{self.counter:06d}"
         task_dir.mkdir(parents=True, exist_ok=True)
-        process, rows = run_cli(
-            self.cli,
-            ["browse", "--parent-fid", str(fid), "--all", "--task-dir", str(task_dir)],
-            self.env,
-            timeout=900,
-        )
-        result = _cli_result(rows, "browse")
-        if process.returncode != 0 or not result or result.get("code") != 0:
+        for attempt in range(1, 4):
+            process, rows = run_cli(
+                self.cli,
+                ["browse", "--parent-fid", str(fid), "--all", "--task-dir", str(task_dir)],
+                self.env,
+                timeout=900,
+            )
+            result = _cli_result(rows, "browse")
+            if process.returncode == 0 and result and result.get("code") == 0:
+                break
             code = None if not result else result.get("code")
-            raise ExportError(f"Quark browse failed (exit={process.returncode}, code={code}).")
+            # Never emit raw CLI output, URLs, authorization fields, or FIDs.
+            diagnostic = " ".join([str((result or {}).get("msg", "")), process.stderr]).lower()
+            known = {
+                "timeout": r"etimedout|timed out|timeout|超时",
+                "connection_reset": r"econnreset|socket hang up|connection reset",
+                "connection_refused": r"econnrefused|connection refused",
+                "dns": r"enotfound|eai_again|getaddrinfo|name resolution",
+                "tls": r"certificate|ssl|tls|self.signed",
+                "http_401": r"(?<!\d)401(?!\d)",
+                "http_403": r"(?<!\d)403(?!\d)",
+                "http_429": r"(?<!\d)429(?!\d)",
+                "http_5xx": r"\b(?:http|status code|status)\s*[:=]?\s*5\d\d\b",
+                "authorization": r"unauthori[sz]ed|invalid.token|token.expired|未授权|授权失效|认证失败|token过期",
+                "network": r"network error|fetch failed|网络错误|网络异常",
+                "parse": r"unexpected token|invalid json|json parse|not valid json",
+            }
+            kinds = ",".join(label for label, pattern in known.items() if re.search(pattern, diagnostic)) or "unclassified"
+            print(f"Quark browse failure: directory_step={self.counter}, attempt={attempt}, exit={process.returncode}, code={code}, diagnostic={kinds}", flush=True)
+            if code != 1007 or attempt == 3:
+                raise ExportError(f"Quark browse failed (exit={process.returncode}, code={code}).")
+            time.sleep(4 * attempt)
 
         file_path = ((result.get("data") or {}).get("file_path"))
         if not file_path:
