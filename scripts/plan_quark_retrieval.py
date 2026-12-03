@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 from quark_package_export import load_manifest, select_packages, ExportError
 
@@ -52,7 +53,12 @@ def plan(event_name, ref, event, root):
     return [r["package_id"] for r in records]
 
 if __name__ == "__main__":
-    ids = plan(os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"],
-               json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()), Path.cwd())
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    if os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] == "refs/heads/main":
+        # Push webhook payloads may omit file lists; inspect the exact checked-out commit.
+        files = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=A", "HEAD^", "HEAD", "--", "tasks/retrieval-requests/"], text=True).splitlines()
+        event["head_commit"] = {"added": files}
+    ids = plan(os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"], event, Path.cwd())
+    print(f"Selected {len(ids)} package(s): {ids}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         out.write("packages=" + json.dumps(ids, separators=(",", ":")) + "\n")
