@@ -6,6 +6,8 @@
   "operation": "author_batch",
   "status": "claimed",
   "tags": [
+    "author:REPLACE_WITH_AUTHOR_ID",
+    "package:REPLACE_WITH_PACKAGE_ID",
     "operation:author-batch",
     "schema:v1.2",
     "status:claimed",
