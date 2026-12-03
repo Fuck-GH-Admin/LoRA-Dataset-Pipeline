@@ -13,7 +13,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
 | 4 | [GPT 会话任务登记与协调规范 V1.0](docs/TASK_REGISTRY_SPEC_V1.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
 
-所有新任务由一个 Coordinator 会话统一分配。Coordinator 先检查现有认领，再创建 `tasks/claims/<task_id>.json`，并根据 [Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md)生成可直接复制的执行提示词。Worker 不得自行认领或扩大任务范围。普通取回/精标任务直接在 main 的唯一任务目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
+一个或多个 Coordinator 负责决定目标、拆分范围并发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)。Worker 启动后自行从已发布队列中认领一项任务，并在同一次原子更新中声明目标。多个 Coordinator 共用 `tasks/registry/active-scope-index.json` 做 SHA-CAS 范围冲突控制；夸克取回通过 `tasks/registry/retrieval-queue.json` FIFO 排队。普通取回/精标任务直接在 main 的唯一任务目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
 根据任务继续阅读实际运行清单、相应工作流与脚本；需要使用本地夸克 CLI 时另读 [LOCAL_USAGE.md](docs/LOCAL_USAGE.md)。规范描述目标与契约；实际分支代码、运行清单及可复核的测试证据用于确认当前实现状态。若文档与实现不一致，应明确指出并解决实际执行障碍，不得把计划、模拟测试或历史试点当作已验收的生产能力。
 
@@ -27,15 +27,16 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 真实夸克取回 | 测试分支已完成 Ray、ASK、出水ぽすか三个真实 Package 的夸克下载、分卷/归档校验及 Artifact 上传（Ray 成功重试、ASK 与出水ぽすか成功）；例如 [出水ぽすか Run 47165410857](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47165410857)。这些测试分支当前仍有 RSA/AES 加密中转，跨新会话解密复用尚未统一验收。main 上旧 `quark-temp-export.yml` 仍是 500 张原型，不是正式任意 Package 入口 |
 | 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 及作者测试分支包含 Package 选择、哈希校验和 `1007` browse 重试；尚未合并到 main。多 Package Artifact 体积拆分及无强制加密的共享中转仍待统一实现 |
 | GPT 校订与导出 | Ray 已有完整 21 页视觉校订结果；ASK/出水ぽすか的最终状态以各自最新 task/report 为准。V1.2 角色字典与 Caption 占位符规范已更新；V1.2 的通用导出与确定性校验实现仍需统一验收 |
-| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[JSON Schema](tasks/schemas/claim.schema.json)、[Worker 提示词模板](prompts/WORKER_TASK_PROMPT_TEMPLATE.md) 和 [提示词渲染脚本](scripts/render_worker_prompt.py) 已建立。第一阶段由单一 Coordinator 通过 GitHub 文件记录认领和生成提示词，暂不额外建设常驻服务或 claim Action |
+| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[认领 Schema](tasks/schemas/claim.schema.json)、[共享范围索引](tasks/registry/active-scope-index.json)、[取回 FIFO 队列](tasks/registry/retrieval-queue.json)、[通用 Worker 提示词](prompts/WORKER_SESSION_PROMPT.md) 已建立。一个或多个 Coordinator 发布任务，所有 Worker 使用同一提示词并原子认领/声明目标 |
 
 **存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；取回 Artifact 必须低于当前工作区实际取回限制，必要时拆分。可选择任意数量的 Package，不限制作者作品数或图片张数。公网 Pixiv 图片默认使用普通 Artifact 和 SHA-256 完整性校验，不强制 RSA/AES 文件加密；授权凭证仍必须保密。Ugoira 原始帧 ZIP 按独立资产规则处理。
 
 ### 新会话：完整作者批次测试
 
-1. Coordinator 完整阅读上述必读文档，检查当前 main、取回 PR/工作流状态、可用执行工具和实际运行清单；选择作者后先登记任务 claim 并检查范围冲突。
-2. Coordinator 从 catalog 与 package manifest 选择作者，明确 author_id、作品数、静态图片页数、所有关联 package_id、总字节数与粗标覆盖情况；创建 claim 成功后，按 Worker 提示词模板生成完整执行提示词。不能把一个作者的部分 package 宣称为完整作者；如有独立 Ugoira、缺失或不纳入静态测试的资产，明确列出。
-3. Worker 先确认 main 上存在已验收的共享 Package 取回入口，再下载全部目标包并验证分卷、归档及图片完整性。统一入口的目标是公网图片使用普通 Artifact 中转和 SHA-256，不增加 RSA/AES 加密层。**当前 main 尚未收敛该入口**；若任务开始时仍未合并，Coordinator 必须先分配基础设施收尾任务，Worker 不得把测试分支的加密实现冒充正式入口，也不得使用固定 500 张原型冒充任意包取回。若入口、授权、Artifact 下载/解包或实际哈希校验阻塞，更新 claim 为 blocked 并报告具体障碍；不得泄露凭证或将原图公开上传，也不得把模拟测试记为实测。
+1. Coordinator 完整阅读上述必读文档，检查当前 main、取回 PR/工作流状态、共享基础设施和现有任务；选择作者并拆分为范围清晰的 queued 任务。
+2. Coordinator 从 Catalog 与 Package Manifest 选择作者，明确 author_id、作品数、静态图片页数、所有关联 package_id、总字节数与粗标覆盖情况；使用 active-scope-index 的 SHA-CAS 预留范围，成功后发布 queued 任务。不能把一个作者的部分 Package 宣称为完整作者；如有独立 Ugoira、缺失或不纳入静态测试的资产，明确列出。
+3. 所有 Worker 使用同一份 [通用提示词](prompts/WORKER_SESSION_PROMPT.md)，自行认领一项 queued 任务，并在同一次更新中声明目标。需要取回时进入 retrieval-queue FIFO；未轮到时等待，不绕过队列。
+4. Worker 先确认 main 上存在已验收的共享 Package 取回入口，再下载全部目标包并验证分卷、归档及图片完整性。公网图片使用普通 Artifact 中转和 SHA-256，不增加 RSA/AES 加密层。**当前 main 尚未收敛该入口**；若任务开始时仍未合并，Coordinator 必须先分配基础设施收尾任务，Worker 不得把测试分支的加密实现冒充正式入口，也不得使用固定 500 张原型冒充任意包取回。若入口、授权、Artifact 下载/解包或实际哈希校验阻塞，更新 claim 为 blocked 并报告具体障碍；不得泄露凭证或将原图公开上传，也不得把模拟测试记为实测。
 4. 使用 `(work_id, page)` 及可用的 SHA-256 关联每张实际原图、Pixiv 原始作品 JSON 与已发布的两个模型预测。作品级 Tags 是线索而不是每页标签；不重跑成功的粗标记录，不新增第三模型。
 5. GPT 直接完成整批视觉校订：先读 Pixiv Tags 和标题/简介，再看原图与粗标，保留正确标签，删除错误标签，主动消歧、修正、补漏并调整主体和次要元素。确认非原创虚构角色时必须保留规范角色名及有证据的所属作品；仅在确实无法确认时记录未决及原因。角色字段、标签分组与自然语言描述按设计规范执行。
 6. 使用固定版本 Danbooru 离线词表批量规范化，保留词表未命中/歧义及处理记录。生成英文 Danbooru Tags、英文自然语言 Caption、独立中文检索标签与中文描述。普通程序只做结构、主键、重复、哈希、类别和词表一致性等确定性校验，不再增加语义打标或模型审核层。
@@ -70,17 +71,12 @@ prompts/
   WORKER_TASK_PROMPT_TEMPLATE.md # Coordinator 填充后交给 Worker 的提示词模板
 ```
 
-任务认领格式：[claim.template.json](tasks/templates/claim.template.json) · [claim.schema.json](tasks/schemas/claim.schema.json) · [任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md)。唯一协调会话启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)。
+任务登记规范：[TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md) · [claim 模板](tasks/templates/claim.template.json) · [claim Schema](tasks/schemas/claim.schema.json) · [范围索引](tasks/registry/active-scope-index.json) · [取回队列](tasks/registry/retrieval-queue.json)。
 
-Coordinator 提交 claim 后，可直接生成可复制的 Worker 提示词：
+- Coordinator 启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)
+- 所有 Worker 统一使用：[WORKER_SESSION_PROMPT.md](prompts/WORKER_SESSION_PROMPT.md)
 
-```bash
-python scripts/render_worker_prompt.py \
-  --claim tasks/claims/<task_id>.json \
-  --output /tmp/worker-prompt.md
-```
-
-打开生成的 `/tmp/worker-prompt.md`，复制给被分配的执行会话即可。
+Coordinator 发布 queued 任务后，只需把同一份 Worker 提示词复制给所有执行会话。每个 Worker 自行认领一项任务并声明目标；不再生成任务专属提示词。
 
 > `quark-skill/` 是本仓库的 vendored 副本，工作流直接使用它，不再从上游下载。
 > **凭证永远不进仓库**，只通过 GitHub Actions Secret 注入。
