@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Active Task Scope Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generation", "reservations", "updated_at"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generation": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "reservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "coordinator_session_id", "conflict_keys", "registered_at"],
+        "properties": {
+          "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$" },
+          "coordinator_session_id": { "type": "string", "minLength": 1 },
+          "conflict_keys": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "registered_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
