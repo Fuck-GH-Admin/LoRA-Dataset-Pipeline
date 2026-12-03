@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/blob/main/tasks/schemas/claim.schema.json",
+  "title": "LoRA Dataset Pipeline Task Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "coordinator_session_id",
+    "worker_session_id",
+    "operation",
+    "status",
+    "tags",
+    "scope",
+    "conflict_keys",
+    "inputs",
+    "output_path",
+    "created_at",
+    "updated_at",
+    "lease_expires_at",
+    "events"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$" },
+    "coordinator_session_id": { "type": "string", "minLength": 1 },
+    "worker_session_id": { "type": "string", "minLength": 1 },
+    "operation": {
+      "enum": [
+        "author_batch",
+        "gpt_refine",
+        "quark_retrieve",
+        "coarse_tagging",
+        "vocab_sync",
+        "infrastructure"
+      ]
+    },
+    "status": {
+      "enum": ["claimed", "running", "blocked", "completed", "failed", "released"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author_ids",
+        "package_ids",
+        "work_ids",
+        "pages",
+        "complete_author",
+        "needs_retrieval",
+        "asset_types"
+      ],
+      "properties": {
+        "author_ids": { "type": "array", "items": { "type": ["integer", "string"] }, "uniqueItems": true },
+        "package_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "work_ids": { "type": "array", "items": { "type": ["integer", "string"] }, "uniqueItems": true },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["work_id", "page"],
+            "properties": {
+              "work_id": { "type": ["integer", "string"] },
+              "page": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "complete_author": { "type": "boolean" },
+        "needs_retrieval": { "type": "boolean" },
+        "asset_types": {
+          "type": "array",
+          "items": { "enum": ["image_zip", "ugoira_archive"] },
+          "uniqueItems": true
+        }
+      }
+    },
+    "conflict_keys": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_commit",
+        "manifest_sha256",
+        "source_run_id",
+        "vocabulary_version",
+        "schema_version"
+      ],
+      "properties": {
+        "base_commit": { "type": "string", "minLength": 7 },
+        "manifest_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "source_run_id": { "type": "string" },
+        "vocabulary_version": { "type": "string" },
+        "schema_version": { "type": "string" }
+      }
+    },
+    "output_path": { "type": "string", "pattern": "^tasks/results/[a-z0-9][a-z0-9-]{2,80}/$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "lease_expires_at": { "type": "string", "format": "date-time" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "event", "by", "note"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "event": { "type": "string", "minLength": 1 },
+          "by": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
