@@ -1,16 +1,33 @@
-# Task Claims
+# Task Queue and Claims
 
-每个新执行任务必须先由唯一 Coordinator 创建一份 claim JSON，再开始工作。
+`tasks/claims/<task_id>.json` is both the Coordinator's task assignment and the Worker's claim record.
 
-- JSON Schema：`../schemas/claim.schema.json`
-- 提示词渲染：`python scripts/render_worker_prompt.py --claim tasks/claims/<task_id>.json --output /tmp/worker-prompt.md`
+## Coordinator
 
-- 文件名：`<task_id>.json`
-- 格式模板：`../templates/claim.template.json`
-- 完整规则：`../../docs/TASK_REGISTRY_SPEC_V1.md`
-- 标签保存在 JSON 的 `tags` 数组。
-- Coordinator 是唯一的新任务分配者；Worker 只更新自己任务的状态、进度和结果引用，不得改变 scope。
-- 状态为 `claimed`、`running`、`blocked` 的任务均参与冲突检查。
-- 完成或释放后保留记录，不删除审计历史。
+1. Create a task record from `../templates/claim.template.json` with `status=draft`, complete goal/scope/inputs/conflict keys, and no Worker identity.
+2. Reserve all conflict keys in `../registry/active-scope-index.json` using the latest GitHub file SHA (CAS). Re-read and re-check after any SHA conflict.
+3. Only after reservation succeeds, change the task record to `status=queued`. Workers ignore draft records.
+4. Multiple Coordinators may publish tasks only through the same active-scope index. See `../../docs/TASK_REGISTRY_SPEC_V1.md`.
 
-任务认领提交成功前，不得开始取回、精标或其他会产生写入的执行步骤。
+## Worker
+
+1. All Workers use the single shared prompt: `../../prompts/WORKER_SESSION_PROMPT.md`.
+2. Find a queued task whose reservation exists in the active-scope index.
+3. In one update, change `queued` to `claimed` and fill `worker_session_id`, `worker_declaration`, `claimed_at`, lease, event and matching status tag.
+4. Use the current task file SHA. A SHA conflict means another Worker may have won; re-read and choose another task.
+5. This atomic update is both the task claim and the Worker's declaration of its goal.
+
+## States
+
+`draft` -> `queued` -> `claimed` -> `running` -> `submitted` -> `completed`
+
+Retrieval may pass through `waiting_retrieval` and `retrieving`. A task may become `blocked` or `failed`. Only the Coordinator releases the scope reservation after acceptance, cancellation or explicit reassignment.
+
+## Validation
+
+- Task JSON Schema: `../schemas/claim.schema.json`
+- Active scope index: `../registry/active-scope-index.json`
+- FIFO retrieval queue: `../registry/retrieval-queue.json`
+- Complete protocol: `../../docs/TASK_REGISTRY_SPEC_V1.md`
+
+Do not create a task-specific Worker prompt. Do not create a task branch for ordinary retrieval/refinement work.
