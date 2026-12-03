@@ -78,7 +78,7 @@ prompts/
 - Coordinator 启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)
 - 所有 Worker 统一使用：[WORKER_SESSION_PROMPT.md](prompts/WORKER_SESSION_PROMPT.md)
 
-[Round 01 任务计划](tasks/rounds/round01-plan.json) · [历史分支退役登记](docs/BRANCH_RETIREMENT_20261204.md) · [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)。只有 main 用于普通数据任务。
+**Round 01 已发布 10 项 queued 任务，243 静态页、15 Package、1 Ugoira。** [Round 01 任务计划与共享 Artifact](tasks/rounds/round01-plan.json) · [输入预检报告](tasks/rounds/round01-preflight-report.json) · [历史分支退役登记](docs/BRANCH_RETIREMENT_20261204.md) · [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)。只有 main 用于普通数据任务。
 
 Coordinator 发布 queued 任务后，只需把同一份 Worker 提示词复制给所有执行会话。每个 Worker 自行认领一项任务并声明目标；不再生成任务专属提示词。
 
