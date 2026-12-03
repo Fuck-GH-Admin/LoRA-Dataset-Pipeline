@@ -66,10 +66,11 @@ tasks/
   schemas/                   # claim JSON Schema
   results/                   # 每个 task_id 独立的结果目录
 prompts/
+  COORDINATOR_SESSION_PROMPT.md  # 唯一协调会话的启动提示词
   WORKER_TASK_PROMPT_TEMPLATE.md # Coordinator 填充后交给 Worker 的提示词模板
 ```
 
-任务认领格式：[claim.template.json](tasks/templates/claim.template.json) · [claim.schema.json](tasks/schemas/claim.schema.json) · [任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md)
+任务认领格式：[claim.template.json](tasks/templates/claim.template.json) · [claim.schema.json](tasks/schemas/claim.schema.json) · [任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md)。唯一协调会话启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)。
 
 Coordinator 提交 claim 后，可直接生成可复制的 Worker 提示词：
 
