@@ -78,7 +78,9 @@ def sync(args, db):
             if finished:
                 continue
         else:
-            newest = api.get(table, limit=1)
+            # Keyset pagination forces descending ID order. Wiki's ordinary
+            # index otherwise returns the most recently edited page.
+            newest = api.get(table, limit=1, page="b2147483647")
             limit = newest[0]["id"] if newest else 0
             cursor = 0
             with db:
