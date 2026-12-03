@@ -8,10 +8,11 @@ import json
 import re
 import sqlite3
 import time
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from io import BytesIO
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
@@ -188,12 +189,20 @@ def run_model(db, args, name):
     processed = 0
     counters = Counter()
     next_log = 0
+    pending = deque()
+    queued = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         while processed < len(rows):
             if not args.input.is_dir():
                 raise RuntimeError("Image directory went offline. Retry after remounting it.")
             batch = rows[processed:processed + batch_size]
-            prepared = list(pool.map(lambda row: load_input(args.input, row, tagger), batch))
+            # Keep the CPU preparing the next batch while the GPU runs this one.
+            # Unconsumed results stay in order if a GPU retry reduces the batch size.
+            lookahead = min(len(rows), processed + 2 * batch_size)
+            while queued < lookahead:
+                pending.append(pool.submit(load_input, args.input, rows[queued], tagger))
+                queued += 1
+            prepared = [future.result() for future in islice(pending, len(batch))]
             inputs = [item[0] for item in prepared if item[0] is not None]
             try:
                 predictions = iter(tagger.predict(inputs)) if inputs else iter(())
@@ -230,6 +239,8 @@ def run_model(db, args, name):
                                (name, ordinal, payload["status"], json.dumps(payload, ensure_ascii=False,
                                                                              separators=(",", ":"))))
                     counters[payload["status"]] += 1
+            for _ in batch:
+                pending.popleft()
             processed += len(batch)
             elapsed = time.monotonic() - started
             if processed >= next_log or processed == len(rows):

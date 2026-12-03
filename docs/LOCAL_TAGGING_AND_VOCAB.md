@@ -25,7 +25,7 @@ python scripts/local_tagging/run.py scan \
   --models-dir "$state/models" --state "$state/$run_id" --run-id "$run_id"
 ```
 
-用独立状态目录和 `--sample 12` 可先抽查两种原始分级和普通图片。当前 12 张实图在双模型上全部成功，包含一张 R18 和一张 R18G。扫描先运行 Camie 再运行 PixAI，默认批量分别为 16 和 3，显存不足时自动降低批量。状态保存在 SQLite，原命令可直接续跑。源盘离线时，重新挂载后续跑。对恢复后的源文件，可用同一命令加 `--retry-errors` 重试错误。
+用独立状态目录和 `--sample 12` 可先抽查两种原始分级和普通图片。当前 12 张实图在双模型上全部成功，包含一张 R18 和一张 R18G。扫描先运行 Camie 再运行 PixAI，默认批量分别为 16 和 3，显存不足时自动降低批量。CPU 在推理期间预读和准备下一批图片，默认使用 4 个准备线程，可用 `--workers` 调整。状态保存在 SQLite，原命令可直接续跑。源盘离线时，重新挂载后续跑。对恢复后的源文件，可用同一命令加 `--retry-errors` 重试错误。
 
 ```bash
 python scripts/local_tagging/run.py status --state "$state/$run_id"
