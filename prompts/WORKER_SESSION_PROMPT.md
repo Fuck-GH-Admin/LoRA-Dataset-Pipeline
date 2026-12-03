@@ -41,12 +41,14 @@
 3. 所有队列修改都使用当前文件 SHA 做 CAS；遇到冲突就重新读取、重新排队，不能覆盖其他 Worker 的请求。
 4. 默认 `capacity=1`。如果 `active.length < capacity` 且 waiting 非空，任何正在检查队列的 Worker 都可以用 CAS 将 ticket 最小的队首请求移入 active 并填写 started_at；这只是发放许可，不代表自己认领了该请求。只有当自己的 request_id 出现在 active 中时，才可以启动取回工作流。
 5. 未轮到时将任务状态设为 `waiting_retrieval`，可以继续做不依赖原图的准备工作，不得忙循环或绕过队列。某个 active 请求释放后，下一次队列检查应提升新的队首请求。
-6. 取回后验证每个分卷 SHA-256、重建 ZIP 的 archive SHA-256、图片页数和 Manifest 路径。
+6. 持有许可后将 claim 改为 `retrieving`，然后按照 [共享取回操作](../docs/SHARED_PACKAGE_RETRIEVAL.md) 新建 `tasks/retrieval-requests/<request_id>.json`（复制当前 active request 的五个身份/范围字段，单文件独立 commit；不修改已有 request）。使用创建文件所得 commit SHA 查询 push Action run；待真实成功后找到同名 Package Artifact 并使用 GitHub connector 下载到工作区。检查分卷验证记录、Manifest SHA-256、ZIP CRC、图片页数与路径。
 7. 记录 Artifact run_id、artifact_id、名称、大小、SHA 和过期时间到任务结果，并将已验证 Package 写入 `tasks/registry/package-cache.json`（使用当前 SHA 做 CAS）；验证成功后释放自己的 active 请求，使用最新 SHA 更新队列。
 8. 如果取回失败，记录错误、释放许可并将任务设为 blocked；重试时重新排队。
-9. **当前 main 的统一无强制加密 Package 取回入口尚未完成验收。** 如果当前 main 仍没有可用入口，更新任务为 blocked 并通知 Coordinator。不得自行复制旧 500 张原型或重新构建每会话独立的 RSA/AES 取回流程。
+9. **main 的普通 Artifact 共享入口已完成真实单包下载和工作区恢复。** 不要使用旧工作流/加密测试分支。若运行中无法继续等待，记录真实 run ID 和状态，不提前释放正在下载的许可；恢复时先查现有运行，不重复触发。
 
 ## 5. 图片校订要求
+
+对于 `quark_retrieve` 任务只按 claim 进行确定性归档验证及覆盖检查，不强制生成视觉精标。Round 01 仅处理适合普通视觉验收的素材，先核对原始分级，遇到不适合内容报告并阻塞相应范围；不把未观察的页面写成精标。可复用 Coordinator 已生成的固定输入 Artifact；见 round 计划与其预检报告。
 
 严格遵守当前 V1.2 数据契约：
 

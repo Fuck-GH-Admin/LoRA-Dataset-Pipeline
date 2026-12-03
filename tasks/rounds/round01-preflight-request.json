@@ -1,0 +1,4 @@
+{
+  "plan_path": "tasks/rounds/round01-plan.json",
+  "purpose": "Verify source metadata, exact scope, raw shard hashes and per-page dual-model coverage before publishing 10 claims"
+}

@@ -160,7 +160,7 @@ GitHub Contents API 的 SHA 冲突用于竞争控制：同一任务只有一个 
 - 取回失败必须记录错误并释放许可；若需要重试，重新进入队尾，避免永久占锁。
 - 租约过期只提示 Coordinator 检查；不能由其他 Worker 自动抢占 active slot。
 
-当前 main 的通用无强制加密取回入口尚未完成统一验收。入口未就绪时，Worker 应保持 blocked 并通知 Coordinator；不得使用旧 500 张原型或自行复制一套 RSA/AES 测试工作流。
+main 共享无强制加密取回入口已合并并完成真实单包恢复。持有 active FIFO 许可后，按照 [共享取回操作](SHARED_PACKAGE_RETRIEVAL.md) 提交唯一 `tasks/retrieval-requests/<request_id>.json` 不可变请求（包含 request_id、task_id、worker_session_id、package_id、ticket），由 main 的 push Action 启动。用该提交 SHA 查对应 run；不能重复提交请求，也不得使用退役分支。当前工作区无法继续等待时，保留真实任务状态、许可与运行 ID，供下次会话继续；不得伪造 Worker 或释放仍运行的许可。
 
 ## 7. 标签与输入版本
 

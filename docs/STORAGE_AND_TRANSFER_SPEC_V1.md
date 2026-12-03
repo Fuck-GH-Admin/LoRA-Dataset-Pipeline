@@ -1,7 +1,7 @@
 # Pixiv 数据集存储与取回规范
 
 - 版本：V1.1（补充超大作品与 Ugoira 例外规则）
-- 状态：**V1.1 存储契约已确定；原始元数据、Catalog、Package Manifest 与作者归档已发布。真实夸克 Package 取回已在测试分支验证；main 尚未收敛为统一、无强制加密的共享取回入口。**
+- 状态：**V1.1 存储契约已确定；原始元数据、Catalog、Package Manifest 与作者归档已发布。真实夸克 Package 取回已在测试分支验证；main 已合并共享、无强制加密的取回入口，并完成真实单包 Artifact 恢复。**
 - 适用仓库：`Fuck-GH-Admin/LoRA-Dataset-Pipeline`
 - 最后更新：2026-12-04
 
@@ -321,7 +321,7 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 
 ## 11. 当前实现状态（2026-12-04）
 
-本规范定义存储契约。下表区分已发布数据、测试分支实测和 mainline 尚未收敛的能力；不能把某个测试分支成功等同于 main 已具备稳定统一入口。
+本规范定义存储契约。main 已完成真实单包普通 Artifact 流程；多卷、多包与多 Worker 仍需逐项验收。
 
 | 能力 | 当前状态 | 证据与限制 |
 |---|---|---|
@@ -332,11 +332,11 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 | ≤450 MB 完整 ZIP、≤45 MB 传输分卷 | 已在现有归档中使用 | Ray、ASK、出水ぽすか的真实 Package 取回包含单卷或多卷样本；仍须逐包校验 Manifest 哈希 |
 | Danbooru/粗标输入随任务提取 | 已有专用 Actions | 读取已发布粗标分片和固定词表版本，不重复推理 |
 | 夸克 Package 定向取回 | 测试分支真实取回已验证 | Ray、ASK、出水ぽすか的 Package 已完成真实夸克下载、分卷/归档校验及 Artifact 上传；`1007` browse 间歇异常通过有限重试恢复 |
-| main 上统一 Package 取回入口 | 尚未完成 | main 仍保留旧 500 张测试原型；Package exporter 和重试修复尚未统一合并 |
-| 普通 Artifact 与跨会话恢复 | 尚未统一验收 | 当前测试分支仍使用 RSA/AES 加密 Artifact；对公开 Pixiv 图片，后续共享入口应默认使用普通 Artifact + SHA-256，不强制加密，并完成新会话恢复实测 |
-| 多 Package Artifact 自动拆分 | 尚待实现 | 可选 Package 数量不应被限制；按 Artifact 实际体积拆分，避免超过单次取回上限 |
+| main 上统一 Package 取回入口 | 已合并 | PR #1、Git diff 请求触发修复；见 [共享取回操作](SHARED_PACKAGE_RETRIEVAL.md) |
+| 普通 Artifact 与工作区恢复 | 真实单包成功 | [Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)，Artifact 15763356444 已在协调工作区下载并复核 SHA-256 与 CRC；不同 Worker 复用仍需测试 |
+| 多 Package Artifact 自动拆分 | 已实现每 Package 一个 Artifact | 当前 5,602 个 Package 全部小于 450 MB。多个包独立上传；单个归档超过 450 MB 的未来例外需实现分段取回，不能误称已支持。手工批量单次受 GitHub matrix 256 job 上限约束，可分多次运行 |
 | 多会话任务认领 | 规范与模板已建立 | 见 `docs/TASK_REGISTRY_SPEC_V1.md`；第一阶段由单一 Coordinator 通过仓库 JSON claim 记录分配，尚不引入额外常驻服务 |
 
-**重要：** 测试分支上的真实下载成功，只证明相应 Package 在相应 Action 版本中成功取回和上传 Artifact；不能证明 main 的旧工作流已经修复，也不能证明跨会话解密/恢复、超大多 Package 聚合或通用任务协调已经验收。
+**重要：** 历史测试分支已退役。main 单包成功只证明当前真实取回及工作区恢复；不等同于多卷、多包、超大作品与多 Worker 并发全部通过。
 
-在统一入口合并到 main 并完成真实单包、多卷、多 Package、跨会话普通 Artifact 恢复测试前，不要把整条数据流水线标记为全面生产验收完成。
+在完成真实多卷、多 Package、跨 Worker 普通 Artifact 复用及完整并发任务验收前，不要把整条流水线标记为全面生产验收完成。

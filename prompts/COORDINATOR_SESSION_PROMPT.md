@@ -55,7 +55,7 @@
 - 默认 capacity=1，Worker 按 FIFO 进入等待；资源允许且有实际证据时才提高 capacity。
 - 先复用 `tasks/registry/package-cache.json` 中仍有效且 SHA 匹配的 Artifact。
 - 取回失败要释放 active slot，记录错误，必要时重新排队。
-- 当前 main 的统一无强制加密取回入口仍需收敛；不要让每个 Worker 自行构建取回工具。必要时先分配独立基础设施任务。
+- main 统一普通 Artifact 取回入口已合并并完成真实单包恢复。按 [共享取回操作](../docs/SHARED_PACKAGE_RETRIEVAL.md) 调度；禁止让 Worker 自建取回工具。真实 FIFO 等待/并发与多卷、多包是 Round 01 的验收目标。
 
 ## 6. 共享基础设施原则
 

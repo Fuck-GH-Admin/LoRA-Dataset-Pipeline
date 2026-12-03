@@ -1,0 +1,50 @@
+name: Shared round input preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tasks/rounds/*-preflight-request.json"
+  workflow_dispatch:
+    inputs:
+      plan_path:
+        description: "Path to committed round plan"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve request and prepare fixed inputs
+        env:
+          MANUAL_PLAN: ${{ inputs.plan_path }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,json,re,subprocess
+          from pathlib import Path
+          if os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch":
+              plan=os.environ["MANUAL_PLAN"]
+          else:
+              changed=subprocess.check_output(["git","diff","--name-only","--diff-filter=A","HEAD^","HEAD","--","tasks/rounds/"],text=True).splitlines()
+              reqs=[x for x in changed if re.fullmatch(r"tasks/rounds/[a-z0-9-]+-preflight-request\.json",x)]
+              assert len(reqs)==1,"Exactly one new preflight request is required"
+              plan=json.loads(Path(reqs[0]).read_text())["plan_path"]
+          assert re.fullmatch(r"tasks/rounds/[a-z0-9-]+-plan\.json",plan)
+          subprocess.run(["python","scripts/prepare_round_inputs.py","--plan",plan,"--out","/tmp/round-inputs"],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: round-inputs-${{ github.run_id }}
+          path: /tmp/round-inputs/
+          retention-days: 7
+          if-no-files-found: error

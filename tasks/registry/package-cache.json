@@ -1,5 +1,19 @@
 {
   "schema_version": "1.0",
-  "packages": [],
-  "updated_at": "2026-12-03T17:54:00Z"
+  "packages": [
+    {
+      "package_id": "2830609-2c3fab2116de-0001",
+      "manifest_archive_sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc",
+      "archive_sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc",
+      "artifact_run_id": 47181180475,
+      "artifact_id": 15763356444,
+      "artifact_name": "quark-package-2830609-2c3fab2116de-0001-47181180475",
+      "artifact_size_bytes": 5242869,
+      "source_task_id": "coordinator-smoke-20261204",
+      "verified_at": "2026-12-03T19:08:30Z",
+      "expires_at": "2026-12-04T19:07:47Z",
+      "status": "available"
+    }
+  ],
+  "updated_at": "2026-12-03T19:08:30Z"
 }
