@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": null,
   "operation": "quark_retrieve",
-  "status": "draft",
+  "status": "queued",
   "priority": 100,
   "goal": "Real infrastructure-only FIFO permission -> immutable push request -> ordinary Artifact -> recovery self-test before publishing Round 01.",
   "worker_declaration": null,
@@ -12,7 +12,7 @@
     "author:2830609",
     "package:2830609-64552bc0137b-0001",
     "operation:quark-retrieve",
-    "status:draft",
+    "status:queued",
     "schema:v1.2"
   ],
   "scope": {
@@ -109,6 +109,12 @@
       "event": "draft_created",
       "by": "coordinator-round01-20261204",
       "note": "Actual infrastructure self-test before publishing round tasks."
+    },
+    {
+      "at": "2026-12-03T19:15:00Z",
+      "event": "queued",
+      "by": "coordinator-round01-20261204",
+      "note": "Scope reserved; self-test published."
     }
   ],
   "result_commit": null,
