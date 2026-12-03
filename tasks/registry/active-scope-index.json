@@ -1,6 +1,15 @@
 {
   "schema_version": "1.0",
-  "generation": 0,
-  "reservations": [],
-  "updated_at": "2026-12-03T17:54:00Z"
+  "generation": 1,
+  "reservations": [
+    {
+      "task_id": "infra-fifo-smoke-20261204",
+      "coordinator_session_id": "coordinator-round01-20261204",
+      "conflict_keys": [
+        "package:2830609-64552bc0137b-0001"
+      ],
+      "registered_at": "2026-12-03T19:15:00Z"
+    }
+  ],
+  "updated_at": "2026-12-03T19:15:00Z"
 }
