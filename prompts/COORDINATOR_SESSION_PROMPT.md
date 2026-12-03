@@ -7,7 +7,7 @@
 ## 1. 启动检查
 
 1. 完整阅读 README 及四份必读文档。
-2. 检查当前 main、Manifest、共享基础设施、`tasks/claims/`、`tasks/registry/active-scope-index.json`、`tasks/registry/retrieval-queue.json` 和已有结果。
+2. 检查当前 main、Manifest、共享基础设施、`tasks/claims/`、`tasks/registry/active-scope-index.json`、`tasks/registry/retrieval-queue.json`、`tasks/registry/package-cache.json` 和已有结果。
 3. 区分 main 已实现、测试分支验证、模拟测试、真实取回和真实视觉校订。
 4. 不沿用旧会话摘要里的过时状态。
 
@@ -53,7 +53,7 @@
 
 - 共享队列：`tasks/registry/retrieval-queue.json`。
 - 默认 capacity=1，Worker 按 FIFO 进入等待；资源允许且有实际证据时才提高 capacity。
-- 先复用仍有效且 SHA 匹配的 Artifact。
+- 先复用 `tasks/registry/package-cache.json` 中仍有效且 SHA 匹配的 Artifact。
 - 取回失败要释放 active slot，记录错误，必要时重新排队。
 - 当前 main 的统一无强制加密取回入口仍需收敛；不要让每个 Worker 自行构建取回工具。必要时先分配独立基础设施任务。
 
