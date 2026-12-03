@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.1",
+  "task_id": "round01-10-split-work",
+  "coordinator_session_id": "coordinator-round01-20261204",
+  "worker_session_id": null,
+  "operation": "quark_retrieve",
+  "status": "draft",
+  "priority": 91,
+  "goal": "超大作品 141193997 的 71 页跨三 Package、23 分卷取回和逐页路径覆盖；本轮仅验证传输、完整性及与粗标主键的关联，不要求 71 页视觉精标。",
+  "worker_declaration": null,
+  "tags": [
+    "author:3855846",
+    "package:3855846-b5f0a479156e-141193997-001",
+    "package:3855846-b5f0a479156e-141193997-002",
+    "package:3855846-b5f0a479156e-141193997-003",
+    "operation:quark-retrieve",
+    "schema:v1.2",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1",
+    "status:draft",
+    "round:01"
+  ],
+  "scope": {
+    "author_ids": [
+      3855846
+    ],
+    "package_ids": [
+      "3855846-b5f0a479156e-141193997-001",
+      "3855846-b5f0a479156e-141193997-002",
+      "3855846-b5f0a479156e-141193997-003"
+    ],
+    "work_ids": [
+      141193997
+    ],
+    "pages": [
+      {
+        "work_id": 141193997,
+        "page": 0
+      },
+      {
+        "work_id": 141193997,
+        "page": 1
+      },
+      {
+        "work_id": 141193997,
+        "page": 2
+      },
+      {
+        "work_id": 141193997,
+        "page": 3
+      },
+      {
+        "work_id": 141193997,
+        "page": 4
+      },
+      {
+        "work_id": 141193997,
+        "page": 5
+      },
+      {
+        "work_id": 141193997,
+        "page": 6
+      },
+      {
+        "work_id": 141193997,
+        "page": 7
+      },
+      {
+        "work_id": 141193997,
+        "page": 8
+      },
+      {
+        "work_id": 141193997,
+        "page": 9
+      },
+      {
+        "work_id": 141193997,
+        "page": 10
+      },
+      {
+        "work_id": 141193997,
+        "page": 11
+      },
+      {
+        "work_id": 141193997,
+        "page": 12
+      },
+      {
+        "work_id": 141193997,
+        "page": 13
+      },
+      {
+        "work_id": 141193997,
+        "page": 14
+      },
+      {
+        "work_id": 141193997,
+        "page": 15
+      },
+      {
+        "work_id": 141193997,
+        "page": 16
+      },
+      {
+        "work_id": 141193997,
+        "page": 17
+      },
+      {
+        "work_id": 141193997,
+        "page": 18
+      },
+      {
+        "work_id": 141193997,
+        "page": 19
+      },
+      {
+        "work_id": 141193997,
+        "page": 20
+      },
+      {
+        "work_id": 141193997,
+        "page": 21
+      },
+      {
+        "work_id": 141193997,
+        "page": 22
+      },
+      {
+        "work_id": 141193997,
+        "page": 23
+      },
+      {
+        "work_id": 141193997,
+        "page": 24
+      },
+      {
+        "work_id": 141193997,
+        "page": 25
+      },
+      {
+        "work_id": 141193997,
+        "page": 26
+      },
+      {
+        "work_id": 141193997,
+        "page": 27
+      },
+      {
+        "work_id": 141193997,
+        "page": 28
+      },
+      {
+        "work_id": 141193997,
+        "page": 29
+      },
+      {
+        "work_id": 141193997,
+        "page": 30
+      },
+      {
+        "work_id": 141193997,
+        "page": 31
+      },
+      {
+        "work_id": 141193997,
+        "page": 32
+      },
+      {
+        "work_id": 141193997,
+        "page": 33
+      },
+      {
+        "work_id": 141193997,
+        "page": 34
+      },
+      {
+        "work_id": 141193997,
+        "page": 35
+      },
+      {
+        "work_id": 141193997,
+        "page": 36
+      },
+      {
+        "work_id": 141193997,
+        "page": 37
+      },
+      {
+        "work_id": 141193997,
+        "page": 38
+      },
+      {
+        "work_id": 141193997,
+        "page": 39
+      },
+      {
+        "work_id": 141193997,
+        "page": 40
+      },
+      {
+        "work_id": 141193997,
+        "page": 41
+      },
+      {
+        "work_id": 141193997,
+        "page": 42
+      },
+      {
+        "work_id": 141193997,
+        "page": 43
+      },
+      {
+        "work_id": 141193997,
+        "page": 44
+      },
+      {
+        "work_id": 141193997,
+        "page": 45
+      },
+      {
+        "work_id": 141193997,
+        "page": 46
+      },
+      {
+        "work_id": 141193997,
+        "page": 47
+      },
+      {
+        "work_id": 141193997,
+        "page": 48
+      },
+      {
+        "work_id": 141193997,
+        "page": 49
+      },
+      {
+        "work_id": 141193997,
+        "page": 50
+      },
+      {
+        "work_id": 141193997,
+        "page": 51
+      },
+      {
+        "work_id": 141193997,
+        "page": 52
+      },
+      {
+        "work_id": 141193997,
+        "page": 53
+      },
+      {
+        "work_id": 141193997,
+        "page": 54
+      },
+      {
+        "work_id": 141193997,
+        "page": 55
+      },
+      {
+        "work_id": 141193997,
+        "page": 56
+      },
+      {
+        "work_id": 141193997,
+        "page": 57
+      },
+      {
+        "work_id": 141193997,
+        "page": 58
+      },
+      {
+        "work_id": 141193997,
+        "page": 59
+      },
+      {
+        "work_id": 141193997,
+        "page": 60
+      },
+      {
+        "work_id": 141193997,
+        "page": 61
+      },
+      {
+        "work_id": 141193997,
+        "page": 62
+      },
+      {
+        "work_id": 141193997,
+        "page": 63
+      },
+      {
+        "work_id": 141193997,
+        "page": 64
+      },
+      {
+        "work_id": 141193997,
+        "page": 65
+      },
+      {
+        "work_id": 141193997,
+        "page": 66
+      },
+      {
+        "work_id": 141193997,
+        "page": 67
+      },
+      {
+        "work_id": 141193997,
+        "page": 68
+      },
+      {
+        "work_id": 141193997,
+        "page": 69
+      },
+      {
+        "work_id": 141193997,
+        "page": 70
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "package:3855846-b5f0a479156e-141193997-001",
+    "package:3855846-b5f0a479156e-141193997-002",
+    "package:3855846-b5f0a479156e-141193997-003",
+    "image:141193997:0",
+    "image:141193997:1",
+    "image:141193997:2",
+    "image:141193997:3",
+    "image:141193997:4",
+    "image:141193997:5",
+    "image:141193997:6",
+    "image:141193997:7",
+    "image:141193997:8",
+    "image:141193997:9",
+    "image:141193997:10",
+    "image:141193997:11",
+    "image:141193997:12",
+    "image:141193997:13",
+    "image:141193997:14",
+    "image:141193997:15",
+    "image:141193997:16",
+    "image:141193997:17",
+    "image:141193997:18",
+    "image:141193997:19",
+    "image:141193997:20",
+    "image:141193997:21",
+    "image:141193997:22",
+    "image:141193997:23",
+    "image:141193997:24",
+    "image:141193997:25",
+    "image:141193997:26",
+    "image:141193997:27",
+    "image:141193997:28",
+    "image:141193997:29",
+    "image:141193997:30",
+    "image:141193997:31",
+    "image:141193997:32",
+    "image:141193997:33",
+    "image:141193997:34",
+    "image:141193997:35",
+    "image:141193997:36",
+    "image:141193997:37",
+    "image:141193997:38",
+    "image:141193997:39",
+    "image:141193997:40",
+    "image:141193997:41",
+    "image:141193997:42",
+    "image:141193997:43",
+    "image:141193997:44",
+    "image:141193997:45",
+    "image:141193997:46",
+    "image:141193997:47",
+    "image:141193997:48",
+    "image:141193997:49",
+    "image:141193997:50",
+    "image:141193997:51",
+    "image:141193997:52",
+    "image:141193997:53",
+    "image:141193997:54",
+    "image:141193997:55",
+    "image:141193997:56",
+    "image:141193997:57",
+    "image:141193997:58",
+    "image:141193997:59",
+    "image:141193997:60",
+    "image:141193997:61",
+    "image:141193997:62",
+    "image:141193997:63",
+    "image:141193997:64",
+    "image:141193997:65",
+    "image:141193997:66",
+    "image:141193997:67",
+    "image:141193997:68",
+    "image:141193997:69",
+    "image:141193997:70"
+  ],
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/round01-10-split-work/",
+  "expected_coverage": "Deatiose (ID 3855846); 3 Package(s), 1 work(s), 71 static image page(s), 23 volume(s), 996842503 archive bytes. Verify all 71 static pages and three complete archives; no full semantic labeling required.",
+  "task_instructions": "超大作品 141193997 的 71 页跨三 Package、23 分卷取回和逐页路径覆盖；本轮仅验证传输、完整性及与粗标主键的关联，不要求 71 页视觉精标。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。仅完成确定性取回、归档验证和范围关联；保存真实 Run/Artifact ID、哈希、逐卷结果，不宣称视觉精标。 提交独立任务目录及审计报告，status=submitted，等待协调验收。",
+  "created_at": "2026-12-03T19:10:00Z",
+  "updated_at": "2026-12-03T19:10:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-03T19:10:00Z",
+      "event": "draft_created",
+      "by": "coordinator-round01-20261204",
+      "note": "Round 01 draft, exact scope derived from manifest; pending preflight and registration."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null
+}

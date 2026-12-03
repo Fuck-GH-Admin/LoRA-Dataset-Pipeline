@@ -1,0 +1,50 @@
+{
+  "task_id": "posuka-gpt-refine-v1.2-20261204",
+  "schema_version": "1.2",
+  "status": "blocked_pending_original_images",
+  "author_id": 33333,
+  "author_name": "ポ～ン（出水ぽすか）",
+  "package_id": "33333-c4d6abb5ce67-0001",
+  "metadata_commit": "34905777c6c2d60550cc08633b3033b46a4f4a2c",
+  "execution_commit": "b36cca6e5c2fcfab183a4e90757f912fd785faaf",
+  "works": 31,
+  "pages": 51,
+  "package_count": 1,
+  "archive_size": 61524036,
+  "archive_sha256": "0cb663f2284ffb0a7b69f8196fd245b60e5d4be070f39149c8c5fb4af946f798",
+  "volumes": 2,
+  "source_run_id": "pixiv-dual-20261203",
+  "rough_predictions": {
+    "pixai_v1": {
+      "ok": 51
+    },
+    "camie_v2": {
+      "ok": 51
+    }
+  },
+  "input_workflow": {
+    "run_id": 47165411101,
+    "artifact_id": 15754708059,
+    "conclusion": "success",
+    "catalog_and_11_shards_verified": true,
+    "source_json_verified": 31
+  },
+  "vocabulary": {
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "integrity_check": "ok"
+  },
+  "retrieval_workflow": {
+    "run_id": 47165410857,
+    "job_id": 144464204865,
+    "last_observed_status": "in_progress",
+    "active_step": "Export selected packages",
+    "encrypted_artifact_available": false,
+    "authorization_preparation": "success"
+  },
+  "images_verified": 0,
+  "visually_reviewed": 0,
+  "normalized_reviewed_records": 0,
+  "notes": "Real retrieval was launched, but the original image artifact had not appeared at the checkpoint. No simulated visual results, no new model or repeated coarse predictions, no originals or secrets committed. This is a preflight checkpoint, not a complete batch acceptance."
+}

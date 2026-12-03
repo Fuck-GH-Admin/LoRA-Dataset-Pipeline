@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.1",
+  "task_id": "round01-06-landscape",
+  "coordinator_session_id": "coordinator-round01-20261204",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 95,
+  "goal": "风景/建筑/自然场景，人物不能被默认作为主体；空间层次、色彩和光照。",
+  "worker_declaration": null,
+  "tags": [
+    "author:3199975",
+    "package:3199975-d7fa3a766df0-0001",
+    "operation:author-batch",
+    "schema:v1.2",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1",
+    "status:draft",
+    "round:01"
+  ],
+  "scope": {
+    "author_ids": [
+      3199975
+    ],
+    "package_ids": [
+      "3199975-d7fa3a766df0-0001"
+    ],
+    "work_ids": [
+      93085661,
+      94253129,
+      95143478,
+      95689143,
+      95714778,
+      95714870,
+      96169196,
+      96195498,
+      96195881,
+      96384133,
+      96384585,
+      97015089,
+      99622569,
+      99781256,
+      100101942,
+      100120515,
+      100136186,
+      100293439,
+      100395694,
+      100660341,
+      104012871,
+      111790698,
+      113344219,
+      115134313,
+      115985824,
+      116796584,
+      117199723,
+      117515090,
+      117547767,
+      118027113,
+      118149858,
+      118661715,
+      135364580,
+      152627289
+    ],
+    "pages": [
+      {
+        "work_id": 93085661,
+        "page": 0
+      },
+      {
+        "work_id": 94253129,
+        "page": 0
+      },
+      {
+        "work_id": 95143478,
+        "page": 0
+      },
+      {
+        "work_id": 95689143,
+        "page": 0
+      },
+      {
+        "work_id": 95714778,
+        "page": 0
+      },
+      {
+        "work_id": 95714870,
+        "page": 0
+      },
+      {
+        "work_id": 96169196,
+        "page": 0
+      },
+      {
+        "work_id": 96195498,
+        "page": 0
+      },
+      {
+        "work_id": 96195881,
+        "page": 0
+      },
+      {
+        "work_id": 96384133,
+        "page": 0
+      },
+      {
+        "work_id": 96384585,
+        "page": 0
+      },
+      {
+        "work_id": 97015089,
+        "page": 0
+      },
+      {
+        "work_id": 99622569,
+        "page": 0
+      },
+      {
+        "work_id": 99781256,
+        "page": 0
+      },
+      {
+        "work_id": 100101942,
+        "page": 0
+      },
+      {
+        "work_id": 100120515,
+        "page": 0
+      },
+      {
+        "work_id": 100136186,
+        "page": 0
+      },
+      {
+        "work_id": 100293439,
+        "page": 0
+      },
+      {
+        "work_id": 100395694,
+        "page": 0
+      },
+      {
+        "work_id": 100660341,
+        "page": 0
+      },
+      {
+        "work_id": 104012871,
+        "page": 0
+      },
+      {
+        "work_id": 111790698,
+        "page": 0
+      },
+      {
+        "work_id": 113344219,
+        "page": 0
+      },
+      {
+        "work_id": 115134313,
+        "page": 0
+      },
+      {
+        "work_id": 115985824,
+        "page": 0
+      },
+      {
+        "work_id": 115985824,
+        "page": 1
+      },
+      {
+        "work_id": 115985824,
+        "page": 2
+      },
+      {
+        "work_id": 116796584,
+        "page": 0
+      },
+      {
+        "work_id": 117199723,
+        "page": 0
+      },
+      {
+        "work_id": 117515090,
+        "page": 0
+      },
+      {
+        "work_id": 117547767,
+        "page": 0
+      },
+      {
+        "work_id": 118027113,
+        "page": 0
+      },
+      {
+        "work_id": 118149858,
+        "page": 0
+      },
+      {
+        "work_id": 118661715,
+        "page": 0
+      },
+      {
+        "work_id": 135364580,
+        "page": 0
+      },
+      {
+        "work_id": 152627289,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "package:3199975-d7fa3a766df0-0001",
+    "image:93085661:0",
+    "image:94253129:0",
+    "image:95143478:0",
+    "image:95689143:0",
+    "image:95714778:0",
+    "image:95714870:0",
+    "image:96169196:0",
+    "image:96195498:0",
+    "image:96195881:0",
+    "image:96384133:0",
+    "image:96384585:0",
+    "image:97015089:0",
+    "image:99622569:0",
+    "image:99781256:0",
+    "image:100101942:0",
+    "image:100120515:0",
+    "image:100136186:0",
+    "image:100293439:0",
+    "image:100395694:0",
+    "image:100660341:0",
+    "image:104012871:0",
+    "image:111790698:0",
+    "image:113344219:0",
+    "image:115134313:0",
+    "image:115985824:0",
+    "image:115985824:1",
+    "image:115985824:2",
+    "image:116796584:0",
+    "image:117199723:0",
+    "image:117515090:0",
+    "image:117547767:0",
+    "image:118027113:0",
+    "image:118149858:0",
+    "image:118661715:0",
+    "image:135364580:0",
+    "image:152627289:0"
+  ],
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/round01-06-landscape/",
+  "expected_coverage": "ナナｓ風景絵描き (ID 3199975); 1 Package(s), 34 work(s), 36 static image page(s), 1 volume(s), 22952695 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
+  "task_instructions": "风景/建筑/自然场景，人物不能被默认作为主体；空间层次、色彩和光照。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。",
+  "created_at": "2026-12-03T19:10:00Z",
+  "updated_at": "2026-12-03T19:10:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-03T19:10:00Z",
+      "event": "draft_created",
+      "by": "coordinator-round01-20261204",
+      "note": "Round 01 draft, exact scope derived from manifest; pending preflight and registration."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null
+}

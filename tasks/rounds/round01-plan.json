@@ -1,0 +1,119 @@
+{
+  "round": "01",
+  "coordinator_session_id": "coordinator-round01-20261204",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+  "tasks": [
+    {
+      "task_id": "round01-01-shimizu",
+      "status": "draft",
+      "goal": "环境与人物同画面的主体权重，双目录别名、跨 Package、共享缓存复用；完整作者批次。",
+      "author_id": 2830609,
+      "packages": 2,
+      "works": 5,
+      "pages": 16,
+      "operation": "author_batch",
+      "expected_coverage": "よー清水 (ID 2830609); 2 Package(s), 5 work(s), 16 static image page(s), 2 volume(s), 13191750 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-02-lam",
+      "status": "draft",
+      "goal": "图形化构图、配色、原创/同人身份判断、主体轮廓及复杂视觉元素；完整作者批次。",
+      "author_id": 17429,
+      "packages": 1,
+      "works": 8,
+      "pages": 8,
+      "operation": "author_batch",
+      "expected_coverage": "LAM (ID 17429); 1 Package(s), 8 work(s), 8 static image page(s), 1 volume(s), 6718359 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-03-lack",
+      "status": "draft",
+      "goal": "角色设计、复杂服饰、身份消歧、角色字典与匿名/具名 Caption；完整作者批次。",
+      "author_id": 83739,
+      "packages": 1,
+      "works": 9,
+      "pages": 9,
+      "operation": "author_batch",
+      "expected_coverage": "lack (ID 83739); 1 Package(s), 9 work(s), 9 static image page(s), 1 volume(s), 20851588 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-04-shirabi",
+      "status": "draft",
+      "goal": "同一作品多页差异、服饰与表情、多人位置与身份映射；不得复制整件作品的标签至各页。",
+      "author_id": 216403,
+      "packages": 1,
+      "works": 8,
+      "pages": 24,
+      "operation": "author_batch",
+      "expected_coverage": "しらび (ID 216403); 1 Package(s), 8 work(s), 24 static image page(s), 1 volume(s), 18800214 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-05-aofu",
+      "status": "draft",
+      "goal": "绘画媒介、材质、细节、光影与构图、主体/次要元素区分。",
+      "author_id": 635526,
+      "packages": 1,
+      "works": 22,
+      "pages": 24,
+      "operation": "author_batch",
+      "expected_coverage": "碧風羽 (ID 635526); 1 Package(s), 22 work(s), 24 static image page(s), 1 volume(s), 37298536 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-06-landscape",
+      "status": "draft",
+      "goal": "风景/建筑/自然场景，人物不能被默认作为主体；空间层次、色彩和光照。",
+      "author_id": 3199975,
+      "packages": 1,
+      "works": 34,
+      "pages": 36,
+      "operation": "author_batch",
+      "expected_coverage": "ナナｓ風景絵描き (ID 3199975); 1 Package(s), 34 work(s), 36 static image page(s), 1 volume(s), 22952695 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-07-maycat",
+      "status": "draft",
+      "goal": "长多页作品逐页关联，重复与差分、文字/漫画构图、每页实际内容；不跨页推断身份。",
+      "author_id": 133419,
+      "packages": 1,
+      "works": 2,
+      "pages": 21,
+      "operation": "author_batch",
+      "expected_coverage": "五月猫 (ID 133419); 1 Package(s), 2 work(s), 21 static image page(s), 1 volume(s), 12732132 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-08-hagi",
+      "status": "draft",
+      "goal": "同一作者三种目录名称、三 Package、多分卷校验；复杂构图、原创角色和环境。",
+      "author_id": 2199289,
+      "packages": 3,
+      "works": 36,
+      "pages": 37,
+      "operation": "author_batch",
+      "expected_coverage": "萩森じあ@2_22コミティア (ID 2199289); 3 Package(s), 36 work(s), 37 static image page(s), 5 volume(s), 143287163 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+    },
+    {
+      "task_id": "round01-09-ugoira",
+      "status": "draft",
+      "goal": "只验证 Ugoira 原始 ZIP 资产：原始字节、卷/归档 SHA-256、CRC、Artifact 复用；不转码、不将帧当静态页精标。",
+      "author_id": 1554775,
+      "packages": 1,
+      "works": 1,
+      "pages": 0,
+      "operation": "quark_retrieve",
+      "expected_coverage": "米山舞 (ID 1554775); 1 Package(s), 1 work(s), 0 static image page(s), 1 volume(s), 10471893 archive bytes. One original Ugoira asset; no static-page labeling."
+    },
+    {
+      "task_id": "round01-10-split-work",
+      "status": "draft",
+      "goal": "超大作品 141193997 的 71 页跨三 Package、23 分卷取回和逐页路径覆盖；本轮仅验证传输、完整性及与粗标主键的关联，不要求 71 页视觉精标。",
+      "author_id": 3855846,
+      "packages": 3,
+      "works": 1,
+      "pages": 71,
+      "operation": "quark_retrieve",
+      "expected_coverage": "Deatiose (ID 3855846); 3 Package(s), 1 work(s), 71 static image page(s), 23 volume(s), 996842503 archive bytes. Verify all 71 static pages and three complete archives; no full semantic labeling required."
+    }
+  ],
+  "note": "Draft only; publish after shared retrieval smoke and source preflight. FIFO starts empty and is owned by actual claiming Workers."
+}
