@@ -1,0 +1,60 @@
+name: Offline Danbooru vocabulary lookup
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags_json:
+        description: JSON array of Danbooru candidate tags
+        required: true
+        default: '["scenery","china_dress","sole_female","wide shot"]'
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Retrieve and validate the pinned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$(jq -er .release_tag vocab/manifest.json)"
+          file="$(jq -er .asset.name vocab/manifest.json)"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$file"
+          jq -r '.asset.sha256 + "  " + .asset.name' vocab/manifest.json | sha256sum -c -
+          zstd --decompress --stdout -- "$file" > danbooru.sqlite
+          jq -r '.sqlite.sha256 + "  danbooru.sqlite"' vocab/manifest.json | sha256sum -c -
+          python3 scripts/vocab/query.py --db danbooru.sqlite check > checked-vocab.json
+          test "$(jq -r .version checked-vocab.json)" = "$(jq -r .version vocab/manifest.json)"
+
+      - name: Resolve candidates entirely from the released database
+        env:
+          TAGS_JSON: ${{ inputs.tags_json }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/vocab python3 - <<'PY'
+          import contextlib
+          import json
+          import os
+          from pathlib import Path
+
+          from query import open_vocab, resolve
+
+          with contextlib.closing(open_vocab(Path("danbooru.sqlite"))) as db:
+              result = resolve(db, json.loads(os.environ["TAGS_JSON"]))
+          Path("danbooru-lookup.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: danbooru-lookup
+          path: danbooru-lookup.json

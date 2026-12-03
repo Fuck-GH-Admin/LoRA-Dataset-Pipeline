@@ -1,0 +1,71 @@
+{
+  "version": "danbooru-vocab-2026-12-03-v1",
+  "schema_version": 1,
+  "sources": {
+    "schema_version": 1,
+    "baseline": {
+      "dataset": "hlibr/danbooru-tag-metadata-snapshot",
+      "revision": "e81b8d2e62fc46dfe70ebbb0223420d6bb94cafe",
+      "captured_at": "2026-04-08T09:15:30Z",
+      "file": "booru_snapshot.sqlite",
+      "sha256": "62d8075cbeecda7225cb3f4b29551ad4ebc85682d79551e97afdd2066eecbbd9",
+      "license": "MIT"
+    },
+    "daily": {
+      "dataset": "HDiffusion/historical-danbooru-tag-counts",
+      "revision": "42f0d98049edf992d34c2173d8dda9881efdd6a2",
+      "captured_at": "2026-12-02",
+      "file": "danbooru-2026-12-02.csv",
+      "sha256": "03959ef0278b5ed26d8c95419411e809fede8eea441d36bd2567e87d656818ba",
+      "license": "Apache-2.0",
+      "min_post_count": 50
+    }
+  },
+  "api_captures": {
+    "tag_aliases": {
+      "cutoff": 248678,
+      "cursor": 248678,
+      "filter": "",
+      "started_at": "2026-12-03T05:23:28.517708+00:00",
+      "finished_at": "2026-12-03T05:25:27.921396+00:00"
+    },
+    "tag_implications": {
+      "cutoff": 261266,
+      "cursor": 261266,
+      "filter": "",
+      "started_at": "2026-12-03T05:25:29.137953+00:00",
+      "finished_at": "2026-12-03T05:27:08.273334+00:00"
+    },
+    "tags": {
+      "cutoff": 2792580,
+      "cursor": 2792580,
+      "filter": ">=2026-04-08",
+      "started_at": "2026-12-03T05:27:09.580074+00:00",
+      "finished_at": "2026-12-03T05:31:55.725336+00:00"
+    }
+  },
+  "counts": {
+    "tags": 1875800,
+    "tag_aliases": 67548,
+    "tag_implications": 58512,
+    "wiki_pages": 0,
+    "active_aliases": 41794,
+    "active_implications": 47945,
+    "tags_without_api_id": 0
+  },
+  "wiki_coverage": "omitted",
+  "redistribution": "public_core",
+  "coverage": "Community baseline and daily high-frequency snapshot, optionally refreshed by public API captures.",
+  "release_tag": "danbooru-vocab-2026-12-03-v1",
+  "asset": {
+    "name": "danbooru-vocab.sqlite.zst",
+    "bytes": 92773308,
+    "sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac"
+  },
+  "sqlite": {
+    "name": "danbooru-vocab.sqlite",
+    "bytes": 199147520,
+    "sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2"
+  },
+  "builder": "scripts/vocab/build.py"
+}

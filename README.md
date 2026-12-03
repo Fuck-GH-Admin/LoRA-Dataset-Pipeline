@@ -13,6 +13,8 @@
 
 ---
 
+> [本地双模型粗标与 Danbooru 词表用法](docs/LOCAL_TAGGING_AND_VOCAB.md) · [粗标和词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)
+
 ## 目录结构
 
 ```

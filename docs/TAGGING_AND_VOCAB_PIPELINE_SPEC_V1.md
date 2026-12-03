@@ -1,7 +1,7 @@
 # Pixiv 全量粗标、视觉精标与 Danbooru 本地词表方案 V1
 
 - 日期：2026-12-03
-- 状态：已讨论确认的设计方向，待实现与实测；不是现有功能说明。
+- 本文保留整体设计。双模型粗标、SQLite 快照和查询入口见 [本地运行文档](LOCAL_TAGGING_AND_VOCAB.md)。
 - 配套：[存储与取回规范 V1.1](STORAGE_AND_TRANSFER_SPEC_V1.md)
 - 本文不改变原始图片、PixivUtil2 原始元数据及归档契约。
 
@@ -48,14 +48,7 @@
 
 先用约 200 张分层样本（风景、建筑、角色、机械、生物、抽象、混合构图）验证准确性、长尾召回、风格识别、速度、峰值显存、失败率。此处测试用于验证工程可行性，不作为丢弃低分图片的依据。
 
-建议入口（拟实现，当前不是可用命令）：
-
-```bash
-python scripts/local_tagging/run.py doctor
-python scripts/local_tagging/run.py benchmark --input /data/pixiv_downloads --sample 200 --models pixai_v1 camie_v2
-python scripts/local_tagging/run.py scan --input /data/pixiv_downloads --models pixai_v1 camie_v2 --resume
-python scripts/local_tagging/run.py export
-```
+实际命令、参数、GPU 实测和续跑方式见 [本地双模型粗标](LOCAL_TAGGING_AND_VOCAB.md#全量粗标)。
 
 ### 3.2 阈值与候选池
 
@@ -290,4 +283,4 @@ GitHub Release: danbooru-vocab.sqlite.zst（版本化、带校验）。本地完
 5. 本地全量初跑、上传 JSONL 与 manifest；核对 catalog 与图片级主键、失败和缺失记录。后续 GPT 精标独立积累。
 6. 用代表性样本进行端到端验收：Pixiv 资料关联、原图、双模型结果、主体判断、中英文标注、词表校验和训练导出。所有示例与实测证据明确区分。
 
-未完成项：模型的实际运行接口、类别映射、GPU 兼容性和速度、候选池规模、词表快照完整性与许可、数据库构建与分发、服务/API、通用 Actions、正式 JSON Schema 与脚本均待实现或验证。本次只提交设计规范，不宣称上述功能已经完成。
+后续工作包括视觉精标、蕴含推理辅助、训练导出和按需取回的一体化验收。词表版本的实际覆盖度以及查询接口见本地运行文档。

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "dataset": "hlibr/danbooru-tag-metadata-snapshot",
+    "revision": "e81b8d2e62fc46dfe70ebbb0223420d6bb94cafe",
+    "captured_at": "2026-04-08T09:15:30Z",
+    "file": "booru_snapshot.sqlite",
+    "sha256": "62d8075cbeecda7225cb3f4b29551ad4ebc85682d79551e97afdd2066eecbbd9",
+    "license": "MIT"
+  },
+  "daily": {
+    "dataset": "HDiffusion/historical-danbooru-tag-counts",
+    "revision": "42f0d98049edf992d34c2173d8dda9881efdd6a2",
+    "captured_at": "2026-12-02",
+    "file": "danbooru-2026-12-02.csv",
+    "sha256": "03959ef0278b5ed26d8c95419411e809fede8eea441d36bd2567e87d656818ba",
+    "license": "Apache-2.0",
+    "min_post_count": 50
+  }
+}

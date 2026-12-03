@@ -1,0 +1,38 @@
+{
+  "camie_v2": {
+    "repo": "Camais03/camie-tagger-v2",
+    "revision": "7d40c1b85b86ab4f607b2caf26b1b50c99db743e",
+    "files": [
+      {
+        "path": "camie-tagger-v2-metadata.json",
+        "sha256": "de9f962eb0fd86b7e30d0af4e8c7990205200d70e955d8ecae60f87d14eae66b"
+      },
+      {
+        "path": "app/utils/model_loader.py",
+        "sha256": "c6197ec5b5ca3add4fff1a80a1fe14d49a6939c071eebaca1022314abf6ed8bb"
+      },
+      {
+        "path": "camie-tagger-v2.safetensors",
+        "sha256": "81b1f1caaf84afc2e91204e1d01163487b90720f797af8b64eea331bf16b3f25"
+      }
+    ]
+  },
+  "pixai_v1": {
+    "repo": "pixai-labs/pixai-tagger-v1.0",
+    "revision": "9fe10addf9326e292da8a85a98ea74cd91b41771",
+    "files": [
+      {
+        "path": "config.json",
+        "sha256": "f8a19b38661c37dc5fd519f2137be70f6f897972021b4ebc17b7d35a0e27b9dd"
+      },
+      {
+        "path": "tagger_pipeline.py",
+        "sha256": "3431279fdfff234f62664999fc1fe6bb20f1e8756f7435d0e165ebd4456f7fcd"
+      },
+      {
+        "path": "model.safetensors",
+        "sha256": "f29e475205cbcbc25b52a075840c7809d6215be15f45375113ba09c49bf90292"
+      }
+    ]
+  }
+}
