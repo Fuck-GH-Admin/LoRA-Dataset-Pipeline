@@ -152,8 +152,9 @@ GitHub Contents API 的 SHA 冲突用于竞争控制：同一任务只有一个 
 - 默认 `capacity=1`，按 ticket FIFO 顺序依次取回。
 - Coordinator 只有在实际 Runner、网络和 Artifact 能力允许时，才可以提高 capacity。
 - Worker 检查是否已有可复用且未过期的 Package Artifact；必须匹配当前 Manifest archive SHA-256，不能只按文件名复用。
-- 若无有效缓存，Worker 将 `task_id + package_id + worker_session_id` 请求追加到 waiting 队列，使用当前文件 SHA 做 CAS 更新。
-- 只有请求进入 active 列表后才允许启动共享取回工作流。未轮到时，Worker 状态为 waiting_retrieval；可以继续不依赖原图的准备工作，不得忙循环或绕过队列。
+- 若无有效缓存，Worker 将 `task_id + package_id + worker_session_id` 请求追加到 waiting 队列，使用当前文件 SHA 做 CAS 更新；相同 task/package 请求只能存在一份。
+- 当 `active.length < capacity` 且 waiting 非空时，任何正在检查队列的 Worker 或 Coordinator 都可以用 CAS 将 ticket 最小的队首请求从 waiting 移入 active，并填写 `started_at`。这只是发放许可；只有请求所属 Worker 看到自己的 request_id 位于 active 后才可以开始取回。
+- 只有请求进入 active 列表后才允许启动共享取回工作流。未轮到时，Worker 状态为 waiting_retrieval；可以继续不依赖原图的准备工作，不得忙循环或绕过队列。完成一个 active 请求并释放后，下一次队列检查会提升新的队首请求。
 - 取回成功后必须校验每个分卷 SHA、重建归档 SHA、页数和 Manifest 路径，再记录 Artifact run_id/artifact_id/大小/哈希/过期时间到任务结果。
 - 验证完成或失败退出后，Worker 用最新 SHA 释放自己的 active 请求，等待队列中的下一项可以进入。
 - 取回失败必须记录错误并释放许可；若需要重试，重新进入队尾，避免永久占锁。
