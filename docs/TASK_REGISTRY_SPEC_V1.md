@@ -85,7 +85,7 @@ Worker 不创建其他 claim，不改动其他任务记录，不为普通标注�
 - `vocab:<vocab_version>`
 - `status:claimed`、`status:running` 等
 
-标签是可检索索引；真正的范围以 `scope` 和 `conflict_keys` 为准，不允许只靠标签字符串判断冲突。
+标签是可检索索引；真正的范围以 `scope` 和 `conflict_keys` 为准，不允许只靠标签字符串判断冲突。每份 claim 必须恰好包含一个与 `status` 字段一致的 `status:<value>` 标签；状态更新时同步替换该标签。
 
 ### 3.2 范围表达
 
@@ -193,9 +193,9 @@ Coordinator 使用固定模板生成 Worker 提示词，而不是每次手工重
 
 第一阶段先使用简单的 GitHub 文件记录和单一 Coordinator，不增加数据库、常驻服务或额外模型：
 
-- Coordinator 读取 `tasks/claims/` 下的有效记录。
+- Coordinator 通过 GitHub Contents API 列出 `tasks/claims/` 目录，读取并检查有效记录；创建新任务时通过 Contents API 新建唯一 claim 文件。
 - Coordinator 通过 GitHub Contents API 创建/更新 claim 文件。
-- Worker 只更新自己的 claim 和结果目录。
+- Worker 只更新自己的 claim 状态/进度字段和结果目录，不修改 task_id、scope、conflict_keys、输入版本或输出路径。
 - 提示词由固定模板生成。
 - 当任务量或并发协调需求确实增长时，再考虑自动化冲突检查 Action；当前不额外建设 `task-claim.yml`，避免为单协调会话引入多余服务。
 
