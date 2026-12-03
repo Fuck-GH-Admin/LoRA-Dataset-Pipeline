@@ -109,7 +109,7 @@ draft/queued/claimed/blocked -> released or cancelled (Coordinator controlled)
 6. 若更新返回 SHA conflict/409，重新读取索引并从第 2 步重做；不能沿用旧检查结论。
 7. 索引预留成功后，将任务记录从 draft 改为 queued。Worker 只领取 queued 任务。
 8. 若发布 queued 失败，Coordinator 应恢复发布或移除孤立 reservation，不能留下无人解释的锁。
-9. Coordinator 验收完成或明确释放任务后，从索引移除对应 reservation。blocked、submitted 和运行中的任务继续保留预留。
+9. Coordinator 验收完成后，先使用当前 claim 文件 SHA 将任务状态改为 completed 并记录验收事件，再使用 active-scope-index 的最新 SHA 移除对应 reservation。若第二步失败，reservation 暂时保留并重试，不能先释放范围再标记完成。明确取消/释放任务时同样先更新任务记录，再释放 reservation。blocked、submitted 和运行中的任务继续保留预留。
 
 这样多个 Coordinator 即使同时分配任务，也不会仅靠各自的本地检查而产生重叠范围。
 
@@ -151,7 +151,7 @@ GitHub Contents API 的 SHA 冲突用于竞争控制：同一任务只有一个 
 
 - 默认 `capacity=1`，按 ticket FIFO 顺序依次取回。
 - Coordinator 只有在实际 Runner、网络和 Artifact 能力允许时，才可以提高 capacity。
-- Worker 先检查 `tasks/registry/package-cache.json` 是否存在可复用且未过期的 Package Artifact；必须匹配当前 Manifest archive SHA-256，并在下载后再次校验实际 archive SHA-256，不能只按文件名复用。缓存记录包括 Artifact run_id/artifact_id、名称、大小、来源 task_id、验证时间和过期时间；更新缓存文件也必须使用当前 SHA 做 CAS。
+- Worker 先检查 `tasks/registry/package-cache.json` 是否存在可复用且未过期的 Package Artifact；必须匹配当前 Manifest archive SHA-256，并在下载后再次校验实际 archive SHA-256，不能只按文件名复用。缓存记录包括 Artifact run_id/artifact_id、名称、大小、来源 task_id、验证时间和过期时间；每个 package_id 只保留一条当前有效记录，更新时替换旧记录而不是追加重复项；更新缓存文件也必须使用当前 SHA 做 CAS。
 - 若无有效缓存，Worker 将 `task_id + package_id + worker_session_id` 请求追加到 waiting 队列，使用当前文件 SHA 做 CAS 更新；请求还包含 ticket、requested_at、lease_expires_at 和 `started_at: null`，相同 task/package 请求只能存在一份。
 - 当 `active.length < capacity` 且 waiting 非空时，任何正在检查队列的 Worker 或 Coordinator 都可以用 CAS 将 ticket 最小的队首请求从 waiting 移入 active，并填写 `started_at`。这只是发放许可；只有请求所属 Worker 看到自己的 request_id 位于 active 后才可以开始取回。
 - 只有请求进入 active 列表后才允许启动共享取回工作流。未轮到时，Worker 状态为 waiting_retrieval；可以继续不依赖原图的准备工作，不得忙循环或绕过队列。完成一个 active 请求并释放后，下一次队列检查会提升新的队首请求。
