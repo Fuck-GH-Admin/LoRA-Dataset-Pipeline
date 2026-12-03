@@ -2,8 +2,7 @@
   "schema_version": "1.0",
   "capacity": 1,
   "next_ticket": 2,
-  "active": [],
-  "waiting": [
+  "active": [
     {
       "request_id": "r-infra-fifo-smoke-20261204-1",
       "task_id": "infra-fifo-smoke-20261204",
@@ -12,8 +11,9 @@
       "ticket": 1,
       "requested_at": "2026-12-03T19:15:00Z",
       "lease_expires_at": "2026-12-04T01:15:00Z",
-      "started_at": null
+      "started_at": "2026-12-03T19:15:00Z"
     }
   ],
+  "waiting": [],
   "updated_at": "2026-12-03T19:15:00Z"
 }
