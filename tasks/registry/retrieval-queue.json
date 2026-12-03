@@ -1,8 +1,19 @@
 {
   "schema_version": "1.0",
   "capacity": 1,
-  "next_ticket": 1,
+  "next_ticket": 2,
   "active": [],
-  "waiting": [],
-  "updated_at": "2026-12-03T17:54:00Z"
+  "waiting": [
+    {
+      "request_id": "r-infra-fifo-smoke-20261204-1",
+      "task_id": "infra-fifo-smoke-20261204",
+      "package_id": "2830609-64552bc0137b-0001",
+      "worker_session_id": "infra-selftest-current-session",
+      "ticket": 1,
+      "requested_at": "2026-12-03T19:15:00Z",
+      "lease_expires_at": "2026-12-04T01:15:00Z",
+      "started_at": null
+    }
+  ],
+  "updated_at": "2026-12-03T19:15:00Z"
 }
