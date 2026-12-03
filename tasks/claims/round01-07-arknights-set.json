@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": null,
   "operation": "author_batch",
-  "status": "draft",
+  "status": "queued",
   "priority": 94,
   "goal": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。",
   "worker_declaration": null,
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:draft",
+    "status:queued",
     "round:01"
   ],
   "scope": {
@@ -138,9 +138,9 @@
   },
   "output_path": "tasks/results/round01-07-arknights-set/",
   "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.",
-  "task_instructions": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。\n先核对原始分级、固定粗标与 manifest；逐页真实看图，不把整件作品的角色标签复制给每页；单页明确角色映射和 unresolved；双语 Caption、离线词表规范化及完整审计。仅普通视觉素材。按 FIFO 使用共享取回，不新增模型。",
+  "task_instructions": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。\n先核对原始分级、固定粗标与 manifest；逐页真实看图，不把整件作品的角色标签复制给每页；单页明确角色映射和 unresolved；双语 Caption、离线词表规范化及完整审计。仅普通视觉素材。按 FIFO 使用共享取回，不新增模型。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-07-arknights-set/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:14:00Z",
-  "updated_at": "2026-12-03T19:14:00Z",
+  "updated_at": "2026-12-03T19:19:00Z",
   "claimed_at": null,
   "lease_expires_at": null,
   "events": [
@@ -149,6 +149,12 @@
       "event": "draft_created",
       "by": "coordinator-round01-20261204",
       "note": "Replacement for cancelled maycat draft after source-rating preflight; re-run preflight."
+    },
+    {
+      "at": "2026-12-03T19:19:00Z",
+      "event": "queued",
+      "by": "coordinator-round01-20261204",
+      "note": "Exact scope reserved by SHA-CAS commit 6c32c21; preflight Run 47182603845 passed; published for Worker claim."
     }
   ],
   "result_commit": null,
