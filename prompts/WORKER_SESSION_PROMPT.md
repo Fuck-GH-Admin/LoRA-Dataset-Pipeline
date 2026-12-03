@@ -36,15 +36,15 @@
 
 如果任务需要取回 Package：
 
-1. 先检查是否已有有效共享 Artifact；必须核对 Package ID、Manifest archive SHA-256、Artifact 未过期及内容校验结果。不能只凭文件名复用。
-2. 若无可复用 Artifact，将请求追加到 `tasks/registry/retrieval-queue.json` 的 `waiting`，请求包含 task_id、package_id、worker_session_id、ticket 和租约。
+1. 先检查 `tasks/registry/package-cache.json` 是否已有有效共享 Artifact；必须核对 Package ID、Manifest archive SHA-256 和 Artifact 未过期。下载后再次校验实际 archive SHA-256，不能只凭文件名复用。
+2. 若无可复用 Artifact，将 `task_id + package_id + worker_session_id` 请求追加到 `tasks/registry/retrieval-queue.json` 的 `waiting`，请求包含 ticket 和租约。同一 task/package 请求只能存在一份。
 3. 所有队列修改都使用当前文件 SHA 做 CAS；遇到冲突就重新读取、重新排队，不能覆盖其他 Worker 的请求。
 4. 默认 `capacity=1`。如果 `active.length < capacity` 且 waiting 非空，任何正在检查队列的 Worker 都可以用 CAS 将 ticket 最小的队首请求移入 active 并填写 started_at；这只是发放许可，不代表自己认领了该请求。只有当自己的 request_id 出现在 active 中时，才可以启动取回工作流。
 5. 未轮到时将任务状态设为 `waiting_retrieval`，可以继续做不依赖原图的准备工作，不得忙循环或绕过队列。某个 active 请求释放后，下一次队列检查应提升新的队首请求。
 6. 取回后验证每个分卷 SHA-256、重建 ZIP 的 archive SHA-256、图片页数和 Manifest 路径。
-7. 记录 Artifact run_id、artifact_id、名称、大小、SHA 和过期时间到任务结果；验证成功后释放自己的 active 请求，使用最新 SHA 更新队列。
+7. 记录 Artifact run_id、artifact_id、名称、大小、SHA 和过期时间到任务结果，并将已验证 Package 写入 `tasks/registry/package-cache.json`（使用当前 SHA 做 CAS）；验证成功后释放自己的 active 请求，使用最新 SHA 更新队列。
 8. 如果取回失败，记录错误、释放许可并将任务设为 blocked；重试时重新排队。
-8. **当前 main 的统一无强制加密 Package 取回入口尚未完成验收。** 如果当前 main 仍没有可用入口，更新任务为 blocked 并通知 Coordinator。不得自行复制旧 500 张原型或重新构建每会话独立的 RSA/AES 取回流程。
+9. **当前 main 的统一无强制加密 Package 取回入口尚未完成验收。** 如果当前 main 仍没有可用入口，更新任务为 blocked 并通知 Coordinator。不得自行复制旧 500 张原型或重新构建每会话独立的 RSA/AES 取回流程。
 
 ## 5. 图片校订要求
 
