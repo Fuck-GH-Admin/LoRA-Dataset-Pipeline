@@ -1,0 +1,48 @@
+name: Shared verified Danbooru snapshot
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tasks/vocab-cache-requests/*.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve and validate the pinned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$(jq -er .release_tag vocab/manifest.json)"
+          file="$(jq -er .asset.name vocab/manifest.json)"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$file"
+          jq -r '.asset.sha256 + "  " + .asset.name' vocab/manifest.json | sha256sum -c -
+          zstd --decompress --stdout -- "$file" > danbooru.sqlite
+          jq -r '.sqlite.sha256 + "  danbooru.sqlite"' vocab/manifest.json | sha256sum -c -
+          python3 scripts/vocab/query.py --db danbooru.sqlite check > checked-vocab.json
+          test "$(jq -r .version checked-vocab.json)" = "$(jq -r .version vocab/manifest.json)"
+
+      - name: Stage only checked vocabulary and query helper
+        run: |
+          set -euo pipefail
+          file="$(jq -er .asset.name vocab/manifest.json)"
+          mkdir -p /tmp/shared-vocab
+          cp -- "$file" /tmp/shared-vocab/
+          cp vocab/manifest.json /tmp/shared-vocab/manifest.json
+          cp scripts/vocab/query.py /tmp/shared-vocab/query.py
+          cp checked-vocab.json /tmp/shared-vocab/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-danbooru-vocab-${{ github.run_id }}
+          path: /tmp/shared-vocab/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
