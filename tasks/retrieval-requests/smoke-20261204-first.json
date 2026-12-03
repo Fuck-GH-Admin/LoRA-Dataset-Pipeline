@@ -1,0 +1,5 @@
+{
+  "mode": "coordinator_smoke",
+  "package_id": "2830609-2c3fab2116de-0001",
+  "purpose": "Verify real Quark download, ordinary Artifact, and manifest checksum before round 1"
+}
