@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified Package Artifact Cache",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packages", "updated_at"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_id",
+          "manifest_archive_sha256",
+          "archive_sha256",
+          "artifact_run_id",
+          "artifact_id",
+          "artifact_name",
+          "artifact_size_bytes",
+          "source_task_id",
+          "verified_at",
+          "expires_at",
+          "status"
+        ],
+        "properties": {
+          "package_id": { "type": "string", "minLength": 1 },
+          "manifest_archive_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "archive_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "artifact_run_id": { "type": "integer", "minimum": 1 },
+          "artifact_id": { "type": "integer", "minimum": 1 },
+          "artifact_name": { "type": "string", "minLength": 1 },
+          "artifact_size_bytes": { "type": "integer", "minimum": 1 },
+          "source_task_id": { "type": "string", "minLength": 1 },
+          "verified_at": { "type": "string", "format": "date-time" },
+          "expires_at": { "type": "string", "format": "date-time" },
+          "status": { "enum": ["available", "expired", "invalid"] }
+        }
+      }
+    }
+  }
+}
