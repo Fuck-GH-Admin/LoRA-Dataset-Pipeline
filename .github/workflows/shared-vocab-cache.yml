@@ -37,7 +37,11 @@ jobs:
           mkdir -p /tmp/shared-vocab
           cp -- "$file" /tmp/shared-vocab/
           cp vocab/manifest.json /tmp/shared-vocab/manifest.json
-          cp scripts/vocab/query.py /tmp/shared-vocab/query.py
+          mkdir -p /tmp/shared-vocab/scripts/vocab /tmp/shared-vocab/vocab
+          cp scripts/vocab/query.py scripts/vocab/build.py /tmp/shared-vocab/scripts/vocab/
+          cp vocab/manifest.json vocab/sources.json /tmp/shared-vocab/vocab/
+          # Ensure the staged helper can import and query the verified database.
+          python3 /tmp/shared-vocab/scripts/vocab/query.py --db "$PWD/danbooru.sqlite" resolve scenery wide_shot > /tmp/shared-vocab/query-smoke.json
           cp checked-vocab.json /tmp/shared-vocab/
       - uses: actions/upload-artifact@v4
         with:
