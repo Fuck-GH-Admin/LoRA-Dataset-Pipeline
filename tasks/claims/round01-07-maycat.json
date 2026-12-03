@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": null,
   "operation": "author_batch",
-  "status": "draft",
+  "status": "cancelled",
   "priority": 94,
   "goal": "长多页作品逐页关联，重复与差分、文字/漫画构图、每页实际内容；不跨页推断身份。",
   "worker_declaration": null,
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:draft",
+    "status:cancelled",
     "round:01"
   ],
   "scope": {
@@ -156,7 +156,7 @@
   "expected_coverage": "五月猫 (ID 133419); 1 Package(s), 2 work(s), 21 static image page(s), 1 volume(s), 12732132 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
   "task_instructions": "长多页作品逐页关联，重复与差分、文字/漫画构图、每页实际内容；不跨页推断身份。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-03T19:10:00Z",
+  "updated_at": "2026-12-03T19:14:00Z",
   "claimed_at": null,
   "lease_expires_at": null,
   "events": [
@@ -165,9 +165,15 @@
       "event": "draft_created",
       "by": "coordinator-round01-20261204",
       "note": "Round 01 draft, exact scope derived from manifest; pending preflight and registration."
+    },
+    {
+      "at": "2026-12-03T19:14:00Z",
+      "event": "cancelled",
+      "by": "coordinator-round01-20261204",
+      "note": "Unreserved draft replaced; not part of 10 worker tasks."
     }
   ],
   "result_commit": null,
   "report_path": null,
-  "blocked_reason": null
+  "blocked_reason": "Source metadata preflight found R-18/R-18G rating on one work; excluded from general round; no raw image retrieval performed."
 }

@@ -71,15 +71,15 @@
       "expected_coverage": "ナナｓ風景絵描き (ID 3199975); 1 Package(s), 34 work(s), 36 static image page(s), 1 volume(s), 22952695 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
     },
     {
-      "task_id": "round01-07-maycat",
+      "task_id": "round01-07-arknights-set",
       "status": "draft",
-      "goal": "长多页作品逐页关联，重复与差分、文字/漫画构图、每页实际内容；不跨页推断身份。",
-      "author_id": 133419,
+      "goal": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。",
+      "author_id": 999809,
       "packages": 1,
-      "works": 2,
-      "pages": 21,
+      "works": 1,
+      "pages": 18,
       "operation": "author_batch",
-      "expected_coverage": "五月猫 (ID 133419); 1 Package(s), 2 work(s), 21 static image page(s), 1 volume(s), 12732132 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly."
+      "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys."
     },
     {
       "task_id": "round01-08-hagi",
@@ -115,5 +115,5 @@
       "expected_coverage": "Deatiose (ID 3855846); 3 Package(s), 1 work(s), 71 static image page(s), 23 volume(s), 996842503 archive bytes. Verify all 71 static pages and three complete archives; no full semantic labeling required."
     }
   ],
-  "note": "Draft only; publish after shared retrieval smoke and source preflight. FIFO starts empty and is owned by actual claiming Workers."
+  "note": "Draft only; first source preflight excluded one rated work; replacement draft awaits second preflight. FIFO belongs to actual claiming Workers."
 }

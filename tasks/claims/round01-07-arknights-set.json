@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.1",
+  "task_id": "round01-07-arknights-set",
+  "coordinator_session_id": "coordinator-round01-20261204",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 94,
+  "goal": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。",
+  "worker_declaration": null,
+  "tags": [
+    "author:999809",
+    "package:999809-bcce4321e027-0001",
+    "operation:author-batch",
+    "schema:v1.2",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1",
+    "status:draft",
+    "round:01"
+  ],
+  "scope": {
+    "author_ids": [
+      999809
+    ],
+    "package_ids": [
+      "999809-bcce4321e027-0001"
+    ],
+    "work_ids": [
+      95851125
+    ],
+    "pages": [
+      {
+        "work_id": 95851125,
+        "page": 0
+      },
+      {
+        "work_id": 95851125,
+        "page": 1
+      },
+      {
+        "work_id": 95851125,
+        "page": 2
+      },
+      {
+        "work_id": 95851125,
+        "page": 3
+      },
+      {
+        "work_id": 95851125,
+        "page": 4
+      },
+      {
+        "work_id": 95851125,
+        "page": 5
+      },
+      {
+        "work_id": 95851125,
+        "page": 6
+      },
+      {
+        "work_id": 95851125,
+        "page": 7
+      },
+      {
+        "work_id": 95851125,
+        "page": 8
+      },
+      {
+        "work_id": 95851125,
+        "page": 9
+      },
+      {
+        "work_id": 95851125,
+        "page": 10
+      },
+      {
+        "work_id": 95851125,
+        "page": 11
+      },
+      {
+        "work_id": 95851125,
+        "page": 12
+      },
+      {
+        "work_id": 95851125,
+        "page": 13
+      },
+      {
+        "work_id": 95851125,
+        "page": 14
+      },
+      {
+        "work_id": 95851125,
+        "page": 15
+      },
+      {
+        "work_id": 95851125,
+        "page": 16
+      },
+      {
+        "work_id": 95851125,
+        "page": 17
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "package:999809-bcce4321e027-0001",
+    "image:95851125:0",
+    "image:95851125:1",
+    "image:95851125:2",
+    "image:95851125:3",
+    "image:95851125:4",
+    "image:95851125:5",
+    "image:95851125:6",
+    "image:95851125:7",
+    "image:95851125:8",
+    "image:95851125:9",
+    "image:95851125:10",
+    "image:95851125:11",
+    "image:95851125:12",
+    "image:95851125:13",
+    "image:95851125:14",
+    "image:95851125:15",
+    "image:95851125:16",
+    "image:95851125:17"
+  ],
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/round01-07-arknights-set/",
+  "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.",
+  "task_instructions": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。\n先核对原始分级、固定粗标与 manifest；逐页真实看图，不把整件作品的角色标签复制给每页；单页明确角色映射和 unresolved；双语 Caption、离线词表规范化及完整审计。仅普通视觉素材。按 FIFO 使用共享取回，不新增模型。",
+  "created_at": "2026-12-03T19:14:00Z",
+  "updated_at": "2026-12-03T19:14:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-03T19:14:00Z",
+      "event": "draft_created",
+      "by": "coordinator-round01-20261204",
+      "note": "Replacement for cancelled maycat draft after source-rating preflight; re-run preflight."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null
+}
