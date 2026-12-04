@@ -2,10 +2,10 @@
   "task_id": "round02-12-landscape-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:26:00Z",
+  "updated_at": "2026-12-04T10:44:29.559Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -71,7 +71,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-12-landscape-01/",
   "worker_session_id": "worker-round02-12-landscape-01-gpt62-20261204-1826",
@@ -102,6 +102,12 @@
       "event": "claimed",
       "by": "worker-round02-12-landscape-01-gpt62-20261204-1826",
       "note": "Atomic Worker claim using the latest claim-file SHA; declared exact author/package/work/page scope, goal, expected outputs and exclusions. Reusing Coordinator-verified shared artifacts; no Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:44:29.559Z",
+      "event": "running",
+      "by": "worker-round02-12-landscape-01-gpt62-20261204-1826",
+      "note": "Downloaded Coordinator-prepared Package, shared Round 02 inputs and offline vocabulary artifacts. Package archive, ZIP CRC, page count, and all five in-scope image SHA-256 values verified; beginning page-level visual refinement."
     }
   ],
   "result_commit": null,
