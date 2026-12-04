@@ -133,7 +133,7 @@
   "note": "This is a reproducible preparation checkpoint, not a completed semantic result. No actual image bytes were available; no captions/tags or visual eligibility were asserted. Shared source and vocabulary artifacts are reusable after workspace reset.",
   "metadata_review": {
     "path": "tasks/results/round01-08-hagi/metadata-review.md",
-    "commit": "035fc1895dc4f1c2cb9c30ebc1bf880823f1587f",
+    "commit": "ce0d37ac3c0b9a84d14e8f01d836aefe2ce77e97",
     "source_json_works": 36,
     "matched_page_keys": 37,
     "dual_model_ok_pages": 37,
@@ -157,5 +157,9 @@
     "visually_reviewed": 0,
     "final_labels": 0
   },
-  "updated_at": "2026-12-04T06:14:20Z"
+  "updated_at": "2026-12-04T06:22:50Z",
+  "result_task_manifest": {
+    "path": "tasks/results/round01-08-hagi/task.json",
+    "commit": "96ded1b85541787b8d09f4bb929ee793c1f816dd"
+  }
 }
