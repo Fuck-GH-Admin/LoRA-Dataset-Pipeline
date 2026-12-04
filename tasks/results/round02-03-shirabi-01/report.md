@@ -1,6 +1,6 @@
 # Round 02 Worker Report — round02-03-shirabi-01
 
-**Status:** checkpoint 01 — pages 0–4 durable; pages 5–7 remain pending.
+**Status:** submitted — all 8 assigned pages completed and committed.
 
 ## Scope
 - Author: しらび (216403)
@@ -29,3 +29,25 @@ Pixiv work-level tags are preserved but not blindly copied into page-level train
 
 ## Resume point
 Pages 0–4 are committed. Resume at `76881744:p5`; pages 5–7 remain pending. Do not redownload, rerun coarse tagging or modify shared inputs.
+
+## Final page results (5–7)
+
+| Page | Visual reading | Correction / final decision |
+|---:|---|---|
+| 5 | Volume 7 portrait of Olivia Aegis | Corrected both models' `1girl` and Jill Stingray errors: Olivia is male. The pinned vocabulary has no Olivia character tag; identity is retained with `canonical_tag: null`, and no tag is fabricated. |
+| 6 | Lena birthday illustration | Rejected `yoisaki_kanade` / Project Sekai false positive; retained Vladilena. |
+| 7 | Lena and Sora Ginko crossover | Confirmed both identities and both copyright tags: `86_-eightysix-` and `ryuuou_no_oshigoto!`. |
+
+## Final quality and vocabulary notes
+
+- 8/8 page images matched the raw-input SHA-256 and decoded successfully.
+- 8/8 pages received visual review; no watermark detected.
+- General category-0 tags are separated from character, copyright, artist and meta tags.
+- The only accepted-but-unresolved vocabulary candidate is `olivia_aegis`; the character identity remains confirmed independently of the vocabulary gap.
+- Pixiv work-level tags are preserved but not blindly propagated. `オリジナル30000users入り` is not treated as original-character evidence.
+
+## External identity references
+
+- [Official 86 character roster](https://anime-86.com/character/second-half/)
+- [86 Volume 7: Mist — Olivia's blue eyes and ink-black hair; the narrative clarifies that Olivia is male](https://lnori.com/book/27423/86eighty-six-vol-7-mist)
+- [Olivia Aegis character reference](https://86-eighty-six.fandom.com/wiki/Olivia_Aegis)
