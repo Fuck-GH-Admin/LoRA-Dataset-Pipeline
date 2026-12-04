@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:30:00Z",
+  "updated_at": "2026-12-04T10:39:20Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -109,11 +109,23 @@
       "event": "running",
       "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
       "note": "Coordinator-prepared input, vocabulary and Package Artifacts downloaded and checked; Package recovery and all five in-scope image SHA/decode checks passed. Beginning page-level visual refinement. Added missing required schema_version=1.2 to make the claim record conform to its declared schema; no task scope/input/goal fields changed."
+    },
+    {
+      "at": "2026-12-04T10:39:20Z",
+      "event": "checkpoint",
+      "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
+      "note": "Committed checkpoint after completing both pages of work 71056106; output files and exact page hashes recorded. Next work: 79288120, then 86825657 and 95446418."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/round02-07-aofu-01/checkpoint.json",
+    "completed_pages": 2,
+    "remaining_pages": 3,
+    "updated_at": "2026-12-04T10:38:00Z",
+    "summary": "Completed both pages of work 71056106; three pages remain. Refined, normalized and Chinese search records committed."
+  },
   "schema_version": "1.2"
 }
