@@ -2,10 +2,10 @@
   "task_id": "round02-15-landscape-04",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "running",
+  "status": "submitted",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:31:00Z",
+  "updated_at": "2026-12-04T10:36:00Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -74,13 +74,13 @@
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
     "worker-session:worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
-    "status:running"
+    "status:submitted"
   ],
   "output_path": "tasks/results/round02-15-landscape-04/",
   "worker_session_id": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
   "worker_declaration": "Author: ナナｓ風景絵描き (author_id 3199975). Package IDs: 3199975-d7fa3a766df0-0001 (Coordinator-verified shared read-only Artifact). Works: 99622569, 99781256, 100101942, 100120515, 100136186. Exact page keys: 99622569:0, 99781256:0, 100101942:0, 100120515:0, 100136186:0. Goal: 以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。 Read original Pixiv metadata first, then visually inspect every exact page against the existing PixAI v1/Camie v2 predictions. Treat landscape, architecture, natural scenery, light, atmosphere, composition and distant figures according to actual image prominence; do not let incidental people or model priors override the real subject. Produce V1.2 English Danbooru tags, English/Chinese captions, Chinese search tags, and offline vocabulary audit. Expected outputs: tasks/results/round02-15-landscape-04/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: all other work/page/package keys; Quark/FIFO/retrieval requests or Actions; new tagging models or rerunning successful coarse tagging; source metadata, shared infrastructure, or other Worker result directories.",
   "claimed_at": "2026-12-04T10:30:00Z",
-  "lease_expires_at": "2026-12-04T12:30:00Z",
+  "lease_expires_at": null,
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -111,11 +111,23 @@
       "event": "running",
       "by": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
       "note": "Downloaded Coordinator-prepared Package, shared Round 02 input and offline Danbooru vocabulary Artifacts. Verified all three outer ZIP CRCs and SHA-256 hashes; recovered inner package archive against the task's package-manifest extract, matching archive SHA/size, package report and volume list; verified inner ZIP CRC and 36/36 manifest image pages. Beginning page-level visual refinement; no Quark/FIFO or coarse tagging."
+    },
+    {
+      "at": "2026-12-04T10:36:00Z",
+      "event": "submitted",
+      "by": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
+      "note": "Submitted complete V1.2 results for exactly 5/5 claimed pages. Result commit 6b1981b621a59d7ced782e006ae31b4ad1e2c06e contains task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json and report.md. Remote read-back validation passed all coverage, hash, vocabulary, character-reference and file-count checks; 0 pages remain. Awaiting Coordinator acceptance."
     }
   ],
-  "result_commit": null,
-  "report_path": null,
+  "result_commit": "6b1981b621a59d7ced782e006ae31b4ad1e2c06e",
+  "report_path": "tasks/results/round02-15-landscape-04/report.md",
   "blocked_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/round02-15-landscape-04/checkpoint.json",
+    "completed_pages": 5,
+    "remaining_pages": 0,
+    "updated_at": "2026-12-04T10:36:00Z",
+    "summary": "All five exact claimed page keys have been visually refined, vocabulary-audited, structurally validated, committed and remotely re-read. No retrieval/FIFO/Quark Action or coarse rerun."
+  },
   "schema_version": "1.2"
 }
