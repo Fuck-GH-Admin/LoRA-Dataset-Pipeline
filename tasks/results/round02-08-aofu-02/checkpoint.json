@@ -1,0 +1,64 @@
+{
+  "task_id": "round02-08-aofu-02",
+  "worker_session_id": "worker-round02-08-aofu-02-chatgpt-20261204-1824",
+  "updated_at": "2026-12-04T10:57:00Z",
+  "completed_page_keys": [
+    [
+      95487704,
+      0
+    ]
+  ],
+  "remaining_page_keys": [
+    [
+      95936295,
+      0
+    ],
+    [
+      99654801,
+      0
+    ],
+    [
+      124212132,
+      0
+    ],
+    [
+      124212132,
+      1
+    ]
+  ],
+  "completed_work_ids": [
+    95487704
+  ],
+  "remaining_work_ids": [
+    95936295,
+    99654801,
+    124212132
+  ],
+  "completed_pages": 1,
+  "remaining_pages": 4,
+  "output_files": [
+    "tasks/results/round02-08-aofu-02/task.json",
+    "tasks/results/round02-08-aofu-02/works/95487704.json",
+    "tasks/results/round02-08-aofu-02/checkpoint.json"
+  ],
+  "planned_final_outputs": [
+    "tasks/results/round02-08-aofu-02/refined.jsonl",
+    "tasks/results/round02-08-aofu-02/normalized.jsonl",
+    "tasks/results/round02-08-aofu-02/search_zh.jsonl",
+    "tasks/results/round02-08-aofu-02/report.md"
+  ],
+  "verified_package_artifacts": [
+    {
+      "package_id": "635526-64473ea3d0e8-0001",
+      "run_id": 47309112576,
+      "artifact_id": 15828535967,
+      "artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b",
+      "archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "recovery_status": "verified",
+      "manifest_page_count": 24,
+      "in_scope_pages_hash_and_decode_verified": 5
+    }
+  ],
+  "unresolved_items": [],
+  "status": "checkpointed"
+}
