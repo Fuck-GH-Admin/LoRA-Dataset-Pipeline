@@ -233,3 +233,13 @@ claim 文件 SHA-CAS 不再是唯一互斥手段。每个 Worker 认领前必须
 - 锁 owner 与 claim.worker_session_id 必须一致；不一致时阻止执行并交由 Coordinator 修复。
 
 完整实现说明见 `tasks/claim-locks/README.md`。
+
+
+## 13. 三小时 Worker 失联判定
+
+- 任务认领时 `last_activity_at=claimed_at`，`lease_expires_at=claimed_at+3h`。
+- Worker 必须每 30 分钟内写入一次 `heartbeat` 事件并更新 `last_activity_at`、`updated_at` 和 `lease_expires_at=last_activity_at+3h`；checkpoint/result commit 也刷新活动时间。
+- Coordinator 只有在最后一次有效 heartbeat/checkpoint/result commit 后连续满 3 小时无响应，且 GitHub commit history 没有更晚写入时，才可判定 Worker 会话失效。
+- 超时后 status=`failed`，failure_reason=`worker_timeout_no_heartbeat_3h`，追加 `worker_timeout` 事件；清空 worker_session_id/lease，释放 owner 匹配的任务锁，但保留 claimed_at、checkpoint、已提交结果及 active-scope reservation。
+- failed 表示该次会话未完成。Coordinator 检查检查点后可显式改为 `ready_to_resume` 重新分配；没有检查点则从头开始。不得删除部分成果或把 failed 当作 completed。
+- Worker 不得自行判定超时或标记 failed。Worker heartbeat 最大间隔 30 分钟；Coordinator 的失联阈值固定 3 小时，不得用 60 分钟替代。
