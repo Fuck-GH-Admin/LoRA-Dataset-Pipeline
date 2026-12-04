@@ -2,10 +2,10 @@
   "task_id": "round02-17-landscape-06",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:30:04.753Z",
+  "updated_at": "2026-12-04T10:46:00.455Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,14 +73,14 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed",
-    "worker-session:worker-round02-17-landscape-06-gpt62-20261204-1030z"
+    "worker-session:worker-round02-17-landscape-06-gpt62-20261204-1030z",
+    "status:running"
   ],
   "output_path": "tasks/results/round02-17-landscape-06/",
   "worker_session_id": "worker-round02-17-landscape-06-gpt62-20261204-1030z",
   "worker_declaration": "Author: ナナｓ風景絵描き (author_id 3199975). Package: 3199975-d7fa3a766df0-0001 (shared read-only Coordinator-verified Artifact). ナナｓ風景絵描き (3199975); 5 complete works; 5 static image pages; work IDs: 113344219, 115134313, 116796584, 117199723, 117515090; Package IDs: 3199975-d7fa3a766df0-0001. Only the exact work/page keys in scope.pages are in scope. Exact page keys: 113344219:0, 115134313:0, 116796584:0, 117199723:0, 117515090:0. Goal: 以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。 First inspect original Pixiv Tags/title/description, then visually judge every page; prioritize landscape/environmental composition, terrain, vegetation, water, sky, weather, architecture, lighting and spatial relationships. Incidental figures must not override the true landscape focus. Compare only the two existing PixAI v1/Camie v2 candidates, correct omissions/errors and uncertainty, create V1.2 English Danbooru tags, English and Chinese captions, Chinese search tags, and offline vocabulary audit. Expected outputs: tasks/results/round02-17-landscape-06/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: any other work/page/package, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source metadata or shared-infrastructure edits, and other Worker result directories.",
   "claimed_at": "2026-12-04T10:30:04.753Z",
-  "lease_expires_at": "2026-12-04T12:30:04.753Z",
+  "lease_expires_at": "2026-12-04T14:46:00.455Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -105,6 +105,12 @@
       "event": "claimed",
       "by": "worker-round02-17-landscape-06-gpt62-20261204-1030z",
       "note": "Atomic Worker claim using current claim-file SHA. Exact image conflict keys match the active-scope reservation; required Package Artifact is available and unexpired. Reusing Coordinator-prepared shared inputs; no Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:46:00.455Z",
+      "event": "running",
+      "by": "worker-round02-17-landscape-06-gpt62-20261204-1030z",
+      "note": "Verified and recovered the Coordinator-prepared Package Artifact against the pinned global Manifest record; shared input and vocabulary Artifacts verified. Five assigned originals decoded and SHA-256 matched existing PixAI v1/Camie v2 source rows. Beginning page-level visual refinement; no new inference or retrieval."
     }
   ],
   "result_commit": null,
