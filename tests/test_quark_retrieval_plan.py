@@ -112,3 +112,26 @@ class RetrievalPlanTests(unittest.TestCase):
         self.write(path,request)
         with self.assertRaises(ExportError):
             plan_request("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
+
+    def test_volume_artifact_mode_can_retry_only_requested_volume_numbers(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        row = json.loads(manifest_path.read_text())
+        row["archive_size"] = 3
+        row["volumes"] = [
+            {"number":1,"file":"a.zip.001","size":1,"sha256":"0"*64},
+            {"number":2,"file":"a.zip.002","size":1,"sha256":"1"*64},
+            {"number":3,"file":"a.zip.003","size":1,"sha256":"2"*64},
+        ]
+        self.write("metadata/package-manifest.jsonl",row)
+        manifest_sha=hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request={
+            "mode":"coordinator_prefetch","delivery_mode":"volume_artifacts",
+            "request_id":"prefetch-volumes-retry-003","coordinator_session_id":"coordinator-round03",
+            "round_id":"03","manifest_sha256":manifest_sha,"package_ids":["a-001"],
+            "volume_numbers":[3]
+        }
+        path="tasks/retrieval-requests/prefetch-volumes-retry-003.json"
+        self.write(path,request)
+        result=plan_request("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
+        self.assertEqual(result["packages"],[])
+        self.assertEqual([x["volume_number"] for x in result["volume_parts"]],[3])
