@@ -1,0 +1,91 @@
+{
+  "task_id": "round01-04-shirabi",
+  "worker_session_id": "worker-round01-04-shirabi",
+  "status": "waiting_retrieval",
+  "updated_at": "2026-12-04T06:24:11.447Z",
+  "coverage": {
+    "works": 8,
+    "expected_pages": 24,
+    "raw_rows": 24,
+    "raw_camie_v2_ok": 24,
+    "raw_pixai_v1_ok": 24,
+    "original_images_received": 0,
+    "visually_reviewed": 0,
+    "refined_pages": 0
+  },
+  "verified_inputs": {
+    "input_artifact_run_id": 47182603845,
+    "input_artifact_id": 15765180092,
+    "input_artifact_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "vocabulary_run_id": 47183481598,
+    "vocabulary_artifact_id": 15763043373,
+    "vocabulary_artifact_sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "vocabulary_sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "vocab_integrity_check": "ok",
+    "unique_raw_character_copyright_candidates": 467,
+    "lookup_counts": {
+      "exact": 461,
+      "active_alias": 5,
+      "deprecated_unmapped": 1
+    }
+  },
+  "retrieval": {
+    "failed_attempt": {
+      "ticket": 4,
+      "request_id": "r-round01-04-shirabi-4",
+      "request_commit": "3b03b3da70c75ff8f3da27a4836e1d4271e463c0",
+      "run_id": 47279765360,
+      "status": "failure",
+      "reason": "Quark browse directory_step=1 returned exit=1 code=1007 for all three attempts; artifact upload skipped; no package recovered.",
+      "released": true,
+      "queue_release_commit": "85014460530b92ab526141345493590688015cbe"
+    },
+    "retry": {
+      "ticket": 10,
+      "request_id": "r-round01-04-shirabi-10",
+      "status": "waiting",
+      "requested_at": "2026-12-04T06:16:36.500Z",
+      "lease_expires_at": "2026-12-04T12:16:36.500Z",
+      "request_file_created": false,
+      "action_run_id": null
+    }
+  },
+  "last_queue_snapshot": {
+    "active": [
+      {
+        "ticket": 5,
+        "task_id": "round01-07-arknights-set",
+        "status": "active"
+      }
+    ],
+    "waiting": [
+      {
+        "ticket": 6,
+        "task_id": "round01-06-landscape"
+      },
+      {
+        "ticket": 7,
+        "task_id": "round01-08-hagi"
+      },
+      {
+        "ticket": 8,
+        "task_id": "round01-09-ugoira"
+      },
+      {
+        "ticket": 9,
+        "task_id": "round01-05-aofu"
+      },
+      {
+        "ticket": 10,
+        "task_id": "round01-04-shirabi"
+      }
+    ]
+  },
+  "next_action": "Wait until ticket 10 is promoted to active; then update claim to retrieving, create immutable request file once, follow the push Action, download Artifact, verify package and image hashes/paths, and release FIFO only after validation.",
+  "prohibitions": [
+    "Do not start a retrieval Action before ticket 10 is active.",
+    "Do not reuse the failed ticket 4 request file.",
+    "Do not visually label any page before actual original image retrieval.",
+    "Do not rerun coarse tagging or alter shared infrastructure."
+  ]
+}
