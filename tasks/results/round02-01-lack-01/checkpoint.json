@@ -4,20 +4,20 @@
   "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
   "status": "running",
   "expected_pages": 5,
-  "completed_pages": 3,
-  "remaining_pages": 2,
+  "completed_pages": 4,
+  "remaining_pages": 1,
   "completed_page_keys": [
     "50982731:0",
     "62273807:0",
-    "76640335:0"
+    "76640335:0",
+    "88841202:0"
   ],
   "remaining_page_keys": [
-    "88841202:0",
     "101230765:0"
   ],
-  "last_completed_page_key": "76640335:0",
-  "last_completed_work_id": 76640335,
-  "updated_at": "2026-12-04T11:01:06.529Z",
+  "last_completed_page_key": "88841202:0",
+  "last_completed_work_id": 88841202,
+  "updated_at": "2026-12-04T11:02:53.149Z",
   "resumable": true,
-  "note": "Completed 3/5 pages; all nine Hashira plus Kaburamaru individually reviewed."
+  "note": "Completed 4/5 pages; long-haired Rei and specific film copyright tag normalized."
 }
