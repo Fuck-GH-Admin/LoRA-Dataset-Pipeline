@@ -1,0 +1,134 @@
+{
+  "task_id": "round01-08-hagi",
+  "worker_session_id": "worker-round01-08-hagi",
+  "stage": "waiting_retrieval",
+  "claim_commit": "1873b5777c3c22695f8a4296be62f39a835f3003",
+  "input_artifact": {
+    "run_id": 47182603845,
+    "artifact_id": 15765180092,
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "actual_sha256_verified": true
+  },
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "subset_manifest_sha256": "584bb426eaee066908a981bbd699ec548a608feda16f8d460a53368a4c3e2d00",
+    "raw_jsonl_sha256": "f7b316a8507ceddf38b3e47c2aa9b271d351219fa9469da513bb140913f74e08",
+    "source_run_id": "pixiv-dual-20261203",
+    "schema_version": "1.2"
+  },
+  "coverage": {
+    "expected_works": 36,
+    "metadata_works_verified": 36,
+    "expected_static_pages": 37,
+    "unique_manifest_raw_keys_matched": 37,
+    "raw_rows": 37,
+    "pixai_v1_ok": 37,
+    "camie_v2_ok": 37,
+    "source_age_rating_null": 37,
+    "r18_or_r18g_source_tag_count": 0,
+    "raw_record_decode_ok": 37,
+    "pixai_top_rating_counts": {
+      "rating:g": 37
+    },
+    "camie_top_rating_counts": {
+      "rating_general": 31,
+      "rating_sensitive": 6
+    },
+    "real_archives_verified": 0,
+    "actual_image_hashes_verified": 0,
+    "visually_reviewed": 0,
+    "final_normalized": 0
+  },
+  "checks": {
+    "source_metadata_author_id": true,
+    "metadata_image_id": true,
+    "raw_author_id": true,
+    "raw_filename_matches_manifest": true,
+    "raw_relpath_matches_manifest": true,
+    "recorded_image_sha256_present": true,
+    "manifest_volume_sizes_sum_to_archive_size": true,
+    "volume_size_limit": true,
+    "archive_size_limit": true,
+    "original_source_rating_checked": true,
+    "source_rating_does_not_guarantee_visual_eligibility": true
+  },
+  "vocabulary": {
+    "artifact_id": 15763043373,
+    "run_id": 47183481598,
+    "artifact_sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "artifact_and_both_payload_hashes_verified": true,
+    "query_check_status": "ok",
+    "sqlite_quick_check": "ok",
+    "tags_count": 1875800,
+    "query_smoke": {
+      "scenery": "exact",
+      "solo": "exact",
+      "school_uniform": "exact",
+      "original": "exact"
+    },
+    "wiki_pages": 0
+  },
+  "packages": [
+    {
+      "id": "2199289-1bf8821d2dce-0001",
+      "author_dir": "萩森じあ@2_22コミティア (2199289)",
+      "works": 30,
+      "pages": 30,
+      "volumes": 3,
+      "archive_bytes": 118240469,
+      "expected_archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+      "retrieval_status": "waiting_retrieval",
+      "request_id": "r-round01-08-hagi-7"
+    },
+    {
+      "id": "2199289-554b46d3da0d-0001",
+      "author_dir": "萩森じあ@2_27〜3_2個展 (2199289)",
+      "works": 1,
+      "pages": 1,
+      "volumes": 1,
+      "archive_bytes": 5431773,
+      "expected_archive_sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f",
+      "retrieval_status": "not_requested"
+    },
+    {
+      "id": "2199289-ca16561ce3ac-0001",
+      "author_dir": "萩森じあ (2199289)",
+      "works": 5,
+      "pages": 6,
+      "volumes": 1,
+      "archive_bytes": 19614921,
+      "expected_archive_sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207",
+      "retrieval_status": "not_requested"
+    }
+  ],
+  "fifo": {
+    "capacity": 1,
+    "request_id": "r-round01-08-hagi-7",
+    "ticket": 7,
+    "enqueue_commit": "04be68b34e22f45f08dec72c0a10c08c636df430",
+    "claim_waiting_commit": "724125b942ad3539ad31b04ee7129091b36205f0",
+    "last_observed_active_ticket": 2,
+    "active_other_task": "round01-02-lam",
+    "active_other_run_id": 47273322277,
+    "active_other_run_status": "in_progress",
+    "earlier_waiting_tickets": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "own_action_run_id": null,
+    "own_retrieval_request_file_created": false
+  },
+  "next_steps": [
+    "Read current claim, queue and cache; resume same worker/task, do not claim another task.",
+    "If still waiting do not poll or bypass; when capacity allows, CAS promote FIFO head only. When own request is active, set retrieving and create its immutable retrieval request once; use returned commit SHA to find actual run.",
+    "Verify package artifact outer CRC, recorded volume verification, archive SHA256, CRC, exact path count and every actual image hash against raw; CAS cache update and release own active only after successful verification or terminal failure.",
+    "Request remaining packages sequentially under FIFO, recheck cache first. Observe every actual original and validate rating; do not treat source metadata or coarse predictions as observed content. Perform V1.2 EN tags, explicit identity dictionary, EN/ZH captions, Chinese search, offline vocabulary and structure validation; submit final artifacts and report, then mark submitted."
+  ],
+  "note": "This is a reproducible preparation checkpoint, not a completed semantic result. No actual image bytes were available; no captions/tags or visual eligibility were asserted. Shared source and vocabulary artifacts are reusable after workspace reset."
+}
