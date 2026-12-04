@@ -55,5 +55,7 @@
   "report_path": null,
   "blocked_reason": null,
   "checkpoint": null,
-  "claim_lock_path": null
+  "claim_lock_path": null,
+  "last_activity_at": null,
+  "failure_reason": null
 }
