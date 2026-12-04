@@ -2,10 +2,10 @@
   "task_id": "round02-10-aofu-04",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:28:08.861Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,14 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed",
+    "worker-session:worker-round02-10-aofu-04-gpt62-20261204T102808z"
   ],
   "output_path": "tasks/results/round02-10-aofu-04/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-10-aofu-04-gpt62-20261204T102808z",
+  "worker_declaration": "Worker session worker-round02-10-aofu-04-gpt62-20261204T102808z claims exclusive visual refinement for author 碧風羽 (635526), Package 635526-64473ea3d0e8-0001, work_ids [101491103, 103842796, 104098928, 104391651, 104491581], page keys [101491103:0, 103842796:0, 104098928:0, 104391651:0, 104491581:0]. Goal: inspect Pixiv source metadata, both existing rough-tag predictions, and each real image; correct, complete and disambiguate V1.2 tags, character identity mappings, captions and Chinese search fields, then normalize with the pinned offline Danbooru vocabulary. Outputs only under tasks/results/round02-10-aofu-04/. Out of scope: all other authors, works and pages; any new tagging model or coarse-tag rerun; Quark/FIFO/retrieval requests/Actions; source metadata edits; and shared infrastructure.",
+  "claimed_at": "2026-12-04T10:28:08.861Z",
+  "lease_expires_at": "2026-12-04T16:28:08.861Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,10 +99,17 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:28:08.861Z",
+      "event": "claimed",
+      "by": "worker-round02-10-aofu-04-gpt62-20261204T102808z",
+      "note": "Atomic Worker claim via current claim-file SHA-CAS; exact page scope and conflict keys verified against active-scope-index; Round 02 plan and Coordinator-verified Package cache are valid. Reusing shared inputs and vocabulary Artifact; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "schema_version": "1.2"
 }
