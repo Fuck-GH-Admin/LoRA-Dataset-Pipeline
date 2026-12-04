@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-04-shirabi-02",
+  "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+  "operation": "gpt_refine",
+  "status": "running",
+  "author": {
+    "id": 216403,
+    "name": "しらび"
+  },
+  "work_ids": [
+    89115945
+  ],
+  "page_keys": [
+    {
+      "work_id": 89115945,
+      "page": 0
+    },
+    {
+      "work_id": 89115945,
+      "page": 1
+    },
+    {
+      "work_id": 89115945,
+      "page": 2
+    },
+    {
+      "work_id": 89115945,
+      "page": 3
+    },
+    {
+      "work_id": 89115945,
+      "page": 4
+    },
+    {
+      "work_id": 89115945,
+      "page": 5
+    },
+    {
+      "work_id": 89115945,
+      "page": 6
+    },
+    {
+      "work_id": 89115945,
+      "page": 7
+    }
+  ],
+  "package_ids": [
+    "216403-5f59f1f68a7c-0001"
+  ],
+  "expected_coverage": "1 complete work, 8 static image pages; only work_id 89115945 pages 0-7.",
+  "source_run_id": "pixiv-dual-20261203",
+  "source_metadata": {
+    "title": "86ーエイティシックスー",
+    "date": "2021-04-12T15:00:00+00:00",
+    "pages": 8,
+    "bookmark_count": 40102,
+    "link": "https://www.pixiv.net/en/artworks/89115945",
+    "tags": [
+      "86-エイティシックス-",
+      "電撃文庫",
+      "公式",
+      "エイティシックス10000users入り",
+      "ヴラディレーナ・ミリーゼ",
+      "シンエイ・ノウゼン",
+      "仕事絵"
+    ]
+  },
+  "progress": {
+    "completed_pages": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "remaining_pages": [
+      5,
+      6,
+      7
+    ],
+    "completed_count": 5,
+    "total_count": 8
+  },
+  "artifacts": {
+    "package": {
+      "run_id": 47309112576,
+      "artifact_id": 15828152987,
+      "name": "quark-package-216403-5f59f1f68a7c-0001-47309112576",
+      "downloaded_file": "round02-package-216403-5f59f1f68a7c-0001.zip",
+      "outer_sha256": "a8615a45855d9e7f7a6d67541ed3bcc4a593243f46dbd87802d97e8ec291630a",
+      "inner_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+      "expires_at": "2026-12-05T09:45:23Z"
+    },
+    "shared_inputs": {
+      "run_id": 47182603845,
+      "artifact_id": 15765180092,
+      "name": "round-inputs-47182603845",
+      "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+      "expires_at": "2026-12-10T19:13:55Z"
+    },
+    "vocabulary": {
+      "run_id": 47183481598,
+      "artifact_id": 15763043373,
+      "name": "shared-danbooru-vocab-47183481598",
+      "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "expires_at": "2026-12-10T19:18:32Z"
+    }
+  },
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "created_at": "2026-12-04T10:51:13.575Z",
+  "updated_at": "2026-12-04T10:51:13.575Z",
+  "result_files": [
+    "task.json",
+    "refined.jsonl",
+    "normalized.jsonl",
+    "search_zh.jsonl",
+    "coarse-review.jsonl",
+    "captions-export.jsonl",
+    "checkpoint.json",
+    "report.md",
+    "source-provenance.json",
+    "image-verification.json",
+    "validation.json"
+  ]
+}
