@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-01-lack-01",
+  "package_id": "83739-29e440ff228c-0001",
+  "recovery_script": {
+    "path": "scripts/recover_quark_package_artifact.py",
+    "main_blob_sha": "7284e0109426504616c954df7569088a32aeb4fe",
+    "local_execution": "pass"
+  },
+  "artifact": {
+    "artifact_id": 15814707838,
+    "run_id": 47279148324,
+    "sha256": "0292c4dd033c27a9d28fd309718907ddfc62de295e0de075fd290a813addceae",
+    "size_bytes": 20858385,
+    "zip_crc": "ok",
+    "duplicate_members": 0
+  },
+  "inner_archive": {
+    "name": "package-0001.zip",
+    "size_bytes": 20851588,
+    "sha256": "86b0cb0bab0009f3f780e7f1f633165f845b7c309c5195d8e0d9842badecde97",
+    "manifest_sha256_match": true,
+    "zip_crc": "ok",
+    "archive_member_count": 9,
+    "image_member_count": 9,
+    "expected_page_count": 9,
+    "manifest_paths_match": true,
+    "symlinks": 0
+  },
+  "scoped_extraction": {
+    "expected_pages": 5,
+    "extracted_pages": 5,
+    "decoded_images": 5,
+    "all_sha256_verified": true,
+    "images": [
+      {
+        "work_id": 50982731,
+        "page": 0,
+        "filename": "50982731_p0.jpg",
+        "size_bytes": 7590510,
+        "sha256": "223de354c733675999e45de4eb525ff513dfec51dbbc9a103aa32fb6e94fd8ed",
+        "width": 3000,
+        "height": 4439,
+        "format": "JPEG"
+      },
+      {
+        "work_id": 62273807,
+        "page": 0,
+        "filename": "62273807_p0.png",
+        "size_bytes": 1067027,
+        "sha256": "a930d81c1d792732c5c8bc7bf27cca670068e61bbc410606259d12fb3fc746e7",
+        "width": 512,
+        "height": 875,
+        "format": "PNG"
+      },
+      {
+        "work_id": 76640335,
+        "page": 0,
+        "filename": "76640335_p0.png",
+        "size_bytes": 3559599,
+        "sha256": "71cbfe0a97bb3bcae9c0cc430f1eeb45e52d7a6d8a787725b06ce041a83b7eb0",
+        "width": 1737,
+        "height": 1500,
+        "format": "PNG"
+      },
+      {
+        "work_id": 88841202,
+        "page": 0,
+        "filename": "88841202_p0.png",
+        "size_bytes": 1922040,
+        "sha256": "d233ec20aab21516071286201557ca267339f295f206a67df3c1c473dfe9f3d8",
+        "width": 986,
+        "height": 1400,
+        "format": "PNG"
+      },
+      {
+        "work_id": 101230765,
+        "page": 0,
+        "filename": "101230765_p0.png",
+        "size_bytes": 2344775,
+        "sha256": "0698a2c117c346fcd8cfbba2b12d170bc7803138358925c07f2ae7274bb16ba6",
+        "width": 1065,
+        "height": 1500,
+        "format": "PNG"
+      }
+    ]
+  },
+  "source_integrity": {
+    "shared_input_artifact_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "metadata_records_found": 5,
+    "raw_prediction_records_found": 5,
+    "pixai_v1_ok": 5,
+    "camie_v2_ok": 5,
+    "source_run_id": "pixiv-dual-20261203"
+  }
+}
