@@ -5,7 +5,7 @@
   "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:24:00Z",
+  "updated_at": "2026-12-04T10:50:06Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -91,7 +91,7 @@
   "worker_session_id": "worker-round02-03-shirabi-01-gpt6-20261204-1024z",
   "worker_declaration": "Author: しらび (author_id 216403). Package IDs: 216403-5f59f1f68a7c-0001 (shared read-only Package Artifact; no Quark retrieval). Exact work_ids: 76881744. Exact page keys: 76881744:p0, 76881744:p1, 76881744:p2, 76881744:p3, 76881744:p4, 76881744:p5, 76881744:p6, 76881744:p7. Goal: 逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。 Deliverables: tasks/results/round02-03-shirabi-01/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Inputs: Round 02 shared input artifact, exact Package Artifact(s) in package-cache, original Pixiv JSON, existing pixai_v1/camie_v2 outputs, and danbooru-vocab-2026-12-03-v1. Out of scope: all work/page/package keys not listed in this claim; no Quark Action, FIFO request, new coarse tagging, third tagging model, source metadata mutation, shared infrastructure changes, or edits to other Worker result directories.",
   "claimed_at": "2026-12-04T10:24:00Z",
-  "lease_expires_at": "2026-12-04T12:24:00Z",
+  "lease_expires_at": "2026-12-04T12:50:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -121,6 +121,24 @@
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "checkpoint_id": "checkpoint-01-pages-0-4",
+    "path": "tasks/results/round02-03-shirabi-01/checkpoint.json",
+    "status": "in_progress",
+    "completed_page_keys": [
+      "76881744:p0",
+      "76881744:p1",
+      "76881744:p2",
+      "76881744:p3",
+      "76881744:p4"
+    ],
+    "pending_page_keys": [
+      "76881744:p5",
+      "76881744:p6",
+      "76881744:p7"
+    ],
+    "last_completed_page_key": "76881744:p4",
+    "resume_page_key": "76881744:p5"
+  },
   "schema_version": "1.2"
 }
