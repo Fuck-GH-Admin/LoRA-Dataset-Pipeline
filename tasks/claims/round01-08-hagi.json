@@ -2,12 +2,12 @@
   "schema_version": "1.1",
   "task_id": "round01-08-hagi",
   "coordinator_session_id": "coordinator-round01-20261204",
-  "worker_session_id": null,
+  "worker_session_id": "worker-round01-08-hagi",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 93,
   "goal": "同一作者三种目录名称、三 Package、多分卷校验；复杂构图、原创角色和环境。",
-  "worker_declaration": null,
+  "worker_declaration": "只处理 萩森じあ@2_22コミティア (ID 2199289); 3 Package(s), 36 work(s), 37 static image page(s), 5 volume(s), 143287163 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.。Package: 2199289-1bf8821d2dce-0001、2199289-554b46d3da0d-0001、2199289-ca16561ce3ac-0001；作品与页范围：95189976: 0；102178540: 0；102258595: 0；106952511: 0；107385759: 0；109137272: 0；110024346: 0；112435462: 0；112577666: 0；114442130: 0；117147465: 0；125623438: 0；125757675: 0；126146205: 0；127505237: 0；129838384: 0；131773449: 0；133551781: 0；133949197: 0；134932188: 0；135789649: 0；135875993: 0；136090720: 0；136135408: 0；136409747: 0；136507284: 0；136651605: 0；136979056: 0；137165236: 0；138224031: 0；140364159: 0；144019439: 0,1；148446199: 0；150650618: 0；150912342: 0；151227815: 0。目标：同一作者三种目录名称、三 Package、多分卷校验；复杂构图、原创角色和环境。。交付逐页真实视觉V1.2校订、中英Caption、中文检索、角色字典、离线词表审计、覆盖统计及至少10页或全部样例。仅限上述范围，使用固定共享输入、缓存优先及FIFO，排除不适合普通验收的内容；不重复推理，不新增任务、分支或修改基础设施。",
   "tags": [
     "author:2199289",
     "package:2199289-1bf8821d2dce-0001",
@@ -17,7 +17,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued",
+    "status:claimed",
     "round:01"
   ],
   "scope": {
@@ -276,9 +276,9 @@
   "expected_coverage": "萩森じあ@2_22コミティア (ID 2199289); 3 Package(s), 36 work(s), 37 static image page(s), 5 volume(s), 143287163 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
   "task_instructions": "同一作者三种目录名称、三 Package、多分卷校验；复杂构图、原创角色和环境。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-08-hagi/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-03T19:19:00Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "updated_at": "2026-12-04T05:21:40Z",
+  "claimed_at": "2026-12-04T05:21:40Z",
+  "lease_expires_at": "2026-12-04T09:21:40Z",
   "events": [
     {
       "at": "2026-12-03T19:10:00Z",
@@ -291,6 +291,12 @@
       "event": "queued",
       "by": "coordinator-round01-20261204",
       "note": "Exact scope reserved by SHA-CAS commit 6c32c21; preflight Run 47182603845 passed; published for Worker claim."
+    },
+    {
+      "at": "2026-12-04T05:21:40Z",
+      "event": "claimed",
+      "by": "worker-round01-08-hagi",
+      "note": "Atomic SHA-CAS claim and declaration. Fixed input Artifact verified against round plan SHA-256; reservation matches exactly; coverage counts match preflight."
     }
   ],
   "result_commit": null,
