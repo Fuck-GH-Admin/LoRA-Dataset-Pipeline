@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "task_id": "round02-07-aofu-01",
   "worker_session_id": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
-  "status": "running",
+  "status": "submitted",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -163,23 +163,21 @@
     "completed_page_keys": [
       "71056106:0",
       "71056106:1",
-      "79288120:0"
-    ],
-    "remaining_page_keys": [
+      "79288120:0",
       "86825657:0",
       "95446418:0"
     ],
-    "completed_pages": 3,
-    "remaining_pages": 2
+    "remaining_page_keys": [],
+    "completed_pages": 5,
+    "remaining_pages": 0
   },
-  "output_files": [
-    "task.json",
-    "refined.jsonl",
-    "normalized.jsonl",
-    "search_zh.jsonl",
-    "checkpoint.json",
-    "report.md"
-  ],
+  "output_files": {
+    "refined": "tasks/results/round02-07-aofu-01/refined.jsonl",
+    "normalized": "tasks/results/round02-07-aofu-01/normalized.jsonl",
+    "search_zh": "tasks/results/round02-07-aofu-01/search_zh.jsonl",
+    "report": "tasks/results/round02-07-aofu-01/report.md",
+    "checkpoint": "tasks/results/round02-07-aofu-01/checkpoint.json"
+  },
   "constraints": {
     "no_quark_action": true,
     "no_fifo_request": true,
@@ -188,5 +186,17 @@
     "no_scope_expansion": true,
     "no_shared_infrastructure_changes": true
   },
-  "updated_at": "2026-12-04T10:52:00Z"
+  "updated_at": "2026-12-04T11:02:00Z",
+  "result_commit": "f56fd5d750d60d414def941d0187f16bfbce291d",
+  "result_summary": "Completed all five scoped pages with visual refinement, Chinese/English captions, offline Danbooru normalization, rating review and recovery evidence.",
+  "validation": {
+    "jsonl_parse": "pass",
+    "exact_page_key_coverage": "5/5",
+    "duplicate_page_keys": "none",
+    "normalized_refined_consistency": "pass",
+    "search_refined_consistency": "pass",
+    "retained_tag_vocabulary_audit": "pass",
+    "source_image_sha256_match": "5/5",
+    "r18_r18g_review": "pass"
+  }
 }
