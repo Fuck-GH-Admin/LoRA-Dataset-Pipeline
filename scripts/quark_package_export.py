@@ -582,6 +582,101 @@ def export_package(
     return package_report
 
 
+
+def export_single_volume(
+    package: dict[str, Any],
+    volume_number: int,
+    browser: QuarkBrowser,
+    output_root: Path,
+    work_dir: Path,
+    env: dict[str, str],
+) -> dict[str, Any]:
+    """Download exactly one <=45 MB manifest volume for a standalone Artifact."""
+    matches = [item for item in package["volumes"] if item["number"] == volume_number]
+    if len(matches) != 1:
+        raise ExportError(
+            f"Package {package['package_id']} has no unique volume number {volume_number}."
+        )
+    volume = matches[0]
+    if volume["size"] > 45_000_000:
+        raise ExportError(
+            f"Volume {volume['file']} exceeds the 45,000,000-byte transfer limit."
+        )
+
+    target_fid = browser.resolve_directory(package["quark_directory"])
+    volume_dir = work_dir / "volumes" / package["package_id"]
+    downloaded = download_volume(browser, target_fid, volume, volume_dir, env)
+
+    package_root = output_root / "packages" / package["package_id"]
+    volume_root = package_root / "volumes"
+    volume_root.mkdir(parents=True, exist_ok=True)
+    destination = volume_root / volume["file"]
+    if destination.exists():
+        destination.unlink()
+    shutil.copy2(downloaded, destination)
+    verify_file(destination, volume["size"], volume["sha256"], volume["file"])
+
+    report = {
+        "package_id": package["package_id"],
+        "asset_type": package["asset_type"],
+        "archive_name": package["archive_name"],
+        "archive_size": package["archive_size"],
+        "archive_sha256": package["archive_sha256"],
+        "volume_count": len(package["volumes"]),
+        "volume": {
+            "number": volume["number"],
+            "file": volume["file"],
+            "size": volume["size"],
+            "sha256": volume["sha256"],
+        },
+        "status": "volume_verified",
+    }
+    (package_root / "volume.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return report
+
+
+def command_export_volume(args: argparse.Namespace) -> None:
+    manifest = load_manifest(Path(args.manifest))
+    selected = select_packages(manifest, args.package_id)
+    if len(selected) != 1:
+        raise ExportError("Volume export requires exactly one package_id.")
+    package = selected[0]
+    cli = Path(args.cli).resolve()
+    if not cli.is_file():
+        raise ExportError(f"Vendored Quark CLI not found: {cli}")
+    work_dir = Path(args.work_dir).resolve()
+    output_root = Path(args.output_dir).resolve()
+    work_dir.mkdir(parents=True, exist_ok=True)
+    if output_root.exists():
+        shutil.rmtree(output_root)
+    output_root.mkdir(parents=True)
+
+    env = os.environ.copy()
+    env["DSH_HOME"] = str(Path(env.get("DSH_HOME", work_dir / ".dsh")).resolve())
+    env["NO_PROXY"] = "*"
+    env["no_proxy"] = "*"
+    env["DSH_SESSION_ID"] = env.get("DSH_SESSION_ID", "quark-pixiv-package-export")
+    env["QK_E2E_ACTIVE"] = "1"
+    env["QK_E2E_WPK"] = "0"
+    Path(env["DSH_HOME"]).mkdir(parents=True, exist_ok=True)
+
+    browser = QuarkBrowser(cli, work_dir, env)
+    report = export_single_volume(
+        package, int(args.volume_number), browser, output_root, work_dir, env
+    )
+    payload_size = sum(
+        path.stat().st_size for path in output_root.rglob("*") if path.is_file()
+    )
+    if payload_size > 45_100_000:
+        raise ExportError(
+            f"Single-volume Artifact payload exceeds safe 45.1 MB budget: {payload_size}"
+        )
+    print("QUARK_VOLUME_EXPORT " + json.dumps(report, ensure_ascii=False))
+
+
 def command_plan(args: argparse.Namespace) -> None:
     manifest = load_manifest(Path(args.manifest))
     selected = select_packages(manifest, args.package_ids)
@@ -781,6 +876,17 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--work-dir", required=True)
     export.add_argument("--output-dir", required=True)
     export.set_defaults(func=command_export)
+
+    export_volume = subparsers.add_parser(
+        "export-volume", help="Download exactly one manifest volume as a small standalone Artifact."
+    )
+    export_volume.add_argument("--manifest", required=True)
+    export_volume.add_argument("--package-id", required=True)
+    export_volume.add_argument("--volume-number", required=True, type=int)
+    export_volume.add_argument("--cli", required=True)
+    export_volume.add_argument("--work-dir", required=True)
+    export_volume.add_argument("--output-dir", required=True)
+    export_volume.set_defaults(func=command_export_volume)
 
     encrypt = subparsers.add_parser("encrypt", help="Encrypt a verified package export payload.")
     encrypt.add_argument("--payload-dir", required=True)
