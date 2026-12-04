@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T11:18:00Z",
+  "updated_at": "2026-12-04T11:27:00Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -134,6 +134,12 @@
       "event": "checkpoint",
       "by": "worker-round02-22-hagi-04-gpt62-20261204-1044",
       "note": "Committed V1.2 refined/normalized/Chinese-search rows for 133949197:0. Confirmed original pansy illustration; rejected unsupported Furina/Genshin identity and visual mislabels. Excluded deprecated_unmapped white_footwear. Checkpoint 4/5."
+    },
+    {
+      "at": "2026-12-04T11:27:00Z",
+      "event": "checkpoint",
+      "by": "worker-round02-22-hagi-04-gpt62-20261204-1044",
+      "note": "Committed V1.2 refined/normalized/Chinese-search rows for 134932188:0. Confirmed original book-cover illustration, open book, penguin and secondary objects; rejected hakama/desk false positives and held zero-count geometric_shapes out of normalized tags. Checkpoint 5/5."
     }
   ],
   "result_commit": null,
@@ -141,9 +147,9 @@
   "blocked_reason": null,
   "checkpoint": {
     "path": "tasks/results/round02-22-hagi-04/checkpoint.json",
-    "completed_pages": 4,
-    "remaining_pages": 1,
-    "updated_at": "2026-12-04T11:18:00Z",
-    "summary": "Completed 133949197:0; original white-haired girl among pansies retained; Furina/Genshin false positive rejected; deprecated white_footwear excluded."
+    "completed_pages": 5,
+    "remaining_pages": 0,
+    "updated_at": "2026-12-04T11:27:00Z",
+    "summary": "Completed all 5 scoped pages; original character identities and book-cover context reviewed; no unresolved page work remains."
   }
 }
