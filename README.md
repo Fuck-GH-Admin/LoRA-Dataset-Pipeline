@@ -13,7 +13,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
 | 4 | [Resource-First 多会话协调规范 V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
 
-一个或多个 Coordinator 负责决定目标、拆分范围并发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)。Worker 启动后自行从已发布队列中认领一项任务，并在同一次原子更新中声明目标。多个 Coordinator 共用 `tasks/registry/active-scope-index.json` 做 SHA-CAS 范围冲突控制；夸克取回通过 `tasks/registry/retrieval-queue.json` FIFO 排队。普通取回/精标任务直接在 main 的唯一任务目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
+Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)，只认领已 ready 的任务，不负责 Quark 取回、不等待 FIFO。Coordinator/Worker 通过 `active-scope-index.json` 与 claim 文件 SHA-CAS 控制范围和认领。普通精标任务直接在 main 的独立结果目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
 根据任务继续阅读实际运行清单、相应工作流与脚本；需要使用本地夸克 CLI 时另读 [LOCAL_USAGE.md](docs/LOCAL_USAGE.md)。规范描述目标与契约；实际分支代码、运行清单及可复核的测试证据用于确认当前实现状态。若文档与实现不一致，应明确指出并解决实际执行障碍，不得把计划、模拟测试或历史试点当作已验收的生产能力。
 
@@ -33,15 +33,12 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 
 ### Round 02：25 个 Worker 的 Resource-First 测试
 
-1. Coordinator 完整阅读上述必读文档，检查当前 main、取回 PR/工作流状态、共享基础设施和现有任务；选择作者并拆分为范围清晰的 queued 任务。
-2. Coordinator 从 Catalog 与 Package Manifest 选择作者，明确 author_id、作品数、静态图片页数、所有关联 package_id、总字节数与粗标覆盖情况；使用 active-scope-index 的 SHA-CAS 预留范围，成功后发布 queued 任务。不能把一个作者的部分 Package 宣称为完整作者；如有独立 Ugoira、缺失或不纳入静态测试的资产，明确列出。
-3. 所有 Worker 使用同一份 [通用提示词](prompts/WORKER_SESSION_PROMPT.md)，自行认领一项 queued 任务，并在同一次更新中声明目标。需要取回时进入 retrieval-queue FIFO；未轮到时等待，不绕过队列。
-4. Worker 使用 [共享取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)，先查询共享缓存；没有有效缓存才申请 FIFO 许可并提交不可变 request 文件触发 main Action。按 Package 分别取回，验证分卷记录、完整 ZIP SHA-256、CRC 与页路径。不要使用退役分支或旧 RSA/AES 流程。若入口、授权、Artifact 下载或实际哈希校验阻塞，更新 claim 为 blocked 并记录原因；不泄露凭证、不把原图写入 Git、不把模拟测试记为实测。
-4. 使用 `(work_id, page)` 及可用的 SHA-256 关联每张实际原图、Pixiv 原始作品 JSON 与已发布的两个模型预测。作品级 Tags 是线索而不是每页标签；不重跑成功的粗标记录，不新增第三模型。
-5. GPT 直接完成整批视觉校订：先读 Pixiv Tags 和标题/简介，再看原图与粗标，保留正确标签，删除错误标签，主动消歧、修正、补漏并调整主体和次要元素。确认非原创虚构角色时必须保留规范角色名及有证据的所属作品；仅在确实无法确认时记录未决及原因。角色字段、标签分组与自然语言描述按设计规范执行。
-6. 使用固定版本 Danbooru 离线词表批量规范化，保留词表未命中/歧义及处理记录。生成英文 Danbooru Tags、英文自然语言 Caption、独立中文检索标签与中文描述。普通程序只做结构、主键、重复、哈希、类别和词表一致性等确定性校验，不再增加语义打标或模型审核层。
-7. Worker 将校订结果及验收报告保存到 claim 指定的 `tasks/results/<task_id>/`，说明作者/作品/页/package 覆盖数、成功/失败/未决、实际执行证据、词表版本及可追溯的修改记录；抽样展示至少 10 张（不足则全部）中英文结果供用户验收，同时保留完整批次结果。原始图片、原始 JSON 和已发布粗标保持不变；不得自行合并未获授权的 PR 或泄露敏感信息。
-
+1. Coordinator 先取消 Round 01 未完成的旧任务，保留已提交结果和历史审计证据。
+2. Coordinator 汇总剩余 130 页所需的 7 个视觉 Package，复用有效缓存，通过一次批量 prefetch Action 取回缺失 Package，并逐包恢复校验。
+3. 资源全部 ready 后，Coordinator 把 130 页按完整作品拆成恰好 25 项 queued 任务，完成范围 CAS 和 page-key 覆盖校验。
+4. 用户把同一份 [Worker 提示词](prompts/WORKER_SESSION_PROMPT.md) 发给 25 个新会话。Worker 只下载已准备好的 GitHub Artifact，不调用 Quark、不进入 FIFO、不等待。
+5. Worker 先读 Pixiv 原始 Tags/标题/简介，再结合真实图片和已有双模型粗标完成 V1.2 校订与离线 Danbooru 规范化。
+6. Worker 每完成若干页提交 checkpoint；暂停时转为 `ready_to_resume`，新会话可以继续，不重复已完成页面。完成后提交 `submitted`，由 Coordinator 验收。
 ---
 
 仓库同时保留夸克网盘授权范围检查工作流和内置夸克 CLI（`quark-skill/`）。以下是原有授权、CLI 与故障排查说明。
