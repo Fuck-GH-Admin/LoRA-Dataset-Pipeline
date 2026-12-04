@@ -19,7 +19,7 @@
 
 ## States
 
-`draft` -> `queued` -> `claimed` -> `running` -> `submitted` -> `completed`
+`draft` -> `queued` -> `claimed` -> `running` -> `submitted` -> `completed`; after 3h without a valid Worker heartbeat/checkpoint/result commit, Coordinator marks the session `failed` (incomplete), preserves checkpoint/results, releases its owned lock, and may explicitly requeue as `ready_to_resume`.
 
 Retrieval may pass through `waiting_retrieval` and `retrieving`. A task may become `blocked` or `failed`. Only the Coordinator releases the scope reservation and task lock after acceptance, cancellation or explicit reassignment.
 
@@ -32,3 +32,8 @@ Retrieval may pass through `waiting_retrieval` and `retrieving`. A task may beco
 - Complete protocol: `../../docs/RESOURCE_FIRST_COORDINATION_V1_2.md`
 
 Do not create a task-specific Worker prompt. Do not create a task branch for ordinary retrieval/refinement work.
+
+
+## Heartbeat and timeout
+
+Worker heartbeat interval: at most 30 minutes. Each heartbeat appends `event=heartbeat`, updates `last_activity_at`, and sets `lease_expires_at=last_activity_at+3h`. Coordinator only marks a session `failed` after 3 full hours without any valid heartbeat/checkpoint/result commit and after checking GitHub commit history. Preserve partial outputs and checkpoint; explicitly transition to `ready_to_resume` before reassignment.
