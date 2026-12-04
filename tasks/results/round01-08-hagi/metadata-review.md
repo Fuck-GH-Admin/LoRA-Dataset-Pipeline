@@ -81,7 +81,7 @@ Pixiv source ratings are absent for all 37 pages, and no R-18/R-18G source Tags 
 | 144019439 p1 | rating_sensitive | 0.655 | 0.658 | 0.352 | 0.360 |
 | 150650618 p0 | rating_sensitive | 0.421 | 0.922 | 0.269 | 0.120 |
 
-Camie has rating_questionable >=0.30 or rating_explicit >=0.30 on 136090720 p0 and 144019439 p1. Inspect these pages before deciding ordinary-batch eligibility. Neither model scores nor missing Pixiv source ratings certify visual eligibility. Do not classify as R-18/R-18G without image evidence.
+Camie rating_sensitive is >=0.35 on all 37 pages (range 0.356–0.922; median 0.574), while rating_general can also be high on the same page. These are independent, non-normalized model scores, not mutually exclusive class probabilities or a defensible automatic exclusion threshold. Camie has rating_questionable >=0.30 or rating_explicit >=0.30 on 136090720 p0 and 144019439 p1. Inspect all pages visually, prioritizing these two and the six top-class mismatches, before deciding ordinary-batch eligibility. Neither model scores nor missing Pixiv source ratings certify visual eligibility. Do not classify as R-18/R-18G without image evidence.
 
 ## Character and copyright candidates
 
