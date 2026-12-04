@@ -253,7 +253,7 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 8. 校验每个分卷 SHA-256，按序拼接完整 ZIP 或原始 Ugoira ZIP，再校验完整文件 SHA-256；普通 ZIP 执行 ZIP 完整性测试，Ugoira ZIP 保持原始字节不变。
 9. 只提取任务所需的作品图片，不要求把整个作者目录交给模型。
 10. 默认可将完整归档封装为一个临时 Artifact。若聚合 Artifact 超过当前连接器单文件物化限制（100 MB），必须改用原始分卷 Artifact 模式：每个不超过 45,000,000 bytes 的原始 volume 单独上传为 Artifact，逐卷下载到本地工作区后拼接；不得因聚合 Artifact 过大而跳过本地恢复或复用旧记录。超大作品的多个 package 或 Ugoira 取回结果超过单个 Artifact 限制时，同样拆分为多个 Artifact。
-11. Artifact 只用于短期中转，设置尽可能短的保留期；不得将临时 Artifact 当作长期数据源。对于多卷 Package，Artifact 必须按 Manifest 原始分卷分别生成，每个 Artifact ≤45,000,000 bytes；Coordinator/Worker 在本地工作区按卷号拼接并校验完整归档 SHA-256 与 ZIP CRC。对于多卷 Package，Artifact 必须按 Manifest 原始分卷分别生成，每个 Artifact 小于等于 45,000,000 bytes；Coordinator/Worker 在本地工作区按卷号拼接并校验完整归档 SHA-256 与 ZIP CRC。
+11. Artifact 只用于短期中转，设置尽可能短的保留期；不得将临时 Artifact 当作长期数据源。若聚合包不能安全物化，按 Manifest 原始分卷分别生成 Artifact；原始卷 ≤45,000,000 bytes，外层 ZIP 可有少量元数据开销。Coordinator/Worker 在本地按卷号拼接并校验完整归档 SHA-256 与 ZIP CRC。
 
 ### 6.1 遥测禁用要求
 
@@ -335,7 +335,7 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 | main 上统一 Package 取回入口 | 已合并 | PR #1、Git diff 请求触发修复；见 [共享取回操作](SHARED_PACKAGE_RETRIEVAL.md) |
 | 普通 Artifact 与工作区恢复 | 真实单包成功 | [Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)，Artifact 15763356444 已在协调工作区下载并复核 SHA-256 与 CRC；不同 Worker 复用仍需测试 |
 | 多 Package Artifact 自动拆分 | 已实现每 Package 一个 Artifact | 当前 5,602 个 Package 全部小于 450 MB。多个包独立上传；单个归档超过 450 MB 的未来例外需实现分段取回，不能误称已支持。手工批量单次受 GitHub matrix 256 job 上限约束，可分多次运行 |
-| 多会话任务认领 | 规范与模板已建立 | 见 `docs/TASK_REGISTRY_SPEC_V1.md`；第一阶段由单一 Coordinator 通过仓库 JSON claim 记录分配，尚不引入额外常驻服务 |
+| 多会话任务认领 | 规范与模板已建立 | 见 `docs/RESOURCE_FIRST_COORDINATION_V1_2.md`（V1.3，旧 FIFO 文档只供审计）；第一阶段由单一 Coordinator 通过仓库 JSON claim 记录分配，尚不引入额外常驻服务 |
 
 **重要：** 历史测试分支已退役。main 单包成功只证明当前真实取回及工作区恢复；不等同于多卷、多包、超大作品与多 Worker 并发全部通过。
 

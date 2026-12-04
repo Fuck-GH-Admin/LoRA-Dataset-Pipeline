@@ -1,6 +1,6 @@
 # GPT 会话任务登记与协调规范 V1.1（历史协议）
 
-> **已被 Resource-First V1.2 取代。** 本文保留 Round 01 的旧 FIFO Worker 协议作为历史审计依据；新任务必须遵循 [Resource-First 多会话协调规范 V1.2](RESOURCE_FIRST_COORDINATION_V1_2.md)。新 Worker 不再自行申请 Quark FIFO 或等待取回。
+> **历史协议，已废弃，不可执行。** 当前唯一有效协调规范为 [Resource-First V1.3](RESOURCE_FIRST_COORDINATION_V1_2.md)（文件路径保留）。新任务只根据 current-round.json 指针，Worker 禁止 FIFO/Quark。下文只用于追溯旧设计。
 
 - 状态：Coordinator/Worker 双阶段认领协议已确定
 - 核心模式：**一个或多个 Coordinator + 任意数量的同提示词 Worker**

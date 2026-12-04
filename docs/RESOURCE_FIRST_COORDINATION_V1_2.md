@@ -1,271 +1,61 @@
-# Resource-First 多会话协调规范 V1.2（作者一致性分配修订）
-
-- 状态：Round 03 采用的规范
-- 核心原则：**先由 Coordinator 准备共享资源，再发布 Worker 任务；Worker 永远不等待 Quark 取回。**
-- Worker 数量不固定；按作者完整度和任务体量分配。一个 Worker 只能负责一个作者。当前清洁重跑批次为 8 位作者、123 件作品、172 页、8 个 Worker。
-- 适用仓库：`Fuck-GH-Admin/LoRA-Dataset-Pipeline`
-
-## 1. 为什么调整
-
-V1.1 将 Worker 与 FIFO 请求绑定。多个 Worker 同时启动后，只有队首能取回；其余会话进入等待。GPT 会话不是常驻后台进程，FIFO 更新不会唤醒已经结束当前轮次的会话，导致 active slot 可能被一个不再执行的会话占住。
-
-V1.2 将任务生命周期与会话生命周期分开，并把 Quark 取回从 Worker 执行路径中完全移出。
-
-## 2. 新的职责边界
-
-### Coordinator
-1. 盘点任务所需 Package 和共享输入。
-2. 清理历史等待请求，复用有效 Package Artifact。
-3. 汇总缺失 Package，一次性提交 Coordinator prefetch request。
-4. 等待 GitHub Actions 完成，逐包下载 Artifact 并实际恢复校验。
-5. 将已验证 Artifact 写入 package-cache。
-6. 只有所有资源 ready 后，才发布 queued Worker 任务。
-7. 监控、恢复、验收 Worker 任务。
-
-### Worker
-1. 从已发布的 queued / ready_to_resume 任务中原子认领一项。
-2. 下载并校验 Coordinator 已准备好的 GitHub Package Artifact。
-3. 读取 Pixiv 原始资料、两个已有模型的粗标和真实原图。
-4. 直接完成视觉精标、词表规范化和结果提交。
-5. 在页级检查点保存进度；暂停时将任务交还为 ready_to_resume。
-
-Worker 不调用 Quark CLI，不修改 retrieval-queue，不创建 retrieval request，不触发 Quark Action，不在会话中等待资源。
-
-## 3. 运行流程
-
-```text
-Coordinator 检查 Round / claims / cache / manifest
-                  |
-                  v
-        取消旧的未完成任务
-        保留已提交结果与历史记录
-                  |
-                  v
-      汇总全部任务所需 Package
-       复用有效缓存，计算缺失项
-                  |
-                  v
-     Coordinator Prefetch GitHub Action
-     一个请求文件，一次批量 Package 选择
-     Action 内 max-parallel=1 顺序取回
-                  |
-                  v
-       下载每个 Package Artifact
-       恢复归档、SHA / CRC / 路径校验
-                  |
-                  v
-       package-cache 全部资源 ready
-                  |
-                  v
-        发布按作者分配的 queued 任务
-                  |
-                  v
-       用户按 plan 中的 worker_count 启动 Worker
-       每个 Worker 认领一项单作者任务，直接看图
-                  |
-                  v
-       checkpoint / ready_to_resume / submitted
-                  |
-                  v
-          Coordinator 验收
-```
-
-Coordinator 的批量 Action 只负责取回与封装 Package；它不代替 GPT 执行视觉精标。GitHub Action 成功不等于工作区恢复成功，Coordinator 必须核对 Artifact 并运行恢复脚本。
-
-## 4. Coordinator 批量取回入口
-
-正式入口仍是 main 的 `.github/workflows/quark-temp-export.yml`。新增的 `mode=coordinator_prefetch` 是专门的资源准备入口：
-
-```json
-{
-  "mode": "coordinator_prefetch",
-  "request_id": "prefetch-round02-unique-id",
-  "coordinator_session_id": "coordinator-round02-20261204",
-  "round_id": "02",
-  "manifest_sha256": "<完整 package-manifest.jsonl SHA-256>",
-  "package_ids": ["package-a", "package-b"]
-}
-```
-
-- 文件必须新建在 `tasks/retrieval-requests/<request_id>.json`，不可覆盖旧请求。
-- 仅允许在 `retrieval-queue.json` 的 active 和 waiting 都为空时触发。
-- plan 脚本核对 request_id 与文件名、Manifest SHA、Package ID 列表；Package ID 必须存在于 Manifest。
-- 一次 Action 可选择多个 Package，现有 matrix 对每个 Package 独立导出 Artifact，`max-parallel=1` 保持顺序执行。
-- 每个 Package Artifact 名称为 `quark-package-<package_id>-<run_id>`，普通 Artifact，不强制 RSA/AES。
-- Package 数量不得超过 GitHub matrix 256 job 限制；超出时拆为多个连续 Coordinator prefetch 批次。
-- 若某 Package 失败，只对失败 Package 新建 request_id 重试；不得覆盖或重复触发仍在运行的请求。
-
-### Coordinator 资源验收
-
-每个 Package 必须满足：
-- 对应 export job 为 success；
-- Artifact 存在且名称与 Package ID / run_id 精确匹配；
-- 外层 Artifact ZIP CRC 正常；
-- `package.json` 的 Package ID、归档 SHA、分卷记录与 Manifest 一致；
-- 恢复后的完整归档大小和 SHA-256 与 Manifest 一致；
-- 内层 ZIP CRC 正常；
-- Manifest 预期页路径、图片数量和提取文件哈希均通过。
-
-全部通过后才以 package-cache 最新 SHA 做 CAS 更新。缓存记录 Package ID、Manifest archive SHA、archive SHA、Artifact run_id / artifact_id / name / size、verified_at、expires_at、status=available。
-
-Artifact 当前保留期为 1 天。Coordinator 应在 Worker 启动前确认缓存仍有效，并提醒用户资源 ready 后尽快启动 Worker。若延迟到 Artifact 过期，Coordinator 只重取失效 Package，不重取有效项。
-
+# Resource-First 多会话协调规范 V1.3
 
-### 4.1 原始 45 MB 分卷独立 Artifact 模式
+本文件保留原路径，替代 V1.2 中所有固定轮次、作者清单和 Worker 数量的旧启动规则。V1.2 图片级标注数据契约不变。Round 01—03 已作废；Git 历史仅供审计。以 main 当前文件和真实运行证据为准。
 
-当完整 Package 聚合 Artifact 超过当前 GitHub connector 的 100 MB 本地物化限制时，不得尝试下载/物化聚合 Artifact。Coordinator request 增加：
+## 1. 角色和两阶段运行
 
-```json
-{
-  "mode": "coordinator_prefetch",
-  "delivery_mode": "volume_artifacts",
-  "request_id": "prefetch-round03-hagi-volumes-unique",
-  "coordinator_session_id": "coordinator-round03",
-  "round_id": "03",
-  "manifest_sha256": "<完整 Manifest SHA-256>",
-  "package_ids": ["2199289-1bf8821d2dce-0001"]
-}
-```
+- 维护会话只负责机制、规范、代码、环境重置与两套提示词；不执行 Coordinator 或 Worker 的生产任务。
+- Coordinator：计划本轮、统一准备资源、实际验证、发布任务、处理阻塞和恢复、验收结果。不认领任务、不替 Worker 进行视觉精标、不启动 Worker。
+- Worker：只认领一项当前轮次已就绪的单作者任务，下载 Coordinator 已验证的 GitHub Artifact，真实看图、精标、检查点和提交。不调用夸克、不进 FIFO、不触发取回或共享资源工作流，不做 Coordinator 的任务。
+- 用户先启动一个 Coordinator；得到完整资源和发布证据后再启动相同提示词的 Worker。会话不是常驻进程，轮次之间不存在自动唤醒；禁止以空等、忙循环或口头承诺代替实际执行。Action 未结束时由 Coordinator 留下运行 ID 和持久化进度，下次唤醒后接续。
 
-- plan 输出每个 `(package_id, volume_number)` 一个 matrix item。
-- Action 逐个从夸克取回 Manifest 指定的原始 volume，单卷 ≤45,000,000 bytes；先核验该卷大小和 SHA-256，再上传独立 Artifact。
-- Artifact 名称：`quark-volume-<package_id>-<volume_number>-<run_id>`。Artifact 内容只包含该卷原始字节和 `volume.json` 元数据。
-- Coordinator 必须把每个小 Artifact 分别下载/物化到本地工作区，不能只检查 Action 成功。
-- 运行 `scripts/recover_quark_package_volumes.py`，验证每卷 Artifact ZIP CRC、卷号/文件名/大小/SHA 与 Manifest 一致，检查卷号完整无重复，再按卷号拼接原始完整 ZIP。
-- 拼接后验证完整归档大小和 SHA-256、ZIP CRC、Manifest 页路径、图片数量和图片解码；只有全部通过才更新 package-cache。
-- package-cache 的 `delivery_mode` 设为 `volume_artifacts`，保存每卷的 artifact_id、run_id、name、size、SHA、expires_at。Worker 也必须逐卷下载并在自己的本地工作区拼合，不得依赖超限聚合 Artifact。
-- 此模式不改变 Quark 原始分卷、不重新切片、不重新压缩；传输的就是 Manifest 记录的原始 45 MB 卷。
+## 2. 唯一当前轮次入口及重置隔离
 
-## 5. Round 03 清洁重跑：按作者分配
+`tasks/registry/current-round.json` 是当前轮次的唯一入口。维护重置后 status=idle，round_id、coordinator_session_id、plan_path、readiness_path 均为 null；不预填任务，不沿用旧轮次。只有 Coordinator 可通过当前 blob SHA CAS 从 idle/closed 开始新轮次，或经用户授权接续现有轮次。不得让两个 Coordinator 同时发布同一轮次。
 
-Round 03 把 Round 01 已提交的三个作者和 Round 02 的五个作者统一纳入干净的视觉精标重跑。当前预期：
+轮次 ID 采用从未使用过的小写 ASCII 字母、数字、连字符组成的唯一标识（例如 round-YYYYMMDD-序号）；所有任务 ID 均以该 ID 加连字符为前缀，不复用旧 task_id、request_id 或结果路径。指针状态 idle → preparing → ready_for_workers → closed。资源失败时保持 preparing，写明实际阻塞；不可发布 ready。计划路径为 tasks/rounds/<round_id>-plan.json，资源记录为 tasks/rounds/<round_id>-resource-readiness.json；计划字段 round 必须等于 round_id，包含 manifest_sha256、固定输入版本、目标/实际 worker_count、选定完整作者/作品范围、tasks（含 task_id）、覆盖计数和 status。
 
-| 作者 | author_id | 作品数 | 图片页 | Package 数 | Worker 数 |
-|---|---:|---:|---:|---:|---:|
-| Shimizu | 2830609 | 5 | 16 | 2 | 1 |
-| LAM | 17429 | 8 | 8 | 1 | 1 |
-| lack | 83739 | 9 | 9 | 1 | 1 |
-| しらび | 216403 | 8 | 24 | 1 | 1 |
-| 碧風羽 | 635526 | 22 | 24 | 1 | 1 |
-| ナナｓ風景絵描き | 3199975 | 34 | 36 | 1 | 1 |
-| Arknights 合集作者 | 999809 | 1 | 18 | 1 | 1 |
-| 萩森じあ | 2199289 | 36 | 37 | 3 | 1 |
-| **合计** | | **123** | **172** | **11** | **8** |
+Worker 只接受指针指定的 ready_for_workers 轮次和 plan 中登记的任务；忽略任何旧轮次文件。每次写 heartbeat、结果、检查点、claim 之前重新确认当前轮次、任务仍存在、reservation、不可变范围和本 session 的锁/owner。失去所有权或轮次被重置立即停止写入，不重建旧 claim、lock、plan 或结果目录。此机制是协作协议，不是对旧会话的远程强制终止；维护重置时旧会话仍须停止，异常写入不得纳入新轮次。
 
-Coordinator 必须以当前 Manifest、Catalog、Round 01 preflight、Round 02 plan 和原始双模型分片重新验证这些数字；任何差异都停止并报告。
+## 3. 作者一致性与并发目标
 
-### 作者分配规则
+- 以当前完整 Manifest、Catalog、Pixiv JSON 与双模型粗标清单选择真实作者范围。优先完整作者且任务体量合理，覆盖人物、风景、建筑、多人/多页等不同内容。
+- 每个 Worker 的 scope.author_ids 恰好一个作者。作者静态图片约 60 页以内（含接近该数量）由一个 Worker 负责完整静态作者范围；不得为凑数拆成少量页，不因 Package 数量拆分。
+- 作者明显超过约 60 页时，才允许按完整作品分配同一作者给多个 Worker，尽量接近合理体量，不能拆开一件作品；单件作品超过 60 页仍由一人负责。作品跨 Package 时必须包含全部关联 Package 和全部页。共享 Package 为只读输入，可以由多 Worker 同时读取，但 Worker 只标注自己的 page keys。complete_author=true 仅用于完整作者静态范围；拆分任务为 false。
+- 本次干净重跑的用户目标为 25 个 Worker（用户以后可改变目标）。Coordinator 扩大作者选择以达到目标，而不是缩小旧批次或把小作者硬拆。每项任务只对应一个 Worker；不能无声地把 25 降为 8。若确实无法按作者规则和资源条件发布目标数量，报告实际可行数量与阻塞，保持未就绪；用户另行决定是否改变目标。不得预先锁定任何历史作者或页数。
+- 普通视觉批次不混入 Ugoira、传输诊断、R18/R18G；R18 和 R18G 原始分级分别保留和统计，作为独立筛选范围，不与普通批次混用。涉及公开中转的内容必须符合授权和公开素材边界。预检发现不适合普通批次的工作，选择其他完整作者/任务，不绕过 gate。
+- 任务范围由 page keys、work_ids、package_ids、作者 ID 表达；页面互斥键仅 image:<work_id>:<page>。全轮选定作者范围必须精确覆盖，无遗漏、无重复。不得把完整作者标成已完成而实际只标了抽样页。
 
-- 每个 Worker claim 的 `scope.author_ids` 必须恰好包含一个 author_id，禁止跨作者任务。
-- 作者总静态页数在约 60 页以内，原则上由一个 Worker 完整负责该作者全部作品和 Package。
-- 作者页数明显超过约 60 页，或作品数量/任务体量确实过大时，才允许将同一作者拆给多个 Worker；每项任务仍只含该作者，目标约 60 页，按完整作品边界分配。
-- 同一作品的多页不得拆给不同 Worker。若单件作品本身超过 60 页，由一个 Worker 完整负责，作为不可拆作品例外。
-- 多个 Worker 可以读取同一个 Package Artifact；Package 是共享只读输入，不进入冲突键。冲突键只登记 `image:<work_id>:<page>`。
-- 当前 8 位作者均不超过约 60 页，因此每位作者一项任务，共 8 个 Worker。Hagi 的 3 个 Package 由同一个 Worker 负责。
-- Ugoira 和 141193997 的 71 页跨 Package 传输测试不属于视觉标注任务，不混入 Worker。
+## 4. Coordinator：先资源后发布
 
-每项 claim 明确登记唯一 author_id、该作者完整 work_ids、所有 page keys、所有 package_ids、goal、expected_coverage、输入版本和输出路径。当前任务设置 `complete_author=true`、`needs_retrieval=false`、`asset_types=["image_zip"]`。
+1. 核对当前轮次指针及旧运行/锁/任务，固定真实输入版本：Manifest 文件 SHA-256、base commit、已有双模型 run、固定 Danbooru 版本、数据契约 V1.2。只在用户授权重置时废弃旧成果；以后正常批次保留已验收成果、排除已完成页，不能每轮重置全部。
+2. 生成本轮计划和 draft claims，核对作者、完整作品、scope 与全轮 page key 覆盖。使用 tasks/templates/claim.template.json 和 tasks/schemas/claim.schema.json。新任务 output_path=tasks/results/<task_id>/，needs_retrieval=false，asset_types=["image_zip"]，owner 为 null，标签只有一个 status:draft。
+3. 新建 tasks/rounds/<round_id>-preflight-request.json（内容含 plan_path），使用 Shared round input preflight Action；检查真实 report status、每任务固定元数据、raw.jsonl、Manifest 子集、范围和双模型覆盖；不能把 Action 绿勾当成预检通过。验证 Danbooru 离线快照的发布版本、压缩文件/SQLite SHA、可查询性；必要时用 shared-vocab-cache 工作流生成共享 Artifact。记录共享输入及词表 Artifact ID/run/大小/过期时间/校验结果。成功粗标不重跑。
+4. 所有取回由 Coordinator 统一执行，见 SHARED_PACKAGE_RETRIEVAL.md。FIFO active/waiting 必须为空；先查有效缓存/旧 Artifact，只有当前轮实际下载、恢复、校验且仍有效才能登记复用。去重缺失 Package，按取回能力生成不可变请求；普通聚合 Artifact 实际不得超过当前连接器单文件物化限制（已知 100 MB），保守按原始卷模式取回大包。一次矩阵不超过 256 个 job；同一轮取回请求串行，失败只重试失败 Package/原始卷，避免重复下载。使用已验证恢复脚本、检查所有图片可解码、归档 SHA-256、ZIP CRC、页路径/页数/提取文件哈希；记录证据。读取 schema 并用 CAS 更新 package-cache。
+5. 验证本轮所有依赖、Artifact 到期时间、draft 范围、预检与覆盖均通过后，通过 active-scope-index 最新 SHA CAS 为所有任务预留精确 page keys；冲突重读重验，不能覆盖。将 claims 改成 queued、同步状态标签；写 plan 与 readiness 记录，最后 CAS 切换 current-round.json 为 ready_for_workers。指针切换之前即使某些 claim 已 queued 也不可认领。失败保持 preparing，接续时补齐或回滚孤立 reservation。
+6. 报告真实 worker_count、作者/作品/图片页/Package 数、覆盖缺失/重复数、每任务规模、Artifact 与验证证据、过期时间。只有全部通过才通知用户开启目标数量 Worker。不得自行启动 Worker。不要每页让用户确认；用户只负责启动会话与最终验收。
 
-生成 `tasks/rounds/round03-plan.json`，包含 status=ready_for_workers、8 tasks、8 authors、123 works、172 pages、11 Packages；逐页 page-key 覆盖必须 unique=172、missing=0、duplicates=0。生成 `tasks/rounds/round03-resource-readiness.json` 记录所有共享输入和 Package Artifact 的 SHA、run/artifact ID、expiry 及实际恢复校验结果。
+## 5. Worker：认领、所有权与恢复
 
-所有 8 个 claim 初始 draft；active-scope-index reservation CAS 成功后才改 queued。不预先认领、不填写 worker_session_id。Coordinator 不启动 Worker。
+- 读取当前轮次指针、plan、readiness、claims、active-scope-index 和 package-cache；只有 ready_for_workers、queued 或 ready_to_resume、单作者、无 owner、匹配 reservation/plan、资源仍有效时才考虑任务。候选排序 priority 降序、created_at 升序、task_id 字典序。无可领取任务直接结束并报告，不等待、不自创。
+- 先通过 GitHub create-file（不传 SHA）创建 tasks/claim-locks/<task_id>.json，含 schema_version、task_id、owner_session_id（每会话唯一）、created_at、claim_sha_before_lock、精确 page_keys。唯一文件路径竞争；失败且锁已存在时跳过，不改他人锁/claim。成功后重读当前指针、claim、范围和锁；仍可认领且未被占用时使用当前 claim SHA CAS 填写 owner、worker_declaration、claimed_at、last_activity_at、lease_expires_at、updated_at、claim_lock_path、claimed 事件及 status:claimed。事件必须含 at/event/by/note。SHA conflict 只在再次核实锁仍归自己且 claim 未被占用时重试；不得抢锁。
+- 认领后只处理该任务。先检查 checkpoint 和已提交结果，再下载已准备的 Artifact 并对照固定 Manifest 验证恢复；由已有 preflight Artifact 读取精确任务的原始 JSON、raw.jsonl、Manifest 子集，由固定 Danbooru Artifact 验证词表。若原图不可得、校验失败、资源失效或不能真实观察：记录 blocked 原因并保留进度，报告 Coordinator；不伪造看图，不自己调用取回。锁保留至 Coordinator 处理。
+- running 时每 30 分钟内写一次真实 heartbeat，更新 last_activity_at 与 lease_expires_at=最后有效活动+3h；checkpoint/result commit 同步刷新活动时间。工具运行或聊天结束不等于后台 heartbeat。
+- 每完成一件作品或最多五页，以独立结果目录增量提交并写 checkpoint：task_id、session、版本、已完成/剩余 page keys、输出路径、已验证 Artifact 信息和未决项。先提交结果及 checkpoint，再更新 claim。恢复时核对文件覆盖和版本，不能重做已完成页。
+- 自愿暂停：保存检查点，CAS 改 ready_to_resume、清空 worker_session_id/lease/claim_lock_path，记录 yield 事件、同步标签，然后仅删除自己拥有的锁；保留 reservation 和已有输出。不要因轮次结束而假称完成。
+- 失联：只有 Coordinator 在连续三小时没有有效 heartbeat/checkpoint/result commit 且核查 Git 历史无更晚写入时才判定超时，标为 failed（failure_reason=worker_timeout_no_heartbeat_3h），清空 owner/lease/claim_lock_path，保留 claimed_at、checkpoint、结果及 reservation，删除匹配旧 owner 的锁；检查后显式改 ready_to_resume。认领中断产生孤立锁也由 Coordinator 核查，不能由 Worker 抢锁。submitted 不按运行超时处理。
+- submitted 后保留锁和 reservation，Worker 不自行 completed；Coordinator 验收通过后先将 claim 改 completed 再释放 reservation 与锁。取消、显式重派、解除 blocked 同样检查所有权并保持顺序。全部任务终态且已验收后才关闭轮次；未完成任务继续恢复，不擅自删成果。
 
-## 6. 任务状态与会话租约
+## 6. 标注质量与交付
 
-新增状态 `ready_to_resume`，用于任务已保存检查点但当前 Worker 不再执行。
+遵守 TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md 的 V1.2 数据契约。先读每件作品原始 Pixiv JSON（Tags、标题、简介），再逐页看真实图像，关联现有 PixAI v1/Camie v2 预测与图像 SHA；保留正确候选，纠错补漏消歧，主体服从画面，不默认人物主导风景，不跨页传播。角色身份通过独立 characters 字典、证据、规范 Character/相关 Copyright 及 Caption [key|称呼] 显式映射；不编造身份。固定词表做真实规范名/类别/别名查询，记录 unresolved 及原因。英文 Danbooru 标签、英文 Caption、中文 Caption、独立中文检索标签；中文不混入英文训练标签。Caption 不设字数限制，主次与空间、构图、光色等真实可见信息充分且自然。不得增加常规打标模型、重复成功粗标、用脚本代替视觉判断。
 
-```text
-queued -> claimed -> running -> submitted -> completed
-                      |
-                      +-> ready_to_resume -> claimed -> running
-                      |
-                      +-> blocked -> ready_to_resume / running
-```
+watermark 仅在每页 refined 记录中使用对象 {"present":false,"note":null} 或 {"present":true,"note":"简述明显大水印位置和遮挡影响"}。小签名、小 Logo、作者落款均不算。不单独建文件、轮次或专项验收，不写入标签/Caption，不修改原图。
 
-- `queued`：资源已 ready，等待首次认领。
-- `claimed`：Worker 已原子认领并声明目标。
-- `running`：正在处理图片。
-- `ready_to_resume`：已有检查点，当前没有 Worker 持有执行租约。
-- `blocked`：明确的内容或技术阻塞；任务范围仍保留。
-- `submitted`：完整结果提交，等待 Coordinator 验收。
-- `completed`：Coordinator 验收通过并释放范围。
+每任务至少提交 task.json（范围、版本、恢复证据）、refined.jsonl、normalized.jsonl（词表审计）、search_zh.jsonl、checkpoint.json、report.md（覆盖、实际看图证据、未决、抽样、机械检查）。一页一条，page keys 精确覆盖，无重复，SHA 匹配，身份引用无悬空，中英文信息一致；数据结构和词表机械检查不可代替语义校订。无法完成的页面明确记录，不冒充完整成果。只有全部要求完成后改 submitted 并填写 result_commit/report_path。
 
-旧的 `waiting_retrieval` / `retrieving` 只为历史 Round 01 记录保留；Resource-First Worker 不得进入这些状态。
+## 7. 分支及现状
 
-Worker 暂停时先将已完成页、剩余页、结果路径、Package Artifact 信息写入 `tasks/results/<task_id>/checkpoint.json` 并提交，再以 claim 当前 SHA 更新为 ready_to_resume，清空 worker_session_id、claimed_at、lease_expires_at，更新 status 标签并记录 yield 事件。reservation 保留。
+普通数据任务只在 main 独立任务目录提交；历史分支、试点和旧 Artifact 不参与调度。维护代码修改与普通任务隔离，不允许 Worker 改基础设施、共享输入或他人结果。不存原图、凭证、敏感数据到 Git 历史。物理残留说明见 BRANCH_RETIREMENT_20261204.md。新轮真实多 Worker 并发、实际视觉精标与最终导出仍需验收；维护代码测试通过不等于生产验收。
 
-新 Worker 原子认领 ready_to_resume 后，读取 checkpoint 接续，不重复已完成页面。若 Worker 突然中断，lease 过期只是检查信号；Coordinator 核实旧 Worker 已停止后才可释放租约并改为 ready_to_resume，不能让两个 Worker 同时写同一任务。
-
-## 7. 范围互斥与 CAS
-
-- Coordinator 是唯一任务发布者。
-- `active-scope-index.json` 是唯一范围互斥表，所有写入使用最新 blob SHA CAS。
-- Worker claim 使用 `tasks/claims/<task_id>.json` 当前 SHA CAS。
-- 多个任务可以读取相同 Package Artifact；不同 page key 可以并行处理。
-- 相同 `image:<work_id>:<page>` 不能出现在两个活动任务中。
-- 任务取消/完成时，先更新 claim 状态，再以最新 SHA 释放 reservation。
-- SHA conflict/409 后必须重新读取并重做冲突检查；不得强推或覆盖其他会话更新。
-
-## 8. Worker 质量要求
-
-V1.2 的视觉校订规则不变：先读 Pixiv 原始 Tags/标题/简介，再看真实图片和两个已有模型预测；保留正确候选、纠错、补漏、消歧和主次调整；风景、建筑和自然场景不默认人物为主体；逐页判断；对可确认的非原创虚构角色保存规范角色名与有证据的作品名；使用显式 characters 字典键和 Caption 占位符；生成英文 Danbooru Tags、英文 Caption、中文 Caption、独立中文检索标签；用固定版本离线词表规范化。不增加第三个打标模型，不重复成功粗标，不把语义判断外包给普通程序。
-
-## 9. 验收
-
-Round 03 开始前：
-- 11/11 Package 有效且恢复校验通过；
-- 共享输入覆盖 8 位作者、123 works、172 pages；
-- 词表 Artifact 有效；
-- queued Worker tasks=8；
-- 每个 task 的 author_ids 恰好一个；
-- page keys unique=172、missing=0、duplicates=0；
-- 每个任务的 Package 依赖均有效。
-
-Round 03 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结构、角色映射、词表审计、中英文 Caption、简单 `watermark` 字段、检查点和实际执行证据。只有验收通过才改为 completed 并释放 reservation 与任务锁。
-
-## 10. 提示词
-
-- Coordinator：`prompts/COORDINATOR_SESSION_PROMPT.md`
-- 所有 Worker 共用：`prompts/WORKER_SESSION_PROMPT.md`
-
-不要为每个 Worker 生成不同提示词。用户按 plan 的 worker_count 启动会话；每个 Worker 只认领一个单作者任务。
-
-## 11. 水印字段
-
-Worker 仅在每页 refined JSON 的 `watermark` 对象中标记明显影响观感的大水印；小型角落签名、作者落款和小 Logo 不算。无需额外文件、独立轮次或专项验收。
-
-
-## 作者一致性分配（修订）
-
-- 每个 Worker claim 的 `scope.author_ids` 必须恰好包含一个 author_id；禁止跨作者任务。
-- 作者总量约 60 张静态页以内，原则上一个 Worker 完整负责该作者全部作品和 Package。
-- 作者明显超过约 60 页或作品数量/任务体量过大时，允许同一作者拆给多个 Worker；每个任务仍只含该作者，按完整作品边界分配，单件作品不拆分。
-- Package 是共享只读输入；同 Package 的不同作品/页可以并行读取，冲突键只用 `image:<work_id>:<page>`。
-- 当前清洁重跑：8 位作者、123 件视觉作品、172 张静态图片页、11 个视觉 Package，8 个 Worker。作者：Shimizu 16 页、LAM 8 页、lack 9 页、しらび 24 页、碧風羽 24 页、风景作者 36 页、Arknights 合集 18 页、萩森じあ 37 页。
-- Round 01 的 Ugoira 和 141193997 的 71 页传输专项不属于该视觉批次；不混入 Worker 任务。
-
-
-## 12. 原子任务认领锁
-
-claim 文件 SHA-CAS 不再是唯一互斥手段。每个 Worker 认领前必须通过 GitHub create-file 操作创建唯一文件 `tasks/claim-locks/<task_id>.json`，不传 SHA。对同一路径同时 create 时，实测只有一个创建成功，另一个返回 422。
-
-锁创建成功后，Worker 必须重新读取 claim，确认 queued/ready_to_resume 且无 worker owner，再使用最新 SHA 更新 claim。若 SHA 冲突，只有锁仍归自己且 claim 仍可认领时才允许重试；不得盲目刷新 SHA 覆盖他人 owner。
-
-- 锁文件包含 task_id、owner_session_id、created_at、claim_sha_before_lock 和精确 page_keys。
-- 锁冲突的 Worker 直接跳过任务，不能等待或写入 claimed event。
-- Worker yield 时先提交 checkpoint、更新 ready_to_resume，再删除自己持有的锁。
-- Worker submitted 后保留锁，Coordinator 验收后释放。
-- Coordinator 处理取消、完成和失效会话时负责释放锁。
-- 锁 owner 与 claim.worker_session_id 必须一致；不一致时阻止执行并交由 Coordinator 修复。
-
-完整实现说明见 `tasks/claim-locks/README.md`。
-
-
-## 13. 三小时 Worker 失联判定
-
-- 任务认领时 `last_activity_at=claimed_at`，`lease_expires_at=claimed_at+3h`。
-- Worker 必须每 30 分钟内写入一次 `heartbeat` 事件并更新 `last_activity_at`、`updated_at` 和 `lease_expires_at=last_activity_at+3h`；checkpoint/result commit 也刷新活动时间。
-- Coordinator 只有在最后一次有效 heartbeat/checkpoint/result commit 后连续满 3 小时无响应，且 GitHub commit history 没有更晚写入时，才可判定 Worker 会话失效。
-- 超时后 status=`failed`，failure_reason=`worker_timeout_no_heartbeat_3h`，追加 `worker_timeout` 事件；清空 worker_session_id/lease，释放 owner 匹配的任务锁，但保留 claimed_at、checkpoint、已提交结果及 active-scope reservation。
-- failed 表示该次会话未完成。Coordinator 检查检查点后可显式改为 `ready_to_resume` 重新分配；没有检查点则从头开始。不得删除部分成果或把 failed 当作 completed。
-- Worker 不得自行判定超时或标记 failed。Worker heartbeat 最大间隔 30 分钟；Coordinator 的失联阈值固定 3 小时，不得用 60 分钟替代。
+两份唯一入口：prompts/COORDINATOR_SESSION_PROMPT.md 和 prompts/WORKER_SESSION_PROMPT.md。所有 Worker 使用完全相同的提示词，不需要用户指定 task_id。

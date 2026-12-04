@@ -3,10 +3,19 @@
   "title": "Verified Package Artifact Cache",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "packages", "updated_at"],
+  "required": [
+    "schema_version",
+    "packages",
+    "updated_at"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0" },
-    "updated_at": { "type": "string", "format": "date-time" },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "packages": {
       "type": "array",
       "items": {
@@ -16,28 +25,184 @@
           "package_id",
           "manifest_archive_sha256",
           "archive_sha256",
-          "artifact_run_id",
-          "artifact_id",
-          "artifact_name",
-          "artifact_size_bytes",
           "source_task_id",
           "verified_at",
           "expires_at",
           "status"
         ],
         "properties": {
-          "package_id": { "type": "string", "minLength": 1 },
-          "manifest_archive_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
-          "archive_sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
-          "artifact_run_id": { "type": "integer", "minimum": 1 },
-          "artifact_id": { "type": "integer", "minimum": 1 },
-          "artifact_name": { "type": "string", "minLength": 1 },
-          "artifact_size_bytes": { "type": "integer", "minimum": 1 },
-          "source_task_id": { "type": "string", "minLength": 1 },
-          "verified_at": { "type": "string", "format": "date-time" },
-          "expires_at": { "type": "string", "format": "date-time" },
-          "status": { "enum": ["available", "expired", "invalid"] }
-        }
+          "package_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manifest_archive_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "archive_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "artifact_run_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifact_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifact_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "source_task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "expired",
+              "invalid"
+            ]
+          },
+          "delivery_mode": {
+            "enum": [
+              "package_artifact",
+              "volume_artifacts"
+            ],
+            "default": "package_artifact"
+          },
+          "volume_artifacts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "number",
+                "file",
+                "size",
+                "sha256",
+                "artifact_run_id",
+                "artifact_id",
+                "artifact_name",
+                "artifact_size_bytes",
+                "expires_at"
+              ],
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 45000000
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-fA-F0-9]{64}$"
+                },
+                "artifact_run_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "artifact_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "artifact_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "artifact_size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000000
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "delivery_mode"
+              ],
+              "properties": {
+                "delivery_mode": {
+                  "const": "volume_artifacts"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "volume_artifacts"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "artifact_run_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "artifact_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "artifact_name"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "artifact_size_bytes"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "artifact_run_id",
+                "artifact_id",
+                "artifact_name",
+                "artifact_size_bytes"
+              ],
+              "not": {
+                "required": [
+                  "volume_artifacts"
+                ]
+              }
+            }
+          }
+        ]
       }
     }
   }

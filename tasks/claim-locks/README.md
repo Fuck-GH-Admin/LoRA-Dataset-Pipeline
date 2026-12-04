@@ -4,7 +4,7 @@
 
 ## Acquire
 
-1. Worker reads the current claim and verifies it is `queued` or `ready_to_resume`, has no active `worker_session_id`, has exactly one `scope.author_ids` entry, and has an active scope reservation.
+1. Worker verifies the current-round pointer is ready_for_workers and the task belongs to that active plan. Worker reads the current claim and verifies it is `queued` or `ready_to_resume`, has no active `worker_session_id`, has exactly one `scope.author_ids` entry, and has an active scope reservation.
 2. Worker attempts to create the lock file using GitHub's create-file operation **without a SHA**:
    `tasks/claim-locks/<task_id>.json`.
 3. The lock file contains `schema_version`, `task_id`, `owner_session_id`, `created_at`, `claim_sha_before_lock`, and exact page-key scope.
@@ -30,3 +30,5 @@
 - If a task is `submitted`, `completed`, `cancelled`, or `blocked`, Worker must not acquire it.
 - The task lock complements the page-scope index; it does not replace page-key conflict checking.
 - A verified create-race smoke test on 2026-12-04 confirmed that two simultaneous create attempts for the same path yielded exactly one success and one HTTP 422 conflict.
+
+Before every result, heartbeat, checkpoint or claim write, verify the current round, reservation, exact scope and lock/claim ownership. Stop all writes after a reset, cancellation or ownership change; never recreate an obsolete task. This is a cooperative protocol, not a remote session kill mechanism.

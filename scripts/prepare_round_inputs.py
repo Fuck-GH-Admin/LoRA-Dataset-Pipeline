@@ -11,6 +11,32 @@ def dump(p,x):
     p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def rated(x):
     return str(x or "").upper().replace("-","").replace("_","").replace(" ","") in {"R18","R18G"}
+def validate_visual_scope(rows, scope, tid):
+    """Return declared pages and required packages; allow sharing a package, not splitting a work."""
+    authors = set(map(str, scope["author_ids"]))
+    assert len(authors) == 1, tid + " must have exactly one author"
+    assert set(scope["asset_types"]) == {"image_zip"}, tid + " is not a static visual task"
+    declared_list = [(int(p["work_id"]), int(p["page"])) for p in scope["pages"]]
+    declared = set(declared_list)
+    assert declared and len(declared_list) == len(declared), tid + " empty or duplicate declared pages"
+    work_ids = set(map(int, scope["work_ids"]))
+    assert {w for w, _ in declared} == work_ids, tid + " work scope mismatch"
+    author_pages = set()
+    required_packages = set()
+    for r in rows:
+        if r["asset_type"] != "image_zip" or str(r["author_id"]) not in authors:
+            continue
+        pkg_pages = {(int(w["work_id"]), int(p["page"])) for w in r.get("works", []) for p in w["pages"]}
+        author_pages.update(pkg_pages)
+        if pkg_pages & declared:
+            required_packages.add(r["package_id"])
+    expected = {key for key in author_pages if key[0] in work_ids}
+    assert declared == expected, tid + " incomplete work or wrong author"
+    assert required_packages == set(scope["package_ids"]), tid + " Package coverage mismatch"
+    if scope["complete_author"]:
+        assert author_pages == declared, tid + " incomplete static author"
+    return declared, required_packages
+
 def main(plan_path,out):
     root=Path.cwd()
     plan=j(plan_path)
@@ -48,15 +74,10 @@ def main(plan_path,out):
         tid=t["task_id"]
         d=out/"tasks"/tid
         d.mkdir(parents=True,exist_ok=True)
+        pages, required_packages=validate_visual_scope(rows,t["scope"],tid)
         selected=[packages[p] for p in t["scope"]["package_ids"]]
-        pages={(int(w["work_id"]),int(p["page"])) for r in selected for w in r.get("works",[]) for p in w["pages"]}
-        declared={(int(p["work_id"]),int(p["page"])) for p in t["scope"]["pages"]}
-        assert pages==declared,tid+" page scope mismatch"
-        actual_works={int(w["work_id"]) for r in selected for w in r.get("works",[])}|{int(r["work_id"]) for r in selected if r["asset_type"]=="ugoira_archive"}
-        assert actual_works==set(map(int,t["scope"]["work_ids"])),tid+" work scope mismatch"
-        if t["scope"]["complete_author"]:
-            expected={r["package_id"] for r in rows if r["author_id"] in t["scope"]["author_ids"]}
-            assert expected==set(t["scope"]["package_ids"]),tid+" incomplete author"
+        actual_works={wid for wid,_ in pages}
+        assert set(t["conflict_keys"])=={f"image:{wid}:{page}" for wid,page in pages},tid+" page conflict keys mismatch"
         raw_records=[found[k] for k in sorted(pages) if k in found]
         flagged=set()
         for r in raw_records:
@@ -70,7 +91,7 @@ def main(plan_path,out):
                 assert len(files)==1,f"{tid}: metadata for work {wid} missing or ambiguous"
                 val=j(files[0])
                 if any(rated(v) for v in val.get("Tags",[])):flagged.add(wid)
-                if wid not in meta:meta[wid]=val
+                if int(wid) in actual_works and int(wid) not in meta:meta[int(wid)]=val
         missing=sorted(pages-set(found))
         counts={model:dict(Counter(r["predictions"].get(model,{}).get("status","missing") for r in raw_records)) for model in ("pixai_v1","camie_v2")}
         summary={"task_id":tid,"packages":len(selected),"works":len(actual_works),"static_pages":len(pages),"archive_bytes":sum(r["archive_size"] for r in selected),"volumes":sum(len(r["volumes"]) for r in selected),"metadata_works":len(meta),"raw_rows":len(raw_records),"raw_model_status":counts,"missing_raw_keys":missing,"excluded_rating_work_ids":sorted(flagged),"status":"blocked" if flagged or missing else "pass"}

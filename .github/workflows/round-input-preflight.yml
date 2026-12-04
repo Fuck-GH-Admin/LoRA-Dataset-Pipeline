@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Resolve request and prepare fixed inputs
+        id: resolve
         env:
           MANUAL_PLAN: ${{ inputs.plan_path }}
         run: |
@@ -36,13 +37,18 @@ jobs:
           else:
               changed=subprocess.check_output(["git","diff","--name-only","--diff-filter=A","HEAD^","HEAD","--","tasks/rounds/"],text=True).splitlines()
               reqs=[x for x in changed if re.fullmatch(r"tasks/rounds/[a-z0-9-]+-preflight-request\.json",x)]
+              if not reqs:
+                  print("No newly added preflight request; skipping.")
+                  raise SystemExit(0)
               assert len(reqs)==1,"Exactly one new preflight request is required"
               plan=json.loads(Path(reqs[0]).read_text())["plan_path"]
           assert re.fullmatch(r"tasks/rounds/[a-z0-9-]+-plan\.json",plan)
           subprocess.run(["python","scripts/prepare_round_inputs.py","--plan",plan,"--out","/tmp/round-inputs"],check=True)
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+              f.write("prepared=true\n")
           PY
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: steps.resolve.outputs.prepared == 'true'
         with:
           name: round-inputs-${{ github.run_id }}
           path: /tmp/round-inputs/
