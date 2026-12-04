@@ -1,0 +1,4 @@
+{
+  "plan_path": "tasks/rounds/round03-plan.json",
+  "purpose": "Preflight all 8 author-complete Round 03 tasks before resource publication: verify exact Manifest scope, metadata, original Pixiv JSON and existing dual-model raw prediction coverage for 123 works and 172 static image pages."
+}
