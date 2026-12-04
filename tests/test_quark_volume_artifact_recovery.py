@@ -36,7 +36,7 @@ class SplitVolumeRecoveryTests(unittest.TestCase):
                 "volumes":volumes,"works":[{"work_id":11,"page_count":1,"pages":[{"page":0,"filename":"11_p0.jpg","path":"Artist (1)/11_p0.jpg"}]}]
             }
             manifest=root/"manifest.jsonl"
-            manifest.write_text(json.dumps(package)+"\\n",encoding="utf-8")
+            manifest.write_text(json.dumps(package)+"\n",encoding="utf-8")
             output=root/"recovered"
             report=recover(artifact_paths,manifest,package["package_id"],output,True)
             self.assertEqual(report["status"],"verified")
@@ -52,7 +52,7 @@ class SplitVolumeRecoveryTests(unittest.TestCase):
                 pass
             package={"package_id":"p","asset_type":"image_zip","archive_name":"p.zip","archive_size":1,"archive_sha256":"0"*64,"volumes":[{"number":1,"file":"p.zip.001","size":1,"sha256":"0"*64}],"works":[]}
             manifest=root/"manifest.jsonl"
-            manifest.write_text(json.dumps(package)+"\\n",encoding="utf-8")
+            manifest.write_text(json.dumps(package)+"\n",encoding="utf-8")
             with self.assertRaises(Exception):
                 recover([artifact],manifest,"p",root/"out",False)
 
