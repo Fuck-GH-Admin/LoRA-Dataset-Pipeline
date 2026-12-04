@@ -58,7 +58,8 @@ quark-skill/                 # 内置夸克 CLI（不含任何凭证）
   references/                # 各命令参考文档
   SKILL.md                   # 上游技能说明
 docs/
-  RESOURCE_FIRST_COORDINATION_V1_2.md # Coordinator 预取与 Worker 任务/检查点规范\n  TASK_REGISTRY_SPEC_V1.md   # V1.1 历史协议
+  RESOURCE_FIRST_COORDINATION_V1_2.md # Coordinator 预取与 Worker 任务/检查点规范
+  TASK_REGISTRY_SPEC_V1.md   # V1.1 历史协议
 tasks/
   claims/                    # Coordinator 发布任务；Worker 原子认领同一记录
   registry/                  # 范围索引、Package Artifact 缓存、历史 FIFO
