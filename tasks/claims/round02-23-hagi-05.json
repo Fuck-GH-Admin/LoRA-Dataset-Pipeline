@@ -2,10 +2,10 @@
   "task_id": "round02-23-hagi-05",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:32:37.645Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-23-hagi-05/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-23-hagi-05-gpt62-20261204-1045z",
+  "worker_declaration": "Author: 2199289 (萩森じあ). Package: 2199289-1bf8821d2dce-0001. Work IDs: 135789649, 135875993, 136090720, 136135408, 136409747. Exact page keys: image:135789649:0, image:135875993:0, image:136090720:0, image:136135408:0, image:136409747:0. Goal: visually refine the exact five pages independently; describe the true subject and scene, composition, characters, clothing, props, lighting and medium; do not copy work-level tags blindly across pages. Inputs: Coordinator-verified Package, Round 02 input and Danbooru vocabulary Artifacts; original Pixiv JSON and existing PixAI v1/Camie v2 candidates. Outputs: task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json and report.md in tasks/results/round02-23-hagi-05/. Exclusions: no out-of-scope works/pages/authors; no Quark/FIFO/retrieval requests or Actions; no new models or coarse-tag reruns; no source-data or shared-infrastructure edits.",
+  "claimed_at": "2026-12-04T10:32:37.645Z",
+  "lease_expires_at": "2026-12-04T12:32:37.645Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:32:37.645Z",
+      "event": "claimed",
+      "by": "worker-round02-23-hagi-05-gpt62-20261204-1045z",
+      "note": "Atomic Worker claim via latest claim-file SHA-CAS; exact author/package/work/page scope, goal, outputs and exclusions declared. Coordinator-prepared artifacts only; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
