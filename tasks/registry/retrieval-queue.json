@@ -1,8 +1,19 @@
 {
   "schema_version": "1.0",
   "capacity": 1,
-  "next_ticket": 2,
+  "next_ticket": 3,
   "active": [],
-  "waiting": [],
-  "updated_at": "2026-12-03T19:17:00Z"
+  "waiting": [
+    {
+      "request_id": "r-round01-02-lam-2",
+      "task_id": "round01-02-lam",
+      "worker_session_id": "worker-round01-02-lam",
+      "package_id": "17429-fb099db7c942-0001",
+      "ticket": 2,
+      "requested_at": "2026-12-04T05:20:30Z",
+      "lease_expires_at": "2026-12-04T09:19:30Z",
+      "started_at": null
+    }
+  ],
+  "updated_at": "2026-12-04T05:20:30Z"
 }
