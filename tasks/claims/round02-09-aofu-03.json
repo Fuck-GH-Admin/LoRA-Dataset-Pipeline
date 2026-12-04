@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:35:00Z",
+  "updated_at": "2026-12-04T10:40:30Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -79,7 +79,7 @@
   "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
   "worker_declaration": "Worker session worker-round02-09-aofu-03-gpt62-20261204-1028z claims exclusive visual refinement for author_id 635526, Package 635526-64473ea3d0e8-0001, work_ids 100077417, 100339531, 100464130, 100516440, 100906106, exact page keys [100077417:0, 100339531:0, 100464130:0, 100516440:0, 100906106:0]. Goal: inspect Pixiv original metadata, both existing rough-tag predictions, and each real image; refine V1.2 tags, primary/secondary focus, material/medium, lighting, composition, captions and Chinese search fields; normalize against the pinned offline Danbooru vocabulary. Outputs only under tasks/results/round02-09-aofu-03/. Out of scope: all other works/pages, any new tagging model or coarse-tag rerun, Quark/FIFO/retrieval requests/Actions, source metadata edits, and shared infrastructure.",
   "claimed_at": "2026-12-04T10:28:00Z",
-  "lease_expires_at": "2026-12-04T16:28:00Z",
+  "lease_expires_at": "2026-12-04T16:40:30Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -110,11 +110,44 @@
       "event": "running",
       "by": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
       "note": "Coordinator-prepared package, shared input, and pinned vocabulary artifacts downloaded and validated; all five in-scope original image pages visually inspected and associated with exact Pixiv metadata and both existing model predictions."
+    },
+    {
+      "at": "2026-12-04T10:40:30Z",
+      "event": "checkpoint",
+      "by": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+      "note": "Committed page 100077417:0 across refined.jsonl, normalized.jsonl, and search_zh.jsonl; checkpoint.json is at 20% with four page keys remaining. Claim checkpoint pointer updated only after the result commit."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null,
-  "schema_version": "1.2"
+  "checkpoint": {
+    "path": "tasks/results/round02-09-aofu-03/checkpoint.json",
+    "commit_sha": "84f9f274064ea6958b3f7b1a3a909b14deb90e71",
+    "completed_count": 1,
+    "total_pages": 5,
+    "progress_percent": 20,
+    "completed_page_keys": [
+      "100077417:0"
+    ],
+    "remaining_page_keys": [
+      "100339531:0",
+      "100464130:0",
+      "100516440:0",
+      "100906106:0"
+    ],
+    "last_completed_page": {
+      "work_id": 100077417,
+      "page": 0,
+      "image_sha256": "f80d314c63b28e4a6e6e4b01016215c1b2d7e08da869d7541556693b100bc918"
+    }
+  },
+  "schema_version": "1.2",
+  "result_commits": {
+    "task_json": "cd78e8d9bec2c198949189e53f05543ea4c49640",
+    "refined": "f612efae28bc77167bd76bfc3f82bb3bca1ff0e0",
+    "normalized": "86175aed721dffb0937036366b7490a3f25404e4",
+    "search_zh": "46885ebcedfeaf491477b94909be86ce5f657975",
+    "checkpoint": "84f9f274064ea6958b3f7b1a3a909b14deb90e71"
+  }
 }
