@@ -177,9 +177,9 @@
   "expected_coverage": "しらび (ID 216403); 1 Package(s), 8 work(s), 24 static image page(s), 1 volume(s), 18800214 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
   "task_instructions": "同一作品多页差异、服饰与表情、多人位置与身份映射；不得复制整件作品的标签至各页。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-04-shirabi/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-04T06:16:39.166Z",
+  "updated_at": "2026-12-04T06:22:02.234Z",
   "claimed_at": "2026-12-04T05:21:17.896Z",
-  "lease_expires_at": "2026-12-04T11:21:17.896Z",
+  "lease_expires_at": "2026-12-04T12:16:36.500Z",
   "events": [
     {
       "at": "2026-12-03T19:10:00Z",
@@ -240,6 +240,12 @@
       "event": "retry_queued",
       "by": "worker-round01-04-shirabi",
       "note": "Released failed ticket 4 and appended a new FIFO request r-round01-04-shirabi-10, ticket 10. Earlier waiting tickets retain priority. No retry Action started without active permit."
+    },
+    {
+      "at": "2026-12-04T06:22:02.234Z",
+      "event": "lease_extended",
+      "by": "worker-round01-04-shirabi",
+      "note": "Claim lease aligned with FIFO retry ticket 10 expiration 2026-12-04T12:16:36.500Z; request remains behind tickets 5-9."
     }
   ],
   "result_commit": null,
