@@ -2,10 +2,10 @@
   "task_id": "round02-20-hagi-02",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:42:00Z",
+  "updated_at": "2026-12-04T10:46:00Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-20-hagi-02/",
   "worker_session_id": "worker-round02-20-hagi-02-20261204-1042z",
@@ -104,10 +104,17 @@
       "event": "claimed",
       "by": "worker-round02-20-hagi-02-20261204-1042z",
       "note": "Atomic Worker claim via GitHub contents SHA-CAS after Round 02 readiness, exact reservation/page keys, Manifest archive SHA and unexpired Package Artifact cache were rechecked."
+    },
+    {
+      "at": "2026-12-04T10:46:00Z",
+      "event": "running",
+      "by": "worker-round02-20-hagi-02-20261204-1042z",
+      "note": "Reused Coordinator-prepared Package Artifact 15827969231; verified outer SHA-256, recovered inner image ZIP against pinned package record, checked 30/30 image paths and CRC, verified all five assigned page hashes against raw.jsonl, confirmed both existing coarse models are ok, and validated shared input/vocabulary artifacts and SQLite."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "started_at": "2026-12-04T10:46:00Z"
 }
