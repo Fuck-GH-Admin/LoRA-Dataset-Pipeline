@@ -71,7 +71,7 @@ prompts/
   WORKER_SESSION_PROMPT.md      # 所有 Worker 共用的启动提示词
 ```
 
-任务登记规范：[TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md) · [claim 模板](tasks/templates/claim.template.json) · [claim Schema](tasks/schemas/claim.schema.json) · [范围索引](tasks/registry/active-scope-index.json) · [取回队列](tasks/registry/retrieval-queue.json) · [Package Artifact 缓存](tasks/registry/package-cache.json)。
+任务登记规范：[Resource-First V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) · [claim 模板](tasks/templates/claim.template.json) · [claim Schema](tasks/schemas/claim.schema.json) · [范围索引](tasks/registry/active-scope-index.json) · [取回队列](tasks/registry/retrieval-queue.json) · [Package Artifact 缓存](tasks/registry/package-cache.json)。
 
 - Coordinator 启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)
 - 所有 Worker 统一使用：[WORKER_SESSION_PROMPT.md](prompts/WORKER_SESSION_PROMPT.md)
