@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.2",
+  "round_id": "02",
+  "status": "ready_for_workers",
+  "coordinator_session_id": "coordinator-round02-20261204",
+  "created_at": "2026-12-04T10:05:10.115Z",
+  "published_at": "2026-12-04T10:08:12.787Z",
+  "base_commit": "4965a36ff3ce28b0c6a0acc47cb57830a4b1532f",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "source_run_id": "pixiv-dual-20261203",
+  "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+  "resource_readiness_path": "tasks/rounds/round02-resource-readiness.json",
+  "input_artifact": {
+    "run_id": 47182603845,
+    "artifact_id": 15765180092,
+    "name": "round-inputs-47182603845",
+    "size_bytes": 514666,
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "expires_at": "2026-12-10T19:13:55Z",
+    "zip_crc": "ok",
+    "preflight_status": "pass",
+    "task_count": 5,
+    "raw_shards_verified": 11,
+    "work_count": 109,
+    "static_page_count": 130,
+    "pixai_v1_ok": 130,
+    "camie_v2_ok": 130,
+    "metadata_work_count": 109,
+    "r18_source_hits": 0
+  },
+  "vocabulary_artifact": {
+    "run_id": 47183481598,
+    "artifact_id": 15763043373,
+    "name": "shared-danbooru-vocab-47183481598",
+    "size_bytes": 92813928,
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "expires_at": "2026-12-10T19:18:32Z",
+    "zip_crc": "ok",
+    "asset_name": "danbooru-vocab.sqlite.zst",
+    "asset_size_bytes": 92773308,
+    "asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "sqlite_name": "danbooru-vocab.sqlite",
+    "sqlite_size_bytes": 199147520,
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "sqlite_integrity_check": "ok",
+    "zstd_test": "ok",
+    "query_check": "ok",
+    "resolve_smoke": "ok",
+    "search_smoke": "ok",
+    "version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "prefetch_request_ids": [
+    "prefetch-round02-20261204-0942-01",
+    "prefetch-round02-retry-landscape-20261204-0953-01",
+    "prefetch-round02-retry-landscape-2-20261204-1000-01"
+  ],
+  "package_ids": [
+    "216403-5f59f1f68a7c-0001",
+    "2199289-1bf8821d2dce-0001",
+    "2199289-554b46d3da0d-0001",
+    "2199289-ca16561ce3ac-0001",
+    "3199975-d7fa3a766df0-0001",
+    "635526-64473ea3d0e8-0001",
+    "83739-29e440ff228c-0001"
+  ],
+  "totals": {
+    "worker_tasks": 25,
+    "works": 109,
+    "static_pages": 130,
+    "unique_page_keys": 130,
+    "duplicate_page_keys": 0,
+    "missing_page_keys": 0
+  },
+  "distribution": [
+    {
+      "author": "lack",
+      "author_id": 83739,
+      "task_count": 2,
+      "work_count": 9,
+      "page_count": 9
+    },
+    {
+      "author": "shirabi",
+      "author_id": 216403,
+      "task_count": 4,
+      "work_count": 8,
+      "page_count": 24
+    },
+    {
+      "author": "aofu",
+      "author_id": 635526,
+      "task_count": 5,
+      "work_count": 22,
+      "page_count": 24
+    },
+    {
+      "author": "landscape",
+      "author_id": 3199975,
+      "task_count": 7,
+      "work_count": 34,
+      "page_count": 36
+    },
+    {
+      "author": "hagi",
+      "author_id": 2199289,
+      "task_count": 7,
+      "work_count": 36,
+      "page_count": 37
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "round02-01-lack-01",
+      "status": "queued",
+      "author_id": 83739,
+      "package_ids": [
+        "83739-29e440ff228c-0001"
+      ],
+      "work_ids": [
+        50982731,
+        62273807,
+        76640335,
+        88841202,
+        101230765
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-01-lack-01/"
+    },
+    {
+      "task_id": "round02-02-lack-02",
+      "status": "queued",
+      "author_id": 83739,
+      "package_ids": [
+        "83739-29e440ff228c-0001"
+      ],
+      "work_ids": [
+        104001078,
+        109834568,
+        112635791,
+        135423145
+      ],
+      "work_count": 4,
+      "page_count": 4,
+      "output_path": "tasks/results/round02-02-lack-02/"
+    },
+    {
+      "task_id": "round02-03-shirabi-01",
+      "status": "queued",
+      "author_id": 216403,
+      "package_ids": [
+        "216403-5f59f1f68a7c-0001"
+      ],
+      "work_ids": [
+        76881744
+      ],
+      "work_count": 1,
+      "page_count": 8,
+      "output_path": "tasks/results/round02-03-shirabi-01/"
+    },
+    {
+      "task_id": "round02-04-shirabi-02",
+      "status": "queued",
+      "author_id": 216403,
+      "package_ids": [
+        "216403-5f59f1f68a7c-0001"
+      ],
+      "work_ids": [
+        89115945
+      ],
+      "work_count": 1,
+      "page_count": 8,
+      "output_path": "tasks/results/round02-04-shirabi-02/"
+    },
+    {
+      "task_id": "round02-05-shirabi-03",
+      "status": "queued",
+      "author_id": 216403,
+      "package_ids": [
+        "216403-5f59f1f68a7c-0001"
+      ],
+      "work_ids": [
+        58195544,
+        60227745
+      ],
+      "work_count": 2,
+      "page_count": 4,
+      "output_path": "tasks/results/round02-05-shirabi-03/"
+    },
+    {
+      "task_id": "round02-06-shirabi-04",
+      "status": "queued",
+      "author_id": 216403,
+      "package_ids": [
+        "216403-5f59f1f68a7c-0001"
+      ],
+      "work_ids": [
+        61321475,
+        86306929,
+        87812019,
+        88096398
+      ],
+      "work_count": 4,
+      "page_count": 4,
+      "output_path": "tasks/results/round02-06-shirabi-04/"
+    },
+    {
+      "task_id": "round02-07-aofu-01",
+      "status": "queued",
+      "author_id": 635526,
+      "package_ids": [
+        "635526-64473ea3d0e8-0001"
+      ],
+      "work_ids": [
+        71056106,
+        79288120,
+        86825657,
+        95446418
+      ],
+      "work_count": 4,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-07-aofu-01/"
+    },
+    {
+      "task_id": "round02-08-aofu-02",
+      "status": "queued",
+      "author_id": 635526,
+      "package_ids": [
+        "635526-64473ea3d0e8-0001"
+      ],
+      "work_ids": [
+        95487704,
+        95936295,
+        99654801,
+        124212132
+      ],
+      "work_count": 4,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-08-aofu-02/"
+    },
+    {
+      "task_id": "round02-09-aofu-03",
+      "status": "queued",
+      "author_id": 635526,
+      "package_ids": [
+        "635526-64473ea3d0e8-0001"
+      ],
+      "work_ids": [
+        100077417,
+        100339531,
+        100464130,
+        100516440,
+        100906106
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-09-aofu-03/"
+    },
+    {
+      "task_id": "round02-10-aofu-04",
+      "status": "queued",
+      "author_id": 635526,
+      "package_ids": [
+        "635526-64473ea3d0e8-0001"
+      ],
+      "work_ids": [
+        101491103,
+        103842796,
+        104098928,
+        104391651,
+        104491581
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-10-aofu-04/"
+    },
+    {
+      "task_id": "round02-11-aofu-05",
+      "status": "queued",
+      "author_id": 635526,
+      "package_ids": [
+        "635526-64473ea3d0e8-0001"
+      ],
+      "work_ids": [
+        105887329,
+        117813106,
+        119083266,
+        123395869
+      ],
+      "work_count": 4,
+      "page_count": 4,
+      "output_path": "tasks/results/round02-11-aofu-05/"
+    },
+    {
+      "task_id": "round02-12-landscape-01",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        93085661,
+        94253129,
+        115985824
+      ],
+      "work_count": 3,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-12-landscape-01/"
+    },
+    {
+      "task_id": "round02-13-landscape-02",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        95143478,
+        95689143,
+        95714778,
+        95714870,
+        96169196
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-13-landscape-02/"
+    },
+    {
+      "task_id": "round02-14-landscape-03",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        96195498,
+        96195881,
+        96384133,
+        96384585,
+        97015089
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-14-landscape-03/"
+    },
+    {
+      "task_id": "round02-15-landscape-04",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        99622569,
+        99781256,
+        100101942,
+        100120515,
+        100136186
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-15-landscape-04/"
+    },
+    {
+      "task_id": "round02-16-landscape-05",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        100293439,
+        100395694,
+        100660341,
+        104012871,
+        111790698
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-16-landscape-05/"
+    },
+    {
+      "task_id": "round02-17-landscape-06",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        113344219,
+        115134313,
+        116796584,
+        117199723,
+        117515090
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-17-landscape-06/"
+    },
+    {
+      "task_id": "round02-18-landscape-07",
+      "status": "queued",
+      "author_id": 3199975,
+      "package_ids": [
+        "3199975-d7fa3a766df0-0001"
+      ],
+      "work_ids": [
+        117547767,
+        118027113,
+        118149858,
+        118661715,
+        135364580,
+        152627289
+      ],
+      "work_count": 6,
+      "page_count": 6,
+      "output_path": "tasks/results/round02-18-landscape-07/"
+    },
+    {
+      "task_id": "round02-19-hagi-01",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        95189976,
+        102178540,
+        102258595,
+        106952511,
+        107385759
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-19-hagi-01/"
+    },
+    {
+      "task_id": "round02-20-hagi-02",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        109137272,
+        110024346,
+        112435462,
+        112577666,
+        114442130
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-20-hagi-02/"
+    },
+    {
+      "task_id": "round02-21-hagi-03",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        117147465,
+        125623438,
+        125757675,
+        126146205,
+        127505237
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-21-hagi-03/"
+    },
+    {
+      "task_id": "round02-22-hagi-04",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        129838384,
+        131773449,
+        133551781,
+        133949197,
+        134932188
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-22-hagi-04/"
+    },
+    {
+      "task_id": "round02-23-hagi-05",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        135789649,
+        135875993,
+        136090720,
+        136135408,
+        136409747
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-23-hagi-05/"
+    },
+    {
+      "task_id": "round02-24-hagi-06",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-1bf8821d2dce-0001"
+      ],
+      "work_ids": [
+        136507284,
+        136651605,
+        136979056,
+        137165236,
+        138224031
+      ],
+      "work_count": 5,
+      "page_count": 5,
+      "output_path": "tasks/results/round02-24-hagi-06/"
+    },
+    {
+      "task_id": "round02-25-hagi-07",
+      "status": "queued",
+      "author_id": 2199289,
+      "package_ids": [
+        "2199289-554b46d3da0d-0001",
+        "2199289-ca16561ce3ac-0001"
+      ],
+      "work_ids": [
+        140364159,
+        144019439,
+        148446199,
+        150650618,
+        150912342,
+        151227815
+      ],
+      "work_count": 6,
+      "page_count": 7,
+      "output_path": "tasks/results/round02-25-hagi-07/"
+    }
+  ],
+  "coverage_validation": {
+    "source_claim_page_keys": 130,
+    "round02_claim_page_keys": 130,
+    "unique_round02_page_keys": 130,
+    "missing": 0,
+    "duplicates": 0,
+    "overlap_with_preserved_round01_submitted": 0,
+    "all_packages_cached_and_verified": true
+  },
+  "worker_launch": {
+    "started_by_coordinator": false,
+    "worker_count_started": 0,
+    "ready_for_user_launch": true
+  },
+  "notes": [
+    "Round 01 submitted results for Shimizu, LAM and Arknights are preserved.",
+    "Seven unfinished Round 01 claims were cancelled; historical requests and Action runs were retained.",
+    "Round 02 uses shared read-only Package Artifacts; each task has exclusive page-key reservations.",
+    "All 25 claims were drafted, reserved, and then published as queued in this commit."
+  ]
+}

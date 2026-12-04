@@ -2,10 +2,10 @@
   "task_id": "round02-24-hagi-06",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "draft",
+  "status": "queued",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:05:10.115Z",
+  "updated_at": "2026-12-04T10:08:12.787Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:draft"
+    "status:queued"
   ],
   "output_path": "tasks/results/round02-24-hagi-06/",
   "worker_session_id": null,
@@ -85,7 +85,19 @@
       "at": "2026-12-04T10:05:10.115Z",
       "event": "draft_created",
       "by": "coordinator-round02-20261204",
-      "note": "Drafted only after all shared inputs and seven Package artifacts passed local recovery, SHA-256, ZIP CRC, page-count and image-decode validation. Awaiting reservation registration before queue publication."
+      "note": "Drafted after all shared inputs and seven Package artifacts passed local recovery, SHA-256, ZIP CRC, page-count and image-decode validation. Awaiting reservation registration before queue publication."
+    },
+    {
+      "at": "2026-12-04T10:08:12.787Z",
+      "event": "reservation_registered",
+      "by": "coordinator-round02-20261204",
+      "note": "Exact image:work_id:page conflict keys registered in active-scope-index generation 4."
+    },
+    {
+      "at": "2026-12-04T10:08:12.787Z",
+      "event": "queued",
+      "by": "coordinator-round02-20261204",
+      "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
     }
   ],
   "result_commit": null,
