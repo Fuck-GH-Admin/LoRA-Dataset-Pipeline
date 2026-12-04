@@ -217,3 +217,19 @@ Worker 仅在每页 refined JSON 的 `watermark` 对象中标记明显影响观�
 - Package 是共享只读输入；同 Package 的不同作品/页可以并行读取，冲突键只用 `image:<work_id>:<page>`。
 - 当前清洁重跑：8 位作者、123 件视觉作品、172 张静态图片页、11 个视觉 Package，8 个 Worker。作者：Shimizu 16 页、LAM 8 页、lack 9 页、しらび 24 页、碧風羽 24 页、风景作者 36 页、Arknights 合集 18 页、萩森じあ 37 页。
 - Round 01 的 Ugoira 和 141193997 的 71 页传输专项不属于该视觉批次；不混入 Worker 任务。
+
+
+## 12. 原子任务认领锁
+
+claim 文件 SHA-CAS 不再是唯一互斥手段。每个 Worker 认领前必须通过 GitHub create-file 操作创建唯一文件 `tasks/claim-locks/<task_id>.json`，不传 SHA。对同一路径同时 create 时，实测只有一个创建成功，另一个返回 422。
+
+锁创建成功后，Worker 必须重新读取 claim，确认 queued/ready_to_resume 且无 worker owner，再使用最新 SHA 更新 claim。若 SHA 冲突，只有锁仍归自己且 claim 仍可认领时才允许重试；不得盲目刷新 SHA 覆盖他人 owner。
+
+- 锁文件包含 task_id、owner_session_id、created_at、claim_sha_before_lock 和精确 page_keys。
+- 锁冲突的 Worker 直接跳过任务，不能等待或写入 claimed event。
+- Worker yield 时先提交 checkpoint、更新 ready_to_resume，再删除自己持有的锁。
+- Worker submitted 后保留锁，Coordinator 验收后释放。
+- Coordinator 处理取消、完成和失效会话时负责释放锁。
+- 锁 owner 与 claim.worker_session_id 必须一致；不一致时阻止执行并交由 Coordinator 修复。
+
+完整实现说明见 `tasks/claim-locks/README.md`。
