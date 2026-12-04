@@ -1,0 +1,729 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-01-lack-01",
+  "page_key": "76640335:0",
+  "work_id": 76640335,
+  "page": 0,
+  "author": {
+    "id": 83739,
+    "name": "lack"
+  },
+  "package_id": "83739-29e440ff228c-0001",
+  "source_run_id": "pixiv-dual-20261203",
+  "source_metadata": {
+    "title": "鬼滅の柱",
+    "created_at": "2019-09-05T15:00:00+00:00",
+    "pixiv_tags": [
+      "版権",
+      "鬼滅の刃",
+      "柱",
+      "冨岡義勇",
+      "胡蝶しのぶ",
+      "煉獄杏寿郎",
+      "甘露寺蜜璃",
+      "不死川実弥",
+      "柱(鬼滅の刃)"
+    ],
+    "caption_ja": "原作からずっと追っていたのでアニメで声付きで全員出たときは嬉しくてたまらなかったです。煉獄さん推しなので今からどこまでアニメで見れるのか楽しみで仕方がない・・・！！"
+  },
+  "image": {
+    "filename": "76640335_p0.png",
+    "package_path": "lack (83739)/76640335_p0.png",
+    "sha256": "71cbfe0a97bb3bcae9c0cc430f1eeb45e52d7a6d8a787725b06ce041a83b7eb0",
+    "bytes": 3559599,
+    "width": 1737,
+    "height": 1500,
+    "format": "PNG"
+  },
+  "primary_focus": "balanced",
+  "focus_reason": "This is a deliberate nine-Hashira group portrait. Giyu and Shinobu are more prominent in the foreground, but no single character should displace the ensemble as the primary subject.",
+  "character_identity_status": "confirmed",
+  "characters": {
+    "c1": {
+      "canonical_tag": "tomioka_giyuu",
+      "name_en": "Giyu Tomioka",
+      "name_zh": "富冈义勇",
+      "name_ja": "富岡義勇",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "foreground_right",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Right-foreground black-haired swordsman with the distinctive split-pattern haori.",
+        "Pixiv source tag 冨岡義勇 and both rough models support the identity."
+      ]
+    },
+    "c2": {
+      "canonical_tag": "kochou_shinobu",
+      "name_en": "Shinobu Kocho",
+      "name_zh": "胡蝶忍",
+      "name_ja": "胡蝶しのぶ",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "foreground_center",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Foreground swordswoman with butterfly hair ornament and butterfly-wing-pattern haori.",
+        "Pixiv source tag 胡蝶しのぶ and both rough models support the identity."
+      ]
+    },
+    "c3": {
+      "canonical_tag": "rengoku_kyoujurou",
+      "name_en": "Kyojuro Rengoku",
+      "name_zh": "炼狱杏寿郎",
+      "name_ja": "煉獄杏寿郎",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "mid_left",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Flame-colored hair and flame-edged haori are visible at the left.",
+        "Pixiv source tag 煉獄杏寿郎 and both rough models support the identity."
+      ]
+    },
+    "c4": {
+      "canonical_tag": "kanroji_mitsuri",
+      "name_en": "Mitsuri Kanroji",
+      "name_zh": "甘露寺蜜璃",
+      "name_ja": "甘露寺蜜璃",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "lower_left",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Pink hair with green tips identifies the lower-left swordswoman.",
+        "Pixiv source tag 甘露寺蜜璃 and both rough models support the identity."
+      ]
+    },
+    "c5": {
+      "canonical_tag": "shinazugawa_sanemi",
+      "name_en": "Sanemi Shinazugawa",
+      "name_zh": "不死川实弥",
+      "name_ja": "不死川実弥",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "upper_mid_right",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Spiky white hair and prominent facial scars distinguish the upper-row swordsman.",
+        "Pixiv source tag 不死川実弥 and both rough models support the identity."
+      ]
+    },
+    "c6": {
+      "canonical_tag": "himejima_gyoumei",
+      "name_en": "Gyomei Himejima",
+      "name_zh": "悲鸣屿行冥",
+      "name_ja": "悲鳴嶼行冥",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "upper_center",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Large, broad-shouldered figure with prayer beads at the upper center.",
+        "Both rough models identify Himejima; the size and beads are visually distinctive."
+      ]
+    },
+    "c7": {
+      "canonical_tag": "tokitou_muichirou",
+      "name_en": "Muichiro Tokito",
+      "name_zh": "时透无一郎",
+      "name_ja": "時透無一郎",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "center_midground",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Long dark hair and youthful face in the center row.",
+        "Both rough models identify Tokito; placement and hair silhouette match."
+      ]
+    },
+    "c8": {
+      "canonical_tag": "iguro_obanai",
+      "name_en": "Obanai Iguro",
+      "name_zh": "伊黑小芭内",
+      "name_ja": "伊黒小芭内",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "lower_left_midground",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Bandaged lower face and distinctive eye area at lower left.",
+        "Both rough models identify Iguro; a white snake is visible beside him."
+      ]
+    },
+    "c9": {
+      "canonical_tag": "uzui_tengen",
+      "name_en": "Tengen Uzui",
+      "name_zh": "宇髄天元",
+      "name_ja": "宇髄天元",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "far_left_upper",
+      "identity_status": "confirmed",
+      "evidence": [
+        "White hair and jeweled forehead band distinguish the far-left upper figure.",
+        "Both rough models identify Uzui; the headband is visually characteristic."
+      ]
+    },
+    "c10": {
+      "canonical_tag": "kaburamaru",
+      "name_en": "Kaburamaru",
+      "name_zh": "镝丸",
+      "name_ja": "鏑丸",
+      "copyright_tags": [
+        "kimetsu_no_yaiba"
+      ],
+      "is_original": false,
+      "visual_role": "companion_snake",
+      "identity_status": "confirmed",
+      "evidence": [
+        "White snake is visibly positioned beside/around Obanai.",
+        "Both rough models identify Kaburamaru; the image supports a white snake companion."
+      ]
+    }
+  },
+  "caption_en": "Nine Hashira of the Demon Slayer Corps form a tightly layered group portrait. [c1|the black-haired swordsman in the right foreground] stands closest to the viewer; [c2|the butterfly-adorned swordswoman] and [c3|the flame-haired swordsman] anchor the front of the composition. [c4|the pink-and-green-haired swordswoman], [c5|the scarred white-haired swordsman], [c6|the large monk-like swordsman with prayer beads], [c7|the long-haired Mist Hashira], [c8|the bandage-mouthed swordsman] and [c9|the jeweled-headband swordsman] complete the group, with [c10|the white snake] beside Obanai. Their contrasting haori, Nichirin swords, beads, scars and butterfly ornament stand out against an open warm-toned sky.",
+  "caption_zh": "鬼杀队九柱以层叠站位组成群像。[c1|右侧前景的黑发剑士]最靠近画面，[c2|佩戴蝴蝶发饰的剑士]与[c3|火焰发色的剑士]构成前排视觉重点；[c4|粉绿发色的剑士]、[c5|满脸伤痕的白发剑士]、[c6|佩戴念珠的高大僧侣]、[c7|长发的雾柱]、[c8|口部缠着绷带的剑士]和[c9|戴宝石额饰的剑士]分布在其余位置，[c10|白色蛇形伙伴]出现在伊黑身旁。不同颜色的羽织、日轮刀、念珠、伤痕与蝴蝶发饰共同构成辨识点，背景为暖色天空。",
+  "search_tags_zh": [
+    "鬼灭之刃",
+    "鬼杀队九柱",
+    "九柱群像",
+    "柱合影",
+    "富冈义勇",
+    "胡蝶忍",
+    "炼狱杏寿郎",
+    "甘露寺蜜璃",
+    "不死川实弥",
+    "悲鸣屿行冥",
+    "时透无一郎",
+    "伊黑小芭内",
+    "宇髄天元",
+    "镝丸",
+    "鬼杀队队服",
+    "羽织",
+    "日轮刀",
+    "祈祷念珠",
+    "蝴蝶发饰",
+    "白蛇"
+  ],
+  "tag_candidates": [
+    "multiple_girls",
+    "group_portrait",
+    "6+boys",
+    "demon_slayer_uniform",
+    "haori",
+    "katana",
+    "black_hair",
+    "white_hair",
+    "pink_hair",
+    "orange_hair",
+    "purple_hair",
+    "green_hair",
+    "blue_eyes",
+    "green_eyes",
+    "red_eyes",
+    "prayer_beads",
+    "butterfly_hair_ornament",
+    "scar_on_forehead",
+    "white_snake",
+    "belt",
+    "long_hair",
+    "short_hair",
+    "outdoors",
+    "sky",
+    "rating:g",
+    "highres",
+    "lack",
+    "kimetsu_no_yaiba",
+    "tomioka_giyuu",
+    "kochou_shinobu",
+    "rengoku_kyoujurou",
+    "kanroji_mitsuri",
+    "shinazugawa_sanemi",
+    "himejima_gyoumei",
+    "tokitou_muichirou",
+    "iguro_obanai",
+    "uzui_tengen",
+    "kaburamaru"
+  ],
+  "tag_groups": {
+    "primary_subject": [
+      "multiple_girls",
+      "group_portrait",
+      "6+boys"
+    ],
+    "appearance": [
+      "black_hair",
+      "white_hair",
+      "pink_hair",
+      "orange_hair",
+      "purple_hair",
+      "green_hair",
+      "blue_eyes",
+      "green_eyes",
+      "red_eyes",
+      "long_hair",
+      "short_hair"
+    ],
+    "pose_and_action": [],
+    "environment": [
+      "outdoors",
+      "sky"
+    ],
+    "secondary_elements": [
+      "demon_slayer_uniform",
+      "haori",
+      "katana",
+      "prayer_beads",
+      "butterfly_hair_ornament",
+      "scar_on_forehead",
+      "white_snake",
+      "belt"
+    ]
+  },
+  "danbooru_tags": [
+    {
+      "tag": "multiple_girls",
+      "canonical": "multiple_girls",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "group_portrait",
+      "canonical": "group_portrait",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "6+boys",
+      "canonical": "6+boys",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "demon_slayer_uniform",
+      "canonical": "demon_slayer_uniform",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "haori",
+      "canonical": "haori",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "katana",
+      "canonical": "katana",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "black_hair",
+      "canonical": "black_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "white_hair",
+      "canonical": "white_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "pink_hair",
+      "canonical": "pink_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "orange_hair",
+      "canonical": "orange_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "purple_hair",
+      "canonical": "purple_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "green_hair",
+      "canonical": "green_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "blue_eyes",
+      "canonical": "blue_eyes",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "green_eyes",
+      "canonical": "green_eyes",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "red_eyes",
+      "canonical": "red_eyes",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "prayer_beads",
+      "canonical": "prayer_beads",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "butterfly_hair_ornament",
+      "canonical": "butterfly_hair_ornament",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "scar_on_forehead",
+      "canonical": "scar_on_forehead",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "white_snake",
+      "canonical": "white_snake",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "belt",
+      "canonical": "belt",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "long_hair",
+      "canonical": "long_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "short_hair",
+      "canonical": "short_hair",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "outdoors",
+      "canonical": "outdoors",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "sky",
+      "canonical": "sky",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "rating:g",
+      "canonical": "rating:g",
+      "category": 0,
+      "match": "exact"
+    },
+    {
+      "tag": "highres",
+      "canonical": "highres",
+      "category": 5,
+      "match": "exact"
+    },
+    {
+      "tag": "lack",
+      "canonical": "lack",
+      "category": 1,
+      "match": "exact"
+    },
+    {
+      "tag": "kimetsu_no_yaiba",
+      "canonical": "kimetsu_no_yaiba",
+      "category": 3,
+      "match": "exact"
+    },
+    {
+      "tag": "tomioka_giyuu",
+      "canonical": "tomioka_giyuu",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "kochou_shinobu",
+      "canonical": "kochou_shinobu",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "rengoku_kyoujurou",
+      "canonical": "rengoku_kyoujurou",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "kanroji_mitsuri",
+      "canonical": "kanroji_mitsuri",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "shinazugawa_sanemi",
+      "canonical": "shinazugawa_sanemi",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "himejima_gyoumei",
+      "canonical": "himejima_gyoumei",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "tokitou_muichirou",
+      "canonical": "tokitou_muichirou",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "iguro_obanai",
+      "canonical": "iguro_obanai",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "uzui_tengen",
+      "canonical": "uzui_tengen",
+      "category": 4,
+      "match": "exact"
+    },
+    {
+      "tag": "kaburamaru",
+      "canonical": "kaburamaru",
+      "category": 4,
+      "match": "exact"
+    }
+  ],
+  "normalized_tags": [
+    "multiple_girls",
+    "group_portrait",
+    "6+boys",
+    "demon_slayer_uniform",
+    "haori",
+    "katana",
+    "black_hair",
+    "white_hair",
+    "pink_hair",
+    "orange_hair",
+    "purple_hair",
+    "green_hair",
+    "blue_eyes",
+    "green_eyes",
+    "red_eyes",
+    "prayer_beads",
+    "butterfly_hair_ornament",
+    "scar_on_forehead",
+    "white_snake",
+    "belt",
+    "long_hair",
+    "short_hair",
+    "outdoors",
+    "sky",
+    "rating:g",
+    "highres",
+    "lack"
+  ],
+  "copyright_tags": [
+    "kimetsu_no_yaiba"
+  ],
+  "character_tags": [
+    "tomioka_giyuu",
+    "kochou_shinobu",
+    "rengoku_kyoujurou",
+    "kanroji_mitsuri",
+    "shinazugawa_sanemi",
+    "himejima_gyoumei",
+    "tokitou_muichirou",
+    "iguro_obanai",
+    "uzui_tengen",
+    "kaburamaru"
+  ],
+  "artist_tags": [
+    "lack"
+  ],
+  "meta_tags": [
+    "highres"
+  ],
+  "unresolved_tag_candidates": [
+    {
+      "candidate": "uniform",
+      "resolution": "deprecated_unmapped",
+      "decision": "not used; demon_slayer_uniform and haori are the more specific retained tags"
+    }
+  ],
+  "candidate_review": {
+    "accepted": [
+      "multiple_girls",
+      "group_portrait",
+      "6+boys",
+      "demon_slayer_uniform",
+      "haori",
+      "katana",
+      "black_hair",
+      "white_hair",
+      "pink_hair",
+      "orange_hair",
+      "purple_hair",
+      "green_hair",
+      "blue_eyes",
+      "green_eyes",
+      "red_eyes",
+      "prayer_beads",
+      "butterfly_hair_ornament",
+      "scar_on_forehead",
+      "white_snake",
+      "belt",
+      "long_hair",
+      "short_hair",
+      "outdoors",
+      "sky",
+      "rating:g",
+      "highres",
+      "lack",
+      "kimetsu_no_yaiba",
+      "tomioka_giyuu",
+      "kochou_shinobu",
+      "rengoku_kyoujurou",
+      "kanroji_mitsuri",
+      "shinazugawa_sanemi",
+      "himejima_gyoumei",
+      "tokitou_muichirou",
+      "iguro_obanai",
+      "uzui_tengen",
+      "kaburamaru"
+    ],
+    "rejected": [
+      {
+        "candidate": "shinazugawa_genya",
+        "source": "Camie v2",
+        "reason": "No Genya figure is visible; the white-haired scarred Hashira is Sanemi."
+      },
+      {
+        "candidate": "tsuyuri_kanao",
+        "source": "Camie v2",
+        "reason": "No separate Kanao figure is visible; the butterfly-adorned foreground figure is Shinobu."
+      },
+      {
+        "candidate": "kamado_tanjirou",
+        "source": "Camie v2",
+        "reason": "No Tanjirou figure is visible."
+      },
+      {
+        "candidate": "hashibira_inosuke",
+        "source": "Camie v2",
+        "reason": "No Inosuke figure or boar mask is visible."
+      },
+      {
+        "candidate": "kochou_kanae",
+        "source": "Camie v2",
+        "reason": "The butterfly-adorned figure is Shinobu; no distinct Kanae figure is visible."
+      },
+      {
+        "candidate": "rengoku_senjurou",
+        "source": "Camie v2",
+        "reason": "No separate Senjuro figure is visible; the flame-haired figure is Kyojuro."
+      },
+      {
+        "candidate": "uniform",
+        "source": "manual candidate",
+        "reason": "Deprecated/unmapped in the pinned vocabulary; replaced by demon_slayer_uniform."
+      }
+    ],
+    "unresolved": []
+  },
+  "vocab_audit": {
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "candidate_count": 38,
+    "exact_matches": 38,
+    "active_alias_matches": 0,
+    "deprecated_unmapped": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+    "category_counts": {
+      "general": 25,
+      "artist": 1,
+      "copyright": 1,
+      "character": 10,
+      "meta": 1
+    },
+    "normalized_tag_count": 27,
+    "normalized_categories": [
+      0,
+      1,
+      5
+    ],
+    "excluded_categories": [
+      3,
+      4
+    ],
+    "implications_consulted": true,
+    "redundant_parent_tags_omitted": true
+  },
+  "content_rating": {
+    "danbooru": "rating:g",
+    "r18": false,
+    "r18g": false,
+    "reason": "Non-sexual group portrait of fully clothed characters."
+  },
+  "watermark_review": {
+    "present": false,
+    "kind": null,
+    "obstructive": false,
+    "decision": "no_watermark",
+    "notes": "No visible watermark or overlaid credit."
+  },
+  "model_evidence": {
+    "pixai_v1": {
+      "status": "ok",
+      "used_as_candidate_source": true
+    },
+    "camie_v2": {
+      "status": "ok",
+      "used_as_candidate_source": true
+    },
+    "coarse_models_rerun": false
+  },
+  "review_notes": [
+    "Pixiv tags explicitly name five Hashira; direct visual review plus the two existing model candidate sets support the other four Hashira and Kaburamaru.",
+    "The ensemble is kept as balanced focus; no single character receives the whole-image tag emphasis.",
+    "Camie candidates for Genya, Kanao, Tanjirou, Inosuke, Kanae and Senjuro are rejected because those figures are not present.",
+    "The white snake beside Obanai is retained as Kaburamaru; no other background character is invented."
+  ],
+  "reviewed_at": "2026-12-04T10:59:54.452Z"
+}
