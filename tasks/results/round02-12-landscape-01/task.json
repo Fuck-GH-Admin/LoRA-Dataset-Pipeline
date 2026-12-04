@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-12-landscape-01",
+  "round_id": "02",
+  "status": "running",
+  "worker_session_id": "worker-round02-12-landscape-01-gpt62-20261204-1826",
+  "branch": "main",
+  "result_directory": "tasks/results/round02-12-landscape-01/",
+  "declared_scope": {
+    "author_id": 3199975,
+    "author_name": "ナナｓ风景絵描き",
+    "package_id": "3199975-d7fa3a766df0-0001",
+    "work_ids": [
+      93085661,
+      94253129,
+      115985824
+    ],
+    "page_keys": [
+      "93085661:0",
+      "94253129:0",
+      "115985824:0",
+      "115985824:1",
+      "115985824:2"
+    ],
+    "exclusive": true,
+    "goal": "以风景、建筑和自然环境的真实主体为中心逐页校订，纠正人物标签过度加权。"
+  },
+  "source": {
+    "run_id": "pixiv-dual-20261203",
+    "input_artifact_id": 15765180092,
+    "input_artifact_run_id": 47182603845,
+    "input_artifact_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5"
+  },
+  "artifacts": {
+    "package": {
+      "artifact_id": 15829585554,
+      "run_id": 47311023217,
+      "name": "quark-package-3199975-d7fa3a766df0-0001-47311023217",
+      "size_bytes": 22973902,
+      "sha256": "66027a9e99e12bc2ae7e628e604bb4a12ef937b4f116ca48d2ce9dd942877a7b",
+      "package_archive_sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59",
+      "package_archive_size_bytes": 22952695,
+      "expires_at": "2026-12-05T06:23:00Z"
+    },
+    "shared_inputs": {
+      "artifact_id": 15765180092,
+      "run_id": 47182603845,
+      "name": "round-inputs-47182603845",
+      "size_bytes": 514666,
+      "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+      "expires_at": "2026-12-10T19:13:55Z"
+    },
+    "vocabulary": {
+      "artifact_id": 15763043373,
+      "run_id": 47183481598,
+      "name": "shared-danbooru-vocab-47183481598",
+      "size_bytes": 92813928,
+      "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "zstd_size_bytes": 92773308,
+      "sqlite_size_bytes": 199147520,
+      "expires_at": "2026-12-10T19:18:32Z"
+    }
+  },
+  "started_at": "2026-12-04T11:05:00Z",
+  "method": {
+    "visual_review": "direct image inspection per page; Pixiv metadata and existing PixAI v1/Camie v2 predictions used as evidence, not copied",
+    "vocabulary": "pinned offline SQLite exact-name/active-alias resolution; implications consulted for redundancy only; no model rerun",
+    "prohibited_actions": [
+      "Quark Action",
+      "FIFO request",
+      "coarse-tag rerun",
+      "new tagging model",
+      "shared infrastructure edits"
+    ]
+  },
+  "expected_outputs": [
+    "task.json",
+    "package-validation.json",
+    "vocab-validation.json",
+    "checkpoint.json",
+    "pages/*.json",
+    "refined.jsonl",
+    "normalized.jsonl",
+    "search_zh.jsonl",
+    "audit.jsonl",
+    "report.md"
+  ],
+  "source_works": [
+    {
+      "work_id": 93085661,
+      "title": "進路",
+      "page_count": 1,
+      "date": "2018-05-21T00:50:00+00:00",
+      "bookmark_count": 2003,
+      "pixiv_tags": [
+        "風景",
+        "オリジナル",
+        "空",
+        "背景",
+        "ファンタジー",
+        "遺跡",
+        "猫",
+        "オリジナル1000users入り"
+      ]
+    },
+    {
+      "work_id": 94253129,
+      "title": "待ち合わせの場所",
+      "page_count": 1,
+      "date": "2018-07-07T11:29:00+00:00",
+      "bookmark_count": 1836,
+      "pixiv_tags": [
+        "オリジナル",
+        "風景",
+        "空",
+        "雲",
+        "背景",
+        "女の子",
+        "ファンタジー",
+        "シルエット",
+        "遺跡",
+        "オリジナル500users入り"
+      ]
+    },
+    {
+      "work_id": 115985824,
+      "title": "あ、あそこ行きたい。",
+      "page_count": 3,
+      "date": "2020-03-14T07:04:00+00:00",
+      "bookmark_count": 1309,
+      "pixiv_tags": [
+        "オリジナル",
+        "風景",
+        "背景",
+        "イラスト",
+        "空",
+        "ファンタジー",
+        "雲",
+        "天体",
+        "オリジナル1000users入り"
+      ]
+    }
+  ],
+  "completed_page_keys": [],
+  "remaining_page_keys": [
+    "93085661:0",
+    "94253129:0",
+    "115985824:0",
+    "115985824:1",
+    "115985824:2"
+  ]
+}
