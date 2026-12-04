@@ -1,0 +1,614 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-01-lack-01",
+  "page_key": "62273807:0",
+  "work_id": 62273807,
+  "page": 0,
+  "author": {
+    "id": 83739,
+    "name": "lack"
+  },
+  "package_id": "83739-29e440ff228c-0001",
+  "source_run_id": "pixiv-dual-20261203",
+  "source_metadata": {
+    "title": "第六天魔王",
+    "created_at": "2017-04-05T15:00:00+00:00",
+    "pixiv_tags": [
+      "Fate/GrandOrder",
+      "FGO",
+      "織田信長",
+      "第六天魔王",
+      "魔人アーチャー",
+      "ぐだぐだ明治維新",
+      "イベント限定礼装",
+      "仕事絵",
+      "勝てる気がしない",
+      "Fate/GO30000users入り"
+    ],
+    "caption_ja": "「Fate/Grand Order」にて開催中の「ぐだぐだ明治維新」にて登場の概念礼装「第六天魔王」イラストを担当させて頂きました！念願の本気ノッブが描けてほんと嬉しかったです。よろしくお願いします！茶々可愛いなぁ・・"
+  },
+  "image": {
+    "filename": "62273807_p0.png",
+    "package_path": "lack (83739)/62273807_p0.png",
+    "sha256": "a930d81c1d792732c5c8bc7bf27cca670068e61bbc410606259d12fb3fc746e7",
+    "bytes": 1067027,
+    "width": 512,
+    "height": 875,
+    "format": "PNG"
+  },
+  "primary_focus": "character",
+  "focus_reason": "The single illustrated Fate character occupies the card center; the card frame, weapon and flame field support the character rather than forming separate subjects.",
+  "character_identity_status": "confirmed",
+  "characters": {
+    "c1": {
+      "canonical_tag": "oda_nobunaga_(fate)",
+      "name_en": "Oda Nobunaga",
+      "name_zh": "织田信长",
+      "name_ja": "織田信長",
+      "copyright_tags": [
+        "fate/grand_order"
+      ],
+      "is_original": false,
+      "visual_role": "primary_character",
+      "identity_status": "confirmed",
+      "evidence": [
+        "Pixiv title and tags explicitly identify 織田信長 and 第六天魔王.",
+        "Pixiv caption explicitly states that this is the Fate/Grand Order Craft Essence 第六天魔王.",
+        "The image shows the recognizable Oda Nobunaga depiction in a military-style outfit with katana and Oda-family crest motifs."
+      ]
+    }
+  },
+  "caption_en": "[c1|Oda Nobunaga] stands in a black military-style uniform and red cape, resting a katana across her shoulder. A decorated peaked cap, white gloves and Oda-family crest motifs reinforce the Sixth Heaven Demon King theme, while flames and glowing embers fill the red Craft Essence card background.",
+  "caption_zh": "[c1|织田信长]身穿黑色军装、披着红色斗篷，将日本刀搭在肩上。饰有金色家纹的军帽、白手套与服装徽记强化了“第六天魔王”的形象；红色概念礼装卡面背景被火焰与飞散的火星照亮。",
+  "search_tags_zh": [
+    "Fate/Grand Order",
+    "FGO",
+    "织田信长",
+    "第六天魔王",
+    "魔人弓兵",
+    "概念礼装",
+    "活动限定礼装",
+    "ぐだぐだ明治维新",
+    "黑色军装",
+    "红色斗篷",
+    "军帽",
+    "白手套",
+    "日本刀",
+    "家纹",
+    "火焰背景",
+    "官方卡面",
+    "lack"
+  ],
+  "tag_candidates": [
+    "1girl",
+    "solo",
+    "black_hair",
+    "long_hair",
+    "red_eyes",
+    "smile",
+    "looking_at_viewer",
+    "peaked_cap",
+    "military_hat",
+    "black_hat",
+    "military_uniform",
+    "black_jacket",
+    "black_pants",
+    "red_cape",
+    "white_gloves",
+    "holding_sword",
+    "katana",
+    "weapon_over_shoulder",
+    "family_crest",
+    "belt",
+    "japanese_clothes",
+    "outstretched_arm",
+    "fire",
+    "embers",
+    "red_background",
+    "copyright_notice",
+    "card_(medium)",
+    "craft_essence_(fate)",
+    "rating:g",
+    "lack",
+    "official_art",
+    "oda_uri",
+    "medallion",
+    "oda_nobunaga_(fate)",
+    "fate/grand_order"
+  ],
+  "tag_groups": {
+    "primary_subject": [
+      "1girl",
+      "solo",
+      "military_uniform",
+      "red_cape"
+    ],
+    "appearance": [
+      "black_hair",
+      "long_hair",
+      "red_eyes",
+      "peaked_cap",
+      "military_hat",
+      "black_hat",
+      "black_jacket",
+      "black_pants",
+      "white_gloves"
+    ],
+    "pose_and_action": [
+      "smile",
+      "looking_at_viewer",
+      "holding_sword",
+      "weapon_over_shoulder",
+      "outstretched_arm"
+    ],
+    "environment": [
+      "red_background",
+      "fire",
+      "embers"
+    ],
+    "secondary_elements": [
+      "katana",
+      "family_crest",
+      "oda_uri",
+      "medallion",
+      "belt",
+      "japanese_clothes",
+      "card_(medium)",
+      "craft_essence_(fate)",
+      "copyright_notice"
+    ]
+  },
+  "danbooru_tags": [
+    {
+      "tag": "1girl",
+      "canonical": "1girl",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "solo",
+      "canonical": "solo",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "black_hair",
+      "canonical": "black_hair",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "long_hair",
+      "canonical": "long_hair",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "red_eyes",
+      "canonical": "red_eyes",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "smile",
+      "canonical": "smile",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "looking_at_viewer",
+      "canonical": "looking_at_viewer",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "peaked_cap",
+      "canonical": "peaked_cap",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "military_hat",
+      "canonical": "military_hat",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "black_hat",
+      "canonical": "black_hat",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "military_uniform",
+      "canonical": "military_uniform",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "black_jacket",
+      "canonical": "black_jacket",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "black_pants",
+      "canonical": "black_pants",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "red_cape",
+      "canonical": "red_cape",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "white_gloves",
+      "canonical": "white_gloves",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "holding_sword",
+      "canonical": "holding_sword",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "katana",
+      "canonical": "katana",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "weapon_over_shoulder",
+      "canonical": "weapon_over_shoulder",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "family_crest",
+      "canonical": "family_crest",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "belt",
+      "canonical": "belt",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "japanese_clothes",
+      "canonical": "japanese_clothes",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "outstretched_arm",
+      "canonical": "outstretched_arm",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "fire",
+      "canonical": "fire",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "embers",
+      "canonical": "embers",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "red_background",
+      "canonical": "red_background",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "copyright_notice",
+      "canonical": "copyright_notice",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "card_(medium)",
+      "canonical": "card_(medium)",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "craft_essence_(fate)",
+      "canonical": "craft_essence_(fate)",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "rating:g",
+      "canonical": "rating:g",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "lack",
+      "canonical": "lack",
+      "category": 1,
+      "match": "exact",
+      "source": "Pixiv author metadata"
+    },
+    {
+      "tag": "official_art",
+      "canonical": "official_art",
+      "category": 5,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "oda_uri",
+      "canonical": "oda_uri",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "medallion",
+      "canonical": "medallion",
+      "category": 0,
+      "match": "exact",
+      "source": "visual review / dual-model candidate review"
+    },
+    {
+      "tag": "oda_nobunaga_(fate)",
+      "canonical": "oda_nobunaga_(fate)",
+      "category": 4,
+      "match": "exact",
+      "source": "character identity from Pixiv metadata and image"
+    },
+    {
+      "tag": "fate/grand_order",
+      "canonical": "fate/grand_order",
+      "category": 3,
+      "match": "exact",
+      "source": "source work series"
+    }
+  ],
+  "normalized_tags": [
+    "1girl",
+    "solo",
+    "black_hair",
+    "long_hair",
+    "red_eyes",
+    "smile",
+    "looking_at_viewer",
+    "peaked_cap",
+    "military_hat",
+    "black_hat",
+    "military_uniform",
+    "black_jacket",
+    "black_pants",
+    "red_cape",
+    "white_gloves",
+    "holding_sword",
+    "katana",
+    "weapon_over_shoulder",
+    "family_crest",
+    "belt",
+    "japanese_clothes",
+    "outstretched_arm",
+    "fire",
+    "embers",
+    "red_background",
+    "copyright_notice",
+    "card_(medium)",
+    "craft_essence_(fate)",
+    "rating:g",
+    "lack",
+    "official_art",
+    "oda_uri",
+    "medallion"
+  ],
+  "copyright_tags": [
+    "fate/grand_order"
+  ],
+  "character_tags": [
+    "oda_nobunaga_(fate)"
+  ],
+  "artist_tags": [
+    "lack"
+  ],
+  "meta_tags": [
+    "official_art"
+  ],
+  "unresolved_tag_candidates": [
+    {
+      "candidate": "guda_guda_meiji_restoration",
+      "source": "Pixiv tag ぐだぐだ明治維新",
+      "resolution": "unmatched",
+      "decision": "preserve as source/search context only; no forced Danbooru tag"
+    }
+  ],
+  "candidate_review": {
+    "accepted": [
+      "1girl",
+      "solo",
+      "black_hair",
+      "long_hair",
+      "red_eyes",
+      "smile",
+      "looking_at_viewer",
+      "peaked_cap",
+      "military_hat",
+      "black_hat",
+      "military_uniform",
+      "black_jacket",
+      "black_pants",
+      "red_cape",
+      "white_gloves",
+      "holding_sword",
+      "katana",
+      "weapon_over_shoulder",
+      "family_crest",
+      "belt",
+      "japanese_clothes",
+      "outstretched_arm",
+      "fire",
+      "embers",
+      "red_background",
+      "copyright_notice",
+      "card_(medium)",
+      "craft_essence_(fate)",
+      "rating:g",
+      "lack",
+      "official_art",
+      "oda_uri",
+      "medallion",
+      "oda_nobunaga_(fate)",
+      "fate/grand_order"
+    ],
+    "rejected": [
+      {
+        "candidate": "gun / musket / antique_firearm",
+        "source": "dual-model candidates",
+        "reason": "The visible weapon is a katana carried over the shoulder, not a firearm."
+      },
+      {
+        "candidate": "polearm",
+        "source": "PixAI v1",
+        "reason": "The visible blade and hilt are consistent with a Japanese sword, not a polearm."
+      },
+      {
+        "candidate": "skull",
+        "source": "PixAI v1",
+        "reason": "No distinct skull motif can be confirmed; the gold ornament is better represented by family_crest, oda_uri and medallion."
+      },
+      {
+        "candidate": "flower",
+        "source": "Camie v2",
+        "reason": "No clear flower; the prominent gold decoration is a crest/medallion."
+      },
+      {
+        "candidate": "oda_nobunaga_(koha-ace) / koha-ace",
+        "source": "Camie v2",
+        "reason": "Wrong franchise context. Pixiv metadata explicitly identifies the FGO Craft Essence."
+      },
+      {
+        "candidate": "1boy",
+        "source": "PixAI v1",
+        "reason": "The illustrated character is the female Fate depiction of Oda Nobunaga."
+      },
+      {
+        "candidate": "rating:s",
+        "source": "Camie v2",
+        "reason": "The image is fully clothed and non-sexual; rating:g is supported by direct review."
+      },
+      {
+        "candidate": "highres",
+        "source": "PixAI v1",
+        "reason": "The source card image is 512x875 and does not meet the highres threshold."
+      }
+    ],
+    "unresolved": [
+      {
+        "candidate": "guda_guda_meiji_restoration",
+        "status": "vocabulary_unmatched",
+        "reason": "The event name is preserved in Chinese/Japanese search metadata, but the pinned vocabulary snapshot has no canonical tag."
+      }
+    ]
+  },
+  "vocab_audit": {
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "candidate_count": 35,
+    "exact_matches": 35,
+    "active_alias_matches": 0,
+    "deprecated_unmapped": 0,
+    "unmatched": 0,
+    "ambiguous": 0,
+    "category_counts": {
+      "general": 31,
+      "artist": 1,
+      "copyright": 1,
+      "character": 1,
+      "meta": 1
+    },
+    "normalized_tag_count": 33,
+    "normalized_categories": [
+      0,
+      1,
+      5
+    ],
+    "excluded_categories": [
+      3,
+      4
+    ],
+    "implications_consulted": true,
+    "redundant_parent_tags_omitted": true
+  },
+  "content_rating": {
+    "danbooru": "rating:g",
+    "r18": false,
+    "r18g": false,
+    "reason": "Official character card art with full clothing and no sexualized exposure."
+  },
+  "watermark_review": {
+    "present": false,
+    "kind": null,
+    "obstructive": false,
+    "decision": "no_watermark",
+    "visible_text": true,
+    "text_is_copyright_notice": true,
+    "notes": "The small footer text is an in-image copyright/credit notice, not an overlaid watermark."
+  },
+  "model_evidence": {
+    "pixai_v1": {
+      "status": "ok",
+      "used_as_candidate_source": true
+    },
+    "camie_v2": {
+      "status": "ok",
+      "used_as_candidate_source": true
+    },
+    "coarse_models_rerun": false
+  },
+  "review_notes": [
+    "The source caption's mention of Chacha is text-only; no Chacha figure appears in this card, so no Chacha character tag is added.",
+    "The weapon is a katana; model firearm/polearm candidates are rejected.",
+    "The Oda family crest motif is retained as family_crest and oda_uri; no unsupported skull/flower tag is added.",
+    "The work is explicitly an FGO Craft Essence, so Koha-Ace copyright candidates are rejected.",
+    "Visible copyright text is not classified as a watermark."
+  ],
+  "reviewed_at": "2026-12-04T10:57:23.615Z"
+}
