@@ -1,0 +1,119 @@
+{
+  "task_id": "round01-09-ugoira",
+  "worker_session_id": "worker-round01-09-ugoira-w1319b",
+  "status": "waiting_retrieval",
+  "checkpoint_at": "2026-12-04T05:24:14.013Z",
+  "claim_commit": "2b6be0afa99f2f703715313c15c1637519bb7894",
+  "running_commit": "51455c2f76a72fe8ebadfad0106f3c907ae08a38",
+  "queue_commit": "c151d0b1e9d796a0f3b1d03afb558283ed8fde95",
+  "waiting_commit": "1f5f30e338eb847f01d541aa6aa84407482fdc81",
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "shared_input": {
+      "run_id": 47182603845,
+      "artifact_id": 15765180092,
+      "expected_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+      "actual_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+      "crc": "pass",
+      "duplicate_members": 0
+    },
+    "selected_manifest_sha256": "f464444bdd3a8c315c8810302de8398a193ccc535e6614a477ffc9962f5c3752",
+    "metadata_sha256": "14722e8f1bdc0dc45f62d3ff55f1b568b6c2a3257059aaa53eb924b18624852d",
+    "raw_jsonl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw_rows": 0,
+    "vocab_used": false,
+    "vocab_reason": "retrieval-only task"
+  },
+  "expected": {
+    "author_id": 1554775,
+    "work_id": 85162550,
+    "title": "00:00:00:00",
+    "asset_type": "ugoira_archive",
+    "package_id": "1554775-0b5bdbd41b8d-85162550-ugoira",
+    "archive_name": "85162550_p0.zip",
+    "archive_bytes": 10471893,
+    "archive_sha256": "bf8ae1ca68876566938bc1102b2505291605b97dc414e9ccdf873f3ea8be3f61",
+    "volumes": [
+      {
+        "number": 1,
+        "file": "85162550_p0.zip",
+        "size": 10471893,
+        "sha256": "bf8ae1ca68876566938bc1102b2505291605b97dc414e9ccdf873f3ea8be3f61"
+      }
+    ],
+    "static_pages": 0,
+    "metadata_frame_count": 16,
+    "metadata_frame_names": [
+      "000000.jpg",
+      "000001.jpg",
+      "000002.jpg",
+      "000003.jpg",
+      "000004.jpg",
+      "000005.jpg",
+      "000006.jpg",
+      "000007.jpg",
+      "000008.jpg",
+      "000009.jpg",
+      "000010.jpg",
+      "000011.jpg",
+      "000012.jpg",
+      "000013.jpg",
+      "000014.jpg",
+      "000015.jpg"
+    ],
+    "metadata_frame_delay_ms": 190
+  },
+  "precheck": {
+    "status": "pass",
+    "checks": [
+      "Round 01 reservation exact match",
+      "Pinned shared input ZIP SHA-256 verified from actual bytes",
+      "Shared input ZIP CRC verified and no duplicate members",
+      "Manifest package/work/author scope matches metadata",
+      "Ugoira source type and original filename match",
+      "Single volume byte count and expected SHA-256 match archive/original fields",
+      "No explicit R-18/R-18G source tags",
+      "Zero static rough-tag rows, as expected",
+      "16 unique frame names in metadata (not actual archive evidence)",
+      "Main planner and export/recovery entry inspected; Ugoira supported"
+    ]
+  },
+  "retrieval": {
+    "cache_hit": false,
+    "request_id": "r-round01-09-ugoira-8",
+    "ticket": 8,
+    "capacity": 1,
+    "active_ticket_at_last_check": 2,
+    "preceding_tickets_at_last_check": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "request_file_created": false,
+    "run_id": null,
+    "artifact_id": null,
+    "actual_archive_verified": false,
+    "actual_volume_verified": false,
+    "actual_crc_verified": false,
+    "actual_frames_verified": false
+  },
+  "coverage": {
+    "expected_assets": 1,
+    "verified_assets": 0,
+    "expected_static_pages": 0,
+    "verified_static_pages": 0,
+    "semantic_labels_generated": 0
+  },
+  "blocker": "FIFO permit has not reached ticket 8. No cache available; other workers own preceding slots. No actual download or archive verification performed. Preserve waiting_retrieval; no duplicate request and no submission until verification.",
+  "resume": [
+    "Re-read claim, cache, and queue; verify this session owns claim and existing ticket 8.",
+    "If still waiting, do not dispatch or bypass. If capacity is open, CAS-promote the smallest waiting ticket.",
+    "Only when own ticket is active, change claim to retrieving and create immutable request file with five matching fields; if already exists, query existing commit/run rather than creating another.",
+    "Query push run, real export job, artifact; download and verify outer ZIP CRC, package report/volume list, original ZIP SHA-256/bytes and inner CRC, compare actual frame member names to metadata without extracting or transforming frames.",
+    "Record real run/artifact evidence, update cache via CAS, release own permit, save complete task result/report then mark submitted. Coordinator alone completes."
+  ]
+}
