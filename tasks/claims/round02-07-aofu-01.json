@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:39:20Z",
+  "updated_at": "2026-12-04T10:44:00Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -115,6 +115,12 @@
       "event": "checkpoint",
       "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
       "note": "Committed checkpoint after completing both pages of work 71056106; output files and exact page hashes recorded. Next work: 79288120, then 86825657 and 95446418."
+    },
+    {
+      "at": "2026-12-04T10:44:00Z",
+      "event": "checkpoint",
+      "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
+      "note": "Committed sequence-2 checkpoint after completing work 79288120:0. Three pages complete, two remain. Next work IDs 86825657 and 95446418."
     }
   ],
   "result_commit": null,
@@ -122,10 +128,10 @@
   "blocked_reason": null,
   "checkpoint": {
     "path": "tasks/results/round02-07-aofu-01/checkpoint.json",
-    "completed_pages": 2,
-    "remaining_pages": 3,
-    "updated_at": "2026-12-04T10:38:00Z",
-    "summary": "Completed both pages of work 71056106; three pages remain. Refined, normalized and Chinese search records committed."
+    "completed_pages": 3,
+    "remaining_pages": 2,
+    "updated_at": "2026-12-04T10:44:00Z",
+    "summary": "Completed both pages of work 71056106 and page 0 of work 79288120; two pages remain."
   },
   "schema_version": "1.2"
 }
