@@ -1,0 +1,290 @@
+{
+  "task_id": "round01-08-hagi",
+  "worker_session_id": "worker-round01-08-hagi",
+  "operation": "author_batch",
+  "goal": "同一作者三种目录名称、三 Package、多分卷校验；复杂构图、原创角色和环境。",
+  "scope": {
+    "author_ids": [
+      2199289
+    ],
+    "package_ids": [
+      "2199289-1bf8821d2dce-0001",
+      "2199289-554b46d3da0d-0001",
+      "2199289-ca16561ce3ac-0001"
+    ],
+    "work_ids": [
+      95189976,
+      102178540,
+      102258595,
+      106952511,
+      107385759,
+      109137272,
+      110024346,
+      112435462,
+      112577666,
+      114442130,
+      117147465,
+      125623438,
+      125757675,
+      126146205,
+      127505237,
+      129838384,
+      131773449,
+      133551781,
+      133949197,
+      134932188,
+      135789649,
+      135875993,
+      136090720,
+      136135408,
+      136409747,
+      136507284,
+      136651605,
+      136979056,
+      137165236,
+      138224031,
+      140364159,
+      144019439,
+      148446199,
+      150650618,
+      150912342,
+      151227815
+    ],
+    "pages": [
+      {
+        "work_id": 95189976,
+        "page": 0
+      },
+      {
+        "work_id": 102178540,
+        "page": 0
+      },
+      {
+        "work_id": 102258595,
+        "page": 0
+      },
+      {
+        "work_id": 106952511,
+        "page": 0
+      },
+      {
+        "work_id": 107385759,
+        "page": 0
+      },
+      {
+        "work_id": 109137272,
+        "page": 0
+      },
+      {
+        "work_id": 110024346,
+        "page": 0
+      },
+      {
+        "work_id": 112435462,
+        "page": 0
+      },
+      {
+        "work_id": 112577666,
+        "page": 0
+      },
+      {
+        "work_id": 114442130,
+        "page": 0
+      },
+      {
+        "work_id": 117147465,
+        "page": 0
+      },
+      {
+        "work_id": 125623438,
+        "page": 0
+      },
+      {
+        "work_id": 125757675,
+        "page": 0
+      },
+      {
+        "work_id": 126146205,
+        "page": 0
+      },
+      {
+        "work_id": 127505237,
+        "page": 0
+      },
+      {
+        "work_id": 129838384,
+        "page": 0
+      },
+      {
+        "work_id": 131773449,
+        "page": 0
+      },
+      {
+        "work_id": 133551781,
+        "page": 0
+      },
+      {
+        "work_id": 133949197,
+        "page": 0
+      },
+      {
+        "work_id": 134932188,
+        "page": 0
+      },
+      {
+        "work_id": 135789649,
+        "page": 0
+      },
+      {
+        "work_id": 135875993,
+        "page": 0
+      },
+      {
+        "work_id": 136090720,
+        "page": 0
+      },
+      {
+        "work_id": 136135408,
+        "page": 0
+      },
+      {
+        "work_id": 136409747,
+        "page": 0
+      },
+      {
+        "work_id": 136507284,
+        "page": 0
+      },
+      {
+        "work_id": 136651605,
+        "page": 0
+      },
+      {
+        "work_id": 136979056,
+        "page": 0
+      },
+      {
+        "work_id": 137165236,
+        "page": 0
+      },
+      {
+        "work_id": 138224031,
+        "page": 0
+      },
+      {
+        "work_id": 140364159,
+        "page": 0
+      },
+      {
+        "work_id": 144019439,
+        "page": 0
+      },
+      {
+        "work_id": 144019439,
+        "page": 1
+      },
+      {
+        "work_id": 148446199,
+        "page": 0
+      },
+      {
+        "work_id": 150650618,
+        "page": 0
+      },
+      {
+        "work_id": 150912342,
+        "page": 0
+      },
+      {
+        "work_id": 151227815,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2",
+    "input_artifact_id": 15765180092,
+    "input_artifact_run_id": 47182603845,
+    "input_artifact_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "raw_subset_sha256": "f7b316a8507ceddf38b3e47c2aa9b271d351219fa9469da513bb140913f74e08",
+    "manifest_subset_sha256": "584bb426eaee066908a981bbd699ec548a608feda16f8d460a53368a4c3e2d00",
+    "vocabulary_artifact_id": 15763043373,
+    "vocabulary_artifact_run_id": 47183481598,
+    "vocabulary_artifact_sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "vocabulary_compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "vocabulary_sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "vocab_integrity_check": "ok"
+  },
+  "expected_coverage": "萩森じあ@2_22コミティア (ID 2199289); 3 Package(s), 36 work(s), 37 static image page(s), 5 volume(s), 143287163 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
+  "actual": {
+    "packages": 0,
+    "works": 36,
+    "pages": 37,
+    "visual_pages": 0,
+    "raw_image_sha_matches": 0,
+    "models_ok": {
+      "pixai_v1": 37,
+      "camie_v2": 37
+    },
+    "blocked_pages": 0,
+    "source_rating_excluded": 0,
+    "confirmed_named_characters": 0,
+    "original_unnamed": 0,
+    "unresolved_or_partial_pages": 0
+  },
+  "package_evidence": [],
+  "preflight_validation": {
+    "manifest_page_keys_match": 37,
+    "metadata_works": 36,
+    "raw_rows": 37,
+    "pixai_v1_ok": 37,
+    "camie_v2_ok": 37,
+    "source_age_rating_null": 37,
+    "source_r18_or_r18g_tags": 0,
+    "vocabulary_unique_candidate_strings": 1340,
+    "vocabulary_resolution": {
+      "exact": 1303,
+      "active_alias": 7,
+      "deprecated_unmapped": 16,
+      "unmatched": 14,
+      "ambiguous_or_error": 0
+    },
+    "rating_review_flags": {
+      "camie_sensitive_ge_035_pages": 37,
+      "camie_top_class_not_general_pages": 6,
+      "camie_questionable_or_explicit_ge_030_pages": 2
+    }
+  },
+  "retrieval": {
+    "first_request_id": "r-round01-08-hagi-7",
+    "first_ticket": 7,
+    "request_commit": "04be68b34e22f45f08dec72c0a10c08c636df430",
+    "current_status": "waiting_retrieval",
+    "own_action_run_id": null
+  },
+  "validation": {
+    "coverage_exact": false,
+    "all_page_keys_match": true,
+    "all_image_hashes_match": false,
+    "all_zip_crcs_pass": null,
+    "vocab_db_check": "ok",
+    "raw_model_reruns": 0,
+    "additional_models": 0,
+    "shared_infrastructure_changes": 0
+  },
+  "limitations": [
+    "No Package archive has been retrieved by this Worker yet; no original image bytes or image hashes verified.",
+    "No page has been visually reviewed; no final labels, Captions, or visual rating decisions asserted.",
+    "Camie rating scores are non-normalized independent signals; inspect all originals and prioritize flagged pages.",
+    "The fixed public Danbooru snapshot contains no Wiki page body."
+  ]
+}
