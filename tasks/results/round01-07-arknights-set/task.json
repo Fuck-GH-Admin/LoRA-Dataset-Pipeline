@@ -1,0 +1,180 @@
+{
+  "task_id": "round01-07-arknights-set",
+  "worker_session_id": "worker-round01-07-arknights-set",
+  "scope": {
+    "author_ids": [
+      999809
+    ],
+    "package_ids": [
+      "999809-bcce4321e027-0001"
+    ],
+    "work_ids": [
+      95851125
+    ],
+    "pages": [
+      {
+        "work_id": 95851125,
+        "page": 0
+      },
+      {
+        "work_id": 95851125,
+        "page": 1
+      },
+      {
+        "work_id": 95851125,
+        "page": 2
+      },
+      {
+        "work_id": 95851125,
+        "page": 3
+      },
+      {
+        "work_id": 95851125,
+        "page": 4
+      },
+      {
+        "work_id": 95851125,
+        "page": 5
+      },
+      {
+        "work_id": 95851125,
+        "page": 6
+      },
+      {
+        "work_id": 95851125,
+        "page": 7
+      },
+      {
+        "work_id": 95851125,
+        "page": 8
+      },
+      {
+        "work_id": 95851125,
+        "page": 9
+      },
+      {
+        "work_id": 95851125,
+        "page": 10
+      },
+      {
+        "work_id": 95851125,
+        "page": 11
+      },
+      {
+        "work_id": 95851125,
+        "page": 12
+      },
+      {
+        "work_id": 95851125,
+        "page": 13
+      },
+      {
+        "work_id": 95851125,
+        "page": 14
+      },
+      {
+        "work_id": 95851125,
+        "page": 15
+      },
+      {
+        "work_id": 95851125,
+        "page": 16
+      },
+      {
+        "work_id": 95851125,
+        "page": 17
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4,576,821 archive bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.",
+  "actual": {
+    "packages": 1,
+    "works": 1,
+    "pages": 18,
+    "visual_pages": 18,
+    "raw_sha_matches": 18,
+    "models_ok": {
+      "pixai_v1": 18,
+      "camie_v2": 18
+    },
+    "blocked_pages": 0,
+    "confirmed_named_character_records": 20,
+    "unique_confirmed_named_characters": 11,
+    "unresolved_or_partial_pages": 2,
+    "unresolved_identity_candidates": 2,
+    "watermark_pages": 7
+  },
+  "input_artifact": {
+    "run_id": 47182603845,
+    "artifact_id": 15765180092,
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55"
+  },
+  "vocabulary_artifact": {
+    "run_id": 47183481598,
+    "artifact_id": 15763043373,
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "package_evidence": [
+    {
+      "package_id": "999809-bcce4321e027-0001",
+      "artifact_run_id": 47280179331,
+      "artifact_id": 15814679908,
+      "artifact_name": "quark-package-999809-bcce4321e027-0001-47280179331",
+      "artifact_size_bytes": 4584740,
+      "artifact_sha256": "6440c65c27bfe57c4f58d24bb8bc6fb0d352a3585e5466d327799eab65a0ffd1",
+      "archive_size": 4576821,
+      "archive_sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d",
+      "expires_at": "2026-12-05T06:19:16Z",
+      "volume_count": 1,
+      "verified_paths": 18,
+      "raw_sha_matches": 18,
+      "outer_crc": "pass",
+      "inner_crc": "pass",
+      "cache_reused": false
+    }
+  ],
+  "validation": {
+    "manifest_main_blob_matches_base": true,
+    "all_page_keys_match_claim": true,
+    "all_archive_paths_match_manifest": true,
+    "all_image_sizes_and_hashes_match_raw": true,
+    "all_zip_crcs_pass": true,
+    "vocab_db_check": "ok",
+    "all_selected_candidates_resolved_or_audited": true,
+    "placeholder_check": "all caption character keys refer to confirmed characters; unresolved identities use no placeholder",
+    "new_quark_requests": 1,
+    "coarse_model_reruns": 0,
+    "additional_models": 0
+  },
+  "limitations": [
+    "第9页角色身份未决；SilverAsh 仅作为候选，未进入规范角色标签。",
+    "第11页右缘裁切人物未决；Doctor 仅为模型候选，未进入规范角色标签。",
+    "公开词表 Wiki 正文覆盖为零；本轮只使用标签/别名/类别等结构数据。",
+    "Recovery wrapper 按 main 当前版本复制到本地工作区执行；其依赖函数使用当前 main 共享导出模块所需的确定性函数子集，未修改仓库共享脚本。",
+    "作品级 Pixiv Tags 仅作为上下文，没有机械复制到所有页面；角色身份逐页决定。"
+  ],
+  "result_paths": [
+    "tasks/results/round01-07-arknights-set/preflight.md",
+    "tasks/results/round01-07-arknights-set/vocab-preflight.json",
+    "tasks/results/round01-07-arknights-set/refined.jsonl",
+    "tasks/results/round01-07-arknights-set/normalized.jsonl",
+    "tasks/results/round01-07-arknights-set/search_zh.jsonl",
+    "tasks/results/round01-07-arknights-set/task.json",
+    "tasks/results/round01-07-arknights-set/report.md"
+  ]
+}
