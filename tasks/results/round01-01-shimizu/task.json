@@ -1,0 +1,181 @@
+{
+  "task_id": "round01-01-shimizu",
+  "worker_session_id": "worker-round01-01-shimizu",
+  "scope": {
+    "author_ids": [
+      2830609
+    ],
+    "package_ids": [
+      "2830609-2c3fab2116de-0001",
+      "2830609-64552bc0137b-0001"
+    ],
+    "work_ids": [
+      50661961,
+      58699648,
+      66965508,
+      59242266,
+      92191526
+    ],
+    "pages": [
+      {
+        "work_id": 50661961,
+        "page": 0
+      },
+      {
+        "work_id": 58699648,
+        "page": 0
+      },
+      {
+        "work_id": 66965508,
+        "page": 0
+      },
+      {
+        "work_id": 59242266,
+        "page": 0
+      },
+      {
+        "work_id": 92191526,
+        "page": 0
+      },
+      {
+        "work_id": 92191526,
+        "page": 1
+      },
+      {
+        "work_id": 92191526,
+        "page": 2
+      },
+      {
+        "work_id": 92191526,
+        "page": 3
+      },
+      {
+        "work_id": 92191526,
+        "page": 4
+      },
+      {
+        "work_id": 92191526,
+        "page": 5
+      },
+      {
+        "work_id": 92191526,
+        "page": 6
+      },
+      {
+        "work_id": 92191526,
+        "page": 7
+      },
+      {
+        "work_id": 92191526,
+        "page": 8
+      },
+      {
+        "work_id": 92191526,
+        "page": 9
+      },
+      {
+        "work_id": 92191526,
+        "page": 10
+      },
+      {
+        "work_id": 92191526,
+        "page": 11
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "inputs": {
+    "base_commit": "f44cb5bdfe4c294317205fb4591259dcc9191274",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "expected_coverage": "よー清水 (ID 2830609); 2 Package(s), 5 work(s), 16 static image page(s), 2 volume(s), 13191750 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
+  "actual": {
+    "packages": 2,
+    "works": 5,
+    "pages": 16,
+    "visual_pages": 16,
+    "raw_sha_matches": 16,
+    "models_ok": {
+      "pixai_v1": 16,
+      "camie_v2": 16
+    },
+    "blocked_pages": 0,
+    "confirmed_named_characters": 0,
+    "unresolved_or_partial_pages": 10
+  },
+  "input_artifact": {
+    "run_id": 47182603845,
+    "artifact_id": 15765180092,
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55"
+  },
+  "vocabulary_artifact": {
+    "run_id": 47183481598,
+    "artifact_id": 15763043373,
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac"
+  },
+  "package_evidence": [
+    {
+      "package_id": "2830609-2c3fab2116de-0001",
+      "artifact_run_id": 47181180475,
+      "artifact_id": 15763356444,
+      "artifact_name": "quark-package-2830609-2c3fab2116de-0001-47181180475",
+      "artifact_size_bytes": 5242869,
+      "artifact_sha256": "1fbe2ad6b06434aaf60b47420ba63ac0e99b9495f97a2aab5e04b1cd71d8c8ae",
+      "archive_size": 5238885,
+      "archive_sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc",
+      "expires_at": "2026-12-04T19:07:47Z",
+      "volume_count": 1,
+      "verified_paths": 3,
+      "raw_sha_matches": 3,
+      "outer_crc": "pass",
+      "inner_crc": "pass",
+      "cache_reused": true
+    },
+    {
+      "package_id": "2830609-64552bc0137b-0001",
+      "artifact_run_id": 47182830386,
+      "artifact_id": 15763806470,
+      "artifact_name": "quark-package-2830609-64552bc0137b-0001-47182830386",
+      "artifact_size_bytes": 7960283,
+      "artifact_sha256": "84a1e7ed16179cb4fdc7f3656db1abe474d7e7554b25914128def98337431afb",
+      "archive_size": 7952865,
+      "archive_sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353",
+      "expires_at": "2026-12-04T19:16:28Z",
+      "volume_count": 1,
+      "verified_paths": 13,
+      "raw_sha_matches": 13,
+      "outer_crc": "pass",
+      "inner_crc": "pass",
+      "cache_reused": true
+    }
+  ],
+  "validation": {
+    "manifest_main_blob_matches_base": true,
+    "manifest_blob": "d0889dd4afb3569712b717be17c59ab4684f7ac2",
+    "all_page_keys_match_claim": true,
+    "all_archive_paths_match_manifest": true,
+    "all_image_sizes_and_hashes_match_raw": true,
+    "all_zip_crcs_pass": true,
+    "vocab_db_check": "ok",
+    "all_selected_candidates_resolved_or_audited": true,
+    "placeholder_check": "no placeholders because no confirmed canonical identity",
+    "new_quark_requests": 0,
+    "coarse_model_reruns": 0,
+    "additional_models": 0
+  },
+  "limitations": [
+    "无确认具名非原创角色，不能证明具名Caption转换实测覆盖；需其他Round 01任务覆盖。",
+    "词表无Wiki正文；废弃/零帖候选不写入训练标签。",
+    "使用工作区确定性 Python 实现同等ZIP/分卷/路径/逐页哈希检查；未运行仓库 recovery wrapper 本身。",
+    "粗标保留/排除审计为已选择候选与明确错项，不宣称逐个低分候选都有单独人工解释。"
+  ]
+}
