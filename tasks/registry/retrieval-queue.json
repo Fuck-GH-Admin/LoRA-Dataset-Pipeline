@@ -2,8 +2,7 @@
   "schema_version": "1.0",
   "capacity": 1,
   "next_ticket": 10,
-  "active": [],
-  "waiting": [
+  "active": [
     {
       "request_id": "r-round01-04-shirabi-4",
       "task_id": "round01-04-shirabi",
@@ -12,8 +11,10 @@
       "ticket": 4,
       "requested_at": "2026-12-04T05:22:10.380Z",
       "lease_expires_at": "2026-12-04T11:22:10.380Z",
-      "started_at": null
-    },
+      "started_at": "2026-12-04T06:13:26.311Z"
+    }
+  ],
+  "waiting": [
     {
       "request_id": "r-round01-07-arknights-set-5",
       "task_id": "round01-07-arknights-set",
@@ -65,5 +66,5 @@
       "started_at": null
     }
   ],
-  "updated_at": "2026-12-04T06:13:03.260Z"
+  "updated_at": "2026-12-04T06:13:26.311Z"
 }
