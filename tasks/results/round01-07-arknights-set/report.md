@@ -147,17 +147,17 @@ Whislash's identity and family relationship to Blemishine were cross-checked aga
 
 ### Page 11
 
-**English:** A two-panel chibi comic shows a horned, heavily armored figure with a closed helmet in the upper panel, then a smaller front-facing version holding a stack of square materials in the lower panel. A cropped person in a dark coat appears at the right edge beside a speech bubble; small yellow flower doodles and Japanese dialogue decorate the white background. The armored character is Mudrock; the cropped figure's identity is not visually confirmable.
+**English:** A two-panel chibi comic shows [c1|a horned, heavily armored figure] with a closed helmet in the upper panel, then [c1|the same character in a smaller front-facing form] holding a stack of square materials in the lower panel. A cropped person in a dark coat appears at the right edge beside a speech bubble; small yellow flower doodles and Japanese dialogue decorate the white background. The cropped figure's identity is not visually confirmable.
 
-**中文：** 两格Q版漫画中，上格是一名戴封闭头盔、头生角的重甲角色；下格则以较小的正面形象出现，抱着一叠方形材料。右侧边缘露出另一名穿深色外套人物的局部，并伴有对白气泡；白色背景上点缀黄色小花涂鸦和日文对白。重甲角色可确认是泥岩，右侧被裁切人物身份无法仅凭画面确认。
+**中文：** 两格Q版漫画中，上格是[c1|一名戴封闭头盔、头生角的重甲角色]；下格则以[c1|同一角色的较小正面形象]出现，抱着一叠方形材料。右侧边缘露出另一名穿深色外套人物的局部，并伴有对白气泡；白色背景上点缀黄色小花涂鸦和日文对白。右侧被裁切人物身份无法仅凭画面确认。
 
 **Characters:** mudrock_(arknights); unresolved (doctor_(arknights))
 
 ### Page 12
 
-**English:** A two-panel height-comparison sketch places a horned, heavily armored figure on the left beside a small blonde, horse-eared girl on the right in the upper panel. In the lower panel, the left figure appears in a pale-haired, red-eyed unarmored form, while the same blonde girl stands at the right; handwritten height notes sit beside them. The two left depictions are forms of Mudrock, not separate characters, and the right character is Blemishine.
+**English:** A two-panel height-comparison sketch places [c1|a horned, heavily armored figure] on the left beside [c2|a small blonde, horse-eared girl] on the right in the upper panel. In the lower panel, [c1|the same character] appears in a pale-haired, red-eyed unarmored form, while [c2|the same girl] stands at the right; handwritten height notes sit beside them. The left-side depictions show one character in two forms, not separate people.
 
-**中文：** 两格身高对照草图中，上格左侧是头生角、身穿重甲的人物，右侧站着一名金发马耳少女。下格左侧的人物换成浅发红眼、未穿重甲的形态，右侧仍是同一名金发少女；旁边写有手绘身高标注。左侧两种形态均为泥岩，不拆成两个角色；右侧为瑕光。
+**中文：** 两格身高对照草图中，上格左侧是[c1|一名头生角、身穿重甲的人物]，右侧站着[c2|一名金发马耳少女]。下格左侧的[c1|同一人物]换成浅发红眼、未穿重甲的形态，右侧仍是[c2|同一名少女]；旁边写有手绘身高标注。左侧两种形态属于同一角色。
 
 **Characters:** mudrock_(arknights); blemishine_(arknights)
 
@@ -176,7 +176,6 @@ Whislash's identity and family relationship to Blemishine were cross-checked aga
 **中文：** 一名银灰长发少女向观者靠近，亮红色眼睛和咧开的笑容露出尖锐牙齿。她把双手举在脸旁作出爪状姿势，深色指甲和带绑带的黑色袖子十分醒目。清蓝背景上方有一只小型深色鲨鱼涂鸦，呼应角色的鲨鱼主题。
 
 **Characters:** specter_(arknights)
-
 
 ## 8. Output files
 
