@@ -341,6 +341,20 @@
         "null"
       ],
       "pattern": "^tasks/claim-locks/[a-z0-9][a-z0-9-]{2,100}\\.json$"
+    },
+    "last_activity_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "failure_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256
     }
   },
   "allOf": [
