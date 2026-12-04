@@ -4,20 +4,20 @@
   "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
   "status": "running",
   "expected_pages": 5,
-  "completed_pages": 2,
-  "remaining_pages": 3,
+  "completed_pages": 3,
+  "remaining_pages": 2,
   "completed_page_keys": [
     "50982731:0",
-    "62273807:0"
+    "62273807:0",
+    "76640335:0"
   ],
   "remaining_page_keys": [
-    "76640335:0",
     "88841202:0",
     "101230765:0"
   ],
-  "last_completed_page_key": "62273807:0",
-  "last_completed_work_id": 62273807,
-  "updated_at": "2026-12-04T10:57:23.615Z",
+  "last_completed_page_key": "76640335:0",
+  "last_completed_work_id": 76640335,
+  "updated_at": "2026-12-04T11:01:06.529Z",
   "resumable": true,
-  "note": "Completed 2/5 pages. FGO card identity and copyright context reconciled; visible credit text distinguished from watermark."
+  "note": "Completed 3/5 pages; all nine Hashira plus Kaburamaru individually reviewed."
 }
