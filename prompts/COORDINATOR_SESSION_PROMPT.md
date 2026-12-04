@@ -88,7 +88,7 @@ Round 01 的 Ugoira 资产和 141193997 的 71 页跨 Package 传输测试是独
 - 只在 main 触发 Quark package export (shared) Action；普通小 Package 使用每 Package 一个 Artifact，matrix max-parallel=1，不强制 RSA/AES。
 - 若聚合 Artifact 超过 100 MB 物化限制，必须设置 `delivery_mode=volume_artifacts`，每个原始 Manifest 分卷单独上传一个 ≤45 MB Artifact，逐卷下载到本地后运行 `scripts/recover_quark_package_volumes.py` 拼合并校验。不得物化 118 MB 聚合包或复用旧验证记录。
 - 核对 tests、plan 和每个 export job 的真实结论；export skipped 不算取回成功。
-- 下载每个 Artifact，在 Coordinator 工作区运行 `scripts/recover_quark_package_artifact.py`，核对外层 CRC、package.json、Manifest/volume、完整归档 SHA-256、ZIP CRC、页路径、图片数和图片解码。
+- 对小 Package：下载聚合 Artifact，在 Coordinator 工作区运行 `scripts/recover_quark_package_artifact.py`。对 `delivery_mode=volume_artifacts` 的 Package：逐卷下载独立 Artifact，在 Coordinator 工作区运行 `scripts/recover_quark_package_volumes.py`，按 Manifest 卷号拼接并校验完整归档 SHA-256、ZIP CRC、页路径、图片数和图片解码。
 - 以 package-cache 最新 SHA 做 CAS 写入已验证 Artifact。保留其他有效缓存，不覆盖并发更新。
 - 若无法下载 Artifact 原始字节并实际运行恢复校验，标记 blocked；不能仅凭 Action 绿勾宣布 ready。
 
