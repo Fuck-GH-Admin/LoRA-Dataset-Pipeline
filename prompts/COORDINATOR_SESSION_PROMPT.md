@@ -10,11 +10,10 @@
 
 当前 Round 02 曾启动过 25 个 Worker。开始任何删除前，必须重新读取所有 Round 01 / Round 02 claim：
 
-- 若任何旧 Worker 仍为 `claimed` 或 `running`，先停止并向用户报告 task_id、worker_session_id 和状态。
-- 只有用户确认旧 Worker 会话已全部停止，且没有仍在写入的 Worker，才可清理 claim / result / reservation。
-- 不得仅因 claim 的 updated_at 较旧就推断会话已停止。
-- 不得一边清理一边允许旧 Worker 继续提交。
-- 如果不能确认所有旧 Worker 已停止，保留数据，不执行破坏性清理。
+- 对每个 Round 01 / Round 02 的 claimed/running 任务，检查 claim、checkpoint、result commit 和 GitHub commit history。**连续 60 分钟没有任何有效 checkpoint/result commit 的会话，按用户指定规则视为失效会话**；claim 的 running 状态和未来 lease 时间不构成仍在工作的证据。
+- 已有有效提交的任务也纳入本次清洁重跑，不保留其当前工作树结果；Git 历史保留审计。
+- 对 60 分钟内仍有真实进度提交的会话，停止清理并报告具体 task_id，避免破坏正在写入的结果。
+- 清理前先将旧 Round 01 / Round 02 claims 设为 cancelled 并清空 owner/lease，删除对应 claim-lock 文件和 reservation；再删除旧结果与计划。不得只删文件而保留可认领状态。
 
 ## 1. 必读与启动检查
 
@@ -27,8 +26,10 @@
 用户授权清理当前工作和测试产物。旧记录通过 Git commit history 仍可追溯；当前 main 工作树清理后只保留新 Round 03 的有效任务和结果。
 
 旧 Worker 停止并获用户确认后，清理：
-- Round 01 / Round 02 的 Worker claims；
+- Round 01 / Round 02 的 Worker claims（含 `round01-07-maycat`）；
+- Round 01 / Round 02 的 `tasks/claim-locks/<task_id>.json` 锁文件；
 - `tasks/results/round01-*`、`tasks/results/round02-*` 及 `infra-fifo-smoke-20261204` 的生成结果；
+- `tags/refined/**`、`tags/normalized/**`、`tags/search_zh/**` 和 `screening/pilot/**` 的现有派生标注/测试输出；
 - `tasks/rounds/round01-plan.json`、`round01-preflight-report.json`、`round02-plan.json`、`round02-resource-readiness.json` 及只服务于旧轮次的生成计划/预检文件；
 - 只服务于旧 Round 01 / Round 02 的 retrieval request 文件；
 - active-scope-index 中对应旧任务的 reservations。
@@ -38,9 +39,9 @@
 - retrieval-queue 的 active/waiting 必须为空；next_ticket 保持单调递增，不复用旧 ticket。
 - 删除旧测试 claim/result，但不删除 GitHub Actions 历史运行记录。
 - 不删除、不改写原始数据与标注输入：`metadata/db.sqlite`、`metadata/catalog.sqlite`、`metadata/pixiv_downloads/`、`metadata/package-manifest.jsonl`、Pixiv 原始 JSON、`tags/raw/pixiv-dual-20261203/`、Danbooru 词表快照和版本清单。
-- 不删除历史上与本轮无关的既有 refined 数据（例如 Ray 的独立历史批次）。
+- 本次用户要求清理当前所有标注工作和测试产物，因此清理 `tags/refined/`、`tags/normalized/`、`tags/search_zh/` 下现有 GPT 校订输出，以及 `screening/pilot/` 下的试点输出；不清理 `tags/raw/pixiv-dual-20261203/`。
 - package-cache 是共享只读输入缓存，不是 Worker 结果。保留所有 Manifest SHA 匹配且 Artifact 未过期的 Package 缓存；失效项才重取。共享词表 Artifact 也优先复用。
-- 当前 Round 02 的 input artifact 只覆盖 5 位作者。必须重新生成/验证一个覆盖本轮全部 8 位作者、123 件作品、172 页的共享输入 Artifact；不能把旧 109 works / 130 pages 的 Artifact 冒充完整输入。
+- 当前 Round 02 的 input artifact 只覆盖 5 位作者。必须基于新 Round 03 的 8 项单作者 draft claims 和 plan，触发 `round-input-preflight.yml`，生成并验证覆盖 8 位作者、123 件作品、172 页的共享输入 Artifact；不能把旧 109 works / 130 pages 的 Artifact 冒充完整输入。
 
 如果任何清理操作与仍在运行的 Action 或 Worker 写入冲突，停止并报告，不要强行删除。
 
@@ -92,7 +93,16 @@ Round 01 的 Ugoira 资产和 141193997 的 71 页跨 Package 传输测试是独
 
 **资源阶段门槛：** 11/11 视觉 Package 缓存有效且恢复校验通过；共享输入覆盖 123 works / 172 pages；Danbooru 词表 Artifact 有效。任一条件不满足，不发布 Worker 任务。
 
-## 6. 发布 8 项 Round 03 Worker 任务
+## 6. 原子认领锁机制
+
+- 每个任务使用唯一锁文件 `tasks/claim-locks/<task_id>.json`。Worker 必须通过 create-file（不传 SHA）竞争创建；同一路径只允许一个创建成功。
+- Worker 只有成功创建锁后才可更新 claim；失败者读取锁 owner 并跳过，不能 append claimed event 或改写 claim。
+- 锁创建后必须重新读取 claim，确认状态仍 queued/ready_to_resume 且无 owner，再更新 claim。
+- claim SHA 冲突后不能盲目换新 SHA 重试；必须重新核对锁 owner、claim 状态和 worker_session_id。
+- Worker yield 时先提交 checkpoint、更新 ready_to_resume，再删除自己持有的锁；submitted 锁保留到 Coordinator 验收；Coordinator 在 completed/cancelled/失效接管时释放锁。
+- 已验证的 GitHub create-file 竞争测试：同一路径的两次并发创建得到一次成功、一次 422，证明 create-only 锁路径可提供唯一所有权入口。
+
+## 7. 发布 8 项 Round 03 Worker 任务
 
 资源全部 ready 后发布恰好 8 项作者任务：
 - `round03-01-shimizu`
@@ -120,7 +130,7 @@ Round 01 的 Ugoira 资产和 141193997 的 71 页跨 Package 传输测试是独
 
 **不要启动 Worker。** 用户会在 Coordinator 报告 ready 后启动 8 个独立 Worker 会话。
 
-## 7. 水印字段
+## 8. 水印字段
 
 每页只在原有 refined JSON 中写 `watermark`：
 - 只记录明显影响观感的大水印；
@@ -128,6 +138,6 @@ Round 01 的 Ugoira 资产和 141193997 的 71 页跨 Package 传输测试是独
 - 不创建额外水印文件，不做独立轮次或专项验收；
 - 水印不进入 Danbooru Tags / Caption，不修改原图。
 
-## 8. 最终报告
+## 9. 最终报告
 
 报告清理了哪些 Round 01 / Round 02 生成产物、保留了哪些原始输入和有效缓存、旧 Worker 已停止的证据、资源准备 Action 与恢复验证结果、8 项任务及 123 works / 172 pages 覆盖校验。只有所有资源 ready 且 8 项 queued 任务完整发布，才告诉用户可以启动 8 个 Worker。
