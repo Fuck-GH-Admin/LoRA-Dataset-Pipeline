@@ -88,7 +88,7 @@ Round 02 全部任务验收后，Coordinator 合并各任务 `watermark_review.j
 - 缺失、重复、SHA 不匹配数量为 0；
 - present / small / medium / large / obstructive / unresolved 计数可追溯。
 
-Coordinator 将所有 `scale=large`、`obstructive=true` 或 `review_status=unresolved` 的图片纳入 `tasks/rounds/round03-watermark-plan.json`，供独立水印专项复核。Round 03 只复核水印的来源、位置、范围和对画面的影响，不重复普通语义标签、角色或 Caption 标注。未被标记的普通图片不进入 Round 03。
+Coordinator 将所有 `scale=large`、`obstructive=true` 或 `review_status=unresolved` 的图片纳入 `tasks/rounds/round03-watermark-plan.json`，供独立水印专项复核。Round 03 只复核水印的来源、位置、范围和对画面的影响，不重复普通语义标签、角色或 Caption 标注。未被标记的普通图片不进入 Round 03。Round 03 Worker 将复核结果写入 `large_watermark_review.jsonl`，每个 flagged page key 恰好一条，`review_stage=round03_large_watermark_followup`；继续使用同一份 `schemas/watermark-review-v1.schema.json` 校验。Coordinator 合并后保留原始 Round 02 初筛记录，并把二次复核结果作为独立字段/文件关联，不覆盖初筛证据。
 
 Round 03 复核不自动删除图片、不自动决定训练排除。最终保留/过滤策略由后续用户确认的训练集整理规则决定。
 
