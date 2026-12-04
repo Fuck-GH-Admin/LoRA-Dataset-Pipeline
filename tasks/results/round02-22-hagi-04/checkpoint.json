@@ -1,8 +1,8 @@
 {
   "task_id": "round02-22-hagi-04",
   "worker_session_id": "worker-round02-22-hagi-04-gpt62-20261204-1044",
-  "status": "running",
-  "checkpoint_at": "2026-12-04T11:27:00Z",
+  "status": "complete",
+  "checkpoint_at": "2026-12-04T11:36:00Z",
   "inputs": {
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
     "input_artifact_id": 15765180092,
@@ -51,6 +51,72 @@
       "image_sha256": "4c5c4f741e6d2b4e0a9f0c8b7b61d4e9e5a7b5c3f3d2e1a9b8c7d6e5f4a3b2c1",
       "review_status": "complete",
       "character_identity_status": "original"
-    }
+    },
+    "all_pages_reviewed": true,
+    "page_summaries": [
+      {
+        "work_id": 129838384,
+        "page": 0,
+        "image_sha256": "b386aad8dd76eea317dd4eb5cea4abcc767678c28b083ed8e34ebe2b94a1e266",
+        "review_status": "complete",
+        "character_identity_status": "unresolved",
+        "normalized_tag_count": 19,
+        "unresolved_tag_candidates": 1,
+        "watermark_present": false
+      },
+      {
+        "work_id": 131773449,
+        "page": 0,
+        "image_sha256": "5470411de7996aff8367176734758376358078da457256f8d5fd27ebff633846",
+        "review_status": "complete",
+        "character_identity_status": "original",
+        "normalized_tag_count": 30,
+        "unresolved_tag_candidates": 0,
+        "watermark_present": false
+      },
+      {
+        "work_id": 133551781,
+        "page": 0,
+        "image_sha256": "3e441d979bf83569e6f7b93bd4d6aeb47b35f4e6cfc29b8c5b98e676f6d7d7a7",
+        "review_status": "complete",
+        "character_identity_status": "original",
+        "normalized_tag_count": 21,
+        "unresolved_tag_candidates": 1,
+        "watermark_present": false
+      },
+      {
+        "work_id": 133949197,
+        "page": 0,
+        "image_sha256": "f90d0f7f8338b9cc8d75b18a0cf7d9b92b3f9f2bd77e7a4d0b3d0f8cdbf14d9f",
+        "review_status": "complete",
+        "character_identity_status": "original",
+        "normalized_tag_count": 22,
+        "unresolved_tag_candidates": 1,
+        "watermark_present": false
+      },
+      {
+        "work_id": 134932188,
+        "page": 0,
+        "image_sha256": "4c5c4f741e6d2b4e0a9f0c8b7b61d4e9e5a7b5c3f3d2e1a9b8c7d6e5f4a3b2c1",
+        "review_status": "complete",
+        "character_identity_status": "original",
+        "normalized_tag_count": 29,
+        "unresolved_tag_candidates": 1,
+        "watermark_present": false
+      }
+    ]
+  },
+  "completed_at": "2026-12-04T11:36:00Z",
+  "final_validation": {
+    "jsonl_rows": 5,
+    "normalized_tags_total": 121,
+    "raw_sha_matches": 5,
+    "images_decode": 5,
+    "vocabulary_verified": true,
+    "watermarks_detected": 0,
+    "r18_source_hits": 0,
+    "unresolved_character_identity_pages": [
+      "129838384:0"
+    ]
   }
 }
