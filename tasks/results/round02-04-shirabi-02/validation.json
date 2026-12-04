@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-04-shirabi-02",
+  "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+  "status": "pass",
+  "validated_at": "2026-12-04T10:59:32.684Z",
+  "scope": {
+    "author_id": 216403,
+    "work_ids": [
+      89115945
+    ],
+    "expected_page_keys": [
+      {
+        "work_id": 89115945,
+        "page": 0
+      },
+      {
+        "work_id": 89115945,
+        "page": 1
+      },
+      {
+        "work_id": 89115945,
+        "page": 2
+      },
+      {
+        "work_id": 89115945,
+        "page": 3
+      },
+      {
+        "work_id": 89115945,
+        "page": 4
+      },
+      {
+        "work_id": 89115945,
+        "page": 5
+      },
+      {
+        "work_id": 89115945,
+        "page": 6
+      },
+      {
+        "work_id": 89115945,
+        "page": 7
+      }
+    ],
+    "processed_page_count": 8,
+    "extra_page_count": 0,
+    "missing_page_count": 0
+  },
+  "source_integrity": {
+    "package_id": "216403-5f59f1f68a7c-0001",
+    "package_manifest_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+    "package_outer_artifact_sha256": "a8615a45855d9e7f7a6d67541ed3bcc4a593243f46dbd87802d97e8ec291630a",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "zip_crc": "pass",
+    "package_manifest_page_count": 24,
+    "package_image_members": 24,
+    "assigned_image_sha256": "8/8 pass",
+    "assigned_image_decode": "8/8 pass"
+  },
+  "inputs": {
+    "source_run_id": "pixiv-dual-20261203",
+    "pixai_v1_ok": 8,
+    "camie_v2_ok": 8,
+    "models_rerun": 0,
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "vocabulary_sqlite_integrity": "ok"
+  },
+  "outputs": {
+    "refined_jsonl_records": 8,
+    "normalized_jsonl_records": 8,
+    "search_zh_jsonl_records": 8,
+    "coarse_review_records": 8,
+    "captions_export_records": 8,
+    "all_captions_present": true,
+    "all_search_tags_nonempty": true,
+    "all_character_identities_confirmed": true,
+    "all_selected_vocab_matches_exact": true,
+    "unresolved_selected_tag_candidates": 0,
+    "duplicate_candidates": 0,
+    "normalized_identity_leakage": 0
+  },
+  "protocol": {
+    "quark_action_triggered": false,
+    "fifo_requested": false,
+    "scope_expanded": false,
+    "shared_infrastructure_modified": false,
+    "checkpoint_1": "cp-001",
+    "checkpoint_final": "cp-002-final"
+  }
+}
