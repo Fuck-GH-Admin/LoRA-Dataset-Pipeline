@@ -264,7 +264,13 @@
     "ticket": 6,
     "enqueue_commit": "3aa0b82bd49a0c296f78108ec7b0a1f5110bc103",
     "cache_hit": false,
-    "active_permit": false
+    "active_permit": false,
+    "current_active_ticket": 5,
+    "current_active_task_id": "round01-07-arknights-set",
+    "current_active_run_id": 47280179331,
+    "current_active_artifact_id": 15814679908,
+    "queue_position": 1,
+    "queue_note": "Ticket 4 failed and its Worker requeued it at ticket 10. Ticket 5 is active; this task remains ticket 6."
   },
   "evidence": {
     "shared_input_run_id": 47182603845,
