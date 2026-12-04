@@ -2,8 +2,7 @@
   "schema_version": "1.0",
   "capacity": 1,
   "next_ticket": 11,
-  "active": [],
-  "waiting": [
+  "active": [
     {
       "request_id": "r-round01-07-arknights-set-5",
       "task_id": "round01-07-arknights-set",
@@ -12,8 +11,10 @@
       "ticket": 5,
       "requested_at": "2026-12-04T05:22:25.893Z",
       "lease_expires_at": "2026-12-04T09:22:25.893Z",
-      "started_at": null
-    },
+      "started_at": "2026-12-04T06:17:10Z"
+    }
+  ],
+  "waiting": [
     {
       "request_id": "r-round01-06-landscape-6",
       "task_id": "round01-06-landscape",
@@ -65,5 +66,5 @@
       "started_at": null
     }
   ],
-  "updated_at": "2026-12-04T06:16:36.500Z"
+  "updated_at": "2026-12-04T06:17:10Z"
 }
