@@ -2,10 +2,10 @@
   "task_id": "round02-01-lack-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "running",
+  "status": "submitted",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T11:04:42.258Z",
+  "updated_at": "2026-12-04T11:09:11.367Z",
   "goal": "逐页校订角色设计、复杂服饰与角色身份；建立有证据的角色映射，避免把作品级标签无差别复制到每页。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:running"
+    "status:submitted"
   ],
   "output_path": "tasks/results/round02-01-lack-01/",
   "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
@@ -152,10 +152,16 @@
       "event": "checkpoint",
       "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
       "note": "Page 101230765 p0 committed and checkpointed; Fischl/Oz identity, uncertain bow/eyepatch candidates and rating reviewed. 5/5 pages complete."
+    },
+    {
+      "at": "2026-12-04T11:09:11.367Z",
+      "event": "submission_finalized",
+      "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
+      "note": "All outputs verified on main; result commit d19b72cc51638c351f8ad66e12e5fedd139480e4; report tasks/results/round02-01-lack-01/report.md."
     }
   ],
-  "result_commit": null,
-  "report_path": null,
+  "result_commit": "d19b72cc51638c351f8ad66e12e5fedd139480e4",
+  "report_path": "tasks/results/round02-01-lack-01/report.md",
   "blocked_reason": null,
   "checkpoint": {
     "path": "tasks/results/round02-01-lack-01/checkpoint.json",
