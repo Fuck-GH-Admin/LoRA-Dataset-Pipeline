@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "task_id": "round01-07-arknights-set",
+  "kind": "deterministic_candidate_lookup_only_not_semantic_review",
+  "vocab_version": "danbooru-vocab-2026-12-03-v1",
+  "input": "tasks/round01-07-arknights-set/raw.jsonl",
+  "unique_candidates": 1243,
+  "match_counts": {
+    "exact": 1205,
+    "active_alias": 13,
+    "deprecated_unmapped": 10,
+    "unmatched": 15,
+    "ambiguous": 0,
+    "error": 0
+  },
+  "unique_candidate_counts_by_category": {
+    "general": 600,
+    "character": 208,
+    "copyright": 161,
+    "artist": 107,
+    "style": 116,
+    "meta": 53,
+    "year": 18
+  },
+  "unmatched": [
+    "year_2005",
+    "year_2006",
+    "year_2008",
+    "year_2009",
+    "year_2011",
+    "year_2014",
+    "year_2015",
+    "year_2016",
+    "year_2017",
+    "year_2018",
+    "year_2019",
+    "year_2021",
+    "year_2022",
+    "year_2023",
+    "year_2024"
+  ],
+  "deprecated_unmapped": [
+    "black_footwear",
+    "black_headwear",
+    "habit",
+    "hashtag-only_commentary",
+    "looking_away",
+    "multicolored_background",
+    "naruto",
+    "on_grass",
+    "uniform",
+    "white_footwear"
+  ],
+  "active_aliases": [
+    [
+      "byleth_(male)_(fire_emblem)",
+      "male_byleth_(fire_emblem)"
+    ],
+    [
+      "formal",
+      "formal_clothes"
+    ],
+    [
+      "fu_hua_(herrscher_of_sentience)",
+      "herrscher_of_sentience"
+    ],
+    [
+      "ishiyumi",
+      "kato_takuji"
+    ],
+    [
+      "kashu_(hizake)",
+      "hizake_mozu"
+    ],
+    [
+      "no_headwear",
+      "missing_headwear"
+    ],
+    [
+      "okota_mikan",
+      "iyokan_momiji"
+    ],
+    [
+      "pokemon_bw",
+      "pokemon_black_and_white"
+    ],
+    [
+      "sanya_(kuzuha)",
+      "sanya_(nijisanji)"
+    ],
+    [
+      "symbol-only_commentary",
+      "untranslatable_commentary"
+    ],
+    [
+      "ueauwa",
+      "501_(ueauwa)"
+    ],
+    [
+      "utawarerumono",
+      "utawarerumono_(series)"
+    ],
+    [
+      "xayah",
+      "xayah_(league)"
+    ]
+  ],
+  "notes": [
+    "Counts deduplicate candidate names across pages, models and retained/extra pools.",
+    "Candidate existence/category is not evidence that a tag is visually true.",
+    "15 unmatched entries are year_* labels; the snapshot has no matching tags.",
+    "Vocabulary wiki_pages coverage is zero; definitions are not available in this public snapshot."
+  ]
+}
