@@ -27,16 +27,18 @@
       "deprecated_unmapped": 0,
       "unmatched": 0,
       "ambiguous": 0,
-      "error": 0
+      "error": 0,
+      "normalized_tag_count": 161
     },
-    "implications": "consulted for redundancy; not expanded automatically"
+    "implications": "consulted for redundancy; not expanded automatically",
+    "implication_redundancy_review": "completed; redundant parent tags omitted where a more specific tag implies them"
   },
   "categories": {
     "general": 151,
     "artist": 5,
     "copyright": 5,
-    "character": 15,
-    "meta": 4
+    "character": 14,
+    "meta": 5
   },
   "policy": {
     "normalized_tags_include_categories": [
