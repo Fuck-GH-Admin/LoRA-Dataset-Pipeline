@@ -2,10 +2,10 @@
   "task_id": "round02-13-landscape-02",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:34:00Z",
+  "updated_at": "2026-12-04T10:36:00Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-13-landscape-02/",
   "worker_session_id": "worker-round02-13-landscape-02-20261204-k1",
@@ -104,11 +104,18 @@
       "event": "claimed",
       "by": "worker-round02-13-landscape-02-20261204-k1",
       "note": "Atomic Worker claim via latest claim SHA after verifying exact active-scope reservation and unexpired shared Package cache. Reusing Coordinator-prepared Artifact; no Quark/FIFO operation."
+    },
+    {
+      "at": "2026-12-04T10:36:00Z",
+      "event": "running",
+      "by": "worker-round02-13-landscape-02-20261204-k1",
+      "note": "Artifact ZIPs downloaded; package recovery and all 36 package image page checks passed. Processing only the five declared pages."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
   "checkpoint": null,
-  "schema_version": "1.2"
+  "schema_version": "1.2",
+  "started_at": "2026-12-04T10:36:00Z"
 }
