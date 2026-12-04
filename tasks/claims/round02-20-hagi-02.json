@@ -115,6 +115,5 @@
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null,
-  "started_at": "2026-12-04T10:46:00Z"
+  "checkpoint": null
 }
