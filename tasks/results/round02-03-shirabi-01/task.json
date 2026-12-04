@@ -3,7 +3,7 @@
   "task_id": "round02-03-shirabi-01",
   "worker_session_id": "worker-round02-03-shirabi-01-gpt6-20261204-1024z",
   "run_id": "round02-visual-refine-20261204",
-  "status": "in_progress",
+  "status": "submitted",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "declared_scope": {
     "author_id": 216403,
@@ -85,24 +85,42 @@
       "Rejected FGO character on p2; retained Shin Nouzen.",
       "Rejected Fate/Zero copyright and false Shin candidate on p4; mapped six visible 86 characters.",
       "Pixiv work-level tags retained but not blindly propagated; 'オリジナル30000users入り' is not treated as original-character evidence."
-    ]
+    ],
+    "model_corrections": [
+      "p2: rejected fujimaru_ritsuka_(male)/Fate Grand Order false positive; retained Shin Nouzen.",
+      "p4: rejected Fate/Zero copyright and false shinei_nouzen; mapped Lena, Anju, Theoto, Raiden, Frederica and Kurena.",
+      "p5: rejected both 1girl predictions and Jill Stingray; identified Olivia Aegis as male. Olivia has no pinned-vocab character tag, so canonical_tag remains null.",
+      "p6: rejected Yoisaki Kanade/Project Sekai false positive; retained Vladilena.",
+      "p7: confirmed Sora Ginko crossover and both 86 and Ryuuou no Oshigoto! copyright tags."
+    ],
+    "known_vocab_gap": "olivia_aegis is not present in the pinned Danbooru vocabulary; identity is retained with canonical_tag=null and no fabricated training tag."
   },
   "coverage": {
     "expected_page_count": 8,
-    "completed_page_count": 5,
-    "remaining_page_count": 3,
+    "completed_page_count": 8,
+    "remaining_page_count": 0,
     "completed_page_keys": [
       "76881744:p0",
       "76881744:p1",
       "76881744:p2",
       "76881744:p3",
-      "76881744:p4"
-    ],
-    "remaining_page_keys": [
+      "76881744:p4",
       "76881744:p5",
       "76881744:p6",
       "76881744:p7"
     ],
-    "complete_work_ids": []
-  }
+    "remaining_page_keys": [],
+    "complete_work_ids": [
+      76881744
+    ]
+  },
+  "submitted_at": "2026-12-04T10:55:00Z",
+  "output_paths": [
+    "tasks/results/round02-03-shirabi-01/task.json",
+    "tasks/results/round02-03-shirabi-01/refined.jsonl",
+    "tasks/results/round02-03-shirabi-01/normalized.jsonl",
+    "tasks/results/round02-03-shirabi-01/search_zh.jsonl",
+    "tasks/results/round02-03-shirabi-01/report.md",
+    "tasks/results/round02-03-shirabi-01/checkpoint.json"
+  ]
 }
