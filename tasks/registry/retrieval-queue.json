@@ -2,59 +2,7 @@
   "schema_version": "1.0",
   "capacity": 1,
   "next_ticket": 11,
-  "active": [
-    {
-      "request_id": "r-round01-06-landscape-6",
-      "task_id": "round01-06-landscape",
-      "worker_session_id": "worker-round01-06-landscape",
-      "package_id": "3199975-d7fa3a766df0-0001",
-      "ticket": 6,
-      "requested_at": "2026-12-04T05:22:20Z",
-      "lease_expires_at": "2026-12-04T09:21:23Z",
-      "started_at": "2026-12-04T06:34:59.128Z"
-    }
-  ],
-  "waiting": [
-    {
-      "request_id": "r-round01-08-hagi-7",
-      "task_id": "round01-08-hagi",
-      "worker_session_id": "worker-round01-08-hagi",
-      "package_id": "2199289-1bf8821d2dce-0001",
-      "ticket": 7,
-      "requested_at": "2026-12-04T05:22:20Z",
-      "lease_expires_at": "2026-12-04T09:21:40Z",
-      "started_at": null
-    },
-    {
-      "request_id": "r-round01-09-ugoira-8",
-      "task_id": "round01-09-ugoira",
-      "worker_session_id": "worker-round01-09-ugoira-w1319b",
-      "package_id": "1554775-0b5bdbd41b8d-85162550-ugoira",
-      "ticket": 8,
-      "requested_at": "2026-12-04T05:22:51.807Z",
-      "lease_expires_at": "2026-12-04T09:22:17.592Z",
-      "started_at": null
-    },
-    {
-      "request_id": "r-round01-05-aofu-9",
-      "task_id": "round01-05-aofu",
-      "worker_session_id": "worker-round01-05-aofu",
-      "package_id": "635526-64473ea3d0e8-0001",
-      "ticket": 9,
-      "requested_at": "2026-12-04T05:23:00Z",
-      "lease_expires_at": "2026-12-04T11:21:00Z",
-      "started_at": null
-    },
-    {
-      "request_id": "r-round01-04-shirabi-10",
-      "task_id": "round01-04-shirabi",
-      "worker_session_id": "worker-round01-04-shirabi",
-      "package_id": "216403-5f59f1f68a7c-0001",
-      "ticket": 10,
-      "requested_at": "2026-12-04T06:16:36.500Z",
-      "lease_expires_at": "2026-12-04T12:16:36.500Z",
-      "started_at": null
-    }
-  ],
-  "updated_at": "2026-12-04T06:34:59.128Z"
+  "active": [],
+  "waiting": [],
+  "updated_at": "2026-12-04T09:42:19.647Z"
 }
