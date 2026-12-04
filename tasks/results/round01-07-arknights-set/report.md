@@ -91,49 +91,49 @@ Whislash's identity and family relationship to Blemishine were cross-checked aga
 
 ### Page 0
 
-**English:** A horned girl with long dark-brown hair wears a dark fitted top, a pale layered skirt, black gloves and dark stockings. A red rose sits beside one horn; she smiles with her mouth slightly open and extends one gloved hand while a few petals drift around her against a clean white background. A small doodled speech mark sits near the edge.
+**English:** A [c1|horned girl with long dark-brown hair] wears a dark fitted top, a pale layered skirt, black gloves and dark thigh-high stockings. A red rose sits beside one horn; she smiles with her mouth slightly open and extends one gloved hand while a few petals drift around her against a clean white background. A small doodled speech mark sits near the edge.
 
-**中文：** 一名长棕发、头生弯角的少女穿着深色上衣、浅色层叠短裙、黑手套和深色长袜。红玫瑰别在角旁；她微张嘴微笑，向前伸出戴手套的手，周围飘着少量花瓣，背景简洁留白。画面边缘还有一个小涂鸦符号。
+**中文：** 一名[c1|头生弯角、留着长棕发的少女]穿着深色上衣、浅色层叠短裙、黑手套和深色过膝袜。红玫瑰别在角旁；她微张嘴微笑，向前伸出戴手套的手，周围飘着少量花瓣，背景简洁留白。画面边缘还有一个小涂鸦符号。
 
 **Characters:** pallas_(arknights)
 
 ### Page 1
 
-**English:** Two side-by-side close-up panels show the same fox-eared girl with brown twin tails, red eyes and a red hairband. She wears a dark jacket and gloves; in the left panel she lifts both hands near her cheeks with her eyes gently closed, while in the right she smiles toward the viewer. The pale gray background keeps the expression study uncluttered.
+**English:** Two side-by-side close-up panels show [c1|the same fox-eared girl with brown twin tails, red eyes and a red hairband]. She wears a dark jacket and gloves; in the left panel she lifts both hands near her cheeks with her eyes gently closed, while in the right she smiles toward the viewer. The pale gray background keeps the expression study uncluttered.
 
-**中文：** 两个并排的近景画格描绘同一名棕色双马尾、红眼、戴红色发带的狐耳少女。她穿深色夹克和手套；左格闭眼把双手举到脸颊旁，右格则朝向观者微笑。浅灰背景让表情对照保持简洁。
+**中文：** 两个并排的近景画格描绘[c1|同一名棕色双马尾、红眼、戴红色发带的狐耳少女]。她穿深色夹克和手套；左格闭眼把双手举到脸颊旁，右格则朝向观者微笑。浅灰背景让表情对照保持简洁。
 
 **Characters:** angelina_(arknights)
 
 ### Page 4
 
-**English:** Two blonde, horse-eared women lean close together in an affectionate pose. The woman on the left wears a pale fur-trimmed cape over a light outfit; the woman on the right has a dark bow, a darker fitted outfit and gloves. Their faces turn toward one another, with a faint blush and a minimal light background.
+**English:** Two blonde, horse-eared women lean close together in an affectionate pose: [c1|the woman on the left] wears a pale fur-trimmed cape over a light outfit, while [c2|the woman on the right] has a dark bow, a darker fitted outfit and gloves. Their faces turn toward one another, with a faint blush and a minimal light background.
 
-**中文：** 两名金发、马耳女性亲密地靠近彼此。左侧人物穿着浅色服装和带毛领的披肩；右侧人物戴着深色蝴蝶结，身穿较深色的合身服装并戴手套。两人面向对方，脸颊略带红晕，背景简洁明亮。
+**中文：** 两名金发马耳女性亲密地靠近彼此：[c1|左侧人物]穿着浅色服装和带毛领的披肩；[c2|右侧人物]戴着深色蝴蝶结，身穿较深色的合身服装并戴手套。两人面向对方，脸颊略带红晕，背景简洁明亮。
 
 **Characters:** blemishine_(arknights); whislash_(arknights)
 
 ### Page 5
 
-**English:** A loose monochrome sketch shows the long-haired woman on the right lifting the other blonde, horse-eared woman in a princess carry. The carried woman on the left wears a small cap and a darker outfit, while the carrier has a long cape with a fluffy collar and flowing hair; their legs and horse-like tails overlap in the simple, lightly sketched composition.
+**English:** A loose monochrome sketch shows [c2|the long-haired woman on the right] lifting [c1|the blonde, horse-eared woman on the left] in a princess carry. The carried woman wears a small cap and a darker outfit, while the carrier has a long cape with a fluffy collar and flowing hair; their legs and horse-like tails overlap in the simple, lightly sketched composition.
 
-**中文：** 一张松散的黑白草图描绘右侧长发女性以公主抱姿势抱起另一名金发马耳女性。左侧被抱者戴着小帽、穿深色服装；右侧抱人者披着带蓬松毛领的长披风，长发垂落。两人的腿部和马尾交叠，构图简洁，线条保留草稿感。
+**中文：** 一张松散的黑白草图描绘[c2|右侧长发女性]以公主抱姿势抱起[c1|左侧金发马耳女性]。被抱者戴着小帽、穿深色服装；抱人者披着带蓬松毛领的长披风，长发垂落。两人的腿部和马尾交叠，构图简洁，线条保留草稿感。
 
 **Characters:** whislash_(arknights); blemishine_(arknights)
 
 ### Page 6
 
-**English:** A blond, horse-eared man is shown from the chest up against a white background. Long bangs cover one eye, and he wears a dark jacket over a collared shirt and tie; his expression is reserved. Loose yellow sketch marks and small chibi-like face doodles float around him, including a few hand-drawn speech squiggles.
+**English:** [c1|A blond, horse-eared man] is shown from the chest up against a white background. Long bangs cover one eye, and he wears a dark jacket over a collared shirt and tie; his expression is reserved. Loose yellow sketch marks and small chibi-like face doodles float around him, including a few hand-drawn speech squiggles.
 
-**中文：** 一名金发、马耳男性以胸像形式出现在白色背景前。长刘海遮住一只眼睛，他穿着深色夹克、翻领衬衫和领带，神情克制。周围散布松散的黄色线稿、小型Q版脸部涂鸦和手绘状对白曲线。
+**中文：** 一名[c1|金发、马耳男性]以胸像形式出现在白色背景前。长刘海遮住一只眼睛，他穿着深色夹克、翻领衬衫和领带，神情克制。周围散布松散的黄色线稿、小型Q版脸部涂鸦和手绘状对白曲线。
 
 **Characters:** mlynar_(arknights)
 
 ### Page 8
 
-**English:** A small chibi, silver-haired cat-eared girl stands on a blank white field, holding a bound book in one hand and a long staff with a pointed ornament in the other. Her black-and-teal coat, pale dress, blue eyes and ribbon accents are rendered in loose, minimal linework, with a few small arrow-like marks around her head.
+**English:** A small chibi [c1|silver-haired cat-eared girl] stands on a blank white field, holding a bound book in one hand and a long staff with a pointed ornament in the other. Her black-and-teal coat, pale dress, blue eyes and ribbon accents are rendered in loose, minimal linework, with a few small arrow-like marks around her head.
 
-**中文：** 一名银灰长发、猫耳的Q版少女站在留白背景前，一只手拿着系带书本，另一只手握着带尖饰的长法杖。她穿着黑绿配色外套和浅色裙装，蓝眼睛与发带细节以简略线条呈现，头部周围还有几处箭头状小笔触。
+**中文：** 一名[c1|银灰长发、猫耳的Q版少女]站在留白背景前，一只手拿着系带书本，另一只手握着带尖饰的长法杖。她穿着黑绿配色外套和浅色裙装，蓝眼睛与发带细节以简略线条呈现，头部周围还有几处箭头状小笔触。
 
 **Characters:** mint_(arknights)
 
@@ -163,17 +163,17 @@ Whislash's identity and family relationship to Blemishine were cross-checked aga
 
 ### Page 16
 
-**English:** A wide five-panel chibi strip repeats the same dark-haired, dog-eared girl as she eats with chopsticks. Her yellow eyes and small red forehead mark remain consistent across the panels; she wears a purple robe, smiles with an open mouth in several frames, and moves food toward her mouth in a playful sequence. Several bowls and dishes line the counter, with small golden sparkles on the white background.
+**English:** A wide five-panel chibi strip repeats [c1|the same dark-haired, dog-eared girl] as she eats with chopsticks. Her yellow eyes and small red forehead mark remain consistent across the panels; she wears a purple robe, smiles with an open mouth in several frames, and moves food toward her mouth in a playful sequence. Several bowls and dishes line the counter, with small golden sparkles on the white background.
 
-**中文：** 一条横向五格Q版漫画反复描绘同一名黑发、狗耳少女用筷子吃东西。她的黄色眼睛和额头小红印在各格中保持一致，身穿紫色和服式长袍，几格里张嘴微笑，连续把食物送向嘴边。柜台上摆着多个碗碟，白色背景周围点缀金色闪光。
+**中文：** 一条横向五格Q版漫画反复描绘[c1|同一名黑发、狗耳少女]用筷子吃东西。她的黄色眼睛和额头小红印在各格中保持一致，身穿紫色和服式长袍，几格里张嘴微笑，连续把食物送向嘴边。柜台上摆着多个碗碟，白色背景周围点缀金色闪光。
 
 **Characters:** saga_(arknights)
 
 ### Page 17
 
-**English:** A silver-haired girl leans toward the viewer with bright red eyes and a wide grin that reveals sharp teeth. Both hands are raised beside her face in a claw-like pose, showing dark-painted nails and black sleeves with straps. A small dark shark doodle floats in the clear blue background near the upper corner, reinforcing her shark-themed character design.
+**English:** A [c1|silver-haired girl] leans toward the viewer with bright red eyes and a wide grin that reveals sharp teeth. Both hands are raised beside her face in a claw-like pose, showing dark-painted nails and black sleeves with straps. A small dark shark doodle floats in the clear blue background near the upper corner, reinforcing her shark-themed character design.
 
-**中文：** 一名银灰长发少女向观者靠近，亮红色眼睛和咧开的笑容露出尖锐牙齿。她把双手举在脸旁作出爪状姿势，深色指甲和带绑带的黑色袖子十分醒目。清蓝背景上方有一只小型深色鲨鱼涂鸦，呼应角色的鲨鱼主题。
+**中文：** 一名[c1|银灰长发少女]向观者靠近，亮红色眼睛和咧开的笑容露出尖锐牙齿。她把双手举在脸旁作出爪状姿势，深色指甲和带绑带的黑色袖子十分醒目。清蓝背景上方有一只小型深色鲨鱼涂鸦，呼应角色的鲨鱼主题。
 
 **Characters:** specter_(arknights)
 
