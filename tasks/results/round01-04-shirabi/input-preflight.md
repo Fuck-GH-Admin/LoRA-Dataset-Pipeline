@@ -40,3 +40,19 @@ Run 47183481598, Artifact 15763043373, downloaded 92,813,928 bytes. ZIP actual S
 - No original page has yet been visually reviewed. No refined tags, character identities, captions or normalized training labels have been written.
 - Do not count this preflight as completed or submitted. Resume the same task and ticket 10; once active, retrieve and verify the actual archive, then inspect all 24 images individually and produce V1.2 results.
 - No other author, Package or task is in scope. No branch creation, shared infrastructure change, or raw source mutation.
+
+## Page-level identity candidate watchlist (not conclusions)
+
+The following are model candidate conflicts to inspect after actual image recovery. They are not accepted identities or final labels. Character candidates below resolve to category 4 in the pinned vocabulary, but vocabulary presence and model scores do not establish that a character appears in a page.
+
+- `58195544_p0`: original Pixiv tags mention Artoria Pendragon; Camie strongly proposes Artoria/Saber, while PixAI strongly proposes Scathach, Cu Chulainn, Sakata Kintoki, Fou and female Fujimaru. Resolve against the image; do not carry every high score forward.
+- `60227745_p0..p2`: original tags identify Jeanne d'Arc Alter Santa Lily and both Gudako/Gudao. Model predictions vary by page and gender; verify each page separately, especially p2 where both Fujimaru genders appear in PixAI candidates.
+- `76881744_p0..p4,p6`: the source identifies the 86 series and lists Vladilena Millizé / Shinei Nouzen. Camie often proposes both, with p4 suggesting the full main cast. Verify visible characters per page; never spread the work-level tags across every page.
+- `76881744_p5`: Camie proposes `jill_stingray`, with no corresponding PixAI character candidate and weak source identity evidence. Treat as a likely false-positive candidate until visually checked.
+- `76881744_p7`: both models propose Sora Ginko alongside Vladilena, while both also propose copyright `ryuuou_no_oshigoto!` alongside `86_-eightysix-`. Resolve the actual page and any embedded collage/layout; do not assume all are present.
+- `89115945_p1,p4`: Camie proposes Tamada Tamaki / Gran (Granblue Fantasy), while PixAI has no character candidates on those pages. These cross-IP predictions need visual rejection or confirmation.
+- `89115945_p6`: Camie proposes Shinei Nouzen; PixAI has no character candidate. Check the actual page before assigning identity.
+- `86306929_p0` and `87812019_p0`: neither model proposes a character identity. Original tags are original-art / appearance context; do not invent named identities.
+- `61321475_p0` and `88096398_p0`: both models agree on Tohsaka Rin and Kuonji Alice respectively, and source tags support those names; still confirm the visible page before setting confirmed identity.
+
+This watchlist is a pre-review aid only. No image has been observed yet in this task, so none of these candidates has been confirmed or rejected by the Worker.
