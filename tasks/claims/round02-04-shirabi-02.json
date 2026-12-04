@@ -2,10 +2,10 @@
   "task_id": "round02-04-shirabi-02",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:26:39.989Z",
+  "updated_at": "2026-12-04T10:37:18.538Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -84,7 +84,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-04-shirabi-02/",
   "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
@@ -115,6 +115,12 @@
       "event": "claimed",
       "by": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
       "note": "Atomic Worker claim via claim-file SHA-CAS after verifying Round 02 published state, exact active-scope reservation and available Package Artifact cache with matching Manifest/archive SHA."
+    },
+    {
+      "at": "2026-12-04T10:37:18.538Z",
+      "event": "started",
+      "by": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+      "note": "Package Artifact and shared inputs downloaded. Recovery validation passed against the pinned author Package Manifest; assigned eight original pages are being visually refined against Pixiv JSON and both existing successful model predictions."
     }
   ],
   "result_commit": null,
