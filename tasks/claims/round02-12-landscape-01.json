@@ -2,10 +2,10 @@
   "task_id": "round02-12-landscape-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:26:00Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -71,13 +71,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-12-landscape-01/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-12-landscape-01-gpt62-20261204-1826",
+  "worker_declaration": "Author: ナナｓ風景絵描き (author_id 3199975). Package(s): 3199975-d7fa3a766df0-0001. Works: 93085661, 94253129, 115985824. Exact page keys: 93085661:0, 94253129:0, 115985824:0, 115985824:1, 115985824:2. Goal: 以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。 Use Pixiv original Tags/title/description, actual images, existing PixAI v1/Camie v2 predictions, and the fixed offline Danbooru vocabulary to produce V1.2 English tags, English/Chinese captions, independent Chinese search tags, explicit evidence-backed character mapping, and full vocabulary audit. Expected outputs: tasks/results/round02-12-landscape-01/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: all work/page/author outside the claim, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source data and shared infrastructure.",
+  "claimed_at": "2026-12-04T10:26:00Z",
+  "lease_expires_at": "2026-12-04T16:26:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -96,6 +96,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:26:00Z",
+      "event": "claimed",
+      "by": "worker-round02-12-landscape-01-gpt62-20261204-1826",
+      "note": "Atomic Worker claim using the latest claim-file SHA; declared exact author/package/work/page scope, goal, expected outputs and exclusions. Reusing Coordinator-verified shared artifacts; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
