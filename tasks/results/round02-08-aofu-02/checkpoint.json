@@ -1,7 +1,7 @@
 {
   "task_id": "round02-08-aofu-02",
   "worker_session_id": "worker-round02-08-aofu-02-chatgpt-20261204-1824",
-  "updated_at": "2026-12-04T11:00:10Z",
+  "updated_at": "2026-12-04T11:04:00Z",
   "completed_page_keys": [
     [
       95487704,
@@ -10,13 +10,13 @@
     [
       95936295,
       0
-    ]
-  ],
-  "remaining_page_keys": [
+    ],
     [
       99654801,
       0
-    ],
+    ]
+  ],
+  "remaining_page_keys": [
     [
       124212132,
       0
@@ -28,18 +28,19 @@
   ],
   "completed_work_ids": [
     95487704,
-    95936295
+    95936295,
+    99654801
   ],
   "remaining_work_ids": [
-    99654801,
     124212132
   ],
-  "completed_pages": 2,
-  "remaining_pages": 3,
+  "completed_pages": 3,
+  "remaining_pages": 2,
   "output_files": [
     "tasks/results/round02-08-aofu-02/task.json",
     "tasks/results/round02-08-aofu-02/works/95487704.json",
     "tasks/results/round02-08-aofu-02/works/95936295.json",
+    "tasks/results/round02-08-aofu-02/works/99654801.json",
     "tasks/results/round02-08-aofu-02/checkpoint.json"
   ],
   "planned_final_outputs": [
