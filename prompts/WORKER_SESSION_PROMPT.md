@@ -64,7 +64,8 @@
 - 从 claim 的 package_ids 和 package-cache 找到 Artifact run_id / artifact_id。
 - 通过 GitHub connector 下载已有 Artifact；这是 GitHub Artifact 下载，不是 Quark 取回。
 - 一个任务可能需要一个或多个 Package；只下载自己需要的 Package。多个 Worker 可以同时读取同一个共享 Package Artifact，但每个 Worker 的 claim 必须只有一个 author_id。
-- 使用 `scripts/recover_quark_package_artifact.py` 对照完整 Manifest 校验外层 Artifact、package.json、分卷清单、归档大小与 SHA-256、ZIP CRC、页路径和图片数量，并提取实际图片。
+- 如果 package-cache 的 `delivery_mode=volume_artifacts`：逐卷下载 cache 中每个 `volume_artifacts[]` 指向的 GitHub Artifact（每卷不超过 45 MB），全部物化到本地工作区后，运行 `scripts/recover_quark_package_volumes.py --manifest metadata/package-manifest.jsonl --package-id <id> --artifact <volume1.zip> --artifact <volume2.zip> ... --output <dir> --extract`，按 Manifest 卷号拼接并验证完整归档 SHA-256、ZIP CRC、页路径和图片数量。禁止尝试物化大于 100 MB 的聚合 Artifact。
+- 否则使用 `scripts/recover_quark_package_artifact.py` 对照完整 Manifest 校验普通单 Artifact，并提取实际图片。
 - 若无法获得 Artifact 原始字节或无法运行校验脚本，不得假称已看过原图；将任务标记 blocked，记录具体限制并报告 Coordinator。
 - **绝不调用 Quark CLI、绝不新增取回请求、绝不占用 retrieval-queue。** 资源缺失由 Coordinator 统一处理。
 
