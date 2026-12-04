@@ -2,35 +2,35 @@
   "schema_version": "1.0",
   "task_id": "round02-09-aofu-03",
   "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
-  "status": "running",
-  "checkpoint_type": "page_completed",
-  "updated_at": "2026-12-04T11:00:00Z",
-  "completed_count": 4,
+  "status": "completed",
+  "checkpoint_type": "final",
+  "updated_at": "2026-12-04T11:08:00Z",
+  "completed_count": 5,
   "total_pages": 5,
-  "progress_percent": 80,
+  "progress_percent": 100,
   "completed_page_keys": [
     "100077417:0",
     "100339531:0",
     "100464130:0",
-    "100516440:0"
-  ],
-  "remaining_page_keys": [
+    "100516440:0",
     "100906106:0"
   ],
+  "remaining_page_keys": [],
   "last_completed_page": {
-    "work_id": 100516440,
+    "work_id": 100906106,
     "page": 0,
-    "filename": "100516440_p0.jpg",
-    "image_sha256": "1e13f0a7e6e4fb45b390b970e91b2149a06a2fd2d7929d9c46e14d4ab36c3e51",
+    "filename": "100906106_p0.png",
+    "image_sha256_verified": true,
     "primary_focus": "character",
-    "character_identity_status": "original"
+    "character_identity_status": "confirmed"
   },
   "outputs_committed": [
     "tasks/results/round02-09-aofu-03/task.json",
     "tasks/results/round02-09-aofu-03/refined.jsonl",
     "tasks/results/round02-09-aofu-03/normalized.jsonl",
     "tasks/results/round02-09-aofu-03/search_zh.jsonl",
-    "tasks/results/round02-09-aofu-03/checkpoint.json"
+    "tasks/results/round02-09-aofu-03/checkpoint.json",
+    "tasks/results/round02-09-aofu-03/report.md"
   ],
   "package_artifact": {
     "package_id": "635526-64473ea3d0e8-0001",
@@ -57,15 +57,30 @@
       "status": "deprecated_unmapped",
       "replacement": "grey_hair",
       "reason": "Pinned vocabulary has no active canonical silver_hair; the visually supported grey_hair tag is used."
+    },
+    {
+      "work_id": 100906106,
+      "candidate": "mikuexpoR+",
+      "status": "unmatched",
+      "replacement": "hatsune_miku_expo",
+      "reason": "Pixiv event qualifier has no exact entry; broader exact event/copyright tag retained from source context."
+    },
+    {
+      "work_id": 100906106,
+      "candidate": "hatsune_miku_16th_anniversary",
+      "status": "unmatched",
+      "replacement": null,
+      "reason": "No exact entry in the pinned snapshot; source Pixiv tag is preserved."
     }
   ],
-  "next_action": "Continue with work_id 100906106 page 0; do not repeat the four completed pages.",
+  "next_action": "All five assigned pages are complete. Await Coordinator review; do not start additional work.",
   "completed_pages": [
     {
       "work_id": 100077417,
       "page": 0,
       "filename": "100077417_p0.jpg",
       "image_sha256": "f80d314c63b28e4a6e6e4b01016215c1b2d7e08da869d7541556693b100bc918",
+      "image_sha256_verified": true,
       "status": "completed"
     },
     {
@@ -73,6 +88,7 @@
       "page": 0,
       "filename": "100339531_p0.jpg",
       "image_sha256": "566c851d90fa1a9f1ab4919d9467394df417b994a65034fa4cce5a6aca8f2a31",
+      "image_sha256_verified": true,
       "status": "completed"
     },
     {
@@ -80,6 +96,7 @@
       "page": 0,
       "filename": "100464130_p0.jpg",
       "image_sha256": "f73b0a725ff509b81b3ca4c907501a81d5a3f0e469d39b89a1d8f9a4d3ea3b69",
+      "image_sha256_verified": true,
       "status": "completed"
     },
     {
@@ -87,6 +104,14 @@
       "page": 0,
       "filename": "100516440_p0.jpg",
       "image_sha256": "1e13f0a7e6e4fb45b390b970e91b2149a06a2fd2d7929d9c46e14d4ab36c3e51",
+      "image_sha256_verified": true,
+      "status": "completed"
+    },
+    {
+      "work_id": 100906106,
+      "page": 0,
+      "filename": "100906106_p0.png",
+      "image_sha256_verified": true,
       "status": "completed"
     }
   ]
