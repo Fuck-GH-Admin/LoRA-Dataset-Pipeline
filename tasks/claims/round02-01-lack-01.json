@@ -2,10 +2,10 @@
   "task_id": "round02-01-lack-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:25:49.218Z",
+  "updated_at": "2026-12-04T10:40:03.043Z",
   "goal": "逐页校订角色设计、复杂服饰与角色身份；建立有证据的角色映射，避免把作品级标签无差别复制到每页。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-01-lack-01/",
   "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
@@ -110,6 +110,12 @@
       "event": "claimed",
       "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
       "note": "Atomic Worker claim via current claim blob SHA CAS; scope and conflict keys verified against active-scope-index generation 4; Package cache and Round 02 shared input/vocabulary artifacts are valid. No retrieval request or Quark Action initiated."
+    },
+    {
+      "at": "2026-12-04T10:40:03.043Z",
+      "event": "running",
+      "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
+      "note": "Coordinator-provided input, vocabulary and Package Artifacts downloaded. Package recovery entrypoint verified against the pinned package-specific manifest extract; Artifact CRC, archive SHA-256, all 9 manifest pages and target image hashes/decode checks passed. Beginning visual refinement; no Quark Action/FIFO/retrieval request."
     }
   ],
   "result_commit": null,
