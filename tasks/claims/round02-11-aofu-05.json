@@ -2,10 +2,10 @@
   "task_id": "round02-11-aofu-05",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:28:30Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -67,13 +67,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-11-aofu-05/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-11-aofu-05-chatgpt-20261204-1828",
+  "worker_declaration": "Author: aofu (author_id 635526). Package: 635526-64473ea3d0e8-0001. Works: 105887329, 117813106, 119083266, 123395869. Exact page keys: 105887329:0, 117813106:0, 119083266:0, 123395869:0. Goal: 校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。 Execute direct visual refinement using Pixiv original metadata, actual images, and existing PixAI v1/Camie v2 predictions; correct omissions/errors, resolve only evidenced identity, produce complete V1.2 English tags and English/Chinese captions plus Chinese search tags, and audit against the shared offline vocabulary. Expected outputs: tasks/results/round02-11-aofu-05/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: all other work/pages/authors, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source-data or shared-infrastructure edits.",
+  "claimed_at": "2026-12-04T10:28:30Z",
+  "lease_expires_at": "2026-12-04T16:28:30Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -92,6 +92,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:28:30Z",
+      "event": "claimed",
+      "by": "worker-round02-11-aofu-05-chatgpt-20261204-1828",
+      "note": "Atomic Worker claim via current claim-file SHA-CAS. Declared exact author/package/work/page scope, goal, expected outputs and exclusions. Reusing Coordinator-verified shared artifacts; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
