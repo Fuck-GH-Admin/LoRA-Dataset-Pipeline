@@ -1,0 +1,56 @@
+{
+  "task_id": "round02-22-hagi-04",
+  "package_id": "2199289-1bf8821d2dce-0001",
+  "method": "deterministic local archive recovery and verification",
+  "artifact": {
+    "artifact_id": 15827969231,
+    "run_id": 47309112576,
+    "bytes": 118260233,
+    "sha256": "93a9da636e2f3ab8775ec0e69870d94e7cb3b9f53aaa4ab62b12b7ea490b64bb",
+    "outer_crc": "pass"
+  },
+  "manifest": {
+    "sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "blob_sha": "d0889dd4afb3569712b717be17c59ab4684f7ac2",
+    "archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+    "archive_size": 118240469,
+    "volume_count": 3,
+    "volumes": [
+      {
+        "number": 1,
+        "file": "package-0001.zip.001",
+        "size": 45000000,
+        "sha256": "2c3dac93e74566ad442389260de05e26daf342507a8955fb47ae8b293f47f674"
+      },
+      {
+        "number": 2,
+        "file": "package-0001.zip.002",
+        "size": 45000000,
+        "sha256": "2d57007ef7c71a89db31eb1771c685b1015b2c01108a6453cde56249b1a757eb"
+      },
+      {
+        "number": 3,
+        "file": "package-0001.zip.003",
+        "size": 28240469,
+        "sha256": "c4431053677de7d50152124dea77ad282ec4954b133e37a2c5569a4263861d6a"
+      }
+    ]
+  },
+  "archive": {
+    "filename": "package-0001.zip",
+    "sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+    "bytes": 118240469,
+    "inner_crc": "pass",
+    "expected_pages": 30,
+    "archive_image_members": 30,
+    "manifest_paths_match": true
+  },
+  "verification": {
+    "package_report_matches_manifest": true,
+    "all_30_image_hashes_match_raw": true,
+    "all_30_images_decode": true,
+    "target_scope_pages_verified": 5,
+    "zip_path_traversal_check": "pass",
+    "duplicate_archive_paths": 0
+  }
+}
