@@ -289,13 +289,13 @@
     {
       "package_id": "2199289-1bf8821d2dce-0001",
       "author_id": 2199289,
-      "artifact_run_id": 47309112576,
-      "artifact_id": 15827969231,
-      "artifact_name": "quark-package-2199289-1bf8821d2dce-0001-47309112576",
-      "artifact_size_bytes": 118260233,
-      "artifact_sha256": "93a9da636e2f3ab8775ec0e69870d94e7cb3b9f53aaa4ab62b12b7ea490b64bb",
-      "verified_at": "2026-12-04T10:00:59.583Z",
-      "expires_at": "2026-12-05T09:49:23Z",
+      "artifact_run_id": null,
+      "artifact_id": null,
+      "artifact_name": null,
+      "artifact_size_bytes": 118243118,
+      "artifact_sha256": null,
+      "verified_at": "2026-12-04T13:52:14.470Z",
+      "expires_at": "2026-12-05T13:43:15Z",
       "manifest_archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
       "archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
       "archive_size_bytes": 118240469,
@@ -304,7 +304,7 @@
       "work_count": 30,
       "image_paths_verified": 30,
       "image_decode_verified": 30,
-      "status": "pending_volume_artifact_recovery",
+      "status": "verified",
       "archive_name": "package-0001.zip",
       "volumes": [
         {
@@ -326,7 +326,49 @@
           "sha256": "c4431053677de7d50152124dea77ad282ec4954b133e37a2c5569a4263861d6a"
         }
       ],
-      "verification_method": "prior verification exists, but local Round 03 recovery must be repeated from <=45 MB volume Artifacts"
+      "verification_method": "Downloaded all three original Quark Manifest volumes as separate standalone Artifacts (45,000,000 + 45,000,000 + 28,240,469 bytes). Each Artifact was materialized locally (45 MB, 45 MB, 28.24 MB), outer ZIP CRC passed, volume.json matched the Manifest, each raw volume SHA-256 passed; reconstructed locally in Manifest order, full archive size 118,240,469 and SHA-256 784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5 matched; inner ZIP CRC passed; 30/30 expected paths present and 30/30 images decoded. Volume 3 was retried alone after one transient Quark browse error 1007.",
+      "delivery_mode": "volume_artifacts",
+      "volume_artifacts": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 45000000,
+          "sha256": "2c3dac93e74566ad442389260de05e26daf342507a8955fb47ae8b293f47f674",
+          "artifact_id": 15848790689,
+          "artifact_run_id": 47346065732,
+          "artifact_name": "quark-volume-2199289-1bf8821d2dce-0001-1-47346065732",
+          "artifact_size_bytes": 45000883,
+          "artifact_sha256": "55f06e481983e86d4437b3db69b89d9105fab59eb6b1827fa803a7c773b2d7bb",
+          "verified_at": "2026-12-04T13:52:14.470Z",
+          "expires_at": "2026-12-05T13:43:15Z"
+        },
+        {
+          "number": 2,
+          "file": "package-0001.zip.002",
+          "size": 45000000,
+          "sha256": "2d57007ef7c71a89db31eb1771c685b1015b2c01108a6453cde56249b1a757eb",
+          "artifact_id": 15847997502,
+          "artifact_run_id": 47346065732,
+          "artifact_name": "quark-volume-2199289-1bf8821d2dce-0001-2-47346065732",
+          "artifact_size_bytes": 45000883,
+          "artifact_sha256": "85d3d2e31b18ca8838f56c43f0147f50eba3f554e3d134985edfd8a36cd4ea31",
+          "verified_at": "2026-12-04T13:52:14.470Z",
+          "expires_at": "2026-12-05T13:45:06Z"
+        },
+        {
+          "number": 3,
+          "file": "package-0001.zip.003",
+          "size": 28240469,
+          "sha256": "c4431053677de7d50152124dea77ad282ec4954b133e37a2c5569a4263861d6a",
+          "artifact_id": 15848707455,
+          "artifact_run_id": 47347478220,
+          "artifact_name": "quark-volume-2199289-1bf8821d2dce-0001-3-47347478220",
+          "artifact_size_bytes": 28241352,
+          "artifact_sha256": "f471fbeb8484405633d4e0b6d5deb08b4c2754ff8c37d9227a3525e9af6dcfd8",
+          "verified_at": "2026-12-04T13:52:14.470Z",
+          "expires_at": "2026-12-05T13:50:44Z"
+        }
+      ]
     },
     {
       "package_id": "2199289-554b46d3da0d-0001",
