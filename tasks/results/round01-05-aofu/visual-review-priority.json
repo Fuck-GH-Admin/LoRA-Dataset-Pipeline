@@ -1,0 +1,120 @@
+{
+  "task_id": "round01-05-aofu",
+  "status": "pre_visual_review_flags_not_final_labels",
+  "purpose": "Prioritize actual-image review once the FIFO package is recovered. These flags describe source/model disagreement only and must not be treated as visual conclusions.",
+  "global_rules": [
+    "All 24 page keys require actual image inspection.",
+    "Pixiv Tags/title/caption are work-level context; do not propagate a work-level tag to every page without visual evidence.",
+    "Do not accept a copyright/character prediction as identity without confirming the depicted design.",
+    "source_age_rating=null does not prove that an image is safe or G-rated; inspect the image and honor the Round 01 exclusion rules."
+  ],
+  "priority_cases": [
+    {
+      "work_id": 71056106,
+      "pages": [
+        0,
+        1
+      ],
+      "reason": "Pixiv source says original landscape/sea/bioluminescence; page 1 Camie proposes Shibuya Rin/Idolmaster while PixAI proposes original. Check page-level identity and whether the landscape or figure is the primary focus."
+    },
+    {
+      "work_id": 79288120,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original; Camie proposes Matou Sakura and several unrelated franchises, while PixAI says original. High-risk false copyright/character predictions."
+    },
+    {
+      "work_id": 86825657,
+      "pages": [
+        0
+      ],
+      "reason": "Commissioned illustration for a named novel; distinguish original commissioned character from novel copyright/character identity. Both models produce unrelated franchise candidates."
+    },
+    {
+      "work_id": 95487704,
+      "pages": [
+        0
+      ],
+      "reason": "Source tags include underwear-related terms and both models produce unrelated copyright candidates. Verify visual eligibility and avoid assuming rating from tags alone."
+    },
+    {
+      "work_id": 95936295,
+      "pages": [
+        0
+      ],
+      "reason": "Source describes a fashion/jewelry illustration; Camie proposes Seele-related identity and Kimetsu no Yaiba, while PixAI says original."
+    },
+    {
+      "work_id": 99654801,
+      "pages": [
+        0
+      ],
+      "reason": "Source caption says this is a saturation/brightness rework test of another illustration; check actual visible content and do not infer the character from source caption alone."
+    },
+    {
+      "work_id": 100077417,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original school-uniform character; Camie proposes Akamatsu Kaede/Nijisanji while PixAI says original."
+    },
+    {
+      "work_id": 100464130,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original ice/ribbon illustration; both models produce Honkai/Seele franchise candidates. Verify whether this is original or derivative from visible design."
+    },
+    {
+      "work_id": 100516440,
+      "pages": [
+        0
+      ],
+      "reason": "Source tags include panty-shot terminology and half-submerged composition; visual eligibility must be checked before inclusion."
+    },
+    {
+      "work_id": 101491103,
+      "pages": [
+        0
+      ],
+      "reason": "Source says original fantasy illustration; Camie proposes Honkai/Star Rail copyright while PixAI says original. Source also has clothing/coverage-related tags; inspect eligibility."
+    },
+    {
+      "work_id": 103842796,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original Christmas illustration; Camie proposes Nikke/Nijisanji while PixAI says original."
+    },
+    {
+      "work_id": 104098928,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original New Year/rabbit-themed illustration; Camie proposes Final Fantasy XIV while PixAI says original."
+    },
+    {
+      "work_id": 104491581,
+      "pages": [
+        0
+      ],
+      "reason": "Commissioned Chinese-fantasy novel cover with multiple boys and a girl; Camie proposes unrelated Hetalia/Bleach identities. Verify every visible character separately; do not map by appearance order."
+    },
+    {
+      "work_id": 119083266,
+      "pages": [
+        0
+      ],
+      "reason": "Pixiv source says original angel illustration; Camie proposes CeVIO while PixAI says original."
+    },
+    {
+      "work_id": 124212132,
+      "pages": [
+        0,
+        1
+      ],
+      "reason": "Two-page anthology; Camie proposes Azur Lane on page 0, while source says original. Inspect pages independently; do not propagate character identity between pages."
+    }
+  ]
+}
