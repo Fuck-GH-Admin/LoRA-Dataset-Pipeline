@@ -194,8 +194,6 @@ Round 02 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结�
 不要为 25 个 Worker 生成 25 份专属提示词。用户只需将同一份 Worker 提示词分别发送给 25 个新会话。
 
 
-## 11. 水印独立初筛与 Round 03
+## 11. 水印字段
 
-Round 02 的每张图片必须独立写入 `watermark_review.jsonl`，无水印也要有明确记录；同一对象同时嵌入 refined row。Worker 不把水印混入训练标签或 Caption，不改动原图。large / obstructive / unresolved 只标记、不自动删除。
-
-Round 02 全部验收后，Coordinator 汇总 `round02-watermark-index.json`，再生成只含 large、obstructive、unresolved 图片的 `round03-watermark-plan.json`。Round 03 是独立水印专项复核，不重复普通视觉精标；不启动 Round 03 Worker，除非用户另行要求。详细字段以 `docs/WATERMARK_REVIEW_SPEC_V1.md` 和 `schemas/watermark-review-v1.schema.json` 为准。
+Worker 仅在每页 refined JSON 的 `watermark` 对象中标记明显影响观感的大水印；小型角落签名、作者落款和小 Logo 不算。无需额外文件、独立轮次或专项验收。
