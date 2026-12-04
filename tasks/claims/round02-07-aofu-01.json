@@ -2,10 +2,10 @@
   "task_id": "round02-07-aofu-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:24:10Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -72,13 +72,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-07-aofu-01/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
+  "worker_declaration": "Author IDs: 635526. Package IDs: 635526-64473ea3d0e8-0001. Works: 71056106, 79288120, 86825657, 95446418. Exact page keys: 71056106:0, 71056106:1, 79288120:0, 86825657:0, 95446418:0. Goal: visually refine only this task's exact scope using Pixiv original metadata, actual images, existing PixAI v1/Camie v2 predictions and the fixed offline Danbooru vocabulary; correct omissions/errors, resolve only evidenced identity, separate primary/secondary content, create V1.2 English tags and English/Chinese captions plus Chinese search tags. Expected outputs: tasks/results/round02-07-aofu-01/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Exclusions: all other work/page scopes, Quark/FIFO/retrieval requests or Actions, new models, rerunning successful coarse tagging, and shared-infrastructure changes.",
+  "claimed_at": "2026-12-04T10:24:10Z",
+  "lease_expires_at": "2026-12-04T16:24:10Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -97,6 +97,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:24:10Z",
+      "event": "claimed",
+      "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
+      "note": "Atomic Worker claim using current claim-file SHA after validating exact active-scope reservation and unexpired Coordinator-prepared Package cache with matching manifest/archive SHA. No Quark/FIFO activity."
     }
   ],
   "result_commit": null,
