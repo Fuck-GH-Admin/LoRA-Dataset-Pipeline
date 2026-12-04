@@ -4,18 +4,6 @@
   "next_ticket": 11,
   "active": [
     {
-      "request_id": "r-round01-07-arknights-set-5",
-      "task_id": "round01-07-arknights-set",
-      "worker_session_id": "worker-round01-07-arknights-set",
-      "package_id": "999809-bcce4321e027-0001",
-      "ticket": 5,
-      "requested_at": "2026-12-04T05:22:25.893Z",
-      "lease_expires_at": "2026-12-04T09:22:25.893Z",
-      "started_at": "2026-12-04T06:17:10Z"
-    }
-  ],
-  "waiting": [
-    {
       "request_id": "r-round01-06-landscape-6",
       "task_id": "round01-06-landscape",
       "worker_session_id": "worker-round01-06-landscape",
@@ -23,8 +11,10 @@
       "ticket": 6,
       "requested_at": "2026-12-04T05:22:20Z",
       "lease_expires_at": "2026-12-04T09:21:23Z",
-      "started_at": null
-    },
+      "started_at": "2026-12-04T06:34:59.128Z"
+    }
+  ],
+  "waiting": [
     {
       "request_id": "r-round01-08-hagi-7",
       "task_id": "round01-08-hagi",
@@ -66,5 +56,5 @@
       "started_at": null
     }
   ],
-  "updated_at": "2026-12-04T06:17:10Z"
+  "updated_at": "2026-12-04T06:34:59.128Z"
 }
