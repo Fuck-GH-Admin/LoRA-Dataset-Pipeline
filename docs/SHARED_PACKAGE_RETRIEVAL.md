@@ -17,3 +17,18 @@
 8. Coordinator 验收后才标记 completed 并释放任务范围。Worker 普通结果只写独立目录。
 
 手工 `workflow_dispatch` 的 package_ids 输入仅用于 FIFO 空时由 Coordinator 诊断；正常 Worker 必须使用许可触发。不要在有任务执行时绕过队列。历史分支均已退役。
+
+
+## Coordinator 批量预取（Resource-First V1.2）
+
+新 Round 的 Worker 不再使用上面的 Worker 直接取回步骤。由 Coordinator 统一准备资源：
+
+1. 确认 `tasks/registry/retrieval-queue.json` 的 active/waiting 均为空，并检查旧 Action 均已结束。
+2. 计算所有 Worker 任务所需的缺失 Package；有效 package-cache 项直接复用。
+3. 在 main 新建 `tasks/retrieval-requests/<request_id>.json`，使用 `mode=coordinator_prefetch`、`request_id`、`coordinator_session_id`、`round_id`、`manifest_sha256` 和去重后的 `package_ids`。
+4. 该单文件 commit 触发现有 Quark package export (shared) workflow。plan 脚本只在 FIFO 为空且 Manifest SHA 匹配时接受该模式；每个 Package 独立 Artifact，matrix 顺序执行。
+5. Coordinator 必须检查每个 export job、下载 Artifact 并运行 `scripts/recover_quark_package_artifact.py`。Action 绿勾本身不代表工作区恢复通过。
+6. 全部 Package 通过实际恢复校验后，以 package-cache 最新 SHA 做 CAS 写入缓存，再发布 Worker 任务。
+7. Worker 只从 package-cache 下载已经准备好的 Artifact，不再申请 FIFO、创建取回请求或触发 Quark Action。资源缺失时报告 Coordinator，不自行等待或绕过队列。
+
+请求格式和约束见 `tasks/schemas/coordinator-prefetch-request.schema.json` 与 `docs/RESOURCE_FIRST_COORDINATION_V1_2.md`。

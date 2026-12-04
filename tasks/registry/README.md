@@ -1,20 +1,24 @@
-# Shared Task Registry
+# Shared Task Registry — Resource-First V1.2
 
-These small JSON files coordinate all Coordinator and Worker sessions. They are shared through GitHub and updated with optimistic concurrency control: every update must use the latest file SHA. On a stale-SHA/409 conflict, re-fetch, re-check, and retry; never overwrite another session's update.
+共享登记文件通过 GitHub Contents API 和文件 SHA-CAS 协调多个 Coordinator / Worker。
 
-## Files
+## 文件
 
-- `active-scope-index.json`: Coordinator-only reservations for queued/claimed/running/blocked tasks. This is the cross-Coordinator conflict gate.
-- `retrieval-queue.json`: FIFO gate for Quark Package retrieval. Default `capacity=1`; Coordinator may raise it only when runner/network capacity has been verified.
-- `package-cache.json`: verified short-lived GitHub Artifact references, keyed by Package ID and pinned to the Manifest archive SHA-256.
+- `active-scope-index.json`：Coordinator 独占写入，保存仍占用范围的 reservation。
+- `package-cache.json`：已验证 GitHub Package Artifact，按 Package ID 对应 Manifest archive SHA。
+- `retrieval-queue.json`：V1.1 Worker FIFO 的历史兼容队列。Resource-First V1.2 的 Worker 不再写入；Coordinator 批量预取前必须确认 active/waiting 为空。
+- `../rounds/round02-plan.json`：Round 02 任务与资源 ready 清单。
+- `../rounds/round02-resource-readiness.json`：Coordinator 对 Package Artifact 的实际恢复校验记录。
 
-## Rules
+## Resource-First 规则
 
-- Coordinators create a task record in `tasks/claims/<task_id>.json` with `status=draft`, reserve its conflict keys in `active-scope-index.json` using the latest SHA, then change the task record to `status=queued`. Workers must ignore draft tasks.
-- Multiple Coordinators are safe only when every one uses the same active-scope index and compare-and-swap update procedure. If CAS cannot be used, only one Coordinator may allocate at a time.
-- Workers claim a queued task by changing that same task JSON from `queued` to `claimed`, filling `worker_session_id`, `worker_declaration`, `claimed_at`, and lease in one update using the current file SHA. Only one competing Worker can win. A stale-SHA conflict means another Worker won; re-read and claim a different queued task.
-- The Coordinator releases an active-scope reservation only after it verifies completion, or explicitly releases/cancels the task. Blocked tasks keep their reservation.
-- Retrieval requests are appended to `retrieval-queue.json` with a CAS update; waiting requests include `started_at: null`, which is filled when promoted to active. When `active.length < capacity`, any Worker/Coordinator checking the queue may CAS-promote the lowest-ticket waiting request into active; only the Worker named by that active request may retrieve. After successful retrieval and SHA verification, record the Artifact reference in the task result and `package-cache.json` (using CAS), then remove the active request using the latest SHA.
-- Expired leases are review signals, not automatic permission to steal a task or retrieval slot.
+1. Coordinator 先清理未完成旧任务、处理其 reservation 和历史 FIFO。
+2. Coordinator 检查 package-cache，复用有效 Artifact。
+3. 缺失 Package 通过一个 `mode=coordinator_prefetch` 请求批量触发 main Quark Action；FIFO 必须为空。
+4. Action 完成后，Coordinator 下载每个 Artifact 并运行恢复脚本，校验归档 SHA、CRC、页路径和数量。
+5. 所有资源 ready 后才发布 Worker 任务。
+6. Worker 只认领 queued / ready_to_resume；不申请 Quark FIFO，不触发 Quark Action。
+7. Worker 检查点提交到独立结果目录；暂停时交还 ready_to_resume，reservation 保留。
+8. Coordinator 验收后才标记 completed 并释放 reservation。
 
-See `docs/TASK_REGISTRY_SPEC_V1.md` for the complete protocol.
+所有 CAS 冲突都必须重新读取最新文件并重新检查；不得用旧 SHA 覆盖。旧 Round 01 claim / FIFO / request 历史保留，不删除审计记录。
