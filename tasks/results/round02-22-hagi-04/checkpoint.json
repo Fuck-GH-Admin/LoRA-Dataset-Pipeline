@@ -2,7 +2,7 @@
   "task_id": "round02-22-hagi-04",
   "worker_session_id": "worker-round02-22-hagi-04-gpt62-20261204-1044",
   "status": "running",
-  "checkpoint_at": "2026-12-04T11:10:00Z",
+  "checkpoint_at": "2026-12-04T11:18:00Z",
   "inputs": {
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
     "input_artifact_id": 15765180092,
@@ -33,23 +33,23 @@
     "actual_verified_pages": 30
   },
   "coverage": {
-    "visual_reviewed": 3,
+    "visual_reviewed": 4,
     "expected_pages": 5,
     "actual_verified_pages": 5,
     "completed_page_keys": [
       "129838384:0",
       "131773449:0",
-      "133551781:0"
+      "133551781:0",
+      "133949197:0"
     ],
     "remaining_page_keys": [
-      "133949197:0",
       "134932188:0"
     ],
     "last_completed_page": {
-      "work_id": 133551781,
+      "work_id": 133949197,
       "page": 0,
-      "filename": "133551781_p0.jpg",
-      "image_sha256": "3e441d979bf83569e6f7b93bd4d6aeb47b35f4e6cfc29b8c5b98e676f6d7d7a7",
+      "filename": "133949197_p0.jpg",
+      "image_sha256": "f90d0f7f8338b9cc8d75b18a0cf7d9b92b3f9f2bd77e7a4d0b3d0f8cdbf14d9f",
       "review_status": "complete",
       "character_identity_status": "original"
     }
