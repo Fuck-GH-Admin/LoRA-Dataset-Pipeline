@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-12-landscape-01",
+  "worker_session_id": "worker-round02-12-landscape-01-gpt62-20261204-1826",
+  "status": "running",
+  "expected_pages": 5,
+  "completed_pages": 0,
+  "remaining_pages": 5,
+  "completed_page_keys": [],
+  "remaining_page_keys": [
+    "93085661:0",
+    "94253129:0",
+    "115985824:0",
+    "115985824:1",
+    "115985824:2"
+  ],
+  "last_completed_page_key": null,
+  "last_completed_work_id": null,
+  "updated_at": "2026-12-04T11:05:00Z",
+  "resumable": true,
+  "note": "Package Artifact and pinned vocabulary verified; all five source records located. Visual review in progress; no Quark/FIFO action or coarse rerun."
+}
