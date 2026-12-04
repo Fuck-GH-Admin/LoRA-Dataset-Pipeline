@@ -2,10 +2,10 @@
   "task_id": "round02-18-landscape-07",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:30:14.677Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -79,13 +79,14 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed",
+    "worker-session:worker-round02-18-landscape-07-gpt62-20261204103014"
   ],
   "output_path": "tasks/results/round02-18-landscape-07/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-18-landscape-07-gpt62-20261204103014",
+  "worker_declaration": "Author IDs: 3199975. Package IDs: 3199975-d7fa3a766df0-0001 (shared read-only Coordinator-verified Artifact(s), no Quark retrieval). Exact work_ids: 117547767, 118027113, 118149858, 118661715, 135364580, 152627289. Exact page keys: 117547767:p0, 118027113:p0, 118149858:p0, 118661715:p0, 135364580:p0, 152627289:p0. Goal: inspect every scoped image independently and produce accurate V1.2 visual refinement, natural English and Chinese Captions, English Danbooru-style tags, explicit character identity mappings only where supported, and Chinese search tags. Preserve page-specific visual distinctions and do not let model scores override image evidence. Deliverables: tasks/results/round02-18-landscape-07/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Inputs: Round 02 shared input artifact, exact Package Artifact(s), original Pixiv JSON, existing pixai_v1/camie_v2 predictions, and danbooru-vocab-2026-12-03-v1. Out of scope: all other authors/works/pages/packages; no Quark Action, FIFO/retrieval requests, new coarse tagging, third tagging model, source data mutation, shared infrastructure changes, or edits to other Worker result directories.",
+  "claimed_at": "2026-12-04T10:30:14.677Z",
+  "lease_expires_at": "2026-12-04T12:30:14.677Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -104,6 +105,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:30:14.677Z",
+      "event": "claimed",
+      "by": "worker-round02-18-landscape-07-gpt62-20261204103014",
+      "note": "Atomic Worker claim via current claim-file blob SHA-CAS after checking Round 02 readiness, exact plan/reservation scope, unexpired matching Package cache and verified resource-readiness entries, shared input and vocabulary artifacts. No Quark/FIFO activity."
     }
   ],
   "result_commit": null,
