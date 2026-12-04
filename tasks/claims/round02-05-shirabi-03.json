@@ -1,0 +1,87 @@
+{
+  "task_id": "round02-05-shirabi-03",
+  "coordinator_session_id": "coordinator-round02-20261204",
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 50,
+  "created_at": "2026-12-04T10:05:10.115Z",
+  "updated_at": "2026-12-04T10:05:10.115Z",
+  "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
+  "scope": {
+    "author_ids": [
+      216403
+    ],
+    "package_ids": [
+      "216403-5f59f1f68a7c-0001"
+    ],
+    "work_ids": [
+      58195544,
+      60227745
+    ],
+    "pages": [
+      {
+        "work_id": 58195544,
+        "page": 0
+      },
+      {
+        "work_id": 60227745,
+        "page": 0
+      },
+      {
+        "work_id": 60227745,
+        "page": 1
+      },
+      {
+        "work_id": 60227745,
+        "page": 2
+      }
+    ],
+    "complete_author": false,
+    "needs_retrieval": false,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "inputs": {
+    "base_commit": "4965a36ff3ce28b0c6a0acc47cb57830a4b1532f",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "expected_coverage": "しらび (216403); 2 complete works; 4 static image pages; work IDs: 58195544, 60227745; Package IDs: 216403-5f59f1f68a7c-0001. Only the exact work/page keys in scope.pages are in scope.",
+  "task_instructions": "Round 02 worker task round02-05-shirabi-03. Shared Round 02 inputs are already prepared. Read tasks/rounds/round02-resource-readiness.json and tasks/registry/package-cache.json. Use only the exact Package IDs in scope.package_ids; do not create retrieval requests or rerun rough-tagging models. Reuse the Round 02 input artifact (15765180092) and offline Danbooru vocabulary artifact (15763043373). First inspect Pixiv original Tags/title/description, then compare the actual image with the two existing rough-tag candidates. Keep page-level distinctions; do not let model confidence or a visible person override the image's true subject. Produce the required English Danbooru-style tags and natural-language Caption, with the Chinese display/search fields required by prompts/WORKER_SESSION_PROMPT.md. Do not add models, expand scope, or write outside output_path.\n\nAuthor-specific focus: 多页作品必须逐页判断；角色身份、服装、表情、视角和画面人数按页核对，不得将整件作品的候选标签直接复制到每一页。\n\nScope boundary: process only 2 listed work IDs and 4 pages. Verify each page independently; preserve original Pixiv source tags as context, resolve aliases/implications with the shared offline vocabulary, and record uncertainty rather than inventing identity or scene details. Keep outputs complete and auditable under tasks/results/round02-05-shirabi-03/.",
+  "conflict_keys": [
+    "image:58195544:0",
+    "image:60227745:0",
+    "image:60227745:1",
+    "image:60227745:2"
+  ],
+  "tags": [
+    "round:02",
+    "author:216403",
+    "package:216403-5f59f1f68a7c-0001",
+    "operation:author_batch",
+    "schema:1.2",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1",
+    "status:draft"
+  ],
+  "output_path": "tasks/results/round02-05-shirabi-03/",
+  "worker_session_id": null,
+  "worker_declaration": null,
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-04T10:05:10.115Z",
+      "event": "draft_created",
+      "by": "coordinator-round02-20261204",
+      "note": "Drafted only after all shared inputs and seven Package artifacts passed local recovery, SHA-256, ZIP CRC, page-count and image-decode validation. Awaiting reservation registration before queue publication."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "checkpoint": null
+}

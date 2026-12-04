@@ -1,0 +1,94 @@
+{
+  "task_id": "round02-08-aofu-02",
+  "coordinator_session_id": "coordinator-round02-20261204",
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 50,
+  "created_at": "2026-12-04T10:05:10.115Z",
+  "updated_at": "2026-12-04T10:05:10.115Z",
+  "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
+  "scope": {
+    "author_ids": [
+      635526
+    ],
+    "package_ids": [
+      "635526-64473ea3d0e8-0001"
+    ],
+    "work_ids": [
+      95487704,
+      95936295,
+      99654801,
+      124212132
+    ],
+    "pages": [
+      {
+        "work_id": 95487704,
+        "page": 0
+      },
+      {
+        "work_id": 95936295,
+        "page": 0
+      },
+      {
+        "work_id": 99654801,
+        "page": 0
+      },
+      {
+        "work_id": 124212132,
+        "page": 0
+      },
+      {
+        "work_id": 124212132,
+        "page": 1
+      }
+    ],
+    "complete_author": false,
+    "needs_retrieval": false,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "inputs": {
+    "base_commit": "4965a36ff3ce28b0c6a0acc47cb57830a4b1532f",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "expected_coverage": "碧風羽 (635526); 4 complete works; 5 static image pages; work IDs: 95487704, 95936295, 99654801, 124212132; Package IDs: 635526-64473ea3d0e8-0001. Only the exact work/page keys in scope.pages are in scope.",
+  "task_instructions": "Round 02 worker task round02-08-aofu-02. Shared Round 02 inputs are already prepared. Read tasks/rounds/round02-resource-readiness.json and tasks/registry/package-cache.json. Use only the exact Package IDs in scope.package_ids; do not create retrieval requests or rerun rough-tagging models. Reuse the Round 02 input artifact (15765180092) and offline Danbooru vocabulary artifact (15763043373). First inspect Pixiv original Tags/title/description, then compare the actual image with the two existing rough-tag candidates. Keep page-level distinctions; do not let model confidence or a visible person override the image's true subject. Produce the required English Danbooru-style tags and natural-language Caption, with the Chinese display/search fields required by prompts/WORKER_SESSION_PROMPT.md. Do not add models, expand scope, or write outside output_path.\n\nAuthor-specific focus: 关注材质表现、服装/头发/皮肤/背景的质感差异、光源方向、色彩关系与构图；只保留图片能够支持的具体标签，避免模型猜测。\n\nScope boundary: process only 4 listed work IDs and 5 pages. Verify each page independently; preserve original Pixiv source tags as context, resolve aliases/implications with the shared offline vocabulary, and record uncertainty rather than inventing identity or scene details. Keep outputs complete and auditable under tasks/results/round02-08-aofu-02/.",
+  "conflict_keys": [
+    "image:95487704:0",
+    "image:95936295:0",
+    "image:99654801:0",
+    "image:124212132:0",
+    "image:124212132:1"
+  ],
+  "tags": [
+    "round:02",
+    "author:635526",
+    "package:635526-64473ea3d0e8-0001",
+    "operation:author_batch",
+    "schema:1.2",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1",
+    "status:draft"
+  ],
+  "output_path": "tasks/results/round02-08-aofu-02/",
+  "worker_session_id": null,
+  "worker_declaration": null,
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-04T10:05:10.115Z",
+      "event": "draft_created",
+      "by": "coordinator-round02-20261204",
+      "note": "Drafted only after all shared inputs and seven Package artifacts passed local recovery, SHA-256, ZIP CRC, page-count and image-decode validation. Awaiting reservation registration before queue publication."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "checkpoint": null
+}
