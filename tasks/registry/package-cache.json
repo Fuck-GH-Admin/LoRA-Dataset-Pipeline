@@ -10,9 +10,10 @@
       "artifact_name": "quark-package-2830609-2c3fab2116de-0001-47181180475",
       "artifact_size_bytes": 5242869,
       "source_task_id": "coordinator-smoke-20261204",
-      "verified_at": "2026-12-03T19:08:30Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-04T19:07:47Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "1fbe2ad6b06434aaf60b47420ba63ac0e99b9495f97a2aab5e04b1cd71d8c8ae"
     },
     {
       "package_id": "2830609-64552bc0137b-0001",
@@ -23,9 +24,10 @@
       "artifact_name": "quark-package-2830609-64552bc0137b-0001-47182830386",
       "artifact_size_bytes": 7960283,
       "source_task_id": "infra-fifo-smoke-20261204",
-      "verified_at": "2026-12-03T19:17:00Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-04T19:16:28Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "84a1e7ed16179cb4fdc7f3656db1abe474d7e7554b25914128def98337431afb"
     },
     {
       "package_id": "17429-fb099db7c942-0001",
@@ -36,9 +38,10 @@
       "artifact_name": "quark-package-17429-fb099db7c942-0001-47273322277",
       "artifact_size_bytes": 6724655,
       "source_task_id": "round01-02-lam",
-      "verified_at": "2026-12-04T05:27:03Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T05:26:39Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "07ad028fee9b51aa4ad5bd981b8d2488187af7061dddbaba763fe887119086f7"
     },
     {
       "package_id": "83739-29e440ff228c-0001",
@@ -50,7 +53,7 @@
       "artifact_size_bytes": 20858385,
       "artifact_sha256": "0292c4dd033c27a9d28fd309718907ddfc62de295e0de075fd290a813addceae",
       "source_task_id": "round01-03-lack",
-      "verified_at": "2026-12-04T06:12:59.990Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T06:12:59.990Z",
       "status": "available"
     },
@@ -63,9 +66,10 @@
       "artifact_name": "quark-package-999809-bcce4321e027-0001-47280179331",
       "artifact_size_bytes": 4584740,
       "source_task_id": "round01-07-arknights-set",
-      "verified_at": "2026-12-04T06:34:30.111Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T06:19:16Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "6440c65c27bfe57c4f58d24bb8bc6fb0d352a3585e5466d327799eab65a0ffd1"
     },
     {
       "package_id": "216403-5f59f1f68a7c-0001",
@@ -76,9 +80,10 @@
       "artifact_name": "quark-package-216403-5f59f1f68a7c-0001-47309112576",
       "artifact_size_bytes": 18811370,
       "source_task_id": "round02-resource-prefetch",
-      "verified_at": "2026-12-04T10:00:59.583Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T09:45:23Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "a8615a45855d9e7f7a6d67541ed3bcc4a593243f46dbd87802d97e8ec291630a"
     },
     {
       "package_id": "635526-64473ea3d0e8-0001",
@@ -89,9 +94,10 @@
       "artifact_name": "quark-package-635526-64473ea3d0e8-0001-47309112576",
       "artifact_size_bytes": 37312558,
       "source_task_id": "round02-resource-prefetch",
-      "verified_at": "2026-12-04T10:00:59.583Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T09:46:54Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b"
     },
     {
       "package_id": "3199975-d7fa3a766df0-0001",
@@ -102,9 +108,10 @@
       "artifact_name": "quark-package-3199975-d7fa3a766df0-0001-47311023217",
       "artifact_size_bytes": 22973902,
       "source_task_id": "round02-resource-prefetch",
-      "verified_at": "2026-12-04T10:00:59.583Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T09:56:54Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "66027a9e99e12bc2ae7e628e604bb4a12ef937b4f116ca48d2ce9dd942877a7b"
     },
     {
       "package_id": "2199289-1bf8821d2dce-0001",
@@ -117,7 +124,8 @@
       "source_task_id": "round02-resource-prefetch",
       "verified_at": "2026-12-04T10:00:59.583Z",
       "expires_at": "2026-12-05T09:49:23Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "93a9da636e2f3ab8775ec0e69870d94e7cb3b9f53aaa4ab62b12b7ea490b64bb"
     },
     {
       "package_id": "2199289-554b46d3da0d-0001",
@@ -128,9 +136,10 @@
       "artifact_name": "quark-package-2199289-554b46d3da0d-0001-47309112576",
       "artifact_size_bytes": 5434861,
       "source_task_id": "round02-resource-prefetch",
-      "verified_at": "2026-12-04T10:00:59.583Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T09:50:56Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "67d7a18bf6c34e4a2a205a60096f7aec32076ae122de982cfa8370ce8b7369f8"
     },
     {
       "package_id": "2199289-ca16561ce3ac-0001",
@@ -141,9 +150,10 @@
       "artifact_name": "quark-package-2199289-ca16561ce3ac-0001-47309112576",
       "artifact_size_bytes": 19620252,
       "source_task_id": "round02-resource-prefetch",
-      "verified_at": "2026-12-04T10:00:59.583Z",
+      "verified_at": "2026-12-04T13:04:29.645Z",
       "expires_at": "2026-12-05T09:52:29Z",
-      "status": "available"
+      "status": "available",
+      "artifact_sha256": "c287326d9dee319796e792579c093668cde9996dc4a5953ee3f42a3e5a6d378f"
     }
   ],
   "updated_at": "2026-12-04T10:00:59.583Z"
