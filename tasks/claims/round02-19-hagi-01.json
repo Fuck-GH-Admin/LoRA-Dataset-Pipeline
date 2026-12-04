@@ -2,10 +2,10 @@
   "task_id": "round02-19-hagi-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:33:00Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-19-hagi-01/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-19-hagi-01-chatgpt-20261204-1833-4d",
+  "worker_declaration": "Author: 萩森じあ (author_id 2199289). Package: 2199289-1bf8821d2dce-0001. Works: 95189976, 102178540, 102258595, 106952511, 107385759. Exact page keys: 95189976:0, 102178540:0, 102258595:0, 106952511:0, 107385759:0. Goal: 校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。 Expected outputs: tasks/results/round02-19-hagi-01/{task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json, report.md}. Out of scope: all other work_ids/pages/authors, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source-data or shared-infrastructure edits.",
+  "claimed_at": "2026-12-04T10:33:00Z",
+  "lease_expires_at": "2026-12-04T16:33:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:33:00Z",
+      "event": "claimed",
+      "by": "worker-round02-19-hagi-01-chatgpt-20261204-1833-4d",
+      "note": "Atomic Worker claim via current claim-file SHA-CAS after checking eligible status, exact page-key conflict list and absence of a checkpoint file. Reusing Coordinator-prepared Package Artifact and shared inputs; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
