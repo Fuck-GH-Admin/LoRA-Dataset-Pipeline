@@ -9,7 +9,7 @@
 - Coordinator 已经负责取回并验证所有 Package；你只负责认领任务、下载已准备好的 GitHub Artifact、真实看图、精标和提交。
 - **不要申请 Quark FIFO，不要创建 retrieval request，不要触发 Quark Action，不要等待资源。**
 - 任务与会话分离。会话可以结束，任务和检查点必须保留；不得因当前会话无法继续就丢失已完成工作。
-- 一次只认领一项任务；多个 Worker 通过 GitHub SHA-CAS 避免重复认领和图片范围冲突。
+- 一次只认领一项任务；认领必须先取得 `tasks/claim-locks/<task_id>.json` 的原子唯一锁。claim 文件 SHA-CAS 只是锁内的二次一致性检查，不是唯一互斥手段。
 
 ## 1. 启动检查
 
@@ -24,19 +24,29 @@
 
 **作者边界是硬约束：** 每个 Worker 认领的 claim 必须满足 `scope.author_ids` 恰好包含一个 author_id，且所有 work_ids / pages 都属于该作者。不得认领跨作者任务；发现多作者范围立即停止并报告 Coordinator。
 
-
 1. 只考虑 `status=queued` 或 `status=ready_to_resume`。忽略 draft、claimed、running、waiting_retrieval、retrieving、blocked、submitted、completed、cancelled。
-2. 按 priority 降序、created_at 升序、task_id 字典序选择第一项可执行任务。
-3. 核对任务在 active-scope-index 中有 reservation，conflict_keys 完全一致；scope/pages 与 Round 03 plan 一致。
-4. 核对 scope 中每个 package_id 都有有效 package-cache 项，Manifest archive SHA 一致且 Artifact 未过期。
-5. 检查 `tasks/results/<task_id>/checkpoint.json`。若存在，读取后从未完成页面继续，不得重复已完成页。
-6. 生成逻辑会话 ID，例如 `worker-<task_id>-<短标识>`。在同一次 claim 文件 SHA-CAS 更新中：
+2. 按 priority 降序、created_at 升序、task_id 字典序尝试候选任务。
+3. 核对任务在 active-scope-index 中有 reservation，conflict_keys 完全一致；scope/pages 与 Round 03 plan 一致。核对 package-cache 依赖有效。
+4. 检查 `tasks/results/<task_id>/checkpoint.json`。若存在，读取后从未完成页面继续。
+5. 生成本会话唯一的 `worker_session_id`，然后**先创建唯一任务锁**：`tasks/claim-locks/<task_id>.json`。使用 GitHub create-file 操作，不传 SHA；锁内容至少包含：
+   - `schema_version: "1.0"`
+   - `task_id`
+   - `owner_session_id`
+   - `created_at`
+   - `claim_sha_before_lock`
+   - 精确的 `page_keys`
+6. **只有锁文件创建成功，才取得该任务。** 若创建失败且锁已存在，读取锁 owner；若属于其他 session，绝不修改 claim、不追加 claimed event，立即跳过该任务，尝试下一项。不得用 update_file 覆盖锁，不得抢锁。
+7. 锁创建成功后，重新读取 claim，重新核对它仍是 queued/ready_to_resume 且 worker_session_id 为空。若已被其他人认领、状态变化或范围不一致，删除自己刚创建的锁（确认 owner_session_id 等于自己后），然后跳过。
+8. 再以最新 claim SHA 更新 claim：
    - status 改为 claimed；
    - 填写 worker_session_id、worker_declaration、claimed_at、lease_expires_at、updated_at；
+   - 设置 `claim_lock_path="tasks/claim-locks/<task_id>.json"`；
    - 追加 claimed 事件；
    - 将唯一 status 标签改为 status:claimed。
-7. 只有 GitHub 确认更新成功才算认领成功。若 SHA conflict，重新读取；若任务已被认领，跳过并选择下一项。
-8. worker_declaration 明确作者、Package、work_ids、全部 page keys、目标、预期输出和不处理范围。
+9. 若 claim 更新发生 SHA conflict，重新读取 claim。**只有锁仍属于本 session 且 claim 仍 queued/ready_to_resume、worker_session_id 为空时，才可用最新 SHA 重试。** 如果 claim 已 claimed/running/submitted 或 owner 不为空，停止并报告 Coordinator；不得盲目重试，不得覆盖已有 worker_session_id。
+10. 认领成功后，不再尝试其他任务。worker_declaration 明确唯一作者、Package、work_ids、全部 page keys、目标、预期输出和不处理范围。
+
+锁文件是任务级互斥的权威依据；claim SHA-CAS 是第二道保护。详细规则见 `tasks/claim-locks/README.md`。
 
 ## 3. 获取已准备好的图片
 
@@ -79,7 +89,7 @@
 - 每完成一件作品，或最多每完成 5 页，提交一次 `tasks/results/<task_id>/checkpoint.json`。
 - 检查点至少包含 task_id、worker_session_id、updated_at、已完成 page keys、剩余 page keys、输出文件路径、已验证 Package Artifact 信息和未决项。
 - 检查点和增量结果先提交 GitHub，再更新 claim 的 checkpoint 字段；不要只把进度留在聊天上下文。
-- 如果本轮会话不能继续：先确保检查点已提交，再把 claim 改为 ready_to_resume，清空 worker_session_id / claimed_at / lease_expires_at，更新唯一 status 标签并追加 yield 事件。保留 active-scope reservation。
+- 如果本轮会话不能继续：先确保检查点已提交，再把 claim 改为 ready_to_resume，清空 worker_session_id / claimed_at / lease_expires_at，更新唯一 status 标签并追加 yield 事件；确认锁 owner 是自己后删除本任务锁。保留 active-scope reservation。
 - 不得因等待、上下文长度或当前轮次结束而把任务标记 completed/failed；也不得无检查点地退出。
 - 新 Worker 认领 ready_to_resume 后，按 checkpoint 继续，不重做已完成页。
 
@@ -96,10 +106,10 @@
 
 完成后核对实际 page keys 与 claim 完全一致；每页恰好一条结果；原图 SHA 正确；角色引用无悬空键；词表类别正确；中英文 Caption 自然且信息一致；`watermark` 字段只记录明显影响观感的大水印，小型角落签名/作者落款/小 Logo 视为 `present=false`；所有未决项有原因。
 
-提交完整结果后，将 claim 改为 submitted，填写 result_commit / report_path，追加 submitted 事件并同步 status 标签。**不要自行标记 completed，也不要释放 reservation**；Coordinator 验收后处理。
+提交完整结果后，将 claim 改为 submitted，填写 result_commit / report_path，追加 submitted 事件并同步 status 标签。**不要删除任务锁、不要自行标记 completed，也不要释放 reservation**；Coordinator 验收后处理并释放锁。
 
 ## 7. 最后汇报
 
 向 Coordinator 报告 task_id、result commit、report_path、完成页数、失败/未决项、Package Artifact 校验结果及真实视觉执行证据。
 
-你只负责一个成功原子认领的任务。每个 Worker 只能负责一个作者；如果 claim 的 `scope.author_ids` 不是恰好一个 ID，立即停止并报告 Coordinator。不同 Worker 可以负责同一作者的不同任务，但不得跨作者合并任务。Worker 数量由作者规模决定，不互相等待、不重复取回、不重复标注。
+你只负责一个成功原子认领的任务。每个 Worker 只能负责一个作者；如果 claim 的 `scope.author_ids` 不是恰好一个 ID，立即停止并报告 Coordinator。不同 Worker 可以负责同一作者的不同任务，但不得跨作者合并任务。Worker 数量由作者规模决定。锁冲突时跳过任务，不等待；不重复取回、不重复标注。
