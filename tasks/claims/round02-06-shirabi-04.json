@@ -2,10 +2,10 @@
   "task_id": "round02-06-shirabi-04",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:25:00Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -67,13 +67,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-06-shirabi-04/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-06-shirabi-04-gpt62-20261204-1825",
+  "worker_declaration": "Author: しらび (author_id 216403). Package(s): 216403-5f59f1f68a7c-0001. Works: 61321475, 86306929, 87812019, 88096398. Exact page keys: 61321475:0, 86306929:0, 87812019:0, 88096398:0. Goal: inspect all pages independently; refine character identity, costume and props, pose, framing, background, and page-specific changes. Use Pixiv metadata and both existing predictions only as evidence candidates. Expected outputs: task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json, report.md under tasks/results/round02-06-shirabi-04/. Out of scope: all other authors/works/pages; Quark/FIFO/retrieval requests or Actions; rerunning rough-tagging models; changes to source JSON, source images, raw predictions, shared infrastructure, or other task results.",
+  "claimed_at": "2026-12-04T10:25:00Z",
+  "lease_expires_at": "2026-12-04T14:25:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -92,6 +92,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:25:00Z",
+      "event": "claimed",
+      "by": "worker-round02-06-shirabi-04-gpt62-20261204-1825",
+      "note": "Atomic Worker claim via SHA-CAS. Author: しらび (author_id 216403). Package(s): 216403-5f59f1f68a7c-0001. Works: 61321475, 86306929, 87812019, 88096398. Exact page keys: 61321475:0, 86306929:0, 87812019:0, 88096398:0. Goal: inspect all pages independently; refine character identity, costume and props, pose, framing, background, and page-specific changes. Use Pixiv metadata and both existing predictions only as evidence candidates. Expected outputs: task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json, report.md under tasks/results/round02-06-shirabi-04/. Out of scope: all other authors/works/pages; Quark/FIFO/retrieval requests or Actions; rerunning rough-tagging models; changes to source JSON, source images, raw predictions, shared infrastructure, or other task results."
     }
   ],
   "result_commit": null,
