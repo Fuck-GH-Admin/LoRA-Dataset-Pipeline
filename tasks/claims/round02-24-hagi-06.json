@@ -2,10 +2,10 @@
   "task_id": "round02-24-hagi-06",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:41:57.238Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-24-hagi-06/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-24-hagi-06-chatgpt-20261204-1840",
+  "worker_declaration": "Worker session worker-round02-24-hagi-06-chatgpt-20261204-1840 claims exclusive visual refinement for author hagi (2199289), Package 2199289-1bf8821d2dce-0001, work_ids [136507284,136651605,136979056,137165236,138224031], page keys [136507284:0,136651605:0,136979056:0,137165236:0,138224031:0]. Goal: inspect Pixiv original metadata, both existing rough-tag predictions and each real image; refine English Danbooru tags, character identity/original status, composition/environment and English/Chinese captions/search tags; normalize against the pinned offline vocabulary. Outputs only under tasks/results/round02-24-hagi-06/. Out of scope: all other works/pages/packages, cross-package identity inheritance, new models or coarse-tag reruns, Quark/FIFO/retrieval requests/Actions, source metadata edits, and shared infrastructure.",
+  "claimed_at": "2026-12-04T10:41:57.238Z",
+  "lease_expires_at": "2026-12-04T16:41:57.238Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:41:57.238Z",
+      "event": "claimed",
+      "by": "worker-round02-24-hagi-06-chatgpt-20261204-1840",
+      "note": "Atomic claim retry after main advanced concurrently; refetched current claim SHA and confirmed queued/null worker before writing. Exact scope and package reservation verified; no Quark/FIFO/retrieval activity."
     }
   ],
   "result_commit": null,
