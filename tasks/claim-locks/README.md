@@ -19,6 +19,8 @@
 - Coordinator deletes the lock after acceptance/completion, cancellation, or after confirming a stale session and explicitly reassigning/cancelling the task.
 - A Worker must never delete a lock owned by another session.
 - A stale lock is not auto-stolen by another Worker. Coordinator must inspect it and resolve it.
+- A lock is considered stale only after the owning Worker has had no valid heartbeat, checkpoint or result commit for 3 full hours. The Worker must heartbeat at least every 30 minutes; heartbeat updates the claim lease, not the immutable lock file.
+- After the 3-hour timeout, Coordinator marks the claim `failed` with `failure_reason=worker_timeout_no_heartbeat_3h`, preserves all checkpoint/result data, clears worker ownership and removes the lock only if its owner matches the expired worker. Coordinator may then explicitly requeue the task as `ready_to_resume`.
 
 ## Recovery and safety
 
