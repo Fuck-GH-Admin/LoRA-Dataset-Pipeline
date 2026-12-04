@@ -2,18 +2,7 @@
   "schema_version": "1.0",
   "capacity": 1,
   "next_ticket": 10,
-  "active": [
-    {
-      "request_id": "r-round01-03-lack-3",
-      "task_id": "round01-03-lack",
-      "worker_session_id": "worker-round01-03-lack",
-      "package_id": "83739-29e440ff228c-0001",
-      "ticket": 3,
-      "requested_at": "2026-12-04T05:21:28.061Z",
-      "lease_expires_at": "2026-12-04T09:21:28.061Z",
-      "started_at": "2026-12-04T05:27:15Z"
-    }
-  ],
+  "active": [],
   "waiting": [
     {
       "request_id": "r-round01-04-shirabi-4",
@@ -76,5 +65,5 @@
       "started_at": null
     }
   ],
-  "updated_at": "2026-12-04T05:27:15Z"
+  "updated_at": "2026-12-04T06:13:03.260Z"
 }
