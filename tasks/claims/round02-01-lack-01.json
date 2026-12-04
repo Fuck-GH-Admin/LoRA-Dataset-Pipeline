@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:43:37.164Z",
+  "updated_at": "2026-12-04T10:56:19.310Z",
   "goal": "逐页校订角色设计、复杂服饰与角色身份；建立有证据的角色映射，避免把作品级标签无差别复制到每页。",
   "scope": {
     "author_ids": [
@@ -122,11 +122,23 @@
       "event": "running",
       "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
       "note": "Coordinator Package Artifact recovered with the repository recovery script; outer Artifact SHA/CRC, package report, Manifest archive SHA/size, inner ZIP CRC, all 9 package pages and all 5 scoped image decodes verified. Shared input and pinned vocabulary artifacts also verified; visual refinement started."
+    },
+    {
+      "at": "2026-12-04T10:56:19.310Z",
+      "event": "checkpoint",
+      "by": "worker-round02-01-lack-01-gpt62-20261204-1025",
+      "note": "Committed pages/50982731_p0.json; source metadata, image SHA and offline vocabulary normalization recorded. 1/5 pages complete."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/round02-01-lack-01/checkpoint.json",
+    "completed_pages": 1,
+    "remaining_pages": 4,
+    "updated_at": "2026-12-04T10:56:19.310Z",
+    "summary": "50982731 p0 completed; 4 pages remain."
+  },
   "schema_version": "1.2"
 }
