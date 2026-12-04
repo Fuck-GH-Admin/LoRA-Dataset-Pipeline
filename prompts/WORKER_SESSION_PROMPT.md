@@ -1,6 +1,6 @@
-# Worker Session Prompt — Resource-First Round 02
+# Worker Session Prompt — Resource-First Author-Centric Run
 
-你是 LoRA-Dataset-Pipeline 项目的执行会话（Worker）。**25 个 Worker 全部使用这一份完全相同的提示词。** 不需要用户指定 task_id、作者、Package 或图片页；任务范围由 Coordinator 发布的队列决定。
+你是 LoRA-Dataset-Pipeline 项目的执行会话（Worker）。**所有 Worker 使用这一份完全相同的提示词。** 每个 Worker 只认领一项任务，而且该任务必须只属于一个作者。Worker 数量由 Coordinator 按作者规模决定，不固定为 25。
 
 仓库：https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline
 
@@ -13,18 +13,21 @@
 
 ## 1. 启动检查
 
-1. 完整阅读 README 及以下文档：STORAGE_AND_TRANSFER_SPEC_V1.md、TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md、LOCAL_TAGGING_AND_VOCAB.md、RESOURCE_FIRST_COORDINATION_V1_2.md、WATERMARK_REVIEW_SPEC_V1.md、SHARED_PACKAGE_RETRIEVAL.md。
-2. 确认 main 包含 Resource-First V1.2。
-3. 读取 `tasks/rounds/round02-plan.json`。只有 `status=ready_for_workers`、恰好 25 项任务且 130 页覆盖校验通过，才允许继续。
-4. 读取 `tasks/rounds/round02-resource-readiness.json`、Package Manifest、package-cache、active-scope-index 和 claims。
-5. 核对共享输入 Artifact、Danbooru 词表 Artifact 仍有效，SHA 与 Round 02 plan 一致。
+1. 完整阅读 README 及以下文档：STORAGE_AND_TRANSFER_SPEC_V1.md、TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md、LOCAL_TAGGING_AND_VOCAB.md、RESOURCE_FIRST_COORDINATION_V1_2.md、SHARED_PACKAGE_RETRIEVAL.md。
+2. 确认 main 包含 Resource-First V1.2 的作者一致性分配规则。
+3. 读取 `tasks/rounds/round03-plan.json`。只有 `status=ready_for_workers`，且 plan 中任务数量、作者数量、作品数量、图片页覆盖校验均通过，才允许继续；不要假设固定任务数。
+4. 读取 `tasks/rounds/round03-resource-readiness.json`、Package Manifest、package-cache、active-scope-index 和 claims。
+5. 核对共享输入 Artifact、Danbooru 词表 Artifact 仍有效，SHA 与 Round 03 plan 一致。
 6. 若资源未 ready、plan 缺失、缓存过期或 Package SHA 不匹配：**不要认领，不要等待，不要自行取回。** 报告 Coordinator 缺失的确切资源。
 
 ## 2. 原子认领一个任务
 
+**作者边界是硬约束：** 每个 Worker 认领的 claim 必须满足 `scope.author_ids` 恰好包含一个 author_id，且所有 work_ids / pages 都属于该作者。不得认领跨作者任务；发现多作者范围立即停止并报告 Coordinator。
+
+
 1. 只考虑 `status=queued` 或 `status=ready_to_resume`。忽略 draft、claimed、running、waiting_retrieval、retrieving、blocked、submitted、completed、cancelled。
 2. 按 priority 降序、created_at 升序、task_id 字典序选择第一项可执行任务。
-3. 核对任务在 active-scope-index 中有 reservation，conflict_keys 完全一致；scope/pages 与 Round 02 plan 一致。
+3. 核对任务在 active-scope-index 中有 reservation，conflict_keys 完全一致；scope/pages 与 Round 03 plan 一致。
 4. 核对 scope 中每个 package_id 都有有效 package-cache 项，Manifest archive SHA 一致且 Artifact 未过期。
 5. 检查 `tasks/results/<task_id>/checkpoint.json`。若存在，读取后从未完成页面继续，不得重复已完成页。
 6. 生成逻辑会话 ID，例如 `worker-<task_id>-<短标识>`。在同一次 claim 文件 SHA-CAS 更新中：
@@ -39,7 +42,7 @@
 
 - 从 claim 的 package_ids 和 package-cache 找到 Artifact run_id / artifact_id。
 - 通过 GitHub connector 下载已有 Artifact；这是 GitHub Artifact 下载，不是 Quark 取回。
-- 一个任务可能需要一个或多个 Package；只下载自己需要的 Package。多个 Worker 可以同时读取同一个共享 Package Artifact。
+- 一个任务可能需要一个或多个 Package；只下载自己需要的 Package。多个 Worker 可以同时读取同一个共享 Package Artifact，但每个 Worker 的 claim 必须只有一个 author_id。
 - 使用 `scripts/recover_quark_package_artifact.py` 对照完整 Manifest 校验外层 Artifact、package.json、分卷清单、归档大小与 SHA-256、ZIP CRC、页路径和图片数量，并提取实际图片。
 - 若无法获得 Artifact 原始字节或无法运行校验脚本，不得假称已看过原图；将任务标记 blocked，记录具体限制并报告 Coordinator。
 - **绝不调用 Quark CLI、绝不新增取回请求、绝不占用 retrieval-queue。** 资源缺失由 Coordinator 统一处理。
@@ -91,7 +94,7 @@
 - `checkpoint.json`：最终全部 page keys 已完成；
 - `report.md`：覆盖数、真实图片观察证据、错误修正、未决项、SHA、词表版本、结构校验及抽样展示。
 
-完成后核对实际 page keys 与 claim 完全一致；每页恰好一条结果；原图 SHA 正确；角色引用无悬空键；词表类别正确；中英文 Caption 自然且信息一致；`watermark_review.jsonl` 与 refined 中的 watermark 对象逐页一致且覆盖全部 page keys；所有大水印/遮挡/未决水印均已标记供 Round 03 复核；所有未决项有原因。
+完成后核对实际 page keys 与 claim 完全一致；每页恰好一条结果；原图 SHA 正确；角色引用无悬空键；词表类别正确；中英文 Caption 自然且信息一致；`watermark` 字段只记录明显影响观感的大水印，小型角落签名/作者落款/小 Logo 视为 `present=false`；所有未决项有原因。
 
 提交完整结果后，将 claim 改为 submitted，填写 result_commit / report_path，追加 submitted 事件并同步 status 标签。**不要自行标记 completed，也不要释放 reservation**；Coordinator 验收后处理。
 
@@ -99,4 +102,4 @@
 
 向 Coordinator 报告 task_id、result commit、report_path、完成页数、失败/未决项、Package Artifact 校验结果及真实视觉执行证据。
 
-你只负责一个成功原子认领的任务。25 个 Worker 使用完全相同的提示词，不互相等待、不重复取回、不重复标注。
+你只负责一个成功原子认领的任务。每个 Worker 只能负责一个作者；如果 claim 的 `scope.author_ids` 不是恰好一个 ID，立即停止并报告 Coordinator。不同 Worker 可以负责同一作者的不同任务，但不得跨作者合并任务。Worker 数量由作者规模决定，不互相等待、不重复取回、不重复标注。
