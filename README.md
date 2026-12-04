@@ -27,7 +27,7 @@ Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued �
 | 真实夸克取回 | main 共享普通 Artifact 已完成真实单包取回与工作区 SHA-256 / ZIP CRC 恢复：[Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)；历史加密测试分支已退役 |
 | 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 已合并。main 的 `.github/workflows/quark-temp-export.yml` 使用 Manifest 定向取回、1007 重试、每 Package 独立普通 Artifact。见 [共享取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)；真实多卷、多包、并发 Worker 仍由 Round 01 验收 |
 | GPT 校订与导出 | Ray 已有完整 21 页视觉校订结果；ASK/出水ぽすか的最终状态以各自最新 task/report 为准。V1.2 角色字典与 Caption 占位符规范已更新；V1.2 的通用导出与确定性校验实现仍需统一验收 |
-| 多会话任务协调 | [TASK_REGISTRY_SPEC_V1.md](docs/TASK_REGISTRY_SPEC_V1.md)、[认领模板](tasks/templates/claim.template.json)、[认领 Schema](tasks/schemas/claim.schema.json)、[共享范围索引](tasks/registry/active-scope-index.json)、[取回 FIFO 队列](tasks/registry/retrieval-queue.json)、[Package Artifact 缓存](tasks/registry/package-cache.json)、[通用 Worker 提示词](prompts/WORKER_SESSION_PROMPT.md) 已建立。一个或多个 Coordinator 发布任务，所有 Worker 使用同一提示词并原子认领/声明目标 |
+| 多会话任务协调 | [Resource-First V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)、[Coordinator 提示词](prompts/COORDINATOR_SESSION_PROMPT.md)、[Worker 提示词](prompts/WORKER_SESSION_PROMPT.md)、[认领 Schema](tasks/schemas/claim.schema.json)、[范围索引](tasks/registry/active-scope-index.json)、[Package Artifact 缓存](tasks/registry/package-cache.json) 已建立。Coordinator 先预取资源，Worker 只认领 ready 任务并可通过 checkpoint 恢复 |
 
 **存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；取回 Artifact 必须低于当前工作区实际取回限制，必要时拆分。可选择任意数量的 Package，不限制作者作品数或图片张数。公网 Pixiv 图片默认使用普通 Artifact 和 SHA-256 完整性校验，不强制 RSA/AES 文件加密；授权凭证仍必须保密。Ugoira 原始帧 ZIP 按独立资产规则处理。
 
@@ -61,7 +61,7 @@ docs/
   RESOURCE_FIRST_COORDINATION_V1_2.md # Coordinator 预取与 Worker 任务/检查点规范\n  TASK_REGISTRY_SPEC_V1.md   # V1.1 历史协议
 tasks/
   claims/                    # Coordinator 发布任务；Worker 原子认领同一记录
-  registry/                  # 多 Coordinator 范围索引与取回 FIFO 队列
+  registry/                  # 范围索引、Package Artifact 缓存、历史 FIFO
   templates/                 # claim 模板
   schemas/                   # claim/registry JSON Schema
   results/                   # 每个 task_id 独立的结果目录
