@@ -2,10 +2,10 @@
   "task_id": "round02-20-hagi-02",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:42:00Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-20-hagi-02/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-20-hagi-02-20261204-1042z",
+  "worker_declaration": "Author 萩森じあ (2199289); Package 2199289-1bf8821d2dce-0001; works 109137272, 110024346, 112435462, 112577666, 114442130; exact page keys 109137272:0, 110024346:0, 112435462:0, 112577666:0, 114442130:0. Goal: inspect every assigned image and original work-level Pixiv context, then independently decide page-level subject, style, scene, composition, secondary elements and evidenced character identities; reconcile existing PixAI v1/Camie v2 candidates without rerunning coarse tagging; create V1.2 English Danbooru tags, English and Chinese captions, Chinese search tags, and fixed-version offline vocabulary audit. Deliver task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json, report.md under tasks/results/round02-20-hagi-02/. Out of scope: other works/pages/authors, Quark/FIFO/retrieval, new models, successful coarse-tag reruns, source metadata mutation, shared infrastructure.",
+  "claimed_at": "2026-12-04T10:42:00Z",
+  "lease_expires_at": "2026-12-04T14:42:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:42:00Z",
+      "event": "claimed",
+      "by": "worker-round02-20-hagi-02-20261204-1042z",
+      "note": "Atomic Worker claim via GitHub contents SHA-CAS after Round 02 readiness, exact reservation/page keys, Manifest archive SHA and unexpired Package Artifact cache were rechecked."
     }
   ],
   "result_commit": null,
