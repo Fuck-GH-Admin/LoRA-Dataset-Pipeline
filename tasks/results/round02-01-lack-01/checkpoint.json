@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-01-lack-01",
+  "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
+  "status": "running",
+  "expected_pages": 5,
+  "completed_pages": 0,
+  "remaining_pages": 5,
+  "completed_page_keys": [],
+  "remaining_page_keys": [
+    "50982731:0",
+    "62273807:0",
+    "76640335:0",
+    "88841202:0",
+    "101230765:0"
+  ],
+  "last_completed_page_key": null,
+  "last_completed_work_id": null,
+  "updated_at": "2026-12-04T10:52:26.672Z",
+  "resumable": true,
+  "note": "Package, source metadata, both rough predictions and pinned offline vocabulary verified. Direct visual review in progress; no coarse rerun or retrieval request."
+}
