@@ -119,11 +119,14 @@
     "workflow_started": false,
     "blocking_active_ticket": 2,
     "blocking_active_run_id": 47273322277,
-    "earlier_waiting_tickets": [
-      3,
-      4,
-      5
-    ]
+    "earlier_waiting_tickets": [],
+    "current_active_ticket": 5,
+    "current_active_task_id": "round01-07-arknights-set",
+    "current_active_run_id": 47280179331,
+    "current_active_artifact_id": 15814679908,
+    "current_active_artifact_status": "workflow succeeded; predecessor Worker still verifying and must release slot",
+    "queue_position": 1,
+    "retry_of_ticket4_moved_to_ticket10": true
   },
   "pages": [
     {
