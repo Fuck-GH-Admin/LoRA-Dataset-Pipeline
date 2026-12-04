@@ -1,0 +1,112 @@
+{
+  "task_id": "round01-05-aofu",
+  "vocab_version": "danbooru-vocab-2026-12-03-v1",
+  "source": "shared Round 01 raw predictions, both models, all non-rating categories including meta/year and low-score extra_candidates",
+  "counts": {
+    "unique_candidates": 1472,
+    "exact": 1437,
+    "active_alias": 14,
+    "unmatched": 14,
+    "deprecated_unmapped": 7,
+    "ambiguous": 0,
+    "error": 0
+  },
+  "active_aliases": [
+    [
+      "aogiri_koukou",
+      "aogiri_high_school",
+      3
+    ],
+    [
+      "benghuai_xueyuan",
+      "honkai_gakuen",
+      3
+    ],
+    [
+      "elizabeth_bathory_(fate/extra_ccc)",
+      "elizabeth_bathory_(fate/extra)",
+      4
+    ],
+    [
+      "elizabeth_bathory_(first_ascension)_(fate)",
+      "elizabeth_bathory_(fate/extra)",
+      4
+    ],
+    [
+      "game_cg",
+      "game_asset",
+      5
+    ],
+    [
+      "getou_suguru",
+      "geto_suguru",
+      4
+    ],
+    [
+      "kisaragi_ren_(vtuber)",
+      "kisaragi_ren_(vspo!)",
+      4
+    ],
+    [
+      "liv_(punishing:_gray_raven)",
+      "liv_(pgr)",
+      4
+    ],
+    [
+      "ojo_aa",
+      "akaneya_(akaneya1484)",
+      1
+    ],
+    [
+      "piapro",
+      "piapro_studio",
+      3
+    ],
+    [
+      "see-through",
+      "see-through_clothes",
+      0
+    ],
+    [
+      "symbol-only_commentary",
+      "untranslatable_commentary",
+      5
+    ],
+    [
+      "tachibana_hinano_(vtuber)",
+      "tachibana_hinano",
+      4
+    ],
+    [
+      "tianguan_cifu",
+      "heaven_official's_blessing",
+      3
+    ]
+  ],
+  "unmatched": [
+    "year_2005",
+    "year_2006",
+    "year_2009",
+    "year_2011",
+    "year_2014",
+    "year_2015",
+    "year_2016",
+    "year_2017",
+    "year_2018",
+    "year_2019",
+    "year_2021",
+    "year_2022",
+    "year_2023",
+    "year_2024"
+  ],
+  "deprecated_unmapped": [
+    "black_footwear",
+    "crypton_future_media",
+    "french_braid",
+    "light_brown_hair",
+    "skirt_hold",
+    "striped",
+    "white_footwear"
+  ],
+  "interpretation": "These are raw-model candidate dictionary outcomes only. Alias matches require correct visual/contextual use; category values are the vocabulary's categories, not permission to treat a model's character/copyright guess as fact. Unmatched year_* are not visual claims. Deprecated tags are not silently normalized. Re-resolve corrected final candidates after image inspection."
+}
