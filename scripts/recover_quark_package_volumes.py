@@ -8,10 +8,10 @@ from pathlib import Path
 
 try:
     from .quark_package_export import (
-    ExportError,
-    load_manifest,
-    verify_file,
-    verify_image_zip_archive,
+        ExportError,
+        load_manifest,
+        verify_file,
+        verify_image_zip_archive,
         verify_and_extract_image_zip,
     )
 except ImportError:
