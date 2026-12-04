@@ -21,12 +21,13 @@
 
 `draft` -> `queued` -> `claimed` -> `running` -> `submitted` -> `completed`
 
-Retrieval may pass through `waiting_retrieval` and `retrieving`. A task may become `blocked` or `failed`. Only the Coordinator releases the scope reservation after acceptance, cancellation or explicit reassignment.
+Retrieval may pass through `waiting_retrieval` and `retrieving`. A task may become `blocked` or `failed`. Only the Coordinator releases the scope reservation and task lock after acceptance, cancellation or explicit reassignment.
 
 ## Validation
 
 - Task JSON Schema: `../schemas/claim.schema.json`
 - Active scope index: `../registry/active-scope-index.json`
+- Atomic task locks: `../claim-locks/<task_id>.json`
 - FIFO retrieval queue: `../registry/retrieval-queue.json`
 - Complete protocol: `../../docs/RESOURCE_FIRST_COORDINATION_V1_2.md`
 
