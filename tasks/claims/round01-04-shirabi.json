@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": "worker-round01-04-shirabi",
   "operation": "author_batch",
-  "status": "running",
+  "status": "waiting_retrieval",
   "priority": 97,
   "goal": "同一作品多页差异、服饰与表情、多人位置与身份映射；不得复制整件作品的标签至各页。",
   "worker_declaration": "我仅负责 round01-04-shirabi，作者 ID 216403；Package 216403-5f59f1f68a7c-0001；作品 58195544,60227745,61321475,76881744,86306929,87812019,88096398,89115945；精确静态页 58195544:0,60227745:0,60227745:1,60227745:2,61321475:0,76881744:0,76881744:1,76881744:2,76881744:3,76881744:4,76881744:5,76881744:6,76881744:7,86306929:0,87812019:0,88096398:0,89115945:0,89115945:1,89115945:2,89115945:3,89115945:4,89115945:5,89115945:6,89115945:7。目标：同一作品多页差异、服饰与表情、多人位置与身份映射；不得复制整件作品的标签至各页。。预期覆盖：しらび (ID 216403); 1 Package(s), 8 work(s), 24 static image page(s), 1 volume(s), 18800214 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.。复用 Round 01 固定输入、离线词表和可验证缓存；如需取回严格 FIFO。交付到 tasks/results/round01-04-shirabi/，完整覆盖与验证报告、按任务要求的结果和审计证据；不处理其他作者、包、页或任务，不修改基础设施，不重跑粗标，不创建分支。",
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:running",
+    "status:waiting_retrieval",
     "round:01"
   ],
   "scope": {
@@ -177,7 +177,7 @@
   "expected_coverage": "しらび (ID 216403); 1 Package(s), 8 work(s), 24 static image page(s), 1 volume(s), 18800214 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
   "task_instructions": "同一作品多页差异、服饰与表情、多人位置与身份映射；不得复制整件作品的标签至各页。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-04-shirabi/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-04T05:21:31.804Z",
+  "updated_at": "2026-12-04T05:22:20.429Z",
   "claimed_at": "2026-12-04T05:21:17.896Z",
   "lease_expires_at": "2026-12-04T11:21:17.896Z",
   "events": [
@@ -204,6 +204,12 @@
       "event": "running",
       "by": "worker-round01-04-shirabi",
       "note": "Start fixed-input and rating/manifest verification; prepare FIFO retrieval."
+    },
+    {
+      "at": "2026-12-04T05:22:20.429Z",
+      "event": "waiting_retrieval",
+      "by": "worker-round01-04-shirabi",
+      "note": "Verified input Artifact SHA-256+CRC, 24 manifest/raw path keys match, raw model ok 24/24 each; source_age_rating null all, original tags no R18/R18G; model rating signals not final visual judgments. No package cache; FIFO request r-round01-04-shirabi-4 ticket 4 committed 551be25015ec728f8bc4463536e8db08bb4347cc; earlier tickets 2 and 3 ahead."
     }
   ],
   "result_commit": null,
