@@ -111,18 +111,16 @@
     "ticket": 7,
     "enqueue_commit": "04be68b34e22f45f08dec72c0a10c08c636df430",
     "claim_waiting_commit": "724125b942ad3539ad31b04ee7129091b36205f0",
-    "last_observed_active_ticket": 2,
-    "active_other_task": "round01-02-lam",
-    "active_other_run_id": 47273322277,
-    "active_other_run_status": "in_progress",
+    "last_observed_active_ticket": 5,
+    "active_other_task": "round01-07-arknights-set",
+    "active_other_run_id": 47280179331,
+    "active_other_run_status": "completed_success; queue active slot not yet released by owner after artifact verification",
     "earlier_waiting_tickets": [
-      3,
-      4,
-      5,
       6
     ],
     "own_action_run_id": null,
-    "own_retrieval_request_file_created": false
+    "own_retrieval_request_file_created": false,
+    "queue_updated_at": "2026-12-04T06:17:10Z"
   },
   "next_steps": [
     "Read current claim, queue and cache; resume same worker/task, do not claim another task.",
@@ -157,7 +155,7 @@
     "visually_reviewed": 0,
     "final_labels": 0
   },
-  "updated_at": "2026-12-04T06:22:50Z",
+  "updated_at": "2026-12-04T06:23:20Z",
   "result_task_manifest": {
     "path": "tasks/results/round01-08-hagi/task.json",
     "commit": "96ded1b85541787b8d09f4bb929ee793c1f816dd"
