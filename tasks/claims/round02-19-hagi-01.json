@@ -2,10 +2,10 @@
   "task_id": "round02-19-hagi-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:33:00Z",
+  "updated_at": "2026-12-04T10:35:00Z",
   "goal": "校订复杂构图、原创角色和环境，并严格区分三组 Package 来源，避免跨作品角色与标签污染。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-19-hagi-01/",
   "worker_session_id": "worker-round02-19-hagi-01-chatgpt-20261204-1833-4d",
@@ -104,6 +104,12 @@
       "event": "claimed",
       "by": "worker-round02-19-hagi-01-chatgpt-20261204-1833-4d",
       "note": "Atomic Worker claim via current claim-file SHA-CAS after checking eligible status, exact page-key conflict list and absence of a checkpoint file. Reusing Coordinator-prepared Package Artifact and shared inputs; no Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:35:00Z",
+      "event": "running",
+      "by": "worker-round02-19-hagi-01-chatgpt-20261204-1833-4d",
+      "note": "Package Artifact, one-package Manifest projection, 30-page archive CRC/path/count, five scoped image SHA/metadata joins, shared-input Artifact and Danbooru vocabulary Artifact are being verified; visual review underway."
     }
   ],
   "result_commit": null,
