@@ -148,5 +148,14 @@
     "search_zh.jsonl",
     "report.md",
     "checkpoint.json"
-  ]
+  ],
+  "result_commit_sha": "81b04849d22a08e847f6b30bcc64d9d25325635b",
+  "result_file_git_blob_shas": {
+    "task.json": "c2d39c747e37df5cccd3bb1ed085101a3c4dd7e9",
+    "refined.jsonl": "b125179ee1247f51954bcae8191f7071ea10173b",
+    "normalized.jsonl": "90d12834f13c6c036ffb3eb95ec1b60b0cf44569",
+    "search_zh.jsonl": "aae0f5f4abdbdbd9b7ad0d92315034d55c59218b",
+    "report.md": "f003a277a0085c84f3a67e67ba4c66948d214750",
+    "checkpoint.json": "bf18e46b4d313318209d7db0f888f9ab463b4758"
+  }
 }
