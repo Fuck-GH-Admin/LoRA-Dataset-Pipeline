@@ -13,7 +13,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
 | 4 | [Resource-First 多会话协调规范 V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
 
-Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)，只认领已 ready 的任务，不负责 Quark 取回、不等待 FIFO。Coordinator/Worker 通过 `active-scope-index.json` 与 claim 文件 SHA-CAS 控制范围和认领。普通精标任务直接在 main 的独立结果目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
+Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)，只认领已 ready 的任务，不负责 Quark 取回、不等待 FIFO。Coordinator 通过 `active-scope-index.json` 控制范围；Worker 先创建 `tasks/claim-locks/<task_id>.json` 唯一锁，再用 claim SHA-CAS 完成二次一致性检查。普通精标任务直接在 main 的独立结果目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
 根据任务继续阅读实际运行清单、相应工作流与脚本；需要使用本地夸克 CLI 时另读 [LOCAL_USAGE.md](docs/LOCAL_USAGE.md)。规范描述目标与契约；实际分支代码、运行清单及可复核的测试证据用于确认当前实现状态。若文档与实现不一致，应明确指出并解决实际执行障碍，不得把计划、模拟测试或历史试点当作已验收的生产能力。
 
