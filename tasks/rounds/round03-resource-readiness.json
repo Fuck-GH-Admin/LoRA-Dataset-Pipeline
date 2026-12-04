@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "round_id": "03",
+  "status": "verified",
+  "verified_at": "2026-12-04T13:04:29.645Z",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "source_run_id": "pixiv-dual-20261203",
+  "preflight_run_id": 47338802302,
+  "input_artifact": {
+    "run_id": 47338802302,
+    "artifact_id": 15843305850,
+    "name": "round-inputs-47338802302",
+    "size_bytes": 404835,
+    "sha256": "f09f58f60fc517152087bd5c88245ae7723fb83af49cfda021fe7632e1f27ce0",
+    "expires_at": "2026-12-11T12:55:52Z",
+    "zip_crc": "ok",
+    "preflight_status": "pass",
+    "task_count": 8,
+    "raw_shards_verified": 11,
+    "work_count": 123,
+    "static_page_count": 172,
+    "pixai_v1_ok": 172,
+    "camie_v2_ok": 172,
+    "metadata_work_count": 123,
+    "r18_source_hits": 0
+  },
+  "vocabulary_artifact": {
+    "run_id": 47183481598,
+    "artifact_id": 15763043373,
+    "name": "shared-danbooru-vocab-47183481598",
+    "size_bytes": 92813928,
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "expires_at": "2026-12-10T19:18:32Z",
+    "zip_crc": "ok",
+    "asset_name": "danbooru-vocab.sqlite.zst",
+    "asset_size_bytes": 92773308,
+    "asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "sqlite_name": "danbooru-vocab.sqlite",
+    "sqlite_size_bytes": 199147520,
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "sqlite_integrity_check": "ok",
+    "zstd_test": "ok",
+    "query_check": "ok",
+    "resolve_smoke": "ok",
+    "search_smoke": "ok",
+    "version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "packages": [
+    {
+      "package_id": "2830609-2c3fab2116de-0001",
+      "author_id": 2830609,
+      "artifact_run_id": 47181180475,
+      "artifact_id": 15763356444,
+      "artifact_name": "quark-package-2830609-2c3fab2116de-0001-47181180475",
+      "artifact_size_bytes": 5242869,
+      "artifact_sha256": "1fbe2ad6b06434aaf60b47420ba63ac0e99b9495f97a2aab5e04b1cd71d8c8ae",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-04T19:07:47Z",
+      "manifest_archive_sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc",
+      "archive_sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc",
+      "archive_size_bytes": 5238885,
+      "volume_count": 1,
+      "expected_pages": 3,
+      "work_count": 3,
+      "image_paths_verified": 3,
+      "image_decode_verified": 3,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 5238885,
+          "sha256": "4aab6e468efc39240310f9066dabe01a8728235a334f39dfc52dd6805e68f6cc"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "2830609-64552bc0137b-0001",
+      "author_id": 2830609,
+      "artifact_run_id": 47182830386,
+      "artifact_id": 15763806470,
+      "artifact_name": "quark-package-2830609-64552bc0137b-0001-47182830386",
+      "artifact_size_bytes": 7960283,
+      "artifact_sha256": "84a1e7ed16179cb4fdc7f3656db1abe474d7e7554b25914128def98337431afb",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-04T19:16:28Z",
+      "manifest_archive_sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353",
+      "archive_sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353",
+      "archive_size_bytes": 7952865,
+      "volume_count": 1,
+      "expected_pages": 13,
+      "work_count": 2,
+      "image_paths_verified": 13,
+      "image_decode_verified": 13,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 7952865,
+          "sha256": "28c6c49e5a4dd6a907a48e29f981bb085a10499d40e99edd1b793173b6d4d353"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "17429-fb099db7c942-0001",
+      "author_id": 17429,
+      "artifact_run_id": 47273322277,
+      "artifact_id": 15812147259,
+      "artifact_name": "quark-package-17429-fb099db7c942-0001-47273322277",
+      "artifact_size_bytes": 6724655,
+      "artifact_sha256": "07ad028fee9b51aa4ad5bd981b8d2488187af7061dddbaba763fe887119086f7",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T05:26:39Z",
+      "manifest_archive_sha256": "ae0a11c9f53df2032276795b3fdf49ee43d2e396f7e98c6d1139f72c099ed5e2",
+      "archive_sha256": "ae0a11c9f53df2032276795b3fdf49ee43d2e396f7e98c6d1139f72c099ed5e2",
+      "archive_size_bytes": 6718359,
+      "volume_count": 1,
+      "expected_pages": 8,
+      "work_count": 8,
+      "image_paths_verified": 8,
+      "image_decode_verified": 8,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 6718359,
+          "sha256": "ae0a11c9f53df2032276795b3fdf49ee43d2e396f7e98c6d1139f72c099ed5e2"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "83739-29e440ff228c-0001",
+      "author_id": 83739,
+      "artifact_run_id": 47279148324,
+      "artifact_id": 15814707838,
+      "artifact_name": "quark-package-83739-29e440ff228c-0001-47279148324",
+      "artifact_size_bytes": 20858385,
+      "artifact_sha256": "0292c4dd033c27a9d28fd309718907ddfc62de295e0de075fd290a813addceae",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T06:12:59.990Z",
+      "manifest_archive_sha256": "86b0cb0bab0009f3f780e7f1f633165f845b7c309c5195d8e0d9842badecde97",
+      "archive_sha256": "86b0cb0bab0009f3f780e7f1f633165f845b7c309c5195d8e0d9842badecde97",
+      "archive_size_bytes": 20851588,
+      "volume_count": 1,
+      "expected_pages": 9,
+      "work_count": 9,
+      "image_paths_verified": 9,
+      "image_decode_verified": 9,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 20851588,
+          "sha256": "86b0cb0bab0009f3f780e7f1f633165f845b7c309c5195d8e0d9842badecde97"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "999809-bcce4321e027-0001",
+      "author_id": 999809,
+      "artifact_run_id": 47280179331,
+      "artifact_id": 15814679908,
+      "artifact_name": "quark-package-999809-bcce4321e027-0001-47280179331",
+      "artifact_size_bytes": 4584740,
+      "artifact_sha256": "6440c65c27bfe57c4f58d24bb8bc6fb0d352a3585e5466d327799eab65a0ffd1",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T06:19:16Z",
+      "manifest_archive_sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d",
+      "archive_sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d",
+      "archive_size_bytes": 4576821,
+      "volume_count": 1,
+      "expected_pages": 18,
+      "work_count": 1,
+      "image_paths_verified": 18,
+      "image_decode_verified": 18,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 4576821,
+          "sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "216403-5f59f1f68a7c-0001",
+      "author_id": 216403,
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828152987,
+      "artifact_name": "quark-package-216403-5f59f1f68a7c-0001-47309112576",
+      "artifact_size_bytes": 18811370,
+      "artifact_sha256": "a8615a45855d9e7f7a6d67541ed3bcc4a593243f46dbd87802d97e8ec291630a",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T09:45:23Z",
+      "manifest_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+      "archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+      "archive_size_bytes": 18800214,
+      "volume_count": 1,
+      "expected_pages": 24,
+      "work_count": 8,
+      "image_paths_verified": 24,
+      "image_decode_verified": 24,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 18800214,
+          "sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "635526-64473ea3d0e8-0001",
+      "author_id": 635526,
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828535967,
+      "artifact_name": "quark-package-635526-64473ea3d0e8-0001-47309112576",
+      "artifact_size_bytes": 37312558,
+      "artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T09:46:54Z",
+      "manifest_archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "archive_size_bytes": 37298536,
+      "volume_count": 1,
+      "expected_pages": 24,
+      "work_count": 22,
+      "image_paths_verified": 24,
+      "image_decode_verified": 24,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 37298536,
+          "sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "3199975-d7fa3a766df0-0001",
+      "author_id": 3199975,
+      "artifact_run_id": 47311023217,
+      "artifact_id": 15829585554,
+      "artifact_name": "quark-package-3199975-d7fa3a766df0-0001-47311023217",
+      "artifact_size_bytes": 22973902,
+      "artifact_sha256": "66027a9e99e12bc2ae7e628e604bb4a12ef937b4f116ca48d2ce9dd942877a7b",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T09:56:54Z",
+      "manifest_archive_sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59",
+      "archive_sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59",
+      "archive_size_bytes": 22952695,
+      "volume_count": 1,
+      "expected_pages": 36,
+      "work_count": 34,
+      "image_paths_verified": 36,
+      "image_decode_verified": 36,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 22952695,
+          "sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "2199289-1bf8821d2dce-0001",
+      "author_id": 2199289,
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15827969231,
+      "artifact_name": "quark-package-2199289-1bf8821d2dce-0001-47309112576",
+      "artifact_size_bytes": 118260233,
+      "artifact_sha256": "93a9da636e2f3ab8775ec0e69870d94e7cb3b9f53aaa4ab62b12b7ea490b64bb",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:49:23Z",
+      "manifest_archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+      "archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+      "archive_size_bytes": 118240469,
+      "volume_count": 3,
+      "expected_pages": 30,
+      "work_count": 30,
+      "image_paths_verified": 30,
+      "image_decode_verified": 30,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 45000000,
+          "sha256": "2c3dac93e74566ad442389260de05e26daf342507a8955fb47ae8b293f47f674"
+        },
+        {
+          "number": 2,
+          "file": "package-0001.zip.002",
+          "size": 45000000,
+          "sha256": "2d57007ef7c71a89db31eb1771c685b1015b2c01108a6453cde56249b1a757eb"
+        },
+        {
+          "number": 3,
+          "file": "package-0001.zip.003",
+          "size": 28240469,
+          "sha256": "c4431053677de7d50152124dea77ad282ec4954b133e37a2c5569a4263861d6a"
+        }
+      ],
+      "verification_method": "reused prior verified recovery record; Artifact ID confirmed present and unexpired"
+    },
+    {
+      "package_id": "2199289-554b46d3da0d-0001",
+      "author_id": 2199289,
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828990790,
+      "artifact_name": "quark-package-2199289-554b46d3da0d-0001-47309112576",
+      "artifact_size_bytes": 5434861,
+      "artifact_sha256": "67d7a18bf6c34e4a2a205a60096f7aec32076ae122de982cfa8370ce8b7369f8",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T09:50:56Z",
+      "manifest_archive_sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f",
+      "archive_sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f",
+      "archive_size_bytes": 5431773,
+      "volume_count": 1,
+      "expected_pages": 1,
+      "work_count": 1,
+      "image_paths_verified": 1,
+      "image_decode_verified": 1,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 5431773,
+          "sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    },
+    {
+      "package_id": "2199289-ca16561ce3ac-0001",
+      "author_id": 2199289,
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828362063,
+      "artifact_name": "quark-package-2199289-ca16561ce3ac-0001-47309112576",
+      "artifact_size_bytes": 19620252,
+      "artifact_sha256": "c287326d9dee319796e792579c093668cde9996dc4a5953ee3f42a3e5a6d378f",
+      "verified_at": "2026-12-04T13:04:29.645Z",
+      "expires_at": "2026-12-05T09:52:29Z",
+      "manifest_archive_sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207",
+      "archive_sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207",
+      "archive_size_bytes": 19614921,
+      "volume_count": 1,
+      "expected_pages": 6,
+      "work_count": 5,
+      "image_paths_verified": 6,
+      "image_decode_verified": 6,
+      "status": "verified",
+      "archive_name": "package-0001.zip",
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 19614921,
+          "sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207"
+        }
+      ],
+      "verification_method": "downloaded in this run; outer/inner ZIP CRC, archive SHA-256, Manifest paths and image decoding passed"
+    }
+  ],
+  "coverage_validation": {
+    "package_count": 11,
+    "works": 123,
+    "static_pages": 172,
+    "unique_page_keys": 172,
+    "duplicate_page_keys": 0,
+    "missing_pages": 0,
+    "image_paths_verified": 172,
+    "image_decode_verified": 172
+  },
+  "verification_notes": [
+    "Preflight artifact ZIP CRC passed; preflight-report status=pass; 11 raw shards verified.",
+    "All 8 task preflight rows passed; 123 metadata works and 172 raw rows; both existing models report 172/172 ok; no missing raw keys and no excluded rating work IDs.",
+    "Ten Package Artifacts were downloaded and revalidated in the current run. The remaining 118 MB Hagi Package Artifact exceeded the connector's 100 MB materialization limit; its unchanged Artifact ID is still present/unexpired and its previous Coordinator recovery record confirms 30/30 image hashes and decodes, three volume SHA checks, archive SHA and CRC."
+  ]
+}
