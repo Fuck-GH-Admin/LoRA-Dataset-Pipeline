@@ -4,7 +4,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 
 ## 0. 必读文档（所有新会话和执行代理）
 
-开始任何图片取回、标注、校订、词表查询或训练导出任务前，必须读取当前分支上的以下四份文档的完整内容，不得只读 README 或沿用旧会话中的摘要。按下列顺序阅读：
+开始任何图片取回、标注、校订、词表查询或训练导出任务前，必须读取当前分支上的以下五份文档的完整内容，不得只读 README 或沿用旧会话中的摘要。按下列顺序阅读：
 
 | 顺序 | 必读文档 | 必须掌握的内容 |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Pixiv 图片归档、检索与标注流水线。GitHub 保存原始元数据、�
 | 2 | [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md) | 已有双模型的职责、GPT 纠错/补漏/消歧/主次调整、非原创角色名称、双语输出、数据契约 |
 | 3 | [本地粗标与 Danbooru 词表操作文档](docs/LOCAL_TAGGING_AND_VOCAB.md) | 既有粗标的读取与关联、词表版本、SQLite/HTTP 查询及 Actions 操作入口 |
 | 4 | [Resource-First 多会话协调规范 V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) | Coordinator/Worker 分工、任务认领、标签、范围冲突、提示词模板及分支策略 |
+| 5 | [水印独立标注与专项复核规范 V1](docs/WATERMARK_REVIEW_SPEC_V1.md) | 逐页水印记录、大小/遮挡分级、Round 03 大水印专项复核 |
 
 Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued 任务；所有 Worker 使用同一份[通用启动提示词](prompts/WORKER_SESSION_PROMPT.md)，只认领已 ready 的任务，不负责 Quark 取回、不等待 FIFO。Coordinator/Worker 通过 `active-scope-index.json` 与 claim 文件 SHA-CAS 控制范围和认领。普通精标任务直接在 main 的独立结果目录提交，不创建临时分支；共享基础设施代码改动才按需使用功能分支。
 
