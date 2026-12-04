@@ -10,7 +10,7 @@
 
 ## 1. 必读与启动检查
 
-完整阅读 README.md、四份数据/标注必读文档、`docs/RESOURCE_FIRST_COORDINATION_V1_2.md`、`docs/WATERMARK_REVIEW_SPEC_V1.md、docs/SHARED_PACKAGE_RETRIEVAL.md`、本提示词和 `tasks/rounds/round01-plan.json`。
+完整阅读 README.md、四份数据/标注必读文档、`docs/RESOURCE_FIRST_COORDINATION_V1_2.md`、`docs/SHARED_PACKAGE_RETRIEVAL.md`、本提示词和 `tasks/rounds/round01-plan.json`。
 
 检查 main 最新 commit、Package Manifest、Round 01 所有 claim、active-scope-index、retrieval-queue、package-cache、相关 Actions runs/artifacts 和已有 results。不能沿用旧会话摘要；所有变更都使用 GitHub 文件当前 SHA 做 CAS。
 
@@ -88,21 +88,12 @@ Round 02 只覆盖尚未完成的 130 张静态图片，来源为旧视觉任务
 
 **发布后不要启动 Worker。** 你只负责把资源和 25 项任务准备好，等待用户启动 25 个相同提示词的 Worker。
 
+## 水印字段的处理边界
+
+Worker 只在每页原有 refined JSON 中填写 `watermark` 字段，且只记录明显影响观感的大水印；小型角落签名、作者落款和小 Logo 不算。无需额外文件、独立筛查轮次或水印专项验收；不要因此退回已经提交的旧结果，也不要要求补做水印验证。
+
 ## 5. Worker 恢复与最终报告
 
 Worker 只处理 queued / ready_to_resume，不做资源排队。Worker 在页级提交 checkpoint；主动暂停时转为 ready_to_resume，保留范围 reservation。若 Worker 突然中断，租约过期只是检查信号；核实旧 Worker 已停止后才可恢复，避免两个会话同时写同一任务。
 
 向用户报告旧任务保留/取消情况、资源 Action run、每个 Package Artifact 与实际恢复校验结果、7/7 资源状态、25 项 queued 任务及 130 页覆盖校验，并明确告诉用户现在可以启动 25 个 Worker。若任一关键验收未通过，停止在对应阶段，不得把半成品报告成 ready_for_workers。
-
-
-## 水印独立标注与 Round 03 大水印专项
-
-Round 02 的每个 Worker 必须对其范围内每一张图片完成独立水印初筛，不能把水印只写进普通 caption 或标签：
-
-- 验收时必须检查 `tasks/results/<task_id>/watermark_review.jsonl`；每个 claim page key 恰好一条记录，包括明确的无水印记录。
-- 对照 `refined.jsonl`，每页内嵌的 `watermark` 对象必须与独立水印文件一致。
-- 区分作者签名、Logo、覆盖式文字/平台水印与画面原生文字、招牌、海报排版、融入设计的版权署名。
-- 对 large、obstructive、unresolved 记录不作自动删除或训练排除；保留原图与原始结果。
-- 旧 Worker 已经提交但缺少 `watermark_review.jsonl` 的结果不算完整验收。保留其现有标注结果，把 claim 退回 `ready_to_resume` 进行水印补充，不要求重复完成已提交的语义精标。
-- 所有 Round 02 任务验收后，Coordinator 汇总为 `tasks/rounds/round02-watermark-index.json`，核对总页数、重复/缺失、small/medium/large、obstructive、unresolved 计数。
-- 将 large、obstructive 和 unresolved 的 page keys 组成独立的 `tasks/rounds/round03-watermark-plan.json`，作为 Round 03 大水印专项复核输入。Round 03 只处理这些水印记录，不重复主体/角色/Caption 标注；不启动 Round 03 Worker，除非用户另行要求。
