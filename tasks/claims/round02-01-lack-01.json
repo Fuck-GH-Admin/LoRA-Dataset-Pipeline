@@ -2,10 +2,10 @@
   "task_id": "round02-01-lack-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:22:00Z",
   "goal": "逐页校订角色设计、复杂服饰与角色身份；建立有证据的角色映射，避免把作品级标签无差别复制到每页。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-01-lack-01/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-01-lack-01-chatgpt-20261204-1822",
+  "worker_declaration": "Author: lack (author_id 83739). Package: 83739-29e440ff228c-0001. Works: 50982731, 62273807, 76640335, 88841202, 101230765. Exact page keys: 50982731:0, 62273807:0, 76640335:0, 88841202:0, 101230765:0. Goal: visually refine the five in-scope pages using Pixiv original metadata, actual images, and existing PixAI v1/Camie v2 predictions; correct omissions/errors, resolve evidenced character identity, separate primary/secondary content, create V1.2 English Danbooru tags and English/Chinese captions plus Chinese search tags, and audit with the shared offline vocabulary. Expected outputs: tasks/results/round02-01-lack-01/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: all other work_ids/pages/authors, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source-data or shared-infrastructure edits.",
+  "claimed_at": "2026-12-04T10:22:00Z",
+  "lease_expires_at": "2026-12-04T16:22:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,10 +98,17 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:22:00Z",
+      "event": "claimed",
+      "by": "worker-round02-01-lack-01-chatgpt-20261204-1822",
+      "note": "Atomic Worker claim via current claim-file SHA; declared exact author/package/work/page scope, goal, expected outputs and exclusions. Reusing Coordinator-verified shared artifacts; no Quark/FIFO activity."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "schema_version": "1.2"
 }
