@@ -2,7 +2,7 @@
   "task_id": "round01-09-ugoira",
   "worker_session_id": "worker-round01-09-ugoira-w1319b",
   "status": "waiting_retrieval",
-  "checkpoint_at": "2026-12-04T05:24:14.013Z",
+  "checkpoint_at": "2026-12-04T06:11:57.636Z",
   "claim_commit": "2b6be0afa99f2f703715313c15c1637519bb7894",
   "running_commit": "51455c2f76a72fe8ebadfad0106f3c907ae08a38",
   "queue_commit": "c151d0b1e9d796a0f3b1d03afb558283ed8fde95",
@@ -99,7 +99,49 @@
     "actual_archive_verified": false,
     "actual_volume_verified": false,
     "actual_crc_verified": false,
-    "actual_frames_verified": false
+    "actual_frames_verified": false,
+    "active_observation": {
+      "request_id": "r-round01-03-lack-3",
+      "task_id": "round01-03-lack",
+      "ticket": 3,
+      "run_id": 47279148324,
+      "run_url": "https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47279148324",
+      "run_status": "in_progress",
+      "export_job_id": 144860316507,
+      "export_job_status": "in_progress",
+      "steps": {
+        "authorization": "success",
+        "export": "in_progress",
+        "artifact_upload": "pending"
+      },
+      "observed_at": "2026-12-04T06:11:12Z"
+    },
+    "waiting_snapshot": [
+      {
+        "ticket": 4,
+        "task_id": "round01-04-shirabi"
+      },
+      {
+        "ticket": 5,
+        "task_id": "round01-07-arknights-set"
+      },
+      {
+        "ticket": 6,
+        "task_id": "round01-06-landscape"
+      },
+      {
+        "ticket": 7,
+        "task_id": "round01-08-hagi"
+      },
+      {
+        "ticket": 8,
+        "task_id": "round01-09-ugoira"
+      },
+      {
+        "ticket": 9,
+        "task_id": "round01-05-aofu"
+      }
+    ]
   },
   "coverage": {
     "expected_assets": 1,
@@ -108,10 +150,10 @@
     "verified_static_pages": 0,
     "semantic_labels_generated": 0
   },
-  "blocker": "FIFO permit has not reached ticket 8. No cache available; other workers own preceding slots. No actual download or archive verification performed. Preserve waiting_retrieval; no duplicate request and no submission until verification.",
+  "blocker": "FIFO slot is still occupied by ticket 3 (Lack). Its real export Action Run 47279148324 has authorization step successful and package export in progress; artifact upload pending. Own ticket 8 remains waiting. No request file or Action created for this task; no cache hit. Do not bypass FIFO.",
   "resume": [
     "Re-read claim, cache, and queue; verify this session owns claim and existing ticket 8.",
-    "If still waiting, do not dispatch or bypass. If capacity is open, CAS-promote the smallest waiting ticket.",
+    "If ticket 3 and intervening requests release slots, promote only the smallest waiting ticket by CAS; only start this task when its own request_id is active.",
     "Only when own ticket is active, change claim to retrieving and create immutable request file with five matching fields; if already exists, query existing commit/run rather than creating another.",
     "Query push run, real export job, artifact; download and verify outer ZIP CRC, package report/volume list, original ZIP SHA-256/bytes and inner CRC, compare actual frame member names to metadata without extracting or transforming frames.",
     "Record real run/artifact evidence, update cache via CAS, release own permit, save complete task result/report then mark submitted. Coordinator alone completes."
