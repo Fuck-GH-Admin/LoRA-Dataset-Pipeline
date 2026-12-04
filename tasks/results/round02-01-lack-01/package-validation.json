@@ -5,7 +5,8 @@
   "recovery_script": {
     "path": "scripts/recover_quark_package_artifact.py",
     "main_blob_sha": "7284e0109426504616c954df7569088a32aeb4fe",
-    "local_execution": "pass"
+    "local_execution": "pass",
+    "local_blob_sha": "7284e0109426504616c954df7569088a32aeb4fe"
   },
   "artifact": {
     "artifact_id": 15814707838,
@@ -92,5 +93,13 @@
     "pixai_v1_ok": 5,
     "camie_v2_ok": 5,
     "source_run_id": "pixiv-dual-20261203"
+  },
+  "full_package_extraction": {
+    "output_path": "recovery-output-exact/images",
+    "extracted_image_count": 9,
+    "expected_image_count": 9,
+    "archive_crc": "ok",
+    "task_scope_visual_review_count": 5,
+    "note": "The main-branch recovery script extracted all nine package images; the five assigned pages were separately decoded, hash-checked and visually reviewed."
   }
 }
