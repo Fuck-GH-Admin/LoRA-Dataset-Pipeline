@@ -1,24 +1,12 @@
 # Shared Task Registry — Resource-First V1.2
 
-共享登记文件通过 GitHub Contents API 和文件 SHA-CAS 协调多个 Coordinator / Worker。
+- `active-scope-index.json`：Coordinator 通过 SHA-CAS 登记和释放图片页范围。
+- `package-cache.json`：Coordinator 已验证的共享只读 Package Artifact 缓存。
+- `retrieval-queue.json`：历史 FIFO 兼容文件；新 Worker 不写入。
+- `../claim-locks/<task_id>.json`：Worker 使用 GitHub create-file（不传 SHA）原子竞争创建的唯一任务锁。
+- `../rounds/round03-plan.json`：Round 03 作者任务和 ready 状态。
+- `../rounds/round03-resource-readiness.json`：Round 03 共享输入与 Package Artifact 的恢复校验记录。
 
-## 文件
+Coordinator 先清理旧轮次、复用/取回 Package、验证全部输入，再发布 8 项单作者任务。Worker 先取得 create-only 任务锁，再更新 claim；SHA-CAS 是二次检查。锁冲突的 Worker 直接跳过，不等待。Worker yield 时先 checkpoint、更新 ready_to_resume，再释放自己的锁；submitted 后保留锁直到 Coordinator 验收。
 
-- `active-scope-index.json`：Coordinator 独占写入，保存仍占用范围的 reservation。
-- `package-cache.json`：已验证 GitHub Package Artifact，按 Package ID 对应 Manifest archive SHA。
-- `retrieval-queue.json`：V1.1 Worker FIFO 的历史兼容队列。Resource-First V1.2 的 Worker 不再写入；Coordinator 批量预取前必须确认 active/waiting 为空。
-- `../rounds/round02-plan.json`：Round 02 任务与资源 ready 清单。
-- `../rounds/round02-resource-readiness.json`：Coordinator 对 Package Artifact 的实际恢复校验记录。
-
-## Resource-First 规则
-
-1. Coordinator 先清理未完成旧任务、处理其 reservation 和历史 FIFO。
-2. Coordinator 检查 package-cache，复用有效 Artifact。
-3. 缺失 Package 通过一个 `mode=coordinator_prefetch` 请求批量触发 main Quark Action；FIFO 必须为空。
-4. Action 完成后，Coordinator 下载每个 Artifact 并运行恢复脚本，校验归档 SHA、CRC、页路径和数量。
-5. 所有资源 ready 后才发布 Worker 任务。
-6. Worker 只认领 queued / ready_to_resume；不申请 Quark FIFO，不触发 Quark Action。
-7. Worker 检查点提交到独立结果目录；暂停时交还 ready_to_resume，reservation 保留。
-8. Coordinator 验收后才标记 completed 并释放 reservation。
-
-所有 CAS 冲突都必须重新读取最新文件并重新检查；不得用旧 SHA 覆盖。旧 Round 01 claim / FIFO / request 历史保留，不删除审计记录。
+所有 registry 更新都必须读取最新 blob SHA 后 CAS；锁文件不得覆盖。历史记录通过 Git commit history 追溯。
