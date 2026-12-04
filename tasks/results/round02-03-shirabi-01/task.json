@@ -122,5 +122,12 @@
     "tasks/results/round02-03-shirabi-01/search_zh.jsonl",
     "tasks/results/round02-03-shirabi-01/report.md",
     "tasks/results/round02-03-shirabi-01/checkpoint.json"
+  ],
+  "execution_constraints_observed": [
+    "No Quark Action triggered.",
+    "No FIFO request or queue ticket requested.",
+    "No coarse tagging model rerun.",
+    "No additional tagging model invoked.",
+    "No shared infrastructure changed."
   ]
 }
