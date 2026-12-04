@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": "worker-round01-07-arknights-set",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 94,
   "goal": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。",
   "worker_declaration": "负责 風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.。作者ID 999809；Package 999809-bcce4321e027-0001；作品 95851125；逐页范围 95851125:0,95851125:1,95851125:2,95851125:3,95851125:4,95851125:5,95851125:6,95851125:7,95851125:8,95851125:9,95851125:10,95851125:11,95851125:12,95851125:13,95851125:14,95851125:15,95851125:16,95851125:17。目标：同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。。复用已核对SHA-256及CRC的Round 01固定输入、已有双模型粗标、离线词表与有效缓存；未命中严格按FIFO取回。按V1.2逐页视觉校订、角色消歧、英文规范标签及中英文Caption、中文检索标签，至少展示10页或不足则全部。交付完整独立结果、覆盖/哈希/词表审计与报告。排除任务范围外任何作品、非普通评级视觉素材；不重跑粗标、不改基础设施、不创建临时分支。",
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed",
+    "status:running",
     "round:01"
   ],
   "scope": {
@@ -140,7 +140,7 @@
   "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.",
   "task_instructions": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。\n先核对原始分级、固定粗标与 manifest；逐页真实看图，不把整件作品的角色标签复制给每页；单页明确角色映射和 unresolved；双语 Caption、离线词表规范化及完整审计。仅普通视觉素材。按 FIFO 使用共享取回，不新增模型。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-07-arknights-set/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:14:00Z",
-  "updated_at": "2026-12-04T05:21:50.026Z",
+  "updated_at": "2026-12-04T05:22:05.463Z",
   "claimed_at": "2026-12-04T05:21:50.026Z",
   "lease_expires_at": "2026-12-04T09:21:50.026Z",
   "events": [
@@ -161,6 +161,12 @@
       "event": "claimed",
       "by": "worker-round01-07-arknights-set",
       "note": "SHA-CAS claim and declaration; exact scope reservation and published input preflight verified; shared input ZIP SHA256/CRC verified in workspace."
+    },
+    {
+      "at": "2026-12-04T05:22:05.463Z",
+      "event": "running",
+      "by": "worker-round01-07-arknights-set",
+      "note": "Preparing validated Round 01 shared inputs and checking package cache."
     }
   ],
   "result_commit": null,
