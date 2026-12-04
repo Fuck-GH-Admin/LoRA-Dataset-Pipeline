@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import hashlib
 import subprocess
 from pathlib import Path
 from quark_package_export import load_manifest, select_packages, ExportError
