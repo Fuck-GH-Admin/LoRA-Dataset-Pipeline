@@ -303,7 +303,7 @@ if (argv[0] === "browse") {
             package["archive_size"] = len(source_bytes)
             package["archive_sha256"] = "a" * 64
             manifest = root / "manifest.jsonl"
-            manifest.write_text(json.dumps(package)+"\\n",encoding="utf-8")
+            manifest.write_text(json.dumps(package)+"\n",encoding="utf-8")
             cli = root / "quark-drive.cjs"
             cli.write_text("// fake",encoding="utf-8")
             args = type("Args", (), {
@@ -314,7 +314,7 @@ if (argv[0] === "browse") {
                 "work_dir":str(root/"work"),
                 "output_dir":str(root/"payload"),
             })()
-            with patch("scripts.quark_package_export.QuarkBrowser.resolve_directory", return_value="fid"), \\
+            with patch("scripts.quark_package_export.QuarkBrowser.resolve_directory", return_value="fid"), \
                  patch("scripts.quark_package_export.download_volume", return_value=source):
                 command_export_volume(args)
             payload = root/"payload"/"packages"/package["package_id"]
