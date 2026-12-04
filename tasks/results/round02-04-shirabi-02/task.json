@@ -3,7 +3,7 @@
   "task_id": "round02-04-shirabi-02",
   "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
   "operation": "gpt_refine",
-  "status": "running",
+  "status": "submitted",
   "author": {
     "id": 216403,
     "name": "しらび"
@@ -72,14 +72,13 @@
       1,
       2,
       3,
-      4
-    ],
-    "remaining_pages": [
+      4,
       5,
       6,
       7
     ],
-    "completed_count": 5,
+    "remaining_pages": [],
+    "completed_count": 8,
     "total_count": 8
   },
   "artifacts": {
@@ -111,7 +110,7 @@
   },
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "created_at": "2026-12-04T10:51:13.575Z",
-  "updated_at": "2026-12-04T10:51:13.575Z",
+  "updated_at": "2026-12-04T10:59:20.830Z",
   "result_files": [
     "task.json",
     "refined.jsonl",
@@ -124,5 +123,6 @@
     "source-provenance.json",
     "image-verification.json",
     "validation.json"
-  ]
+  ],
+  "submitted_at": "2026-12-04T10:59:20.830Z"
 }
