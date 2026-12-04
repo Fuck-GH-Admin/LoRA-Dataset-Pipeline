@@ -2,10 +2,10 @@
   "task_id": "round02-18-landscape-07",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:30:14.677Z",
+  "updated_at": "2026-12-04T10:46:33.140Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -79,8 +79,8 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed",
-    "worker-session:worker-round02-18-landscape-07-gpt62-20261204103014"
+    "worker-session:worker-round02-18-landscape-07-gpt62-20261204103014",
+    "status:running"
   ],
   "output_path": "tasks/results/round02-18-landscape-07/",
   "worker_session_id": "worker-round02-18-landscape-07-gpt62-20261204103014",
@@ -111,6 +111,12 @@
       "event": "claimed",
       "by": "worker-round02-18-landscape-07-gpt62-20261204103014",
       "note": "Atomic Worker claim via current claim-file blob SHA-CAS after checking Round 02 readiness, exact plan/reservation scope, unexpired matching Package cache and verified resource-readiness entries, shared input and vocabulary artifacts. No Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:46:33.140Z",
+      "event": "running",
+      "by": "worker-round02-18-landscape-07-gpt62-20261204103014",
+      "note": "Coordinator-prepared Package Artifact, shared Round 02 inputs, and pinned Danbooru vocabulary downloaded and verified in the worker workspace. Exact six scoped pages decoded and SHA-256 matched to shared raw predictions; visual review and V1.2 refinement underway. No retrieval/FIFO/Quark/coarse-tagging action."
     }
   ],
   "result_commit": null,
