@@ -2,10 +2,10 @@
   "task_id": "round02-11-aofu-05",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "running",
+  "status": "submitted",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:46:24.062Z",
+  "updated_at": "2026-12-04T11:13:31.441Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -67,7 +67,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:running"
+    "status:submitted"
   ],
   "output_path": "tasks/results/round02-11-aofu-05/",
   "worker_session_id": "worker-round02-11-aofu-05-chatgpt-20261204-1828",
@@ -104,10 +104,59 @@
       "event": "running",
       "by": "worker-round02-11-aofu-05-chatgpt-20261204-1828",
       "note": "Coordinator-prepared input and vocabulary Artifacts downloaded and SHA/ZIP/SQLite checks passed; Package Artifact recovered against pinned package manifest row; all 4 in-scope original pages extracted and image SHA-256 verified. Starting per-page visual refinement."
+    },
+    {
+      "at": "2026-12-04T11:13:31.441Z",
+      "event": "submitted",
+      "by": "worker-round02-11-aofu-05-chatgpt-20261204-1828",
+      "note": "All 4/4 assigned pages refined and validated; complete V1.2 outputs committed at 83be5b3f03ebc0682b96bd58bdcf94e8481ca2d3; report: tasks/results/round02-11-aofu-05/report.md. No Quark Action, FIFO request, coarse rerun or new inference."
     }
   ],
-  "result_commit": null,
-  "report_path": null,
+  "result_commit": "83be5b3f03ebc0682b96bd58bdcf94e8481ca2d3",
+  "report_path": "tasks/results/round02-11-aofu-05/report.md",
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": {
+    "path": "tasks/results/round02-11-aofu-05/checkpoint.json",
+    "commit_sha": "83be5b3f03ebc0682b96bd58bdcf94e8481ca2d3",
+    "updated_at": "2026-12-04T11:13:31.441Z",
+    "completed_page_keys": [
+      {
+        "work_id": 105887329,
+        "page": 0
+      },
+      {
+        "work_id": 117813106,
+        "page": 0
+      },
+      {
+        "work_id": 119083266,
+        "page": 0
+      },
+      {
+        "work_id": 123395869,
+        "page": 0
+      }
+    ],
+    "remaining_page_keys": [],
+    "completed_count": 4,
+    "total_pages": 4,
+    "last_page_key": "123395869:0"
+  },
+  "submitted_at": "2026-12-04T11:13:31.441Z",
+  "result_commit_sha": "83be5b3f03ebc0682b96bd58bdcf94e8481ca2d3",
+  "result_files": [
+    "tasks/results/round02-11-aofu-05/task.json",
+    "tasks/results/round02-11-aofu-05/refined.jsonl",
+    "tasks/results/round02-11-aofu-05/normalized.jsonl",
+    "tasks/results/round02-11-aofu-05/search_zh.jsonl",
+    "tasks/results/round02-11-aofu-05/coarse-review.jsonl",
+    "tasks/results/round02-11-aofu-05/package-verification.json",
+    "tasks/results/round02-11-aofu-05/validation.json",
+    "tasks/results/round02-11-aofu-05/checkpoint.json",
+    "tasks/results/round02-11-aofu-05/report.md",
+    "tasks/results/round02-11-aofu-05/pages/105887329_p0.json",
+    "tasks/results/round02-11-aofu-05/pages/117813106_p0.json",
+    "tasks/results/round02-11-aofu-05/pages/119083266_p0.json",
+    "tasks/results/round02-11-aofu-05/pages/123395869_p0.json"
+  ]
 }
