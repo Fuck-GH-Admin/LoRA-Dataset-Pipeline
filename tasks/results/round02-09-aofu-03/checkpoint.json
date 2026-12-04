@@ -4,24 +4,24 @@
   "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
   "status": "running",
   "checkpoint_type": "page_completed",
-  "updated_at": "2026-12-04T10:46:00Z",
-  "completed_count": 2,
+  "updated_at": "2026-12-04T10:53:00Z",
+  "completed_count": 3,
   "total_pages": 5,
-  "progress_percent": 40,
+  "progress_percent": 60,
   "completed_page_keys": [
     "100077417:0",
-    "100339531:0"
+    "100339531:0",
+    "100464130:0"
   ],
   "remaining_page_keys": [
-    "100464130:0",
     "100516440:0",
     "100906106:0"
   ],
   "last_completed_page": {
-    "work_id": 100339531,
+    "work_id": 100464130,
     "page": 0,
-    "filename": "100339531_p0.jpg",
-    "image_sha256": "566c851d90fa1a9f1ab4919d9467394df417b994a65034fa4cce5a6aca8f2a31",
+    "filename": "100464130_p0.jpg",
+    "image_sha256": "f73b0a725ff509b81b3ca4c907501a81d5a3f0e469d39b89a1d8f9a4d3ea3b69",
     "primary_focus": "character",
     "character_identity_status": "original"
   },
@@ -59,7 +59,7 @@
       "reason": "Pinned vocabulary has no active canonical silver_hair; the visually supported grey_hair tag is used."
     }
   ],
-  "next_action": "Continue with work_id 100464130 page 0; do not repeat either completed page.",
+  "next_action": "Continue with work_id 100516440 page 0; do not repeat the three completed pages.",
   "completed_pages": [
     {
       "work_id": 100077417,
@@ -73,6 +73,13 @@
       "page": 0,
       "filename": "100339531_p0.jpg",
       "image_sha256": "566c851d90fa1a9f1ab4919d9467394df417b994a65034fa4cce5a6aca8f2a31",
+      "status": "completed"
+    },
+    {
+      "work_id": 100464130,
+      "page": 0,
+      "filename": "100464130_p0.jpg",
+      "image_sha256": "f73b0a725ff509b81b3ca4c907501a81d5a3f0e469d39b89a1d8f9a4d3ea3b69",
       "status": "completed"
     }
   ]
