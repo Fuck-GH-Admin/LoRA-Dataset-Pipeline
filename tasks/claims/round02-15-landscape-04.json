@@ -2,10 +2,10 @@
   "task_id": "round02-15-landscape-04",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:30:00Z",
+  "updated_at": "2026-12-04T10:31:00Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,8 +73,8 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed",
-    "worker-session:worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb"
+    "worker-session:worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
+    "status:running"
   ],
   "output_path": "tasks/results/round02-15-landscape-04/",
   "worker_session_id": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
@@ -105,6 +105,12 @@
       "event": "claimed",
       "by": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
       "note": "Atomic Worker claim using the latest claim-file SHA. Exact scope matches active-scope-index; Coordinator-verified Package cache and shared input/vocabulary artifacts are available and unexpired. Reuse only; no Quark/FIFO."
+    },
+    {
+      "at": "2026-12-04T10:31:00Z",
+      "event": "running",
+      "by": "worker-round02-15-landscape-04-gpt62-20261204-1830-a4babb",
+      "note": "Downloaded Coordinator-prepared Package, shared Round 02 input and offline Danbooru vocabulary Artifacts. Verified all three outer ZIP CRCs and SHA-256 hashes; recovered inner package archive against the task's package-manifest extract, matching archive SHA/size, package report and volume list; verified inner ZIP CRC and 36/36 manifest image pages. Beginning page-level visual refinement; no Quark/FIFO or coarse tagging."
     }
   ],
   "result_commit": null,
