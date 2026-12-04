@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "round": "03",
   "round_id": "03",
-  "status": "ready_for_workers",
+  "status": "resources_revalidating",
   "coordinator_session_id": "coordinator-round03-clean-20261204",
   "created_at": "2026-12-04T12:54:54.342Z",
   "published_at": "2026-12-04T13:10:47.818Z",
@@ -394,8 +394,9 @@
     "started_by_coordinator": false,
     "worker_count_started": 0,
     "worker_count": 8,
-    "ready_for_user_launch": true,
-    "prompt_path": "prompts/WORKER_SESSION_PROMPT.md"
+    "ready_for_user_launch": false,
+    "prompt_path": "prompts/WORKER_SESSION_PROMPT.md",
+    "block_reason": "Hagi 118 MB package must be transferred as original <=45 MB volumes and reconstructed locally; current 118 MB aggregate Artifact cannot be materialized."
   },
   "notes": [
     "所有 Worker 单作者任务；当前所有作者低于约 60 页，故每作者 1 Worker。",
@@ -404,6 +405,7 @@
     "Shared preflight Action 47338802302 succeeded; 8/8 task preflight rows pass.",
     "11/11 Package entries are available; ten artifacts were freshly recovered and image-decoded; one 118 MB Hagi artifact reused its previous verified recovery record because it exceeded the connector's 100 MB materialization limit.",
     "All eight author claims have been queued after reservation CAS; no Worker has been started.",
-    "Worker inactivity policy: heartbeat at most every 30 minutes; Coordinator timeout after 3 hours without a valid heartbeat/checkpoint/result commit."
+    "Worker inactivity policy: heartbeat at most every 30 minutes; Coordinator timeout after 3 hours without a valid heartbeat/checkpoint/result commit.",
+    "Temporarily paused Worker launch pending correct Hagi per-volume local recovery."
   ]
 }
