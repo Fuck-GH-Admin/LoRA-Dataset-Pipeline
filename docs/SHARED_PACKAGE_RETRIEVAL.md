@@ -32,3 +32,30 @@
 7. Worker 只从 package-cache 下载已经准备好的 Artifact，不再申请 FIFO、创建取回请求或触发 Quark Action。资源缺失时报告 Coordinator，不自行等待或绕过队列。
 
 请求格式和约束见 `tasks/schemas/coordinator-prefetch-request.schema.json` 与 `docs/RESOURCE_FIRST_COORDINATION_V1_2.md`。
+
+
+## 超过连接器单文件物化限制的 Package：45 MB 分卷 Artifact 模式
+
+**不要尝试物化一个大于 100 MB 的聚合 Package Artifact，也不要用旧验证记录替代当前轮次的本地恢复。** Manifest 的原始分卷才是下载边界。
+
+Coordinator 对 `delivery_mode="volume_artifacts"` 的请求，Action 为每个 Manifest volume 建立一个独立 matrix job，并分别上传：
+- Artifact 名：`quark-volume-<package_id>-<volume_number>-<run_id>`
+- Artifact 内容：原始分卷文件（不超过 45,000,000 bytes）及 `volume.json` 校验元数据。
+- 每卷下载到本地工作区后，运行 `scripts/recover_quark_package_volumes.py`，逐个验证外层 Artifact ZIP CRC、volume 文件大小/SHA-256、分卷集合完整性；按 Manifest 的 volume number 拼接完整 ZIP；再验证完整归档大小/SHA-256、ZIP CRC、页路径、图片数量，并提取图片。
+- 本地工作区恢复成功后，package-cache 记录每卷的 artifact_id、run_id、name、size、SHA 和过期时间，以及完整归档 SHA。Worker 以后也逐卷下载、在自己的工作区拼合，不需要下载超过 100 MB 的单个 Artifact。
+
+请求示例：
+
+```json
+{
+  "mode": "coordinator_prefetch",
+  "delivery_mode": "volume_artifacts",
+  "request_id": "prefetch-round03-hagi-volumes-unique",
+  "coordinator_session_id": "coordinator-round03",
+  "round_id": "03",
+  "manifest_sha256": "<完整 Manifest SHA-256>",
+  "package_ids": ["2199289-1bf8821d2dce-0001"]
+}
+```
+
+这仍然是同一个 Coordinator 预取入口；区别仅在于 Artifact 按原始 45 MB 分卷拆开。每个 volume Artifact 必须真实成功并下载到本地后，才能将该 Package 标记为 verified。
