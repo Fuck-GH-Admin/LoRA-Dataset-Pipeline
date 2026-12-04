@@ -2,10 +2,10 @@
   "task_id": "round02-06-shirabi-04",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:25:00Z",
+  "updated_at": "2026-12-04T10:36:00Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -67,7 +67,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-06-shirabi-04/",
   "worker_session_id": "worker-round02-06-shirabi-04-gpt62-20261204-1825",
@@ -98,6 +98,12 @@
       "event": "claimed",
       "by": "worker-round02-06-shirabi-04-gpt62-20261204-1825",
       "note": "Atomic Worker claim via SHA-CAS. Author: しらび (author_id 216403). Package(s): 216403-5f59f1f68a7c-0001. Works: 61321475, 86306929, 87812019, 88096398. Exact page keys: 61321475:0, 86306929:0, 87812019:0, 88096398:0. Goal: inspect all pages independently; refine character identity, costume and props, pose, framing, background, and page-specific changes. Use Pixiv metadata and both existing predictions only as evidence candidates. Expected outputs: task.json, refined.jsonl, normalized.jsonl, search_zh.jsonl, checkpoint.json, report.md under tasks/results/round02-06-shirabi-04/. Out of scope: all other authors/works/pages; Quark/FIFO/retrieval requests or Actions; rerunning rough-tagging models; changes to source JSON, source images, raw predictions, shared infrastructure, or other task results."
+    },
+    {
+      "at": "2026-12-04T10:36:00Z",
+      "event": "running",
+      "by": "worker-round02-06-shirabi-04-gpt62-20261204-1825",
+      "note": "Coordinator-prepared Package Artifact downloaded and recovered; source image hashes, Pixiv metadata, dual-model predictions and fixed offline vocabulary are being checked for each claimed page."
     }
   ],
   "result_commit": null,
