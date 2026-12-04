@@ -130,5 +130,32 @@
     "Verify package artifact outer CRC, recorded volume verification, archive SHA256, CRC, exact path count and every actual image hash against raw; CAS cache update and release own active only after successful verification or terminal failure.",
     "Request remaining packages sequentially under FIFO, recheck cache first. Observe every actual original and validate rating; do not treat source metadata or coarse predictions as observed content. Perform V1.2 EN tags, explicit identity dictionary, EN/ZH captions, Chinese search, offline vocabulary and structure validation; submit final artifacts and report, then mark submitted."
   ],
-  "note": "This is a reproducible preparation checkpoint, not a completed semantic result. No actual image bytes were available; no captions/tags or visual eligibility were asserted. Shared source and vocabulary artifacts are reusable after workspace reset."
+  "note": "This is a reproducible preparation checkpoint, not a completed semantic result. No actual image bytes were available; no captions/tags or visual eligibility were asserted. Shared source and vocabulary artifacts are reusable after workspace reset.",
+  "metadata_review": {
+    "path": "tasks/results/round01-08-hagi/metadata-review.md",
+    "commit": "035fc1895dc4f1c2cb9c30ebc1bf880823f1587f",
+    "source_json_works": 36,
+    "matched_page_keys": 37,
+    "dual_model_ok_pages": 37,
+    "unique_candidate_strings": 1340,
+    "vocabulary_matches": {
+      "exact": 1303,
+      "active_alias": 7,
+      "deprecated_unmapped": 16,
+      "unmatched": 14,
+      "ambiguous_or_error": 0
+    },
+    "camie_non_general_rating_top_pages": [
+      110024346,
+      131773449,
+      136090720,
+      136651605,
+      "144019439:p1",
+      150650618
+    ],
+    "camie_character_candidates_ge_050_pages": 13,
+    "visually_reviewed": 0,
+    "final_labels": 0
+  },
+  "updated_at": "2026-12-04T06:14:20Z"
 }
