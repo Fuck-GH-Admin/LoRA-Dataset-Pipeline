@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/blob/main/schemas/watermark-review-v1.schema.json",
+  "title": "Per-image watermark review record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_stage",
+    "work_id",
+    "page",
+    "filename",
+    "image_sha256",
+    "review_status",
+    "watermark"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "review_stage": {
+      "enum": [
+        "round02_primary",
+        "round03_large_watermark_followup"
+      ]
+    },
+    "work_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "review_status": {
+      "enum": [
+        "reviewed",
+        "unresolved"
+      ]
+    },
+    "watermark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "present",
+        "kind",
+        "scale",
+        "position",
+        "coverage_ratio_estimate",
+        "obstructive",
+        "affected_regions",
+        "decision",
+        "confidence",
+        "notes"
+      ],
+      "properties": {
+        "present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "artist_signature",
+            "logo",
+            "text_overlay",
+            "platform_overlay",
+            "other",
+            "unknown",
+            null
+          ]
+        },
+        "scale": {
+          "enum": [
+            "none",
+            "small",
+            "medium",
+            "large",
+            "unknown"
+          ]
+        },
+        "position": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "top_left",
+              "top_center",
+              "top_right",
+              "center_left",
+              "center",
+              "center_right",
+              "bottom_left",
+              "bottom_center",
+              "bottom_right",
+              "edge_multiple",
+              "unknown"
+            ]
+          }
+        },
+        "coverage_ratio_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "obstructive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "affected_regions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "main_subject",
+              "face",
+              "body",
+              "key_detail",
+              "background",
+              "text",
+              "none",
+              "unknown"
+            ]
+          }
+        },
+        "decision": {
+          "enum": [
+            "pass",
+            "flag_large_watermark",
+            "flag_obstructive",
+            "unresolved"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "present": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": null
+              },
+              "scale": {
+                "const": "none"
+              },
+              "position": {
+                "maxItems": 0
+              },
+              "obstructive": {
+                "const": false
+              },
+              "affected_regions": {
+                "const": [
+                  "none"
+                ]
+              },
+              "decision": {
+                "const": "pass"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "present": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "artist_signature",
+                  "logo",
+                  "text_overlay",
+                  "platform_overlay",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "scale": {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large",
+                  "unknown"
+                ]
+              },
+              "position": {
+                "minItems": 1
+              },
+              "obstructive": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "present": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "const": "unresolved"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
