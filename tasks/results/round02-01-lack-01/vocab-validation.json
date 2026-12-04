@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-01-lack-01",
+  "version": "danbooru-vocab-2026-12-03-v1",
+  "artifact": {
+    "artifact_id": 15763043373,
+    "run_id": 47183481598,
+    "zip_sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "zstd_asset": "danbooru-vocab.sqlite.zst",
+    "zstd_size_bytes": 92773308,
+    "zstd_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+    "sqlite_name": "danbooru-vocab.sqlite",
+    "sqlite_size_bytes": 199147520,
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2"
+  },
+  "checks": {
+    "artifact_zip_crc": "ok",
+    "zstd_test": "ok",
+    "sqlite_integrity_check": "ok",
+    "coordinator_query_check": "ok",
+    "coordinator_resolve_smoke": "ok",
+    "coordinator_search_smoke": "ok",
+    "local_exact_resolution": {
+      "selected_tag_count": 180,
+      "exact": 180,
+      "active_alias": 0,
+      "deprecated_unmapped": 0,
+      "unmatched": 0,
+      "ambiguous": 0,
+      "error": 0
+    },
+    "implications": "consulted for redundancy; not expanded automatically"
+  },
+  "categories": {
+    "general": 151,
+    "artist": 5,
+    "copyright": 5,
+    "character": 15,
+    "meta": 4
+  },
+  "policy": {
+    "normalized_tags_include_categories": [
+      0,
+      1,
+      5
+    ],
+    "normalized_tags_exclude_categories": [
+      3,
+      4
+    ],
+    "aliases_resolved_to_canonical": true,
+    "duplicate_canonical_tags_removed": true
+  }
+}
