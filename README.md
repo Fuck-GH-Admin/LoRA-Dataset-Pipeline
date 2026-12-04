@@ -25,20 +25,21 @@ Coordinator 先准备并验证所有共享 Package Artifact，再发布 queued �
 | 已有双模型粗标 | [pixiv-dual-20261203 运行清单](tags/raw/pixiv-dual-20261203/run-manifest.json)；11 个 JSONL 分片，32,065 页中两个模型各有 32,029 成功、36 失败、0 待处理 |
 | 离线 Danbooru | [版本清单](vocab/manifest.json)、[查询脚本](scripts/vocab/query.py)、[Offline Danbooru vocabulary lookup](.github/workflows/danbooru-vocab-lookup.yml)；已有成功运行证据，当前公开快照不含 Wiki 正文 |
 | 真实夸克取回 | main 共享普通 Artifact 已完成真实单包取回与工作区 SHA-256 / ZIP CRC 恢复：[Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)；历史加密测试分支已退役 |
-| 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 已合并。main 的 `.github/workflows/quark-temp-export.yml` 使用 Manifest 定向取回、1007 重试、每 Package 独立普通 Artifact。见 [共享取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)；Round 02 将验证 Coordinator 批量预取与 25 个 Worker 的资源就绪并行流程 |
+| 取回实现收敛 | [PR #1](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/pull/1) 已合并。main 的 `.github/workflows/quark-temp-export.yml` 使用 Manifest 定向取回、1007 重试、每 Package 独立普通 Artifact。见 [共享取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)；Round 03 将验证 Coordinator 批量预取与单作者 Worker 并行流程 |
 | GPT 校订与导出 | Ray 已有完整 21 页视觉校订结果；ASK/出水ぽすか的最终状态以各自最新 task/report 为准。V1.2 角色字典与 Caption 占位符规范已更新；V1.2 的通用导出与确定性校验实现仍需统一验收 |
 | 多会话任务协调 | [Resource-First V1.2](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)、[Coordinator 提示词](prompts/COORDINATOR_SESSION_PROMPT.md)、[Worker 提示词](prompts/WORKER_SESSION_PROMPT.md)、[认领 Schema](tasks/schemas/claim.schema.json)、[范围索引](tasks/registry/active-scope-index.json)、[Package Artifact 缓存](tasks/registry/package-cache.json) 已建立。Coordinator 先预取资源，Worker 只认领 ready 任务并可通过 checkpoint 恢复 |
 
 **存储约束不等于筛选约束：** 普通完整 ZIP ≤450,000,000 bytes，夸克传输分卷 ≤45,000,000 bytes；取回 Artifact 必须低于当前工作区实际取回限制，必要时拆分。可选择任意数量的 Package，不限制作者作品数或图片张数。公网 Pixiv 图片默认使用普通 Artifact 和 SHA-256 完整性校验，不强制 RSA/AES 文件加密；授权凭证仍必须保密。Ugoira 原始帧 ZIP 按独立资产规则处理。
 
-### Round 02：25 个 Worker 的 Resource-First 测试
+### Round 03：按作者分配的干净重跑
 
-1. Coordinator 先取消 Round 01 未完成的旧任务，保留已提交结果和历史审计证据。
-2. Coordinator 汇总剩余 130 页所需的 7 个视觉 Package，复用有效缓存，通过一次批量 prefetch Action 取回缺失 Package，并逐包恢复校验。
-3. 资源全部 ready 后，Coordinator 把 130 页按完整作品拆成恰好 25 项 queued 任务，完成范围 CAS 和 page-key 覆盖校验。
-4. 用户把同一份 [Worker 提示词](prompts/WORKER_SESSION_PROMPT.md) 发给 25 个新会话。Worker 只下载已准备好的 GitHub Artifact，不调用 Quark、不进入 FIFO、不等待。
-5. Worker 先读 Pixiv 原始 Tags/标题/简介，再结合真实图片和已有双模型粗标完成 V1.2 校订与离线 Danbooru 规范化。
-6. Worker 每完成若干页提交 checkpoint；暂停时转为 `ready_to_resume`，新会话可以继续，不重复已完成页面。完成后提交 `submitted`，由 Coordinator 验收。
+- 先停止旧 Round 02 Worker，再清理 Round 01 / Round 02 的生成任务与测试产物；保留原始 Pixiv 数据、Manifest、双模型粗标、词表及有效 Package 缓存。
+- 重跑范围合并 Round 01 已提交和 Round 02 未完成的视觉样本：8 位作者、123 件作品、172 张图片、11 个 Package。
+- 每个 Worker 只负责一个作者。作者约 60 页以内由一人完整负责；明显超过该规模或作品量过大时，才按完整作品拆给同一作者的多个 Worker。
+- 当前样本所有作者均在 60 页以内，因此计划为 8 个 Worker，而不是 25 个。
+- Ugoira 和 141193997 的 71 页传输测试不属于视觉 Worker 批次。
+- Coordinator 完成资源预取与验证后发布 8 项单作者任务；用户再启动 8 个相同提示词的 Worker。Worker 不调用 Quark、不进入 FIFO、不等待。
+- Worker 逐页精标、保留简单的 `watermark` JSON 字段，并按检查点协议提交；Coordinator 最后验收。
 ---
 
 仓库同时保留夸克网盘授权范围检查工作流和内置夸克 CLI（`quark-skill/`）。以下是原有授权、CLI 与故障排查说明。
@@ -78,7 +79,7 @@ prompts/
 
 **Round 01 的 10 项任务作为历史测试记录保留；其中已提交结果继续验收，未完成任务由 Round 02 Coordinator 按 V1.2 规则取消。Round 02 目标为 25 个 Worker、130 张静态图片页。** [Round 01 任务计划与共享 Artifact](tasks/rounds/round01-plan.json) · [输入预检报告](tasks/rounds/round01-preflight-report.json) · [历史分支退役登记](docs/BRANCH_RETIREMENT_20261204.md) · [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)。只有 main 用于普通数据任务。
 
-Coordinator 先完成资源预取、恢复校验和 25 项任务发布。用户随后把同一份 Worker 提示词复制给 25 个会话；Worker 自行原子认领一项 ready 任务。Worker 不再负责 Quark 取回或 FIFO 等待。
+Coordinator 先完成资源预取、恢复校验和单作者任务发布。用户按 plan 中的 worker_count 启动会话；每个 Worker 只认领一个作者任务，不负责 Quark 取回或 FIFO 等待。
 
 > `quark-skill/` 是本仓库的 vendored 副本，工作流直接使用它，不再从上游下载。
 > **凭证永远不进仓库**，只通过 GitHub Actions Secret 注入。
