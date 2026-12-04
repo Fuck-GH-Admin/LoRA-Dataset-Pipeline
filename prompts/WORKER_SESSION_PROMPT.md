@@ -13,7 +13,7 @@
 
 ## 1. 启动检查
 
-1. 完整阅读 README 及以下文档：STORAGE_AND_TRANSFER_SPEC_V1.md、TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md、LOCAL_TAGGING_AND_VOCAB.md、RESOURCE_FIRST_COORDINATION_V1_2.md、SHARED_PACKAGE_RETRIEVAL.md。
+1. 完整阅读 README 及以下文档：STORAGE_AND_TRANSFER_SPEC_V1.md、TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md、LOCAL_TAGGING_AND_VOCAB.md、RESOURCE_FIRST_COORDINATION_V1_2.md、WATERMARK_REVIEW_SPEC_V1.md、SHARED_PACKAGE_RETRIEVAL.md。
 2. 确认 main 包含 Resource-First V1.2。
 3. 读取 `tasks/rounds/round02-plan.json`。只有 `status=ready_for_workers`、恰好 25 项任务且 130 页覆盖校验通过，才允许继续。
 4. 读取 `tasks/rounds/round02-resource-readiness.json`、Package Manifest、package-cache、active-scope-index 和 claims。
@@ -59,6 +59,24 @@
 9. 生成英文 Danbooru Tags、英文 Caption、中文 Caption 和独立中文检索标签。中英文信息量基本一致；中文不混入英文训练标签。
 10. 不处理 claim 范围外的作者、作品或页，不修改原始 JSON、原图、粗标、共享基础设施或其他 Worker 文件。
 
+
+
+### 水印独立标注（Round 02 必做）
+
+水印不是普通视觉标签，而是独立的图像质量/来源元数据。**每张图片都必须单独检查，不能只给整件作品一个结论，也不能因为当前图片没有明显水印就省略记录。**
+
+- 完成主体、角色、场景和 Caption 校订后，对本任务全部图片逐张进行一次独立的水印检查。
+- 每个 `(work_id, page)` 必须在 `watermark_review.jsonl` 中恰好有一条记录；没有水印也必须明确写 `present=false`。不能用缺少记录表示“无水印”。
+- 在 `refined.jsonl` 的每页记录中同时保留相同的 `watermark` 对象；`watermark_review.jsonl` 是独立筛选和统计的权威记录，两处内容必须一致。
+- 记录水印类型（作者签名、Logo、覆盖式文字、平台叠加水印或其他）、位置、大小等级（none/small/medium/large/unknown）、大致覆盖比例（可估算，无法判断填 null）、是否遮挡主体/面部/关键细节/背景、置信度和说明。
+- 区分真正的水印与画面本身的文字、路牌、招牌、海报排版、作品标题、融入设计的版权署名。不能把所有可见文字或页脚版权信息都误判为水印；边界不清时标为 unresolved 并说明原因。
+- 小型角落签名可以标记为 present=true、scale=small、obstructive=false、decision=pass；**大面积或明显遮挡内容的水印必须标记为 flag_large_watermark 或 flag_obstructive**。
+- 不设置未经用户确认的固定面积百分比阈值。综合视觉占比、显著程度及对主体/关键细节的遮挡判断 large；coverage_ratio_estimate 仅为辅助记录。
+- Round 02 只做逐页水印初筛和标记。被标为 large、obstructive 或 unresolved 的图片由 Coordinator 汇总，进入后续独立的 Round 03 大水印专项复核；不要在本轮擅自删除图片或作最终训练排除决定。
+- 水印信息不得混入 `normalized_tags`、`danbooru_tags`、英文/中文 Caption 或普通中文检索标签。不要擦除、修补、裁切或修改原图。
+
+每条记录的字段、枚举和示例严格遵循 `docs/WATERMARK_REVIEW_SPEC_V1.md` 与 `schemas/watermark-review-v1.schema.json`。
+
 ## 5. 检查点与可恢复执行
 
 - 每完成一件作品，或最多每完成 5 页，提交一次 `tasks/results/<task_id>/checkpoint.json`。
@@ -75,10 +93,11 @@
 - `refined.jsonl`：每页完整 V1.2 校订结果；
 - `normalized.jsonl`：Danbooru 规范化结果和词表审计；
 - `search_zh.jsonl`：中文检索标签；
+- `watermark_review.jsonl`：每页一条的独立水印筛查记录（含明确的无水印记录）；
 - `checkpoint.json`：最终全部 page keys 已完成；
 - `report.md`：覆盖数、真实图片观察证据、错误修正、未决项、SHA、词表版本、结构校验及抽样展示。
 
-完成后核对实际 page keys 与 claim 完全一致；每页恰好一条结果；原图 SHA 正确；角色引用无悬空键；词表类别正确；中英文 Caption 自然且信息一致；所有未决项有原因。
+完成后核对实际 page keys 与 claim 完全一致；每页恰好一条结果；原图 SHA 正确；角色引用无悬空键；词表类别正确；中英文 Caption 自然且信息一致；`watermark_review.jsonl` 与 refined 中的 watermark 对象逐页一致且覆盖全部 page keys；所有大水印/遮挡/未决水印均已标记供 Round 03 复核；所有未决项有原因。
 
 提交完整结果后，将 claim 改为 submitted，填写 result_commit / report_path，追加 submitted 事件并同步 status 标签。**不要自行标记 completed，也不要释放 reservation**；Coordinator 验收后处理。
 
