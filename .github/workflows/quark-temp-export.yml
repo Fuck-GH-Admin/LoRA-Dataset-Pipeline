@@ -49,7 +49,7 @@ jobs:
         run: |
           python -m py_compile \
             scripts/quark_package_export.py \
-            scripts/decrypt_quark_package_artifact.py \\
+            scripts/decrypt_quark_package_artifact.py \
             scripts/recover_quark_package_volumes.py
 
       - name: Run package export tests
