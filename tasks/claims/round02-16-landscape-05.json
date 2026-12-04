@@ -2,10 +2,10 @@
   "task_id": "round02-16-landscape-05",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:29:38.928Z",
+  "updated_at": "2026-12-04T10:37:40.168Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-16-landscape-05/",
   "worker_session_id": "worker-round02-16-landscape-05-gpt62-20261204t102938z",
@@ -104,6 +104,12 @@
       "event": "claimed",
       "by": "worker-round02-16-landscape-05-gpt62-20261204t102938z",
       "note": "Atomic Worker claim via current claim-file SHA-CAS; exact reservation verified in active-scope-index; Package cache entries available, SHA-matched and unexpired. Declared exact scope, goal, expected outputs and exclusions. No Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:37:40.168Z",
+      "event": "running",
+      "by": "worker-round02-16-landscape-05-gpt62-20261204t102938z",
+      "note": "Downloaded only the Coordinator-prepared Package Artifact plus shared Round 02 inputs and vocabulary. Independently recovered the package against its pinned package manifest; outer/inner SHA-256, ZIP CRC, 36 manifest paths, image decoding and five in-scope raw image SHA-256 values passed. Offline vocabulary integrity_check passed. Beginning visual refinement of exactly five scoped pages."
     }
   ],
   "result_commit": null,
