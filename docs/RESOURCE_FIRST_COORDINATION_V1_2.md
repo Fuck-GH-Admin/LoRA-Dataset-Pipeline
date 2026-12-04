@@ -1,8 +1,8 @@
-# Resource-First 多会话协调规范 V1.2
+# Resource-First 多会话协调规范 V1.2（作者一致性分配修订）
 
-- 状态：Round 02 采用的规范
+- 状态：Round 03 采用的规范
 - 核心原则：**先由 Coordinator 准备共享资源，再发布 Worker 任务；Worker 永远不等待 Quark 取回。**
-- 目标规模：25 个并行 Worker；一个 Worker 对应一个任务。
+- Worker 数量不固定；按作者完整度和任务体量分配。一个 Worker 只能负责一个作者。当前清洁重跑批次为 8 位作者、123 件作品、172 页、8 个 Worker。
 - 适用仓库：`Fuck-GH-Admin/LoRA-Dataset-Pipeline`
 
 ## 1. 为什么调整
@@ -57,11 +57,11 @@ Coordinator 检查 Round / claims / cache / manifest
        package-cache 全部资源 ready
                   |
                   v
-        发布恰好 25 项 queued 任务
+        发布按作者分配的 queued 任务
                   |
                   v
-       用户启动 25 个同提示词 Worker
-       每个 Worker 认领一项，直接看图
+       用户按 plan 中的 worker_count 启动 Worker
+       每个 Worker 认领一项单作者任务，直接看图
                   |
                   v
        checkpoint / ready_to_resume / submitted
@@ -114,7 +114,7 @@ Artifact 当前保留期为 1 天。Coordinator 应在 Worker 启动前确认缓
 
 Round 01 已提交的 Shimizu（16 页）、LAM（8 页）、Arknights set（18 页）共 42 页必须保留，不得重复精标。
 
-Round 02 的目标范围是剩余 130 页：
+Round 02 的目标范围是剩余 172 页：
 
 | 作者 | author_id | 作品数 | 图片页 | Worker 数 |
 |---|---:|---:|---:|---:|
@@ -128,7 +128,7 @@ Round 02 的目标范围是剩余 130 页：
 Coordinator 必须从当前 Round 01 claims、Manifest 和 Catalog 重新验证该范围。若数字有变化，停止并报告，不得按表面数量强行拆分。
 
 拆分规则：
-- 恰好 25 个任务，目标分配为 2 / 4 / 5 / 7 / 7。
+- 恰好 8 个任务，目标分配为 2 / 4 / 5 / 7 / 7。
 - 完整作品是最小分组单位；同一作品多页不能拆给不同 Worker。
 - 尽量均衡每项页数，但不得为了均衡拆作品。
 - 每项 claim 明确作者、Package、work_ids、精确 page keys、goal、expected_coverage、输入版本和输出路径。
@@ -197,3 +197,13 @@ Round 02 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结�
 ## 11. 水印字段
 
 Worker 仅在每页 refined JSON 的 `watermark` 对象中标记明显影响观感的大水印；小型角落签名、作者落款和小 Logo 不算。无需额外文件、独立轮次或专项验收。
+
+
+## 作者一致性分配（修订）
+
+- 每个 Worker claim 的 `scope.author_ids` 必须恰好包含一个 author_id；禁止跨作者任务。
+- 作者总量约 60 张静态页以内，原则上一个 Worker 完整负责该作者全部作品和 Package。
+- 作者明显超过约 60 页或作品数量/任务体量过大时，允许同一作者拆给多个 Worker；每个任务仍只含该作者，按完整作品边界分配，单件作品不拆分。
+- Package 是共享只读输入；同 Package 的不同作品/页可以并行读取，冲突键只用 `image:<work_id>:<page>`。
+- 当前清洁重跑：8 位作者、123 件视觉作品、172 张静态图片页、11 个视觉 Package，8 个 Worker。作者：Shimizu 16 页、LAM 8 页、lack 9 页、しらび 24 页、碧風羽 24 页、风景作者 36 页、Arknights 合集 18 页、萩森じあ 37 页。
+- Round 01 的 Ugoira 和 141193997 的 71 页传输专项不属于该视觉批次；不混入 Worker 任务。
