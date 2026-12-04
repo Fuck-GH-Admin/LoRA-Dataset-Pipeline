@@ -163,15 +163,15 @@
   "progress": {
     "completed_page_keys": [
       "71056106:0",
-      "71056106:1"
+      "71056106:1",
+      "79288120:0"
     ],
     "remaining_page_keys": [
-      "79288120:0",
       "86825657:0",
       "95446418:0"
     ],
-    "completed_pages": 2,
-    "remaining_pages": 3
+    "completed_pages": 3,
+    "remaining_pages": 2
   },
   "output_files": [
     "task.json",
@@ -189,5 +189,5 @@
     "no_scope_expansion": true,
     "no_shared_infrastructure_changes": true
   },
-  "updated_at": "2026-12-04T10:39:00Z"
+  "updated_at": "2026-12-04T10:44:00Z"
 }
