@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "task_id": "round02-09-aofu-03",
+  "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+  "status": "running",
+  "checkpoint_type": "page_completed",
+  "updated_at": "2026-12-04T10:40:00Z",
+  "completed_count": 1,
+  "total_pages": 5,
+  "progress_percent": 20,
+  "completed_page_keys": [
+    "100077417:0"
+  ],
+  "remaining_page_keys": [
+    "100339531:0",
+    "100464130:0",
+    "100516440:0",
+    "100906106:0"
+  ],
+  "last_completed_page": {
+    "work_id": 100077417,
+    "page": 0,
+    "filename": "100077417_p0.jpg",
+    "image_sha256": "f80d314c63b28e4a6e6e4b01016215c1b2d7e08da869d7541556693b100bc918",
+    "primary_focus": "character",
+    "character_identity_status": "original"
+  },
+  "outputs_committed": [
+    "tasks/results/round02-09-aofu-03/task.json",
+    "tasks/results/round02-09-aofu-03/refined.jsonl",
+    "tasks/results/round02-09-aofu-03/normalized.jsonl",
+    "tasks/results/round02-09-aofu-03/search_zh.jsonl",
+    "tasks/results/round02-09-aofu-03/checkpoint.json"
+  ],
+  "package_artifact": {
+    "package_id": "635526-64473ea3d0e8-0001",
+    "artifact_id": 15828535967,
+    "artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b",
+    "archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+    "status": "verified"
+  },
+  "shared_input_artifact": {
+    "artifact_id": 15765180092,
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "status": "verified"
+  },
+  "vocabulary_artifact": {
+    "artifact_id": 15763043373,
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "status": "verified"
+  },
+  "unresolved_items": [
+    {
+      "work_id": 100077417,
+      "candidate": "silver_hair",
+      "status": "deprecated_unmapped",
+      "replacement": "grey_hair",
+      "reason": "Pinned vocabulary has no active canonical silver_hair; the visually supported grey_hair tag is used."
+    }
+  ],
+  "next_action": "Continue with work_id 100339531 page 0; do not repeat the completed 100077417 page."
+}
