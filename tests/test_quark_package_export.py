@@ -13,6 +13,7 @@ from scripts.quark_package_export import (  # noqa: E402
     ExportError,
     command_encrypt,
     command_export,
+    command_export_volume,
     load_manifest,
     parse_package_ids,
     select_packages,
@@ -281,6 +282,46 @@ if (argv[0] === "browse") {
             self.assertEqual(summary["selected_package_ids"], [package["package_id"]])
             self.assertEqual(summary["total_volume_count"], 2)
             self.assertEqual(summary["total_archive_image_members"], 1)
+
+
+    def test_export_volume_writes_only_one_verified_original_volume(self):
+        import hashlib
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "package-0001.zip.001"
+            source_bytes = b"original volume bytes"
+            source.write_bytes(source_bytes)
+            package = sample_package()
+            package["volumes"] = [{
+                "number": 1,
+                "file": source.name,
+                "size": len(source_bytes),
+                "sha256": hashlib.sha256(source_bytes).hexdigest(),
+            }]
+            package["archive_size"] = len(source_bytes)
+            package["archive_sha256"] = "a" * 64
+            manifest = root / "manifest.jsonl"
+            manifest.write_text(json.dumps(package)+"\\n",encoding="utf-8")
+            cli = root / "quark-drive.cjs"
+            cli.write_text("// fake",encoding="utf-8")
+            args = type("Args", (), {
+                "manifest":str(manifest),
+                "package_id":package["package_id"],
+                "volume_number":1,
+                "cli":str(cli),
+                "work_dir":str(root/"work"),
+                "output_dir":str(root/"payload"),
+            })()
+            with patch("scripts.quark_package_export.QuarkBrowser.resolve_directory", return_value="fid"), \\
+                 patch("scripts.quark_package_export.download_volume", return_value=source):
+                command_export_volume(args)
+            payload = root/"payload"/"packages"/package["package_id"]
+            self.assertEqual((payload/"volumes"/source.name).read_bytes(),source_bytes)
+            report=json.loads((payload/"volume.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["status"],"volume_verified")
+            self.assertEqual(report["volume"]["sha256"],hashlib.sha256(source_bytes).hexdigest())
 
 
 class ArtifactCryptoTests(unittest.TestCase):
