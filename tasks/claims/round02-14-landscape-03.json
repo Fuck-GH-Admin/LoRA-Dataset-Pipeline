@@ -2,10 +2,10 @@
   "task_id": "round02-14-landscape-03",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:25:30Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-14-landscape-03/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-14-landscape-03-gpt62-20261204-1825",
+  "worker_declaration": "Session worker-round02-14-landscape-03-gpt62-20261204-1825. Scope: author_id 3199975; Package IDs 3199975-d7fa3a766df0-0001; work_ids 96195498, 96195881, 96384133, 96384585, 97015089; exact page keys 96195498:0, 96195881:0, 96384133:0, 96384585:0, 97015089:0. Goal: 以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。 Deliverables: complete V1.2 refined.jsonl, normalized.jsonl, search_zh.jsonl, task.json, checkpoint.json, and report.md under tasks/results/round02-14-landscape-03/. Reuse only Coordinator-prepared Round 02 inputs, Danbooru vocabulary, and verified Package Artifacts. Out of scope: all other authors/works/pages, source assets and raw predictions, other Worker outputs, shared infrastructure, Quark/FIFO, and coarse-model reruns.",
+  "claimed_at": "2026-12-04T10:25:30Z",
+  "lease_expires_at": "2026-12-04T16:25:30Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:25:30Z",
+      "event": "claimed",
+      "by": "worker-round02-14-landscape-03-gpt62-20261204-1825",
+      "note": "Atomically claimed with current claim blob SHA (CAS) after checking exact active-scope reservation and Coordinator-verified Package Artifact against Manifest and cache. No Quark/FIFO operation."
     }
   ],
   "result_commit": null,
