@@ -1,36 +1,48 @@
 #!/usr/bin/env python3
-"""Resolve manual diagnostics, Coordinator prefetch batches, or immutable active FIFO requests."""
+"""Resolve normal package exports or Coordinator per-volume Artifact transfers."""
+import hashlib
 import json
 import os
 import re
-import hashlib
 import subprocess
 from pathlib import Path
+
 from quark_package_export import load_manifest, select_packages, ExportError
 
 REQUEST = re.compile(r"tasks/retrieval-requests/[a-z0-9][a-z0-9-]{2,150}\.json")
-def plan(event_name, ref, event, root):
+
+
+def plan_request(event_name, ref, event, root):
+    empty = {"packages": [], "volume_parts": []}
     if ref != "refs/heads/main":
-        return []
+        return empty
     if event_name not in ("workflow_dispatch", "push"):
-        return []
+        return empty
+    request = None
     if event_name == "push":
-        paths = [p for p in (event.get("head_commit") or {}).get("added", []) if REQUEST.fullmatch(p)]
+        paths = [
+            path for path in (event.get("head_commit") or {}).get("added", [])
+            if REQUEST.fullmatch(path)
+        ]
         if not paths:
-            return []
+            return empty
         if len(paths) != 1:
             raise ExportError("Add exactly one immutable retrieval request per commit")
+        request = json.loads((root / paths[0]).read_text(encoding="utf-8"))
+
     queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
+    delivery_mode = "package_artifact"
     if event_name == "workflow_dispatch":
         if queue["active"] or queue["waiting"]:
             raise ExportError("Manual diagnostic cannot bypass occupied FIFO")
         raw = (event.get("inputs") or {}).get("package_ids", "")
     else:
-        req = json.loads((root / paths[0]).read_text())
+        req = request
         if req.get("mode") == "coordinator_prefetch":
             if queue["active"] or queue["waiting"]:
                 raise ExportError("Coordinator prefetch requires empty FIFO")
-            if Path(paths[0]).stem != req.get("request_id"):
+            request_path = paths[0]
+            if Path(request_path).stem != req.get("request_id"):
                 raise ExportError("Prefetch request path must match request_id")
             if not isinstance(req.get("coordinator_session_id"), str) or not req["coordinator_session_id"].strip():
                 raise ExportError("Coordinator prefetch requires coordinator_session_id")
@@ -45,6 +57,9 @@ def plan(event_name, ref, event, root):
                 raise ExportError("Coordinator prefetch requires a non-empty package_ids array")
             if len(package_ids) != len(set(package_ids)):
                 raise ExportError("Coordinator prefetch package_ids must be unique")
+            delivery_mode = req.get("delivery_mode", "package_artifact")
+            if delivery_mode not in ("package_artifact", "volume_artifacts"):
+                raise ExportError("Unsupported Coordinator prefetch delivery_mode")
             raw = " ".join(package_ids)
         elif req.get("mode") == "coordinator_smoke":
             if queue["active"] or queue["waiting"]:
@@ -53,34 +68,83 @@ def plan(event_name, ref, event, root):
                 raise ExportError("Coordinator smoke request path must match request_id")
             raw = req["package_id"]
         else:
-            matches = [r for r in queue["active"] if all(req.get(k) == r[k] for k in
-                ("request_id", "task_id", "worker_session_id", "package_id", "ticket"))]
+            matches = [
+                item for item in queue["active"]
+                if all(req.get(key) == item[key] for key in
+                       ("request_id", "task_id", "worker_session_id", "package_id", "ticket"))
+            ]
             if len(matches) != 1:
                 raise ExportError("Request does not match active FIFO permit")
-            r = matches[0]
-            claim = json.loads((root / "tasks/claims" / (r["task_id"] + ".json")).read_text())
-            if claim["worker_session_id"] != r["worker_session_id"] or claim["status"] not in ("retrieving", "waiting_retrieval"):
+            permit = matches[0]
+            claim = json.loads(
+                (root / "tasks/claims" / (permit["task_id"] + ".json")).read_text()
+            )
+            if claim["worker_session_id"] != permit["worker_session_id"] or claim["status"] not in ("retrieving", "waiting_retrieval"):
                 raise ExportError("Claim does not own active retrieval")
-            if r["package_id"] not in claim["scope"]["package_ids"]:
+            if permit["package_id"] not in claim["scope"]["package_ids"]:
                 raise ExportError("Package outside claim scope")
-            if Path(paths[0]).stem != r["request_id"]:
+            if Path(paths[0]).stem != permit["request_id"]:
                 raise ExportError("Request path must match request_id")
-            raw = r["package_id"]
-    records = select_packages(load_manifest(root / "metadata/package-manifest.jsonl"), raw)
+            raw = permit["package_id"]
+
+    records = select_packages(
+        load_manifest(root / "metadata/package-manifest.jsonl"), raw
+    )
     if len(records) > 256:
         raise ExportError("GitHub matrix limit: split selection into successive runs (no image-count cap)")
     for record in records:
         if record["archive_size"] > 450_000_000:
-            raise ExportError("Oversized future asset requires separate volume-part transfer implementation")
-    return [r["package_id"] for r in records]
+            raise ExportError("Oversized future asset requires a separate transfer implementation")
+
+    if delivery_mode == "volume_artifacts":
+        volume_parts = []
+        for record in records:
+            for volume in record["volumes"]:
+                if volume["size"] > 45_000_000:
+                    raise ExportError(
+                        f"Manifest volume {volume['file']} exceeds 45,000,000-byte transfer limit"
+                    )
+                volume_parts.append({
+                    "package_id": record["package_id"],
+                    "volume_number": volume["number"],
+                    "volume_file": volume["file"],
+                    "volume_size": volume["size"],
+                    "volume_sha256": volume["sha256"],
+                })
+        if not volume_parts:
+            raise ExportError("Volume Artifact mode selected no manifest volumes")
+        if len(volume_parts) > 256:
+            raise ExportError("GitHub matrix limit: split volume selection into successive runs")
+        return {"packages": [], "volume_parts": volume_parts}
+
+    return {
+        "packages": [record["package_id"] for record in records],
+        "volume_parts": [],
+    }
+
+
+def plan(event_name, ref, event, root):
+    """Backward-compatible package-only view used by legacy callers/tests."""
+    return plan_request(event_name, ref, event, root)["packages"]
+
 
 if __name__ == "__main__":
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     if os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] == "refs/heads/main":
-        # Push webhook payloads may omit file lists; inspect the exact checked-out commit.
-        files = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=A", "HEAD^", "HEAD", "--", "tasks/retrieval-requests/"], text=True).splitlines()
+        # Push payloads may omit added files; inspect the exact checked-out commit.
+        files = subprocess.check_output(
+            ["git", "diff", "--name-only", "--diff-filter=A", "HEAD^", "HEAD", "--",
+             "tasks/retrieval-requests/"],
+            text=True,
+        ).splitlines()
         event["head_commit"] = {"added": files}
-    ids = plan(os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"], event, Path.cwd())
-    print(f"Selected {len(ids)} package(s): {ids}")
-    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-        out.write("packages=" + json.dumps(ids, separators=(",", ":")) + "\n")
+    result = plan_request(
+        os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"], event, Path.cwd()
+    )
+    print(
+        f"Selected {len(result['packages'])} full package(s) and "
+        f"{len(result['volume_parts'])} individual volume(s)"
+    )
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        output.write("packages=" + json.dumps(result["packages"], separators=(",", ":")) + "\n")
+        output.write("volume_parts=" + json.dumps(result["volume_parts"], separators=(",", ":")) + "\n")

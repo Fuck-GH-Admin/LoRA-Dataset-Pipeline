@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from plan_quark_retrieval import plan, ExportError
+from plan_quark_retrieval import plan, plan_request, ExportError
 
 class RetrievalPlanTests(unittest.TestCase):
     def setUp(self):
@@ -72,3 +72,43 @@ class RetrievalPlanTests(unittest.TestCase):
         self.write(path, request)
         with self.assertRaises(ExportError):
             plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
+
+    def test_coordinator_prefetch_volume_artifacts_returns_one_matrix_item_per_volume(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request = {
+            "mode":"coordinator_prefetch",
+            "delivery_mode":"volume_artifacts",
+            "request_id":"prefetch-volumes-001",
+            "coordinator_session_id":"coordinator-round03",
+            "round_id":"03",
+            "manifest_sha256":manifest_sha,
+            "package_ids":["a-001"]
+        }
+        path = "tasks/retrieval-requests/prefetch-volumes-001.json"
+        self.write(path, request)
+        result = plan_request(
+            "push","refs/heads/main",{"head_commit":{"added":[path]}},self.root
+        )
+        self.assertEqual(result["packages"],[])
+        self.assertEqual(len(result["volume_parts"]),1)
+        self.assertEqual(result["volume_parts"][0]["package_id"],"a-001")
+        self.assertEqual(result["volume_parts"][0]["volume_number"],1)
+        self.assertEqual(result["volume_parts"][0]["volume_size"],1)
+
+    def test_volume_artifact_mode_rejects_volume_over_45mb(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        row = json.loads(manifest_path.read_text())
+        row["archive_size"] = 45_000_001
+        row["volumes"][0]["size"] = 45_000_001
+        self.write("metadata/package-manifest.jsonl", row)
+        manifest_sha = hashlib.sha256((self.root/"metadata/package-manifest.jsonl").read_bytes()).hexdigest()
+        request = {
+            "mode":"coordinator_prefetch","delivery_mode":"volume_artifacts",
+            "request_id":"prefetch-volumes-002","coordinator_session_id":"coordinator-round03",
+            "round_id":"03","manifest_sha256":manifest_sha,"package_ids":["a-001"]
+        }
+        path = "tasks/retrieval-requests/prefetch-volumes-002.json"
+        self.write(path,request)
+        with self.assertRaises(ExportError):
+            plan_request("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)

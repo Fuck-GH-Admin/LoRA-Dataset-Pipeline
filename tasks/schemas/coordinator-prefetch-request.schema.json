@@ -40,6 +40,13 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "delivery_mode": {
+      "enum": [
+        "package_artifact",
+        "volume_artifacts"
+      ],
+      "default": "package_artifact"
     }
   }
 }

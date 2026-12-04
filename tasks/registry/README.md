@@ -10,3 +10,8 @@
 Coordinator 先清理旧轮次、复用/取回 Package、验证全部输入，再发布 8 项单作者任务。Worker 先取得 create-only 任务锁，再更新 claim；SHA-CAS 是二次检查。锁冲突的 Worker 直接跳过，不等待。Worker yield 时先 checkpoint、更新 ready_to_resume，再释放自己的锁；submitted 后保留锁直到 Coordinator 验收。
 
 所有 registry 更新都必须读取最新 blob SHA 后 CAS；锁文件不得覆盖。历史记录通过 Git commit history 追溯。
+
+
+### 大于 100 MB 的 Package
+
+Coordinator 使用 `delivery_mode="volume_artifacts"`，Action 按 Manifest 原始 volume 建立独立 Artifact（每个 ≤45 MB）。Coordinator/Worker 必须把每个 volume Artifact 下载到本地工作区，再运行 `scripts/recover_quark_package_volumes.py` 拼合并校验完整 ZIP。禁止因聚合 Artifact 超过 100 MB 物化限制而跳过实际恢复。

@@ -252,8 +252,8 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 7. 通过夸克 CLI 下载所需分卷，每卷不得超过 45,000,000 bytes。
 8. 校验每个分卷 SHA-256，按序拼接完整 ZIP 或原始 Ugoira ZIP，再校验完整文件 SHA-256；普通 ZIP 执行 ZIP 完整性测试，Ugoira ZIP 保持原始字节不变。
 9. 只提取任务所需的作品图片，不要求把整个作者目录交给模型。
-10. 将任务输出打包为不超过 450,000,000 bytes 的临时 Artifact；超大作品的多个 package 或 Ugoira 取回结果超过上限时，拆成多个 Artifact。
-11. Artifact 只用于短期中转，设置尽可能短的保留期；不得将临时 Artifact 当作长期数据源。
+10. 默认可将完整归档封装为一个临时 Artifact。若聚合 Artifact 超过当前连接器单文件物化限制（100 MB），必须改用原始分卷 Artifact 模式：每个不超过 45,000,000 bytes 的原始 volume 单独上传为 Artifact，逐卷下载到本地工作区后拼接；不得因聚合 Artifact 过大而跳过本地恢复或复用旧记录。超大作品的多个 package 或 Ugoira 取回结果超过单个 Artifact 限制时，同样拆分为多个 Artifact。
+11. Artifact 只用于短期中转，设置尽可能短的保留期；不得将临时 Artifact 当作长期数据源。对于多卷 Package，Artifact 必须按 Manifest 原始分卷分别生成，每个 Artifact ≤45,000,000 bytes；Coordinator/Worker 在本地工作区按卷号拼接并校验完整归档 SHA-256 与 ZIP CRC。对于多卷 Package，Artifact 必须按 Manifest 原始分卷分别生成，每个 Artifact 小于等于 45,000,000 bytes；Coordinator/Worker 在本地工作区按卷号拼接并校验完整归档 SHA-256 与 ZIP CRC。
 
 ### 6.1 遥测禁用要求
 
