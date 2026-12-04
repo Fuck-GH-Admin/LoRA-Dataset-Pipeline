@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round02-09-aofu-03",
+  "round_id": "02",
+  "status": "running",
+  "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+  "goal": "Complete real visual refinement for the five assigned static pages by cross-checking original Pixiv metadata, both already-computed rough tag predictions, the actual recovered images, and the pinned offline Danbooru vocabulary; produce English Danbooru tags, English Caption, Chinese Caption, and separate Chinese search tags.",
+  "scope": {
+    "author_ids": [
+      635526
+    ],
+    "author_name": "碧風羽",
+    "package_ids": [
+      "635526-64473ea3d0e8-0001"
+    ],
+    "work_ids": [
+      100077417,
+      100339531,
+      100464130,
+      100516440,
+      100906106
+    ],
+    "page_keys": [
+      "100077417:0",
+      "100339531:0",
+      "100464130:0",
+      "100516440:0",
+      "100906106:0"
+    ],
+    "complete_author": false,
+    "needs_retrieval": false,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "source_run_id": "pixiv-dual-20261203",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "artifacts": {
+    "package": {
+      "package_id": "635526-64473ea3d0e8-0001",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828535967,
+      "artifact_name": "quark-package-635526-64473ea3d0e8-0001-47309112576",
+      "artifact_size_bytes": 37312558,
+      "artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b",
+      "archive_name": "package-0001.zip",
+      "archive_size_bytes": 37298536,
+      "archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "manifest_archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "expected_pages": 24,
+      "archive_member_count": 24,
+      "archive_image_member_count": 24,
+      "crc": "ok",
+      "status": "verified",
+      "recovery_script": "scripts/recover_quark_package_artifact.py",
+      "recovery_status": "passed",
+      "expires_at": "2026-12-05T09:46:54Z"
+    },
+    "shared_input": {
+      "run_id": 47182603845,
+      "artifact_id": 15765180092,
+      "name": "round-inputs-47182603845",
+      "size_bytes": 514666,
+      "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+      "zip_crc": "ok",
+      "preflight_status": "pass",
+      "work_count": 109,
+      "static_page_count": 130,
+      "pixai_v1_ok": 130,
+      "camie_v2_ok": 130,
+      "metadata_work_count": 109,
+      "expires_at": "2026-12-10T19:13:55Z"
+    },
+    "vocabulary": {
+      "run_id": 47183481598,
+      "artifact_id": 15763043373,
+      "name": "shared-danbooru-vocab-47183481598",
+      "size_bytes": 92813928,
+      "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+      "asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "sqlite_integrity_check": "ok",
+      "zstd_test": "ok",
+      "query_check": "ok",
+      "expires_at": "2026-12-10T19:18:32Z"
+    }
+  },
+  "visual_review": {
+    "actual_image_pages_reviewed": [
+      "100077417:0",
+      "100339531:0",
+      "100464130:0",
+      "100516440:0",
+      "100906106:0"
+    ],
+    "raw_image_sha_matches": true,
+    "both_existing_models_reviewed": true,
+    "rough_tag_model_rerun": false,
+    "third_model_used": false,
+    "quark_action_triggered": false,
+    "fifo_requested": false
+  },
+  "vocabulary_validation": {
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "sqlite_integrity_check": "ok",
+    "query_check": "ok",
+    "normalized_general_tags_category_0_active": true,
+    "character_category_4_and_copyright_category_3_separated": true,
+    "alias_and_deprecation_audit_recorded": true
+  },
+  "output_paths": [
+    "tasks/results/round02-09-aofu-03/task.json",
+    "tasks/results/round02-09-aofu-03/refined.jsonl",
+    "tasks/results/round02-09-aofu-03/normalized.jsonl",
+    "tasks/results/round02-09-aofu-03/search_zh.jsonl",
+    "tasks/results/round02-09-aofu-03/checkpoint.json",
+    "tasks/results/round02-09-aofu-03/report.md"
+  ],
+  "started_at": "2026-12-04T10:35:00Z",
+  "initial_claim_sha": "8f1c357c770b0fb253a82a54072b00d76db7da95"
+}
