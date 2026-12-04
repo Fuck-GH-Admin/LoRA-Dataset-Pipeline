@@ -61,21 +61,15 @@
 
 
 
-### 水印独立标注（Round 02 必做）
+### 水印字段（仅记录影响观感的大水印）
 
-水印不是普通视觉标签，而是独立的图像质量/来源元数据。**每张图片都必须单独检查，不能只给整件作品一个结论，也不能因为当前图片没有明显水印就省略记录。**
+水印只指**明显影响画面观感的大面积覆盖水印**。小型角落签名、作者落款、小 Logo 不算水印，统一视为 `present=false`。
 
-- 完成主体、角色、场景和 Caption 校订后，对本任务全部图片逐张进行一次独立的水印检查。
-- 每个 `(work_id, page)` 必须在 `watermark_review.jsonl` 中恰好有一条记录；没有水印也必须明确写 `present=false`。不能用缺少记录表示“无水印”。
-- 在 `refined.jsonl` 的每页记录中同时保留相同的 `watermark` 对象；`watermark_review.jsonl` 是独立筛选和统计的权威记录，两处内容必须一致。
-- 记录水印类型（作者签名、Logo、覆盖式文字、平台叠加水印或其他）、位置、大小等级（none/small/medium/large/unknown）、大致覆盖比例（可估算，无法判断填 null）、是否遮挡主体/面部/关键细节/背景、置信度和说明。
-- 区分真正的水印与画面本身的文字、路牌、招牌、海报排版、作品标题、融入设计的版权署名。不能把所有可见文字或页脚版权信息都误判为水印；边界不清时标为 unresolved 并说明原因。
-- 小型角落签名可以标记为 present=true、scale=small、obstructive=false、decision=pass；**大面积或明显遮挡内容的水印必须标记为 flag_large_watermark 或 flag_obstructive**。
-- 不设置未经用户确认的固定面积百分比阈值。综合视觉占比、显著程度及对主体/关键细节的遮挡判断 large；coverage_ratio_estimate 仅为辅助记录。
-- Round 02 只做逐页水印初筛和标记。被标为 large、obstructive 或 unresolved 的图片由 Coordinator 汇总，进入后续独立的 Round 03 大水印专项复核；不要在本轮擅自删除图片或作最终训练排除决定。
-- 水印信息不得混入 `normalized_tags`、`danbooru_tags`、英文/中文 Caption 或普通中文检索标签。不要擦除、修补、裁切或修改原图。
+在每张图片原有的 `refined.jsonl` 记录中保留一个 `watermark` 字段即可：
+- 没有影响观感的大水印：`"watermark": {"present": false, "note": null}`
+- 存在影响观感的大水印：`"watermark": {"present": true, "note": "Large translucent text across the lower center obscures part of the illustration."}`
 
-每条记录的字段、枚举和示例严格遵循 `docs/WATERMARK_REVIEW_SPEC_V1.md` 与 `schemas/watermark-review-v1.schema.json`。
+只需简短说明大水印的位置及其对画面造成的影响。不需要记录小签名，不需要额外 JSONL 文件、独立筛查轮次或专项验收。水印不混入 Danbooru Tags、Caption 或中文检索标签，也不要擦除、修补或裁切原图。
 
 ## 5. 检查点与可恢复执行
 
@@ -93,7 +87,7 @@
 - `refined.jsonl`：每页完整 V1.2 校订结果；
 - `normalized.jsonl`：Danbooru 规范化结果和词表审计；
 - `search_zh.jsonl`：中文检索标签；
-- `watermark_review.jsonl`：每页一条的独立水印筛查记录（含明确的无水印记录）；
+
 - `checkpoint.json`：最终全部 page keys 已完成；
 - `report.md`：覆盖数、真实图片观察证据、错误修正、未决项、SHA、词表版本、结构校验及抽样展示。
 
