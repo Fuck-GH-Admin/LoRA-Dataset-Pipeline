@@ -1,7 +1,6 @@
 {
   "schema_version": "1.2",
   "task_id": "round02-14-landscape-03",
-  "coordinator_session_id": "coordinator-round02-20261204",
   "worker_session_id": "worker-round02-14-landscape-03-gpt62-20261204-1825",
   "operation": "author_batch",
   "status": "submitted",
@@ -49,7 +48,7 @@
       "image_zip"
     ]
   },
-  "expected_coverage": "ナナｓ風景絵描き (3199975); 5 complete works; 5 static image pages; work IDs: 96195498, 96195881, 96384133, 96384585, 97015089; Package IDs: 3199975-d7fa3a766df0-0001.",
+  "expected_coverage": "ナナｓ風景絵描き (3199975); 5 complete works; 5 static image pages; work IDs: 96195498, 96195881, 96384133, 96384585, 97015089; Package IDs: 3199975-d7fa3a766df0-0001. Only the exact work/page keys in scope.pages are in scope.",
   "inputs": {
     "base_commit": "4965a36ff3ce28b0c6a0acc47cb57830a4b1532f",
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -104,7 +103,7 @@
   },
   "execution": {
     "started_at": "2026-12-04T10:30:00Z",
-    "completed_at": "2026-12-04T10:54:09.092Z",
+    "completed_at": "2026-12-04T10:56:53.118Z",
     "real_visual_review": true,
     "reviewed_pages": 5,
     "raw_prediction_records_read": 5,
