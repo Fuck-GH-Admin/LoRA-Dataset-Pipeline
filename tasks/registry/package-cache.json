@@ -66,7 +66,85 @@
       "verified_at": "2026-12-04T06:34:30.111Z",
       "expires_at": "2026-12-05T06:19:16Z",
       "status": "available"
+    },
+    {
+      "package_id": "216403-5f59f1f68a7c-0001",
+      "manifest_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+      "archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828152987,
+      "artifact_name": "quark-package-216403-5f59f1f68a7c-0001-47309112576",
+      "artifact_size_bytes": 18811370,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:45:23Z",
+      "status": "available"
+    },
+    {
+      "package_id": "635526-64473ea3d0e8-0001",
+      "manifest_archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828535967,
+      "artifact_name": "quark-package-635526-64473ea3d0e8-0001-47309112576",
+      "artifact_size_bytes": 37312558,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:46:54Z",
+      "status": "available"
+    },
+    {
+      "package_id": "3199975-d7fa3a766df0-0001",
+      "manifest_archive_sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59",
+      "archive_sha256": "d1ad66aacb565342fef2694c8c5ff373397cb7a199b5c8beb40841844d3a1f59",
+      "artifact_run_id": 47311023217,
+      "artifact_id": 15829585554,
+      "artifact_name": "quark-package-3199975-d7fa3a766df0-0001-47311023217",
+      "artifact_size_bytes": 22973902,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:56:54Z",
+      "status": "available"
+    },
+    {
+      "package_id": "2199289-1bf8821d2dce-0001",
+      "manifest_archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+      "archive_sha256": "784b6f434a5423470fba76e0dfcc721d8822eb5722b1e25c3f8ea1e25c04bcf5",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15827969231,
+      "artifact_name": "quark-package-2199289-1bf8821d2dce-0001-47309112576",
+      "artifact_size_bytes": 118260233,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:49:23Z",
+      "status": "available"
+    },
+    {
+      "package_id": "2199289-554b46d3da0d-0001",
+      "manifest_archive_sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f",
+      "archive_sha256": "f3ec7f801aa191671f79b426f95cac30fe9312568f4ebb53c3c120dac2e8d49f",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828990790,
+      "artifact_name": "quark-package-2199289-554b46d3da0d-0001-47309112576",
+      "artifact_size_bytes": 5434861,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:50:56Z",
+      "status": "available"
+    },
+    {
+      "package_id": "2199289-ca16561ce3ac-0001",
+      "manifest_archive_sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207",
+      "archive_sha256": "fe55665f83a41047d72250d0a47b63e80d516c0beba4f531cb98adeed688f207",
+      "artifact_run_id": 47309112576,
+      "artifact_id": 15828362063,
+      "artifact_name": "quark-package-2199289-ca16561ce3ac-0001-47309112576",
+      "artifact_size_bytes": 19620252,
+      "source_task_id": "round02-resource-prefetch",
+      "verified_at": "2026-12-04T10:00:59.583Z",
+      "expires_at": "2026-12-05T09:52:29Z",
+      "status": "available"
     }
   ],
-  "updated_at": "2026-12-04T06:34:30.111Z"
+  "updated_at": "2026-12-04T10:00:59.583Z"
 }
