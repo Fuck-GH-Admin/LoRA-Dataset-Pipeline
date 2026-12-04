@@ -304,7 +304,7 @@
       "work_count": 30,
       "image_paths_verified": 30,
       "image_decode_verified": 30,
-      "status": "verified",
+      "status": "pending_volume_artifact_recovery",
       "archive_name": "package-0001.zip",
       "volumes": [
         {
@@ -326,7 +326,7 @@
           "sha256": "c4431053677de7d50152124dea77ad282ec4954b133e37a2c5569a4263861d6a"
         }
       ],
-      "verification_method": "reused prior verified recovery record; Artifact ID confirmed present and unexpired"
+      "verification_method": "prior verification exists, but local Round 03 recovery must be repeated from <=45 MB volume Artifacts"
     },
     {
       "package_id": "2199289-554b46d3da0d-0001",
