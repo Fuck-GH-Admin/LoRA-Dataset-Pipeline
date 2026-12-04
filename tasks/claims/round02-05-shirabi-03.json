@@ -2,10 +2,10 @@
   "task_id": "round02-05-shirabi-03",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:24:00.000Z",
+  "updated_at": "2026-12-04T10:31:00.000Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -65,7 +65,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-05-shirabi-03/",
   "worker_session_id": "worker-round02-05-shirabi-03-20261204-1024z",
@@ -96,6 +96,12 @@
       "event": "claimed",
       "by": "worker-round02-05-shirabi-03-20261204-1024z",
       "note": "Atomic Worker claim via GitHub contents SHA-CAS after verifying Round 02 readiness, exact active-scope reservation, plan coverage and unexpired shared Package Artifact cache."
+    },
+    {
+      "at": "2026-12-04T10:31:00.000Z",
+      "event": "running",
+      "by": "worker-round02-05-shirabi-03-20261204-1024z",
+      "note": "Coordinator-prepared Package Artifact, shared inputs and fixed Danbooru vocabulary downloaded; exact repository recovery entrypoint passed; 24/24 package pages restored, decoded and hash-verified; all four in-scope image SHA-256 values match raw metadata."
     }
   ],
   "result_commit": null,
