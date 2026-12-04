@@ -58,7 +58,6 @@
       "package_id": "999809-bcce4321e027-0001",
       "manifest_archive_sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d",
       "archive_sha256": "98becfe80e44b40c554de4055eb86b3fd77605f6eb0b272dd48d33c51363795d",
-      "artifact_sha256": "6440c65c27bfe57c4f58d24bb8bc6fb0d352a3585e5466d327799eab65a0ffd1",
       "artifact_run_id": 47280179331,
       "artifact_id": 15814679908,
       "artifact_name": "quark-package-999809-bcce4321e027-0001-47280179331",
