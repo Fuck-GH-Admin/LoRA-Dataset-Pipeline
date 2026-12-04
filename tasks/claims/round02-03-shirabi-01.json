@@ -2,10 +2,10 @@
   "task_id": "round02-03-shirabi-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:24:00Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -84,13 +84,14 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed",
+    "worker-session:worker-round02-03-shirabi-01-gpt6-20261204-1024z"
   ],
   "output_path": "tasks/results/round02-03-shirabi-01/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-03-shirabi-01-gpt6-20261204-1024z",
+  "worker_declaration": "Author: しらび (author_id 216403). Package IDs: 216403-5f59f1f68a7c-0001 (shared read-only Package Artifact; no Quark retrieval). Exact work_ids: 76881744. Exact page keys: 76881744:p0, 76881744:p1, 76881744:p2, 76881744:p3, 76881744:p4, 76881744:p5, 76881744:p6, 76881744:p7. Goal: 逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。 Deliverables: tasks/results/round02-03-shirabi-01/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Inputs: Round 02 shared input artifact, exact Package Artifact(s) in package-cache, original Pixiv JSON, existing pixai_v1/camie_v2 outputs, and danbooru-vocab-2026-12-03-v1. Out of scope: all work/page/package keys not listed in this claim; no Quark Action, FIFO request, new coarse tagging, third tagging model, source metadata mutation, shared infrastructure changes, or edits to other Worker result directories.",
+  "claimed_at": "2026-12-04T10:24:00Z",
+  "lease_expires_at": "2026-12-04T12:24:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -109,10 +110,17 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:24:00Z",
+      "event": "claimed",
+      "by": "worker-round02-03-shirabi-01-gpt6-20261204-1024z",
+      "note": "Worker atomically claimed the highest-priority eligible Round 02 task using the current claim blob SHA. Exact image scope matches active-scope-index; all required Package cache entries are available and unexpired. Reuse shared artifacts only; no Quark/FIFO."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "schema_version": "1.2"
 }
