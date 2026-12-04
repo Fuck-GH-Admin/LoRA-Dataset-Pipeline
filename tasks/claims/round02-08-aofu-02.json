@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:57:20Z",
+  "updated_at": "2026-12-04T11:00:50Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -78,7 +78,7 @@
   "worker_session_id": "worker-round02-08-aofu-02-chatgpt-20261204-1824",
   "worker_declaration": "我认领并仅处理作者 635526 的 Package 635526-64473ea3d0e8-0001，作品 95487704, 95936295, 99654801, 124212132，全部页键：(95487704,0), (95936295,0), (99654801,0), (124212132,0), (124212132,1)。目标：校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。。将先核对 Pixiv 原始 Tags/标题/简介，再逐页观察真实图片并校订既有 PixAI v1、Camie v2 候选，完成 V1.2 英文 Danbooru Tags、英文 Caption、中文 Caption、中文检索标签、角色身份字典/未决说明及固定离线词表审计。交付 tasks/results/round02-08-aofu-02/ 下 task.json、refined.jsonl、normalized.jsonl、search_zh.jsonl、checkpoint.json、report.md；只覆盖本 claim 的 5 个页键。不处理范围外内容，不修改原始数据、粗标或共享基础设施；不重跑粗标、不申请 FIFO、不创建 Quark 请求、不触发 Quark Action。",
   "claimed_at": "2026-12-04T10:24:40Z",
-  "lease_expires_at": "2026-12-04T11:57:20Z",
+  "lease_expires_at": "2026-12-04T12:00:50Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -115,6 +115,12 @@
       "event": "checkpoint",
       "by": "worker-round02-08-aofu-02-chatgpt-20261204-1824",
       "note": "Checkpoint 1/5 committed: tasks/results/round02-08-aofu-02/works/95487704.json and checkpoint.json; commit 1ea6acc978a24f906209669822187c5d28c71802. One work/page complete, four pages remain."
+    },
+    {
+      "at": "2026-12-04T11:00:50Z",
+      "event": "checkpoint",
+      "by": "worker-round02-08-aofu-02-chatgpt-20261204-1824",
+      "note": "Checkpoint 2/5 committed: works/95936295.json and checkpoint.json; latest result commit 5a9c7b4c8a2fd6f9d02b3c8e0e7a74f1c6c5b7f4. Two works/pages complete, three pages remain."
     }
   ],
   "result_commit": null,
@@ -122,10 +128,10 @@
   "blocked_reason": null,
   "checkpoint": {
     "path": "tasks/results/round02-08-aofu-02/checkpoint.json",
-    "completed_pages": 1,
-    "remaining_pages": 4,
-    "updated_at": "2026-12-04T10:57:20Z",
-    "summary": "完成并提交 work 95487704 p0 的真实视觉精标、V1.2 标签审计与中英文 Caption；原图 SHA/尺寸/解码通过。下一步处理 95936295 p0、99654801 p0、124212132 p0-p1。"
+    "completed_pages": 2,
+    "remaining_pages": 3,
+    "updated_at": "2026-12-04T11:00:50Z",
+    "summary": "已提交 work 95487704 p0 与 95936295 p0 两件作品的视觉精标；第二件重点校正黑发红色内层挑染、巨型蓝宝石耳饰与红色指甲，拒绝无证据的 Seele/鬼灭身份猜测。剩余 99654801 p0 与 124212132 p0-p1。"
   },
   "schema_version": "1.2"
 }
