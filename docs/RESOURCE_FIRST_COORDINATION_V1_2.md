@@ -110,6 +110,32 @@ Coordinator 的批量 Action 只负责取回与封装 Package；它不代替 GPT
 
 Artifact 当前保留期为 1 天。Coordinator 应在 Worker 启动前确认缓存仍有效，并提醒用户资源 ready 后尽快启动 Worker。若延迟到 Artifact 过期，Coordinator 只重取失效 Package，不重取有效项。
 
+
+### 4.1 原始 45 MB 分卷独立 Artifact 模式
+
+当完整 Package 聚合 Artifact 超过当前 GitHub connector 的 100 MB 本地物化限制时，不得尝试下载/物化聚合 Artifact。Coordinator request 增加：
+
+```json
+{
+  "mode": "coordinator_prefetch",
+  "delivery_mode": "volume_artifacts",
+  "request_id": "prefetch-round03-hagi-volumes-unique",
+  "coordinator_session_id": "coordinator-round03",
+  "round_id": "03",
+  "manifest_sha256": "<完整 Manifest SHA-256>",
+  "package_ids": ["2199289-1bf8821d2dce-0001"]
+}
+```
+
+- plan 输出每个 `(package_id, volume_number)` 一个 matrix item。
+- Action 逐个从夸克取回 Manifest 指定的原始 volume，单卷 ≤45,000,000 bytes；先核验该卷大小和 SHA-256，再上传独立 Artifact。
+- Artifact 名称：`quark-volume-<package_id>-<volume_number>-<run_id>`。Artifact 内容只包含该卷原始字节和 `volume.json` 元数据。
+- Coordinator 必须把每个小 Artifact 分别下载/物化到本地工作区，不能只检查 Action 成功。
+- 运行 `scripts/recover_quark_package_volumes.py`，验证每卷 Artifact ZIP CRC、卷号/文件名/大小/SHA 与 Manifest 一致，检查卷号完整无重复，再按卷号拼接原始完整 ZIP。
+- 拼接后验证完整归档大小和 SHA-256、ZIP CRC、Manifest 页路径、图片数量和图片解码；只有全部通过才更新 package-cache。
+- package-cache 的 `delivery_mode` 设为 `volume_artifacts`，保存每卷的 artifact_id、run_id、name、size、SHA、expires_at。Worker 也必须逐卷下载并在自己的本地工作区拼合，不得依赖超限聚合 Artifact。
+- 此模式不改变 Quark 原始分卷、不重新切片、不重新压缩；传输的就是 Manifest 记录的原始 45 MB 卷。
+
 ## 5. Round 03 清洁重跑：按作者分配
 
 Round 03 把 Round 01 已提交的三个作者和 Round 02 的五个作者统一纳入干净的视觉精标重跑。当前预期：
