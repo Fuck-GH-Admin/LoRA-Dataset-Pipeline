@@ -195,7 +195,7 @@ Round 03 开始前：
 - page keys unique=172、missing=0、duplicates=0；
 - 每个任务的 Package 依赖均有效。
 
-Round 03 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结构、角色映射、词表审计、中英文 Caption、简单 `watermark` 字段、检查点和实际执行证据。只有验收通过才改为 completed 并释放 reservation。
+Round 03 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结构、角色映射、词表审计、中英文 Caption、简单 `watermark` 字段、检查点和实际执行证据。只有验收通过才改为 completed 并释放 reservation 与任务锁。
 
 ## 10. 提示词
 
