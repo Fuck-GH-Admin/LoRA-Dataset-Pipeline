@@ -2,10 +2,10 @@
   "task_id": "round02-04-shirabi-02",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:26:39.989Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -84,13 +84,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-04-shirabi-02/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+  "worker_declaration": "Worker session worker-round02-04-shirabi-02-gpt62-20261204-1823 owns only author_ids [216403], Package IDs [\"216403-5f59f1f68a7c-0001\"], work_ids [89115945], exact page keys 89115945:0, 89115945:1, 89115945:2, 89115945:3, 89115945:4, 89115945:5, 89115945:6, 89115945:7. Goal: inspect actual images against Pixiv original JSON and existing PixAI v1/Camie v2 predictions; correct, supplement, disambiguate and reorder tags; confirm evidenced character identities and visual details; produce schema 1.2 English Danbooru tags, English Caption, Chinese Caption and independent Chinese search tags; normalize and audit against danbooru-vocab-2026-12-03-v1. Expected output: complete per-page records, checkpoint and report under tasks/results/round02-04-shirabi-02/. Out of scope: all other authors, works, pages, Packages, Ugoira, model reruns, Quark/FIFO/Actions, raw metadata and shared infrastructure.",
+  "claimed_at": "2026-12-04T10:26:39.989Z",
+  "lease_expires_at": "2026-12-04T14:26:39.989Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -109,6 +109,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:26:39.989Z",
+      "event": "claimed",
+      "by": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+      "note": "Atomic Worker claim via claim-file SHA-CAS after verifying Round 02 published state, exact active-scope reservation and available Package Artifact cache with matching Manifest/archive SHA."
     }
   ],
   "result_commit": null,
