@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-round01-20261204",
   "worker_session_id": "worker-round01-09-ugoira-w1319b",
   "operation": "quark_retrieve",
-  "status": "claimed",
+  "status": "running",
   "priority": 92,
   "goal": "只验证 Ugoira 原始 ZIP 资产：原始字节、卷/归档 SHA-256、CRC、Artifact 复用；不转码、不将帧当静态页精标。",
   "worker_declaration": "本会话只负责 米山舞 (ID 1554775); 1 Package(s), 1 work(s), 0 static image page(s), 1 volume(s), 10471893 archive bytes. One original Ugoira asset; no static-page labeling.。作者 1554775；Package 1554775-0b5bdbd41b8d-85162550-ugoira；作品及页码 85162550（原始 Ugoira ZIP）。目标：只验证 Ugoira 原始 ZIP 资产：原始字节、卷/归档 SHA-256、CRC、Artifact 复用；不转码、不将帧当静态页精标。。复用已核验共享输入，按缓存/FIFO 取回并实际验证归档、卷校验记录和主键；仅提交确定性原始归档与覆盖验证、真实运行证据和报告，不生成视觉精标。不处理其他任务或范围外数据，不重复粗标，不改基础设施，不建分支。",
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed",
+    "status:running",
     "round:01"
   ],
   "scope": {
@@ -49,7 +49,7 @@
   "expected_coverage": "米山舞 (ID 1554775); 1 Package(s), 1 work(s), 0 static image page(s), 1 volume(s), 10471893 archive bytes. One original Ugoira asset; no static-page labeling.",
   "task_instructions": "只验证 Ugoira 原始 ZIP 资产：原始字节、卷/归档 SHA-256、CRC、Artifact 复用；不转码、不将帧当静态页精标。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。仅完成确定性取回、归档验证和范围关联；保存真实 Run/Artifact ID、哈希、逐卷结果，不宣称视觉精标。 提交独立任务目录及审计报告，status=submitted，等待协调验收。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-09-ugoira/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-04T05:22:17.592Z",
+  "updated_at": "2026-12-04T05:22:32.538Z",
   "claimed_at": "2026-12-04T05:22:17.592Z",
   "lease_expires_at": "2026-12-04T09:22:17.592Z",
   "events": [
@@ -70,6 +70,12 @@
       "event": "claimed",
       "by": "worker-round01-09-ugoira-w1319b",
       "note": "Atomic SHA-CAS claim with declaration; shared input ZIP hash verified; scope reservation and pinned inputs checked."
+    },
+    {
+      "at": "2026-12-04T05:22:32.538Z",
+      "event": "running",
+      "by": "worker-round01-09-ugoira-w1319b",
+      "note": "Shared input artifact downloaded and hash verified; initiating Ugoira deterministic verification."
     }
   ],
   "result_commit": null,
