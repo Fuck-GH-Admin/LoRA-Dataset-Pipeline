@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "round": "03",
   "round_id": "03",
-  "status": "resources_verified",
+  "status": "ready_for_workers",
   "coordinator_session_id": "coordinator-round03-clean-20261204",
   "created_at": "2026-12-04T12:54:54.342Z",
-  "published_at": null,
+  "published_at": "2026-12-04T13:10:47.818Z",
   "base_commit": "385adad09f731092069ec44b2f9536d4f1116cff",
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "source_run_id": "pixiv-dual-20261203",
@@ -159,7 +159,7 @@
       "work_count": 5,
       "page_count": 16,
       "output_path": "tasks/results/round03-01-shimizu/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-02-lam",
@@ -181,7 +181,7 @@
       "work_count": 8,
       "page_count": 8,
       "output_path": "tasks/results/round03-02-lam/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-03-lack",
@@ -204,7 +204,7 @@
       "work_count": 9,
       "page_count": 9,
       "output_path": "tasks/results/round03-03-lack/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-04-shirabi",
@@ -226,7 +226,7 @@
       "work_count": 8,
       "page_count": 24,
       "output_path": "tasks/results/round03-04-shirabi/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-05-aofu",
@@ -262,7 +262,7 @@
       "work_count": 22,
       "page_count": 24,
       "output_path": "tasks/results/round03-05-aofu/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-06-landscape",
@@ -310,7 +310,7 @@
       "work_count": 34,
       "page_count": 36,
       "output_path": "tasks/results/round03-06-landscape/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-07-arknights-set",
@@ -325,7 +325,7 @@
       "work_count": 1,
       "page_count": 18,
       "output_path": "tasks/results/round03-07-arknights-set/",
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round03-08-hagi",
@@ -377,7 +377,7 @@
       "work_count": 36,
       "page_count": 37,
       "output_path": "tasks/results/round03-08-hagi/",
-      "status": "draft"
+      "status": "queued"
     }
   ],
   "coverage_validation": {
@@ -386,18 +386,24 @@
     "unique_page_keys": 172,
     "missing_page_keys": 0,
     "duplicate_page_keys": 0,
-    "preflight_status": "pass"
+    "preflight_status": "pass",
+    "resource_readiness_status": "verified",
+    "scope_reservations": 8
   },
   "worker_launch": {
     "started_by_coordinator": false,
     "worker_count_started": 0,
-    "ready_for_user_launch": false
+    "worker_count": 8,
+    "ready_for_user_launch": true,
+    "prompt_path": "prompts/WORKER_SESSION_PROMPT.md"
   },
   "notes": [
     "所有 Worker 单作者任务；当前所有作者低于约 60 页，故每作者 1 Worker。",
     "先完成共享输入 preflight 与 Package 实际恢复验证，再预留范围并发布 queued。",
     "Round 01/02 当前工作树输出已清理；Git 历史保留审计。",
     "Shared preflight Action 47338802302 succeeded; 8/8 task preflight rows pass.",
-    "11/11 Package entries are available; ten artifacts were freshly recovered and image-decoded; one 118 MB Hagi artifact reused its previous verified recovery record because it exceeded the connector's 100 MB materialization limit."
+    "11/11 Package entries are available; ten artifacts were freshly recovered and image-decoded; one 118 MB Hagi artifact reused its previous verified recovery record because it exceeded the connector's 100 MB materialization limit.",
+    "All eight author claims have been queued after reservation CAS; no Worker has been started.",
+    "Worker inactivity policy: heartbeat at most every 30 minutes; Coordinator timeout after 3 hours without a valid heartbeat/checkpoint/result commit."
   ]
 }
