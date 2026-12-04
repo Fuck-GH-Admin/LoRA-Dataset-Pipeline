@@ -2,12 +2,12 @@
   "schema_version": "1.1",
   "task_id": "round01-05-aofu",
   "coordinator_session_id": "coordinator-round01-20261204",
-  "worker_session_id": null,
+  "worker_session_id": "worker-round01-05-aofu",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 96,
   "goal": "绘画媒介、材质、细节、光影与构图、主体/次要元素区分。",
-  "worker_declaration": null,
+  "worker_declaration": "仅负责 碧風羽 (ID 635526); 1 Package(s), 22 work(s), 24 static image page(s), 1 volume(s), 37298536 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.；作者 635526；Package 635526-64473ea3d0e8-0001；作品 71056106, 79288120, 86825657, 95446418, 95487704, 95936295, 99654801, 100077417, 100339531, 100464130, 100516440, 100906106, 101491103, 103842796, 104098928, 104391651, 104491581, 105887329, 117813106, 119083266, 123395869, 124212132；页主键 71056106:0, 71056106:1, 79288120:0, 86825657:0, 95446418:0, 95487704:0, 95936295:0, 99654801:0, 100077417:0, 100339531:0, 100464130:0, 100516440:0, 100906106:0, 101491103:0, 103842796:0, 104098928:0, 104391651:0, 104491581:0, 105887329:0, 117813106:0, 119083266:0, 123395869:0, 124212132:0, 124212132:1。目标：绘画媒介、材质、细节、光影与构图、主体/次要元素区分。。按既定验收标准复用共享输入、词表与缓存，必要时 FIFO 取回；交付 tasks/results/round01-05-aofu/ 下 task.json、适用的完整标注或归档核验结果、审计及 report.md。范围外作品、R18/R18G、额外模型、共享基础设施及其他任务不处理。",
   "tags": [
     "author:635526",
     "package:635526-64473ea3d0e8-0001",
@@ -15,7 +15,7 @@
     "schema:v1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued",
+    "status:claimed",
     "round:01"
   ],
   "scope": {
@@ -191,9 +191,9 @@
   "expected_coverage": "碧風羽 (ID 635526); 1 Package(s), 22 work(s), 24 static image page(s), 1 volume(s), 37298536 archive bytes. All eligible pages: GPT V1.2 EN Danbooru + EN/ZH captions + ZH search; record unresolved/blocked explicitly.",
   "task_instructions": "绘画媒介、材质、细节、光影与构图、主体/次要元素区分。\n启动前核对原始 JSON 与粗标的源分级；本轮仅处理适合普通视觉验收的素材，不纳入 R-18/R-18G 或不适合的图像，遇到此类内容暂停对应包并记录覆盖差异，不把未观察写成精标。严格按 FIFO 许可启动 main 普通 Artifact 工作流；任务内 Package 逐个申请许可，先检查缓存。实际逐页看图，按 V1.2 规范纠错、补漏、角色显式键映射、词表校验，记录实际粗标覆盖及错误，至少展示10张或不足全部。 提交独立任务目录及审计报告，status=submitted，等待协调验收。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-05-aofu/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:10:00Z",
-  "updated_at": "2026-12-03T19:19:00Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "updated_at": "2026-12-04T05:21:00Z",
+  "claimed_at": "2026-12-04T05:21:00Z",
+  "lease_expires_at": "2026-12-04T11:21:00Z",
   "events": [
     {
       "at": "2026-12-03T19:10:00Z",
@@ -206,6 +206,12 @@
       "event": "queued",
       "by": "coordinator-round01-20261204",
       "note": "Exact scope reserved by SHA-CAS commit 6c32c21; preflight Run 47182603845 passed; published for Worker claim."
+    },
+    {
+      "at": "2026-12-04T05:21:00Z",
+      "event": "claimed",
+      "by": "worker-round01-05-aofu",
+      "note": "CAS atomic claim and declaration; exact scope and reservation checked against current Manifest and pinned plan."
     }
   ],
   "result_commit": null,
