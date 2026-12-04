@@ -334,6 +334,13 @@
           "type": "string"
         }
       }
+    },
+    "claim_lock_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^tasks/claim-locks/[a-z0-9][a-z0-9-]{2,100}\\.json$"
     }
   },
   "allOf": [
