@@ -32,7 +32,9 @@
       "exact": 1008,
       "active_alias": 15,
       "deprecated_unmapped": 7,
-      "unmatched": 14
+      "unmatched": 14,
+      "ambiguous": 0,
+      "error": 0
     },
     "matched_categories": {
       "0": 425,
@@ -83,7 +85,14 @@
       "symbol-only_commentary": "untranslatable_commentary",
       "tianguan_cifu": "heaven_official's_blessing"
     },
-    "method": "Resolve sorted union of native threshold and extra candidates for both existing models, excluding rating dictionaries, in batches <=1000 using shared scripts/vocab/query.py. No semantic decisions; no tag is accepted solely because it resolves."
+    "method": "Resolve sorted union of native threshold and extra candidates for both existing models, excluding rating dictionaries, in batches <=1000 using shared scripts/vocab/query.py. No semantic decisions; no tag is accepted solely because it resolves.",
+    "resolved_category_counts": {
+      "0": 425,
+      "1": 160,
+      "3": 156,
+      "4": 235,
+      "5": 47
+    }
   },
   "coverage": {
     "works": 34,
@@ -94,7 +103,9 @@
     "camie_ok": 36,
     "source_r18_r18g": 0,
     "original_images_observed": 0,
-    "final_annotations": 0
+    "final_annotations": 0,
+    "source_age_rating_available": 0,
+    "explicit_r18_r18g_tags": 0
   },
   "retrieval": {
     "package_id": "3199975-d7fa3a766df0-0001",
@@ -372,5 +383,13 @@
     "No actual image bytes retrieved; listed SHA-256 values are expected source hashes, not newly verified image hashes.",
     "No V1.2 refined tags, captions, character decisions or sample images delivered. Do not treat this preflight as a submitted result.",
     "Full candidate audit can be regenerated from pinned shared artifacts with method above. Preserve scope reservation and FIFO ticket."
-  ]
+  ],
+  "source_safety_precheck": {
+    "explicit_source_age_rating_values": {
+      "null": 36
+    },
+    "explicit_r18_r18g_tags_found": [],
+    "visual_safety_clearance": "pending_original_image_observation",
+    "note": "All 34 Pixiv source JSON records were checked; none contains an explicit R-18/R-18G tag. The raw image-level source_age_rating field is null for all 36 pages, so source-side age-rating metadata is unavailable. Absence of tags is not a visual safety clearance. Check actual images before marking eligible; model rating predictions are advisory only."
+  }
 }
