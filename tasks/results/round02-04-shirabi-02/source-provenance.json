@@ -1,0 +1,67 @@
+{
+  "task_id": "round02-04-shirabi-02",
+  "worker_session_id": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "source_run_id": "pixiv-dual-20261203",
+  "package": {
+    "run_id": 47309112576,
+    "artifact_id": 15828152987,
+    "name": "quark-package-216403-5f59f1f68a7c-0001-47309112576",
+    "downloaded_file": "round02-package-216403-5f59f1f68a7c-0001.zip",
+    "outer_sha256": "a8615a45855d9e7f7a6d67541ed3bcc4a593243f46dbd87802d97e8ec291630a",
+    "inner_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+    "expires_at": "2026-12-05T09:45:23Z",
+    "manifest_archive_sha256": "785406e84bb8c666a03b347fe7388dacbb055c4d9eacdb4f2c69c3df45f4de31",
+    "recovery": {
+      "status": "verified",
+      "archive_member_count": 24,
+      "archive_image_member_count": 24,
+      "expected_page_count": 24,
+      "zip_crc": "ok",
+      "sha256": "ok",
+      "extracted_pages": 24
+    }
+  },
+  "shared_inputs": {
+    "run_id": 47182603845,
+    "artifact_id": 15765180092,
+    "name": "round-inputs-47182603845",
+    "sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
+    "expires_at": "2026-12-10T19:13:55Z",
+    "zip_crc": "ok",
+    "preflight_status": "pass",
+    "raw_shards_verified": 11,
+    "work_count": 109,
+    "static_page_count": 130,
+    "pixai_v1_ok": 130,
+    "camie_v2_ok": 130,
+    "metadata_work_count": 109
+  },
+  "vocabulary": {
+    "run_id": 47183481598,
+    "artifact_id": 15763043373,
+    "name": "shared-danbooru-vocab-47183481598",
+    "sha256": "d1ff6a63889902af87b3bf4b3b2df49eaf67d86fa83b5699a41773b46e2e665c",
+    "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "expires_at": "2026-12-10T19:18:32Z",
+    "zip_crc": "ok",
+    "zstd_test": "ok",
+    "sqlite_integrity_check": "ok",
+    "query_check": "ok",
+    "resolve_smoke": "ok",
+    "search_smoke": "ok"
+  },
+  "local_checks": {
+    "outer_artifact_sha256": "verified",
+    "inner_archive_sha256": "verified",
+    "manifest_volume_list": "verified",
+    "selected_image_sha256": "8/8 verified",
+    "selected_image_decode": "8/8 verified",
+    "pixai_v1": "8/8 ok",
+    "camie_v2": "8/8 ok",
+    "quark_action_triggered": false,
+    "fifo_requested": false,
+    "rough_models_rerun": false
+  }
+}
