@@ -1,0 +1,105 @@
+{
+  "task_id": "round02-04-shirabi-02",
+  "package_id": "216403-5f59f1f68a7c-0001",
+  "verified_at": "2026-12-04T10:51:13.575Z",
+  "package_expected_image_pages": 24,
+  "package_image_pages_extracted": 24,
+  "task_pages": [
+    {
+      "work_id": 89115945,
+      "page": 0,
+      "filename": "89115945_p0.jpg",
+      "sha256": "ab75a5b95afbfe521aa12d5e69d5a929ad36b9b3b5a5f5d18d68634af97e0ef1",
+      "width": 1240,
+      "height": 1240,
+      "bytes": 1116206,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 1,
+      "filename": "89115945_p1.jpg",
+      "sha256": "a1c0034545e9175e085530e21d9f32c57677b4cb635dd82ebc77b341a1231c2f",
+      "width": 962,
+      "height": 952,
+      "bytes": 561129,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 2,
+      "filename": "89115945_p2.jpg",
+      "sha256": "a57516f3d82877cecafc31f6d542902201df0a9c9ebf545a8a2edcbedc866cac",
+      "width": 962,
+      "height": 952,
+      "bytes": 626205,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 3,
+      "filename": "89115945_p3.jpg",
+      "sha256": "2372dbe5035b248618d394295b8ffb66389ed19e86888b69df1831b1b19ed2f3",
+      "width": 962,
+      "height": 952,
+      "bytes": 669170,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 4,
+      "filename": "89115945_p4.jpg",
+      "sha256": "e6312ee70b64771138dca4f47b2a680e8b0c88da55d4ea8ab93156c819b188bf",
+      "width": 962,
+      "height": 952,
+      "bytes": 694624,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 5,
+      "filename": "89115945_p5.jpg",
+      "sha256": "73eef3775d5f3508a45f01b51271cb87680b6723a4dd8168ed48fb7d31305e49",
+      "width": 962,
+      "height": 952,
+      "bytes": 778896,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 6,
+      "filename": "89115945_p6.jpg",
+      "sha256": "1215275557f17b385d57e35ebdb550cfba471e30f33ede3b05d6a323c6bd568a",
+      "width": 962,
+      "height": 952,
+      "bytes": 744733,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    },
+    {
+      "work_id": 89115945,
+      "page": 7,
+      "filename": "89115945_p7.jpg",
+      "sha256": "f398f6d67cf6cb7400a8e7e0c2c26f954104dac8802574b4b05d7805ee566fa7",
+      "width": 988,
+      "height": 1020,
+      "bytes": 994469,
+      "decode_status": "ok",
+      "pixai_v1_status": "ok",
+      "camie_v2_status": "ok"
+    }
+  ]
+}
