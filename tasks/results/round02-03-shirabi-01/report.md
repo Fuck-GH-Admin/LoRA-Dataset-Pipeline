@@ -13,7 +13,7 @@
 - Shared Package Artifact `15828152987`; outer ZIP SHA-256 verified. The recovery entrypoint validated the pinned package-manifest entry, archive size/SHA, ZIP CRC, 24 image members and 24 expected pages.
 - All 8 assigned page files independently matched their raw-input SHA-256 and decoded successfully.
 - Pinned Danbooru vocabulary `danbooru-vocab-2026-12-03-v1`; compressed asset and SQLite hashes verified; SQLite integrity check and query smoke tests passed.
-- Reused existing PixAI and Camie predictions; no coarse model rerun or additional model.
+- Reused existing PixAI and Camie predictions; no coarse model rerun or additional model. No Quark Action was triggered, no FIFO request was made, and no shared infrastructure was changed.
 
 ## Durable page results (0–4)
 | Page | Visual reading | Correction |
