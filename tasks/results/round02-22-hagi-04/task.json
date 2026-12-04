@@ -1,7 +1,7 @@
 {
   "task_id": "round02-22-hagi-04",
   "worker_session_id": "worker-round02-22-hagi-04-gpt62-20261204-1044",
-  "status": "running",
+  "status": "submitted",
   "scope": {
     "author_ids": [
       2199289
@@ -57,7 +57,7 @@
     "packages": 1,
     "works": 5,
     "pages": 5,
-    "visual_pages": 0,
+    "visual_pages": 5,
     "raw_sha_matches": 5,
     "models_ok": {
       "pixai_v1": 5,
@@ -66,7 +66,36 @@
     "blocked_pages": 0,
     "confirmed_named_characters": 0,
     "original_character_pages": 4,
-    "unresolved_or_partial_pages": 1
+    "unresolved_or_partial_pages": 1,
+    "normalized_tags_total": 121,
+    "normalized_tags_by_work": [
+      {
+        "work_id": 129838384,
+        "count": 19
+      },
+      {
+        "work_id": 131773449,
+        "count": 30
+      },
+      {
+        "work_id": 133551781,
+        "count": 21
+      },
+      {
+        "work_id": 133949197,
+        "count": 22
+      },
+      {
+        "work_id": 134932188,
+        "count": 29
+      }
+    ],
+    "danbooru_audit_candidates": 158,
+    "unresolved_tag_candidates": 4,
+    "identity_false_positive_pages": 3,
+    "watermark_reviewed": 5,
+    "watermarks_detected": 0,
+    "r18_source_hits": 0
   },
   "input_artifact": {
     "run_id": 47182603845,
@@ -137,21 +166,29 @@
     }
   ],
   "validation": {
-    "manifest_blob_sha": "d0889dd4afb3569712b717be17c59ab4684f7ac2",
-    "manifest_sha256_matches_round_plan": true,
-    "package_manifest_archive_sha_matches_cache": true,
-    "package_report_archive_sha_matches_manifest": true,
-    "package_report_volumes_match_manifest": true,
-    "all_archive_paths_match_manifest": true,
-    "all_package_image_hashes_match_raw": true,
+    "result_jsonl_rows": 5,
+    "normalized_jsonl_rows": 5,
+    "search_zh_rows": 5,
+    "unique_page_keys": true,
+    "scope_exact": true,
+    "all_target_image_sha_match_raw": true,
+    "all_target_images_decode": true,
+    "all_package_images_sha_match_raw": true,
     "all_package_images_decode": true,
-    "target_page_keys_match_claim": true,
-    "target_page_hashes_match_raw": true,
-    "vocab_db_integrity": "ok",
-    "all_selected_candidates_resolved_or_audited": true,
-    "new_quark_requests": 0,
+    "package_archive_manifest_sha_size_volumes_match": true,
+    "outer_and_inner_zip_crc": "pass",
+    "normalized_tags_match_retained_vocab_audit": true,
+    "normalized_tags_category3_4_excluded": true,
+    "normalized_tags_deprecated_excluded": true,
+    "normalized_tags_zero_post_count_excluded": true,
+    "english_caption_and_chinese_search_present": true,
+    "character_identity_reviewed": true,
+    "watermark_reviewed": true,
+    "r18_r18g_reviewed": true,
+    "quark_action_runs": 0,
+    "fifo_requests": 0,
     "coarse_model_reruns": 0,
-    "additional_models": 0
+    "new_model_invocations": 0
   },
   "source_shards": [
     {
@@ -169,5 +206,17 @@
     "Danbooru 词表不包含 Wiki 正文；标签规范化依据固定离线 SQLite 词表及其别名/废弃状态。",
     "仅逐项人工审查高置信模型候选和影响训练的争议项；其余低分候选仍完整保留在共享原始 raw.jsonl 中，不宣称逐个低分项均有独立人工判读。"
   ],
-  "updated_at": "2026-12-04T10:50:00Z"
+  "updated_at": "2026-12-04T11:36:00Z",
+  "submitted_at": "2026-12-04T11:36:00Z",
+  "result_files": [
+    "tasks/results/round02-22-hagi-04/task.json",
+    "tasks/results/round02-22-hagi-04/recovery.json",
+    "tasks/results/round02-22-hagi-04/checkpoint.json",
+    "tasks/results/round02-22-hagi-04/refined.jsonl",
+    "tasks/results/round02-22-hagi-04/normalized.jsonl",
+    "tasks/results/round02-22-hagi-04/search_zh.jsonl",
+    "tasks/results/round02-22-hagi-04/report.md"
+  ],
+  "report_path": "tasks/results/round02-22-hagi-04/report.md",
+  "report_commit": "3b1f4ee2823ad74584d814f50d625e243b961279"
 }
