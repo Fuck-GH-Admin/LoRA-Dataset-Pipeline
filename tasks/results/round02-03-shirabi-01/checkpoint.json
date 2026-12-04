@@ -2,48 +2,48 @@
   "schema_version": "1.2",
   "task_id": "round02-03-shirabi-01",
   "worker_session_id": "worker-round02-03-shirabi-01-gpt6-20261204-1024z",
-  "checkpoint_id": "checkpoint-01-pages-0-4",
-  "status": "in_progress",
+  "checkpoint_id": "checkpoint-final-all-pages",
+  "status": "complete",
   "completed_page_keys": [
     "76881744:p0",
     "76881744:p1",
     "76881744:p2",
     "76881744:p3",
-    "76881744:p4"
-  ],
-  "pending_page_keys": [
+    "76881744:p4",
     "76881744:p5",
     "76881744:p6",
     "76881744:p7"
   ],
-  "last_completed_page_key": "76881744:p4",
-  "resume_point": {
-    "work_id": 76881744,
-    "next_page": 5,
-    "next_page_key": "76881744:p5"
-  },
+  "pending_page_keys": [],
+  "last_completed_page_key": "76881744:p7",
+  "resume_point": null,
   "file_integrity": {
     "algorithm": "git_blob_sha1",
     "files": {
       "task.json": {
-        "blob_sha": "aa4e0e713d712f3dc83faaa532f9ca83fad4cab6",
-        "bytes": 3231
+        "git_blob_sha1": "9a0974e6459da51e6442a32f348f7ccd169b6ad6",
+        "content_length_chars": 4429,
+        "lines": 126
       },
       "refined.jsonl": {
-        "blob_sha": "c3699431005b8b8aaea5d0fec2ac1a0def3e1d05",
-        "bytes": 19042
+        "git_blob_sha1": "b125179ee1247f51954bcae8191f7071ea10173b",
+        "content_length_chars": 29800,
+        "lines": 8
       },
       "normalized.jsonl": {
-        "blob_sha": "53265abb71438ac920bb594b2160415a4f21bba2",
-        "bytes": 6784
+        "git_blob_sha1": "90d12834f13c6c036ffb3eb95ec1b60b0cf44569",
+        "content_length_chars": 10417,
+        "lines": 8
       },
       "search_zh.jsonl": {
-        "blob_sha": "39607f4bb6c327587f7089c755c1c9100e2bb21c",
-        "bytes": 2016
+        "git_blob_sha1": "aae0f5f4abdbdbd9b7ad0d92315034d55c59218b",
+        "content_length_chars": 3099,
+        "lines": 8
       },
       "report.md": {
-        "blob_sha": "0ab5769831f81d6c4047faa72e352abf67243ddd",
-        "bytes": 2241
+        "git_blob_sha1": "316ee16ae0c60b71feb4f9e78537cc6d3b04ff86",
+        "content_length_chars": 3742,
+        "lines": 41
       }
     }
   },
@@ -55,5 +55,17 @@
     "assigned_image_hash_matches": 8,
     "assigned_image_decode_ok": 8
   },
-  "resume_instructions": "Verify each Git blob SHA above, then append pages 5-7 only. Do not redownload, rerun coarse tagging, or modify shared inputs."
+  "completion_summary": {
+    "pages": 8,
+    "work_ids": [
+      76881744
+    ],
+    "watermarks_detected": 0,
+    "unresolved_vocab": [
+      {
+        "candidate": "olivia_aegis",
+        "reason": "Confirmed identity; no canonical tag in pinned vocab."
+      }
+    ]
+  }
 }
