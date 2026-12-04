@@ -54,5 +54,6 @@
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "claim_lock_path": null
 }
