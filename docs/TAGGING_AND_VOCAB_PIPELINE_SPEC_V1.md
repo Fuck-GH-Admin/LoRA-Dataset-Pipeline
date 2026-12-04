@@ -271,59 +271,15 @@ Actions 每次执行：checkout → 下载固定版本 Release 资产 → 校验
 
 保留现有试点字段 work_id、page、filename、author_id、author_name、source_pixiv_tags、caption_language、caption、tag_candidates、watermark，扩展 primary_focus、focus_reason、tag_groups、caption_zh、search_tags_zh、版本及证据关联。后续词表校验保留 danbooru_tags、unresolved_tag_candidates 和有序 normalized_tags，以及词表版本和校验状态。中文两套内容仅用于查询与展示，不混入训练英文标签。水印遮挡、差分保留与内容分类均独立审核，不删除原图。
 
-### 6.5 水印独立标注与专项复核
+### 6.5 水印字段
 
-水印属于独立的图像质量/来源元数据，不是 Danbooru 内容标签，也不能用 Caption 代替。
+水印只指明显影响画面观感的大面积覆盖水印。小型角落签名、作者落款和小 Logo 不算水印。
 
-1. 每张图片逐页检查水印。无水印也必须写明确记录；缺少记录不等于无水印。
-2. Round 02 每个 Worker 输出 `watermark_review.jsonl`，覆盖其全部 `(work_id,page)`，每个 page key 恰好一条。每页 `refined.jsonl` 同时保留相同的 `watermark` 对象；独立文件是筛选统计的权威来源，两处必须一致。
-3. 水印类型至少区分作者签名、Logo、覆盖式文字、平台叠加水印和其他/未知。记录位置、大小等级、估计覆盖比例、遮挡情况、受影响区域、置信度和说明。
-4. 不要把画面原生文字、路牌/招牌、海报排版、作品标题或融入原始设计的版权署名自动判为水印。无法判断时记录 unresolved 和原因。
-5. 大小等级为 none / small / medium / large / unknown。不得擅自设置未经用户确认的固定面积百分比阈值；综合视觉显著程度、占比和对主体/关键细节的遮挡判断。小型角落签名可为 present=true、scale=small、obstructive=false、decision=pass。
-6. large、obstructive 或 unresolved 项只作标记，不自动删除图片、不自动决定训练排除。Round 02 先完成逐页初筛；Coordinator 汇总后生成独立 Round 03 大水印专项复核计划，只对 flagged page keys 做第二轮水印复核，不重复主体/角色/Caption 标注。
-7. 水印对象的字段、枚举、条件和 JSON 示例以 [WATERMARK_REVIEW_SPEC_V1.md](WATERMARK_REVIEW_SPEC_V1.md) 及 `schemas/watermark-review-v1.schema.json` 为准。水印不得混入 `normalized_tags`、`danbooru_tags`、中英文 Caption 或普通中文检索标签；原图不得擦除、修补或裁切。
+每页在原有 JSON 记录中保留一个 `watermark` 对象：
+- 无明显大水印：`{"present":false,"note":null}`
+- 有明显大水印：`{"present":true,"note":"Large translucent text across the lower center obscures part of the illustration."}`
 
-示例（虚构画面，非仓库实际图片标注）：
-
-```json
-{
-  "schema_version":"1.2",
-  "run_id":"refine-example-001",
-  "source_run_id":"local-tagging-001",
-  "work_id":123456789,
-  "page":0,
-  "filename":"123456789_p0.png",
-  "author_id":123456,
-  "author_name":"example_artist",
-  "source_pixiv_tags":["風景","オリジナル"],
-  "primary_focus":"scenery",
-  "characters":{},
-  "character_identity_status":"none",
-  "focus_reason":"山脉与云层构成主要视觉内容。",
-  "caption_language":"en",
-  "caption":"A panoramic mountain landscape beneath layers of drifting clouds.",
-  "caption_zh":"云层飘过的全景山地风景。",
-  "search_tags_zh":["风景","山脉","云层"],
-  "tag_candidates":["scenery","mountain","cloud"],
-  "tag_groups":{"primary_subject":["scenery","mountain"],"environment":["cloud"],"style_and_composition":[],"secondary_elements":[]},
-  "watermark":{"present":false,"kind":null,"obstructive":false,"decision":"pass","confidence":0.95}
-}
-```
-
-词表校验示例（模拟结果）：
-
-```json
-{
-  "work_id":123456789,
-  "page":0,
-  "danbooru_tags":[{"candidate":"scenery","canonical":"scenery","category":0,"match":"exact","deprecated":false}],
-  "normalized_tags":["scenery"],
-  "unresolved_tag_candidates":[],
-  "vocab_audit":{"status":"success","vocab_version":"EXAMPLE_VERSION"}
-}
-```
-
-此片段仅演示一个候选的校验结构；完整生产记录应覆盖全部候选及其处置结果，保持标签分组、角色身份字段和普通规范化标签与完整词表审计一致。新版普通标签序列不要求包含独立角色身份字段中的标签。英文自然语言 Caption 与 Danbooru 标签分别导出为目标训练器所需格式；训练触发词、质量词、固定特征省略和 shuffle 策略属于训练配置，不覆盖完整标注资产。主次排序不是直接的数值权重，实际训练效果须对照验证。
+`note` 简要说明水印的位置及对画面的影响。无需额外 JSONL 文件、独立审核轮次或水印专项验收；不要求固定面积百分比，不为小签名增加记录。水印不属于 Danbooru 内容标签，不混入 `danbooru_tags`、`normalized_tags`、Caption 或中文检索标签。原图保持不变，不擦除、修补或裁切。
 
 ## 7. 拟议目录
 
