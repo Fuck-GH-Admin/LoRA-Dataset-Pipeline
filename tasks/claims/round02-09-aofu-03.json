@@ -2,10 +2,10 @@
   "task_id": "round02-09-aofu-03",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:28:00Z",
+  "updated_at": "2026-12-04T10:35:00Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -73,7 +73,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-09-aofu-03/",
   "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
@@ -104,6 +104,12 @@
       "event": "claimed",
       "by": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
       "note": "Atomic Worker claim using latest claim-file SHA. Exact page conflict keys match active-scope-index generation 4; Coordinator-prepared Package, shared input and vocabulary artifacts are unexpired. No Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:35:00Z",
+      "event": "running",
+      "by": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+      "note": "Coordinator-prepared package, shared input, and pinned vocabulary artifacts downloaded and validated; all five in-scope original image pages visually inspected and associated with exact Pixiv metadata and both existing model predictions."
     }
   ],
   "result_commit": null,
