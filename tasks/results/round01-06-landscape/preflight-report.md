@@ -59,3 +59,13 @@ Vocabulary resolution is a mechanical lookup only. A match does not establish th
 - No original image bytes have been retrieved or visually inspected.
 - No page has a V1.2 refined tag set, English/Chinese caption, character identity decision or final normalized output.
 - Do not mark this task `submitted` or claim visual coverage until all eligible original pages are observed and archive/page hashes are verified.
+
+## Candidate-distribution warning for the visual pass
+
+The raw candidate distributions already show why the models must not determine focus by themselves:
+
+- Pixiv source Tags include `風景` (landscape) and `背景` (background) on all 34 works.
+- PixAI native candidates include `scenery` on 36/36 pages, `sky` on 35/36, `fish` on 31/36 and `goldfish` on 28/36.
+- Camie native candidates include `1girl`, `long_hair`, `highres` and `commentary_request` on 36/36 pages, while `scenery` and `sky` appear on 35/36.
+
+This is a strong per-author pattern, not proof that every page has a girl or that every page is scenery-only. In the visual pass, establish the actual dominant subject and spatial hierarchy page by page. Small figures, silhouettes, character ears or tails must not automatically displace architecture, sky, water, goldfish, floating structures or other environmental subjects. Conversely, preserve a genuinely prominent character when the original image supports that reading.
