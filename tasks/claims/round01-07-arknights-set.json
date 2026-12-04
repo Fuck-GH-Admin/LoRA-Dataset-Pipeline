@@ -140,7 +140,7 @@
   "expected_coverage": "風水 (ID 999809); 1 Package, 1 work, 18 static image pages, 1 volume, 4576821 bytes. V1.2 all eligible pages EN/ZH captions, tags and explicit character keys.",
   "task_instructions": "同一件18页《明日方舟》插画合集；测试作品级角色标签不能跨页传播、不同角色身份消歧、显式角色键与多页覆盖。\n先核对原始分级、固定粗标与 manifest；逐页真实看图，不把整件作品的角色标签复制给每页；单页明确角色映射和 unresolved；双语 Caption、离线词表规范化及完整审计。仅普通视觉素材。按 FIFO 使用共享取回，不新增模型。\n共享输入：读取 tasks/rounds/round01-plan.json 中 input_artifact 与 vocabulary_artifact；可用 GitHub connector 直接按 artifact_id 下载。输入 ZIP 中 tasks/round01-07-arknights-set/ 含本任务选定 Manifest JSONL、原始作品 JSON、双模型 raw.jsonl、preflight.json，无须重复扫全部 11 分片。完整输入 Artifact SHA 与固定版本见计划。词表 ZIP 解压后校验 manifest 中压缩及 SQLite SHA；zstd -dc danbooru-vocab.sqlite.zst > danbooru.sqlite，使用 python scripts/vocab/query.py --db danbooru.sqlite resolve ...；仅精标任务需要词表。检查缓存后依共享取回指南逐包申请。",
   "created_at": "2026-12-03T19:14:00Z",
-  "updated_at": "2026-12-04T05:22:36.490Z",
+  "updated_at": "2026-12-04T05:26:21.744Z",
   "claimed_at": "2026-12-04T05:21:50.026Z",
   "lease_expires_at": "2026-12-04T09:21:50.026Z",
   "events": [
@@ -173,6 +173,12 @@
       "event": "waiting_retrieval",
       "by": "worker-round01-07-arknights-set",
       "note": "Cache miss for 999809-bcce4321e027-0001; FIFO ticket 5, r-round01-07-arknights-set-5. Source metadata has no R-18/R-18G tags and 18/18 rows have both model statuses ok. No original image yet; no visual claims."
+    },
+    {
+      "at": "2026-12-04T05:26:21.744Z",
+      "event": "preflight_verified",
+      "by": "worker-round01-07-arknights-set",
+      "note": "Actual shared input ZIP and offline vocabulary Artifact SHA/CRC/SQLite integrity checked. 18/18 raw keys and paths match, 18/18 both models ok. 1243 candidate lookups only; no visual labels. Preliminary evidence commit 3d5fd631e3666eaa35bf55fb4d998e5a1fe32e59, tasks/results/round01-07-arknights-set/preflight.md. FIFO ticket 5 retained; no original package retrieved or workflow started."
     }
   ],
   "result_commit": null,
