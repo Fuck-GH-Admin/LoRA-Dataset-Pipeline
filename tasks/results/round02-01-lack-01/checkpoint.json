@@ -4,20 +4,20 @@
   "worker_session_id": "worker-round02-01-lack-01-gpt62-20261204-1025",
   "status": "running",
   "expected_pages": 5,
-  "completed_pages": 1,
-  "remaining_pages": 4,
+  "completed_pages": 2,
+  "remaining_pages": 3,
   "completed_page_keys": [
-    "50982731:0"
+    "50982731:0",
+    "62273807:0"
   ],
   "remaining_page_keys": [
-    "62273807:0",
     "76640335:0",
     "88841202:0",
     "101230765:0"
   ],
-  "last_completed_page_key": "50982731:0",
-  "last_completed_work_id": 50982731,
-  "updated_at": "2026-12-04T10:56:19.310Z",
+  "last_completed_page_key": "62273807:0",
+  "last_completed_work_id": 62273807,
+  "updated_at": "2026-12-04T10:57:23.615Z",
   "resumable": true,
-  "note": "Completed first scoped page with direct image review, original-character handling, source-tag reconciliation and exact offline vocabulary normalization."
+  "note": "Completed 2/5 pages. FGO card identity and copyright context reconciled; visible credit text distinguished from watermark."
 }
