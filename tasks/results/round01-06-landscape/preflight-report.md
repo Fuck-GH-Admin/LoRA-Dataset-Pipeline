@@ -69,3 +69,7 @@ The raw candidate distributions already show why the models must not determine f
 - Camie native candidates include `1girl`, `long_hair`, `highres` and `commentary_request` on 36/36 pages, while `scenery` and `sky` appear on 35/36.
 
 This is a strong per-author pattern, not proof that every page has a girl or that every page is scenery-only. In the visual pass, establish the actual dominant subject and spatial hierarchy page by page. Small figures, silhouettes, character ears or tails must not automatically displace architecture, sky, water, goldfish, floating structures or other environmental subjects. Conversely, preserve a genuinely prominent character when the original image supports that reading.
+
+### Query runner reproducibility note
+
+The shared vocabulary ZIP contains the pinned `scripts/vocab/query.py` but not the `build.py` source module (only a compiled cache file). The CLI imports only `APP_ID` and `SCHEMA_VERSION` from that module. I fetched the corresponding main-branch `build.py` and supplied those exact constants locally (`APP_ID=0x44425631`, `SCHEMA_VERSION=1`) to run the shared query implementation unchanged. The SQLite database was checked with Python's built-in `sqlite3` module because the system `sqlite3` shell executable is absent; `PRAGMA integrity_check` returned `ok`.
