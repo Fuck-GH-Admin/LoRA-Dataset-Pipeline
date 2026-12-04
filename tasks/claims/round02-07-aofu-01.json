@@ -2,10 +2,10 @@
   "task_id": "round02-07-aofu-01",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:24:10Z",
+  "updated_at": "2026-12-04T10:30:00Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -72,7 +72,7 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:claimed"
+    "status:running"
   ],
   "output_path": "tasks/results/round02-07-aofu-01/",
   "worker_session_id": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
@@ -103,10 +103,17 @@
       "event": "claimed",
       "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
       "note": "Atomic Worker claim using current claim-file SHA after validating exact active-scope reservation and unexpired Coordinator-prepared Package cache with matching manifest/archive SHA. No Quark/FIFO activity."
+    },
+    {
+      "at": "2026-12-04T10:30:00Z",
+      "event": "running",
+      "by": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
+      "note": "Coordinator-prepared input, vocabulary and Package Artifacts downloaded and checked; Package recovery and all five in-scope image SHA/decode checks passed. Beginning page-level visual refinement. Added missing required schema_version=1.2 to make the claim record conform to its declared schema; no task scope/input/goal fields changed."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "schema_version": "1.2"
 }
