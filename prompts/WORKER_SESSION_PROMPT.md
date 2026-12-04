@@ -9,7 +9,7 @@
 - Coordinator 已经负责取回并验证所有 Package；你只负责认领任务、下载已准备好的 GitHub Artifact、真实看图、精标和提交。
 - **不要申请 Quark FIFO，不要创建 retrieval request，不要触发 Quark Action，不要等待资源。**
 - 任务与会话分离。会话可以结束，任务和检查点必须保留；不得因当前会话无法继续就丢失已完成工作。
-- 一次只认领一项任务；认领必须先取得 `tasks/claim-locks/<task_id>.json` 的原子唯一锁。claim 文件 SHA-CAS 只是锁内的二次一致性检查，不是唯一互斥手段。
+- 一次只认领一项任务；认领必须先取得 `tasks/claim-locks/<task_id>.json` 的原子唯一锁。claim 文件 SHA-CAS 只是锁内的二次一致性检查。Worker 必须每 30 分钟内发送一次有效 heartbeat；3 小时没有 heartbeat/checkpoint/有效提交，Coordinator 才可判定会话失效。
 
 ## 1. 启动检查
 
@@ -39,7 +39,7 @@
 7. 锁创建成功后，重新读取 claim，重新核对它仍是 queued/ready_to_resume 且 worker_session_id 为空。若已被其他人认领、状态变化或范围不一致，删除自己刚创建的锁（确认 owner_session_id 等于自己后），然后跳过。
 8. 再以最新 claim SHA 更新 claim：
    - status 改为 claimed；
-   - 填写 worker_session_id、worker_declaration、claimed_at、lease_expires_at、updated_at；
+   - 填写 worker_session_id、worker_declaration、claimed_at、last_activity_at、lease_expires_at（初始为 claimed_at + 3 小时）、updated_at；
    - 设置 `claim_lock_path="tasks/claim-locks/<task_id>.json"`；
    - 追加 claimed 事件；
    - 将唯一 status 标签改为 status:claimed。
@@ -48,7 +48,18 @@
 
 锁文件是任务级互斥的权威依据；claim SHA-CAS 是第二道保护。详细规则见 `tasks/claim-locks/README.md`。
 
-## 3. 获取已准备好的图片
+## 3. Worker 心跳与 3 小时失联规则
+
+- 从 claim 成功的 `claimed_at` 开始，任务的失联超时为 **3 小时**。
+- Worker 必须每 30 分钟内至少更新一次 claim heartbeat；即使正在下载已准备好的 Artifact、长时间观察图片或组织 Caption，只要仍在工作，就发送 heartbeat。
+- Heartbeat 是一次真实 GitHub claim 更新：追加 `events[]` 项 `event="heartbeat"`、`by=<worker_session_id>`、`at=<当前 UTC 时间>`，同步更新 `last_activity_at`、`updated_at`，并把 `lease_expires_at` 延长至 `last_activity_at + 3h`。
+- 每次有效 checkpoint/result commit 也必须同步更新 `last_activity_at` 和 `lease_expires_at`；不能只提交文件而不更新 claim 活动时间。
+- Worker 仍在执行就必须保持 heartbeat；不要因为当前没有完成一页就沉默超过 30 分钟。
+- Coordinator 只有在距最后一个有效 heartbeat/checkpoint/result commit 已满 3 小时，且检查 GitHub commit history 确认没有更晚的 Worker 写入时，才可认定会话失效。
+- 超时由 Coordinator 将任务标记为 `failed`（未完成），填写 `failure_reason="worker_timeout_no_heartbeat_3h"`，清空当前 Worker 身份和 lease，保留 `claimed_at`、所有检查点、已提交结果和原始范围 reservation；只有确认锁 owner 与旧 worker_session_id 完全一致时才删除旧锁。
+- `failed` 是本次会话结束状态，不等于已完成或数据作废。Coordinator 检查检查点后，可将任务显式改为 `ready_to_resume` 并由新 Worker 接手；没有检查点时从第一页重新开始。Worker 不得自行判定自己或其他会话超时，也不得自行将任务设为 failed。
+
+## 4. 获取已准备好的图片
 
 - 从 claim 的 package_ids 和 package-cache 找到 Artifact run_id / artifact_id。
 - 通过 GitHub connector 下载已有 Artifact；这是 GitHub Artifact 下载，不是 Quark 取回。
@@ -57,7 +68,7 @@
 - 若无法获得 Artifact 原始字节或无法运行校验脚本，不得假称已看过原图；将任务标记 blocked，记录具体限制并报告 Coordinator。
 - **绝不调用 Quark CLI、绝不新增取回请求、绝不占用 retrieval-queue。** 资源缺失由 Coordinator 统一处理。
 
-## 4. 实际视觉校订
+## 5. 实际视觉校订
 
 严格遵守 V1.2 数据契约：
 
@@ -84,16 +95,16 @@
 
 只需简短说明大水印的位置及其对画面造成的影响。不需要记录小签名，不需要额外 JSONL 文件、独立筛查轮次或专项验收。水印不混入 Danbooru Tags、Caption 或中文检索标签，也不要擦除、修补或裁切原图。
 
-## 5. 检查点与可恢复执行
+## 6. 检查点与可恢复执行
 
 - 每完成一件作品，或最多每完成 5 页，提交一次 `tasks/results/<task_id>/checkpoint.json`。
 - 检查点至少包含 task_id、worker_session_id、updated_at、已完成 page keys、剩余 page keys、输出文件路径、已验证 Package Artifact 信息和未决项。
-- 检查点和增量结果先提交 GitHub，再更新 claim 的 checkpoint 字段；不要只把进度留在聊天上下文。
-- 如果本轮会话不能继续：先确保检查点已提交，再把 claim 改为 ready_to_resume，清空 worker_session_id / claimed_at / lease_expires_at，更新唯一 status 标签并追加 yield 事件；确认锁 owner 是自己后删除本任务锁。保留 active-scope reservation。
-- 不得因等待、上下文长度或当前轮次结束而把任务标记 completed/failed；也不得无检查点地退出。
+- 检查点和增量结果先提交 GitHub，再更新 claim 的 checkpoint 字段、`last_activity_at` 和 `lease_expires_at=last_activity_at+3h`；不要只把进度留在聊天上下文。即使 5 页内尚未完成，也必须每 30 分钟内发送一次 heartbeat。
+- 如果本轮会话不能继续：先确保检查点已提交，再把 claim 改为 ready_to_resume，清空 worker_session_id / lease_expires_at，设置 last_activity_at，更新唯一 status 标签并追加 yield 事件；确认锁 owner 是自己后删除本任务锁。保留 active-scope reservation。
+- 不得因等待、上下文长度或当前轮次结束而把任务标记 completed/failed；也不得无检查点地退出。只有 Coordinator 可在连续 3 小时无有效 heartbeat/checkpoint/提交后将失联会话标记 failed。
 - 新 Worker 认领 ready_to_resume 后，按 checkpoint 继续，不重做已完成页。
 
-## 6. 结果与提交
+## 7. 结果与提交
 
 结果写入 claim 指定的 `tasks/results/<task_id>/`，至少包含：
 - `task.json`：实际范围、输入版本、Package Artifact 和校验记录；
@@ -108,7 +119,7 @@
 
 提交完整结果后，将 claim 改为 submitted，填写 result_commit / report_path，追加 submitted 事件并同步 status 标签。**不要删除任务锁、不要自行标记 completed，也不要释放 reservation**；Coordinator 验收后处理并释放锁。
 
-## 7. 最后汇报
+## 8. 最后汇报
 
 向 Coordinator 报告 task_id、result commit、report_path、完成页数、失败/未决项、Package Artifact 校验结果及真实视觉执行证据。
 
