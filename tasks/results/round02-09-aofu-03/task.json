@@ -2,7 +2,7 @@
   "schema_version": "1.2",
   "task_id": "round02-09-aofu-03",
   "round_id": "02",
-  "status": "running",
+  "status": "submitted",
   "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
   "goal": "Complete real visual refinement for the five assigned static pages by cross-checking original Pixiv metadata, both already-computed rough tag predictions, the actual recovered images, and the pinned offline Danbooru vocabulary; produce English Danbooru tags, English Caption, Chinese Caption, and separate Chinese search tags.",
   "scope": {
@@ -118,5 +118,19 @@
     "tasks/results/round02-09-aofu-03/report.md"
   ],
   "started_at": "2026-12-04T10:35:00Z",
-  "initial_claim_sha": "8f1c357c770b0fb253a82a54072b00d76db7da95"
+  "completed_at": "2026-12-04T11:09:00Z",
+  "submitted_at": "2026-12-04T11:09:00Z",
+  "final_checkpoint_path": "tasks/results/round02-09-aofu-03/checkpoint.json",
+  "report_path": "tasks/results/round02-09-aofu-03/report.md",
+  "result_summary": {
+    "pages_completed": 5,
+    "normalized_general_tags": 141,
+    "all_general_tags_active_category_0": true,
+    "identity_tags_separated": true,
+    "english_captions": 5,
+    "chinese_captions": 5,
+    "chinese_search_records": 5,
+    "visual_reviewed_pages": 5,
+    "unresolved_vocabulary_candidates": 3
+  }
 }
