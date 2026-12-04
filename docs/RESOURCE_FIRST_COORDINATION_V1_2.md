@@ -110,35 +110,39 @@ Coordinator 的批量 Action 只负责取回与封装 Package；它不代替 GPT
 
 Artifact 当前保留期为 1 天。Coordinator 应在 Worker 启动前确认缓存仍有效，并提醒用户资源 ready 后尽快启动 Worker。若延迟到 Artifact 过期，Coordinator 只重取失效 Package，不重取有效项。
 
-## 5. Round 02 的 25 Worker 任务
+## 5. Round 03 清洁重跑：按作者分配
 
-Round 01 已提交的 Shimizu（16 页）、LAM（8 页）、Arknights set（18 页）共 42 页必须保留，不得重复精标。
+Round 03 把 Round 01 已提交的三个作者和 Round 02 的五个作者统一纳入干净的视觉精标重跑。当前预期：
 
-Round 02 的目标范围是剩余 172 页：
+| 作者 | author_id | 作品数 | 图片页 | Package 数 | Worker 数 |
+|---|---:|---:|---:|---:|---:|
+| Shimizu | 2830609 | 5 | 16 | 2 | 1 |
+| LAM | 17429 | 8 | 8 | 1 | 1 |
+| lack | 83739 | 9 | 9 | 1 | 1 |
+| しらび | 216403 | 8 | 24 | 1 | 1 |
+| 碧風羽 | 635526 | 22 | 24 | 1 | 1 |
+| ナナｓ風景絵描き | 3199975 | 34 | 36 | 1 | 1 |
+| Arknights 合集作者 | 999809 | 1 | 18 | 1 | 1 |
+| 萩森じあ | 2199289 | 36 | 37 | 3 | 1 |
+| **合计** | | **123** | **172** | **11** | **8** |
 
-| 作者 | author_id | 作品数 | 图片页 | Worker 数 |
-|---|---:|---:|---:|---:|
-| lack | 83739 | 9 | 9 | 2 |
-| しらび | 216403 | 8 | 24 | 4 |
-| 碧風羽 | 635526 | 22 | 24 | 5 |
-| ナナｓ風景絵描き | 3199975 | 34 | 36 | 7 |
-| 萩森じあ | 2199289 | 36 | 37 | 7 |
-| **合计** | | **109** | **130** | **25** |
+Coordinator 必须以当前 Manifest、Catalog、Round 01 preflight、Round 02 plan 和原始双模型分片重新验证这些数字；任何差异都停止并报告。
 
-Coordinator 必须从当前 Round 01 claims、Manifest 和 Catalog 重新验证该范围。若数字有变化，停止并报告，不得按表面数量强行拆分。
+### 作者分配规则
 
-拆分规则：
-- 恰好 8 个任务，目标分配为 2 / 4 / 5 / 7 / 7。
-- 完整作品是最小分组单位；同一作品多页不能拆给不同 Worker。
-- 尽量均衡每项页数，但不得为了均衡拆作品。
-- 每项 claim 明确作者、Package、work_ids、精确 page keys、goal、expected_coverage、输入版本和输出路径。
-- `scope.complete_author=false`、`scope.needs_retrieval=false`。
-- Package 是共享只读输入。视觉精标任务的 `conflict_keys` 只登记 `image:<work_id>:<page>`，不要登记 `package:<package_id>`，否则同 Package 内不同图片无法并行。
-- 每项任务单独输出到 `tasks/results/<task_id>/`。
-- 25 个 claim 全部完成 reservation CAS 后，才逐个从 draft 改为 queued。
-- `tasks/rounds/round02-plan.json` 只有在资源全部验证、25 个任务全部 queued、130 个 page keys 无遗漏无重复后，才能设置 `status=ready_for_workers`。
+- 每个 Worker claim 的 `scope.author_ids` 必须恰好包含一个 author_id，禁止跨作者任务。
+- 作者总静态页数在约 60 页以内，原则上由一个 Worker 完整负责该作者全部作品和 Package。
+- 作者页数明显超过约 60 页，或作品数量/任务体量确实过大时，才允许将同一作者拆给多个 Worker；每项任务仍只含该作者，目标约 60 页，按完整作品边界分配。
+- 同一作品的多页不得拆给不同 Worker。若单件作品本身超过 60 页，由一个 Worker 完整负责，作为不可拆作品例外。
+- 多个 Worker 可以读取同一个 Package Artifact；Package 是共享只读输入，不进入冲突键。冲突键只登记 `image:<work_id>:<page>`。
+- 当前 8 位作者均不超过约 60 页，因此每位作者一项任务，共 8 个 Worker。Hagi 的 3 个 Package 由同一个 Worker 负责。
+- Ugoira 和 141193997 的 71 页跨 Package 传输测试不属于视觉标注任务，不混入 Worker。
 
-Round 01 未完成的视觉任务 03、04、05、06、08 可取消并由 Round 02 新任务替代；旧的 Ugoira 和 141193997 专项任务 09、10 本轮不再执行。取消时保留 claim、result、request 和 Action 历史，不删除审计证据；先取消 claim，再释放 reservation。有效 Package 缓存保留。
+每项 claim 明确登记唯一 author_id、该作者完整 work_ids、所有 page keys、所有 package_ids、goal、expected_coverage、输入版本和输出路径。当前任务设置 `complete_author=true`、`needs_retrieval=false`、`asset_types=["image_zip"]`。
+
+生成 `tasks/rounds/round03-plan.json`，包含 status=ready_for_workers、8 tasks、8 authors、123 works、172 pages、11 Packages；逐页 page-key 覆盖必须 unique=172、missing=0、duplicates=0。生成 `tasks/rounds/round03-resource-readiness.json` 记录所有共享输入和 Package Artifact 的 SHA、run/artifact ID、expiry 及实际恢复校验结果。
+
+所有 8 个 claim 初始 draft；active-scope-index reservation CAS 成功后才改 queued。不预先认领、不填写 worker_session_id。Coordinator 不启动 Worker。
 
 ## 6. 任务状态与会话租约
 
@@ -182,17 +186,23 @@ V1.2 的视觉校订规则不变：先读 Pixiv 原始 Tags/标题/简介，再�
 
 ## 9. 验收
 
-Round 02 开始前：7/7 Package 有有效 Artifact 缓存且实际恢复校验通过；共享输入/词表 Artifact 有效；queued Worker tasks=25；expected pages=130；unique page keys=130；missing=0；duplicate=0；每个任务的 Package 依赖有效。
+Round 03 开始前：
+- 11/11 Package 有效且恢复校验通过；
+- 共享输入覆盖 8 位作者、123 works、172 pages；
+- 词表 Artifact 有效；
+- queued Worker tasks=8；
+- 每个 task 的 author_ids 恰好一个；
+- page keys unique=172、missing=0、duplicates=0；
+- 每个任务的 Package 依赖均有效。
 
-Round 02 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结构、角色映射、词表审计、中英文 Caption、检查点和实际执行证据。只有验收通过才改为 completed 并释放 reservation。
+Round 03 完成后，Coordinator 逐任务验收范围、图片 SHA、V1.2 结构、角色映射、词表审计、中英文 Caption、简单 `watermark` 字段、检查点和实际执行证据。只有验收通过才改为 completed 并释放 reservation。
 
 ## 10. 提示词
 
 - Coordinator：`prompts/COORDINATOR_SESSION_PROMPT.md`
 - 所有 Worker 共用：`prompts/WORKER_SESSION_PROMPT.md`
 
-不要为 25 个 Worker 生成 25 份专属提示词。用户只需将同一份 Worker 提示词分别发送给 25 个新会话。
-
+不要为每个 Worker 生成不同提示词。用户按 plan 的 worker_count 启动会话；每个 Worker 只认领一个单作者任务。
 
 ## 11. 水印字段
 
