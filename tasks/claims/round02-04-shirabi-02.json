@@ -5,7 +5,7 @@
   "status": "running",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:37:18.538Z",
+  "updated_at": "2026-12-04T10:52:05.745Z",
   "goal": "逐页校订多页作品差异、服饰表情与多人身份映射，保持同一作品内部的页级准确性。",
   "scope": {
     "author_ids": [
@@ -121,10 +121,22 @@
       "event": "started",
       "by": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
       "note": "Package Artifact and shared inputs downloaded. Recovery validation passed against the pinned author Package Manifest; assigned eight original pages are being visually refined against Pixiv JSON and both existing successful model predictions."
+    },
+    {
+      "at": "2026-12-04T10:52:05.745Z",
+      "event": "checkpoint",
+      "by": "worker-round02-04-shirabi-02-gpt62-20261204-1823",
+      "note": "Committed cp-001 and all first-five-page JSONL outputs. Read back refined/normalized/search/coarse-review/caption files; 5 records each, exact vocabulary matches, no unresolved candidates or identity leakage. Remaining pages: 5-7."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": {
+    "path": "tasks/results/round02-04-shirabi-02/checkpoint.json",
+    "completed_pages": 5,
+    "remaining_pages": 3,
+    "updated_at": "2026-12-04T10:52:05.745Z",
+    "summary": "cp-001 committed and read-back validated; pages 0-4 are complete, resume at work 89115945 page 5. All eight source images were integrity-checked before annotation."
+  }
 }
