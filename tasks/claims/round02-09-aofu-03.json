@@ -2,10 +2,10 @@
   "task_id": "round02-09-aofu-03",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:28:00Z",
   "goal": "校订绘画媒介、材质细节、光影与构图，准确区分主体和次要视觉元素。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-09-aofu-03/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+  "worker_declaration": "Worker session worker-round02-09-aofu-03-gpt62-20261204-1028z claims exclusive visual refinement for author_id 635526, Package 635526-64473ea3d0e8-0001, work_ids 100077417, 100339531, 100464130, 100516440, 100906106, exact page keys [100077417:0, 100339531:0, 100464130:0, 100516440:0, 100906106:0]. Goal: inspect Pixiv original metadata, both existing rough-tag predictions, and each real image; refine V1.2 tags, primary/secondary focus, material/medium, lighting, composition, captions and Chinese search fields; normalize against the pinned offline Danbooru vocabulary. Outputs only under tasks/results/round02-09-aofu-03/. Out of scope: all other works/pages, any new tagging model or coarse-tag rerun, Quark/FIFO/retrieval requests/Actions, source metadata edits, and shared infrastructure.",
+  "claimed_at": "2026-12-04T10:28:00Z",
+  "lease_expires_at": "2026-12-04T16:28:00Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,10 +98,17 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:28:00Z",
+      "event": "claimed",
+      "by": "worker-round02-09-aofu-03-gpt62-20261204-1028z",
+      "note": "Atomic Worker claim using latest claim-file SHA. Exact page conflict keys match active-scope-index generation 4; Coordinator-prepared Package, shared input and vocabulary artifacts are unexpired. No Quark/FIFO activity."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "checkpoint": null
+  "checkpoint": null,
+  "schema_version": "1.2"
 }
