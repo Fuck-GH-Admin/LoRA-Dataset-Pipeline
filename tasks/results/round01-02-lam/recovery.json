@@ -1,0 +1,123 @@
+{
+  "status": "verified",
+  "run_id": 47273322277,
+  "job_id": 144841088604,
+  "artifact_id": 15812147259,
+  "artifact_name": "quark-package-17429-fb099db7c942-0001-47273322277",
+  "artifact_size": 6724655,
+  "artifact_sha256": "07ad028fee9b51aa4ad5bd981b8d2488187af7061dddbaba763fe887119086f7",
+  "artifact_expires_at": "2026-12-05T05:26:39Z",
+  "package_id": "17429-fb099db7c942-0001",
+  "archive_sha256": "ae0a11c9f53df2032276795b3fdf49ee43d2e396f7e98c6d1139f72c099ed5e2",
+  "archive_size": 6718359,
+  "verified_volumes": [
+    {
+      "number": 1,
+      "file": "package-0001.zip.001",
+      "size": 6718359,
+      "sha256": "ae0a11c9f53df2032276795b3fdf49ee43d2e396f7e98c6d1139f72c099ed5e2"
+    }
+  ],
+  "artifact_crc": "pass",
+  "archive_crc": "pass",
+  "expected_page_count": 8,
+  "verified_page_count": 8,
+  "path_set_match": true,
+  "image_hash_matches": 8,
+  "raw_model_ok": {
+    "camie_v2": 8,
+    "pixai_v1": 8
+  },
+  "source_age_rating_excluded": 0,
+  "pages": [
+    {
+      "work_id": 93921194,
+      "page": 0,
+      "path": "LAM (17429)/93921194_p0.jpg",
+      "size": 233714,
+      "sha256": "48befac484203142b5f86c1d41dca80621831df74e5953b853b653404aee028a",
+      "width": 1600,
+      "height": 900,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 98083210,
+      "page": 0,
+      "path": "LAM (17429)/98083210_p0.png",
+      "size": 1941242,
+      "sha256": "75f8fda16d0c3f1791df7936254a130708143f8c589efbe05e967a02095e6586",
+      "width": 1600,
+      "height": 900,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 100339250,
+      "page": 0,
+      "path": "LAM (17429)/100339250_p0.png",
+      "size": 1145765,
+      "sha256": "0dddbbc06c0c1ee2f745a794396c59ef12e0180a7220077ebf28bfa41d1aa1ad",
+      "width": 1700,
+      "height": 956,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 123802206,
+      "page": 0,
+      "path": "LAM (17429)/123802206_p0.jpg",
+      "size": 153199,
+      "sha256": "02ae7d1db34fd89267835aec2c66150279ede1d91a5d81fb238f1d2f6efbff0d",
+      "width": 1500,
+      "height": 1062,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 124004565,
+      "page": 0,
+      "path": "LAM (17429)/124004565_p0.jpg",
+      "size": 172452,
+      "sha256": "c275f74cbf327ec847cd0a7314048f266aed59fe6f900694896e7c9baa3e9533",
+      "width": 1500,
+      "height": 1062,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 139487149,
+      "page": 0,
+      "path": "LAM (17429)/139487149_p0.png",
+      "size": 1519420,
+      "sha256": "733cf72af7b985222fb652a83082fdeb9bd42b58c88852d14d2c01a7e15304cd",
+      "width": 1171,
+      "height": 1700,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 140258568,
+      "page": 0,
+      "path": "LAM (17429)/140258568_p0.jpg",
+      "size": 414799,
+      "sha256": "65a6ab4d0a345eff392d51b0a70422265b1c1205c23f5c837bc4be73eee4c321",
+      "width": 1920,
+      "height": 1081,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    },
+    {
+      "work_id": 150578881,
+      "page": 0,
+      "path": "LAM (17429)/150578881_p0.png",
+      "size": 1136694,
+      "sha256": "a4c9c737abfc03e8152e1df518fd9e332accfb0c3b1bdd0083c9859910a0ae4d",
+      "width": 1059,
+      "height": 1500,
+      "raw_sha256_match": true,
+      "decode": "ok"
+    }
+  ],
+  "verification_method": "Task-local deterministic equivalent validator using Python zipfile, hashlib and image decoder; repository recovery script inspected, direct raw GitHub DNS unavailable in local container."
+}

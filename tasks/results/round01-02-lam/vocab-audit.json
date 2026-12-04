@@ -1,0 +1,1020 @@
+{
+  "vocab_version": "danbooru-vocab-2026-12-03-v1",
+  "source": "Actual local query.py resolve on SHA-verified pinned SQLite; compacted to match/canonical/category/deprecated/chain",
+  "results": [
+    {
+      "candidate": "2026",
+      "canonical": "2026",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "1girl",
+      "canonical": "1girl",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "solo",
+      "canonical": "solo",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "short_hair",
+      "canonical": "short_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "grey_hair",
+      "canonical": "grey_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "blunt_bangs",
+      "canonical": "blunt_bangs",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "double_bun",
+      "canonical": "double_bun",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_eyes",
+      "canonical": "red_eyes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "hair_flower",
+      "canonical": "hair_flower",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_nails",
+      "canonical": "black_nails",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "clasped_hands",
+      "canonical": "own_hands_clasped",
+      "category": 0,
+      "match": "active_alias",
+      "deprecated": false,
+      "chain": [
+        "clasped_hands",
+        "own_hands_clasped"
+      ]
+    },
+    {
+      "candidate": "black_clothes",
+      "canonical": null,
+      "category": null,
+      "match": "deprecated_unmapped",
+      "deprecated": true
+    },
+    {
+      "candidate": "black_robe",
+      "canonical": "black_robe",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "ringed_eyes",
+      "canonical": "ringed_eyes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_background",
+      "canonical": "black_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "halo",
+      "canonical": "halo",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "star_(symbol)",
+      "canonical": "star_(symbol)",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "diamond_(shape)",
+      "canonical": "diamond_(shape)",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "portrait",
+      "canonical": "portrait",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "looking_at_viewer",
+      "canonical": "looking_at_viewer",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "symmetrical",
+      "canonical": "symmetry",
+      "category": 0,
+      "match": "active_alias",
+      "deprecated": false,
+      "chain": [
+        "symmetrical",
+        "symmetry"
+      ]
+    },
+    {
+      "candidate": "halftone",
+      "canonical": "halftone",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "text_focus",
+      "canonical": "text_focus",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "limited_palette",
+      "canonical": "limited_palette",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "graphic_design",
+      "canonical": "graphic_design",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "english_text",
+      "canonical": "english_text",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_hair",
+      "canonical": "black_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "twin_braids",
+      "canonical": "twin_braids",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "hairclip",
+      "canonical": "hairclip",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_nails",
+      "canonical": "red_nails",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "cigarette",
+      "canonical": "cigarette",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "holding_cigarette",
+      "canonical": "holding_cigarette",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "chinese_clothes",
+      "canonical": "chinese_clothes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "high_collar",
+      "canonical": "high_collar",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "off_shoulder",
+      "canonical": "off_shoulder",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_jacket",
+      "canonical": "red_jacket",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "tassel",
+      "canonical": "tassel",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "x_hair_ornament",
+      "canonical": "x_hair_ornament",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "smoking",
+      "canonical": "smoking",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "brick_wall",
+      "canonical": "brick_wall",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_background",
+      "canonical": "red_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "smoke",
+      "canonical": "smoke",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_theme",
+      "canonical": "red_theme",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "japanese_text",
+      "canonical": null,
+      "category": null,
+      "match": "deprecated_unmapped",
+      "deprecated": true
+    },
+    {
+      "candidate": "neon_lights",
+      "canonical": "neon_lights",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "long_hair",
+      "canonical": "long_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "hair_over_one_eye",
+      "canonical": "hair_over_one_eye",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "slit_pupils",
+      "canonical": "slit_pupils",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "choker",
+      "canonical": "choker",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "holding_flower",
+      "canonical": "holding_flower",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "rose",
+      "canonical": "rose",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_rose",
+      "canonical": "red_rose",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "puffy_sleeves",
+      "canonical": "puffy_sleeves",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "blue_dress",
+      "canonical": "blue_dress",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "blue_sky",
+      "canonical": "blue_sky",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "cloud",
+      "canonical": "cloud",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "petals",
+      "canonical": "petals",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "building",
+      "canonical": "building",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "from_below",
+      "canonical": "from_below",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "wind",
+      "canonical": "wind",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "straight_hair",
+      "canonical": "straight_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "school_uniform",
+      "canonical": "school_uniform",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "serafuku",
+      "canonical": "serafuku",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "neckerchief",
+      "canonical": "neckerchief",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "armband",
+      "canonical": "armband",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "earrings",
+      "canonical": "earrings",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "holding_mask",
+      "canonical": "holding_mask",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "hannya_mask",
+      "canonical": "hannya_mask",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_neckerchief",
+      "canonical": "red_neckerchief",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "sailor_collar",
+      "canonical": "sailor_collar",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "red_mask",
+      "canonical": "red_mask",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "profile",
+      "canonical": "profile",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "simple_background",
+      "canonical": "simple_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "asymmetrical_composition",
+      "canonical": null,
+      "category": null,
+      "match": "unmatched",
+      "deprecated": null
+    },
+    {
+      "candidate": "asymmetry",
+      "canonical": "asymmetry",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "1boy",
+      "canonical": "1boy",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "male_focus",
+      "canonical": "male_focus",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "blonde_hair",
+      "canonical": "blonde_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "spiky_hair",
+      "canonical": "spiked_hair",
+      "category": 0,
+      "match": "active_alias",
+      "deprecated": false,
+      "chain": [
+        "spiky_hair",
+        "spiked_hair"
+      ]
+    },
+    {
+      "candidate": "blue_eyes",
+      "canonical": "blue_eyes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "grin",
+      "canonical": "grin",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "multiple_piercings",
+      "canonical": "multiple_piercings",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "hairpin",
+      "canonical": "hairclip",
+      "category": 0,
+      "match": "active_alias",
+      "deprecated": false,
+      "chain": [
+        "hairpin",
+        "hairclip"
+      ]
+    },
+    {
+      "candidate": "bandaid_on_face",
+      "canonical": "bandaid_on_face",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "bandaged_arm",
+      "canonical": "bandaged_arm",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "chain_necklace",
+      "canonical": "chain_necklace",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_jacket",
+      "canonical": "black_jacket",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "shorts",
+      "canonical": "shorts",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "crouching",
+      "canonical": "squatting",
+      "category": 0,
+      "match": "active_alias",
+      "deprecated": false,
+      "chain": [
+        "crouching",
+        "squatting"
+      ]
+    },
+    {
+      "candidate": "tengu_mask",
+      "canonical": "tengu_mask",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_shorts",
+      "canonical": "black_shorts",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "torn_clothes",
+      "canonical": "torn_clothes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "blue_background",
+      "canonical": "blue_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "bob_cut",
+      "canonical": "bob_cut",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "animal_ears",
+      "canonical": "animal_ears",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "carrot",
+      "canonical": "carrot",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "eating",
+      "canonical": "eating",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "kimono",
+      "canonical": "kimono",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "wide_sleeves",
+      "canonical": "wide_sleeves",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "bell",
+      "canonical": "bell",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "sitting",
+      "canonical": "sitting",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "knees_up",
+      "canonical": "knees_up",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "holding_carrot",
+      "canonical": "holding_carrot",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "neck_bell",
+      "canonical": "neck_bell",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "floral_print",
+      "canonical": "floral_print",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "white_background",
+      "canonical": "white_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "negative_space",
+      "canonical": "negative_space",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "new_year",
+      "canonical": "new_year",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "creature",
+      "canonical": "creature",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "bow",
+      "canonical": "bow",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "signature",
+      "canonical": "signature",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "happy_new_year",
+      "canonical": "happy_new_year",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "pink_hair",
+      "canonical": "pink_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "twintails",
+      "canonical": "twintails",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "multicolored_hair",
+      "canonical": "multicolored_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "streaked_hair",
+      "canonical": "streaked_hair",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "horns",
+      "canonical": "horns",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "pointy_ears",
+      "canonical": "pointy_ears",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "multicolored_eyes",
+      "canonical": "multicolored_eyes",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "smile",
+      "canonical": "smile",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "gloves",
+      "canonical": "gloves",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "finger_to_mouth",
+      "canonical": "finger_to_mouth",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "pink_jacket",
+      "canonical": "pink_jacket",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_horns",
+      "canonical": "black_horns",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "index_finger_raised",
+      "canonical": "index_finger_raised",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_gloves",
+      "canonical": "black_gloves",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "yellow_background",
+      "canonical": "yellow_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "two-tone_background",
+      "canonical": "two-tone_background",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "yvonne_(arknights)",
+      "canonical": "yvonne_(arknights)",
+      "category": 4,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "arknights:_endfield",
+      "canonical": "arknights:_endfield",
+      "category": 3,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "arknights",
+      "canonical": "arknights",
+      "category": 3,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "long_sleeves",
+      "canonical": "long_sleeves",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "black_sweater",
+      "canonical": "black_sweater",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "ribbed_sweater",
+      "canonical": "ribbed_sweater",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "turtleneck",
+      "canonical": "turtleneck",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "arm_support",
+      "canonical": "arm_support",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "barefoot",
+      "canonical": "barefoot",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "foreshortening",
+      "canonical": "foreshortening",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "perspective",
+      "canonical": "perspective",
+      "category": 0,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "koharu_rikka",
+      "canonical": "koharu_rikka",
+      "category": 4,
+      "match": "exact",
+      "deprecated": false
+    },
+    {
+      "candidate": "lavinia_(demvamps)",
+      "canonical": null,
+      "category": null,
+      "match": "unmatched",
+      "deprecated": null
+    },
+    {
+      "candidate": "demvamps",
+      "canonical": null,
+      "category": null,
+      "match": "unmatched",
+      "deprecated": null
+    }
+  ]
+}
