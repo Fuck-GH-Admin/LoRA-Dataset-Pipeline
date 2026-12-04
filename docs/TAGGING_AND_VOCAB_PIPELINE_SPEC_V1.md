@@ -271,6 +271,18 @@ Actions 每次执行：checkout → 下载固定版本 Release 资产 → 校验
 
 保留现有试点字段 work_id、page、filename、author_id、author_name、source_pixiv_tags、caption_language、caption、tag_candidates、watermark，扩展 primary_focus、focus_reason、tag_groups、caption_zh、search_tags_zh、版本及证据关联。后续词表校验保留 danbooru_tags、unresolved_tag_candidates 和有序 normalized_tags，以及词表版本和校验状态。中文两套内容仅用于查询与展示，不混入训练英文标签。水印遮挡、差分保留与内容分类均独立审核，不删除原图。
 
+### 6.5 水印独立标注与专项复核
+
+水印属于独立的图像质量/来源元数据，不是 Danbooru 内容标签，也不能用 Caption 代替。
+
+1. 每张图片逐页检查水印。无水印也必须写明确记录；缺少记录不等于无水印。
+2. Round 02 每个 Worker 输出 `watermark_review.jsonl`，覆盖其全部 `(work_id,page)`，每个 page key 恰好一条。每页 `refined.jsonl` 同时保留相同的 `watermark` 对象；独立文件是筛选统计的权威来源，两处必须一致。
+3. 水印类型至少区分作者签名、Logo、覆盖式文字、平台叠加水印和其他/未知。记录位置、大小等级、估计覆盖比例、遮挡情况、受影响区域、置信度和说明。
+4. 不要把画面原生文字、路牌/招牌、海报排版、作品标题或融入原始设计的版权署名自动判为水印。无法判断时记录 unresolved 和原因。
+5. 大小等级为 none / small / medium / large / unknown。不得擅自设置未经用户确认的固定面积百分比阈值；综合视觉显著程度、占比和对主体/关键细节的遮挡判断。小型角落签名可为 present=true、scale=small、obstructive=false、decision=pass。
+6. large、obstructive 或 unresolved 项只作标记，不自动删除图片、不自动决定训练排除。Round 02 先完成逐页初筛；Coordinator 汇总后生成独立 Round 03 大水印专项复核计划，只对 flagged page keys 做第二轮水印复核，不重复主体/角色/Caption 标注。
+7. 水印对象的字段、枚举、条件和 JSON 示例以 [WATERMARK_REVIEW_SPEC_V1.md](WATERMARK_REVIEW_SPEC_V1.md) 及 `schemas/watermark-review-v1.schema.json` 为准。水印不得混入 `normalized_tags`、`danbooru_tags`、中英文 Caption 或普通中文检索标签；原图不得擦除、修补或裁切。
+
 示例（虚构画面，非仓库实际图片标注）：
 
 ```json
