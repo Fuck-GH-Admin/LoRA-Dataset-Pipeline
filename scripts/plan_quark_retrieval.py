@@ -111,6 +111,21 @@ def plan_request(event_name, ref, event, root):
                     "volume_size": volume["size"],
                     "volume_sha256": volume["sha256"],
                 })
+        requested_volume_numbers = req.get("volume_numbers") if event_name == "push" and request else None
+        if requested_volume_numbers is not None:
+            if (
+                not isinstance(requested_volume_numbers, list)
+                or not requested_volume_numbers
+                or any(type(number) is not int or number < 1 for number in requested_volume_numbers)
+                or len(requested_volume_numbers) != len(set(requested_volume_numbers))
+            ):
+                raise ExportError("volume_numbers must be a non-empty unique array of positive integers")
+            available_numbers = {item["volume_number"] for item in volume_parts}
+            unknown_numbers = sorted(set(requested_volume_numbers) - available_numbers)
+            if unknown_numbers:
+                raise ExportError(f"Requested volume_numbers are not in selected packages: {unknown_numbers}")
+            requested_set = set(requested_volume_numbers)
+            volume_parts = [item for item in volume_parts if item["volume_number"] in requested_set]
         if not volume_parts:
             raise ExportError("Volume Artifact mode selected no manifest volumes")
         if len(volume_parts) > 256:

@@ -218,7 +218,7 @@ jobs:
         env:
           QUARK_CONFIG_B64: ${{ secrets.QUARK_CONFIG_B64 }}
           DSH_HOME: ${{ runner.temp }}/quark-volume-export/work/.dsh
-          DSH_SESSION_ID: quark-pixiv-volume-export
+          DSH_SESSION_ID: quark-pixiv-volume-export-${{ github.run_id }}
           QK_E2E_ACTIVE: "1"
           QK_E2E_WPK: "0"
           NO_PROXY: "*"
