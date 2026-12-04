@@ -2,45 +2,52 @@
   "schema_version": "1.0",
   "task_id": "round02-07-aofu-01",
   "worker_session_id": "worker-round02-07-aofu-01-chatgpt-20261204-1824",
-  "status": "running",
-  "sequence": 2,
-  "updated_at": "2026-12-04T10:44:00Z",
-  "completed_pages": 3,
-  "remaining_pages": 2,
+  "status": "submitted",
+  "sequence": 3,
+  "updated_at": "2026-12-04T11:02:00Z",
+  "completed_pages": 5,
+  "remaining_pages": 0,
   "completed_page_keys": [
     "71056106:0",
     "71056106:1",
-    "79288120:0"
-  ],
-  "remaining_page_keys": [
+    "79288120:0",
     "86825657:0",
     "95446418:0"
   ],
+  "remaining_page_keys": [],
   "completed_work_ids": [
     71056106,
-    79288120
+    79288120,
+    86825657,
+    95446418
   ],
-  "next_work_id": 86825657,
+  "next_work_id": null,
   "output_files": {
     "refined.jsonl": {
-      "records": 3,
-      "last_commit": "1de4bca9f813f32b0ca4a5a6c21f79702c19dccb"
+      "records": 5,
+      "blob_sha": "5f8b5f04fb8d6e81e244ad4fa9d76ceecf8f00a8"
     },
     "normalized.jsonl": {
-      "records": 3,
-      "last_commit": "4647ba83e1fe865c79a7c1ec9ddb01d1ca91f167"
+      "records": 5,
+      "blob_sha": "d32969c606f2b9e0dc5d692d92cb1027629d553a"
     },
     "search_zh.jsonl": {
-      "records": 3,
-      "last_commit": "a2cb8343584d00753fae4cfe27b2e6e2f2ffc7a6"
+      "records": 5,
+      "blob_sha": "c6a1c00cd31709ebb7081c6359b8f7b31b0b872f"
+    },
+    "report.md": {
+      "blob_sha": "b1bf874df87566d68d5904f76219666d2a1ba2bd",
+      "commit_sha": "f56fd5d750d60d414def941d0187f16bfbce291d"
     }
   },
-  "completed_work_note": "已完成 work 71056106 的两页及 work 79288120 的一页。第 79288120 页确认金色液态质感长裙与日落海景共同构图；将模型泳装/黑发/角色误归因剔除，零 post_count 的金色服装候选只保留在 Caption。",
+  "completed_work_note": "全部四件作品、五个页面已完成逐页视觉复核、原始元数据核对、双模型误报消歧和固定词表规范化；五页原图 SHA 与粗标记录一致。结果文件和报告已提交，等待 Coordinator 验收。",
   "integrity": {
     "input_artifact_sha256": "be2c1eb020cfd9cca6da3ca63883b75e550925837ea1b6e0c29048c41625fd55",
     "package_artifact_sha256": "455c0affa4de18f5f12403e65d3d17aa6221ef0c82e46e9857bcb4f12666f36b",
     "package_archive_sha256": "4be68399cefdcf318746997bcc15ab310c5ebcf6b094f73c4ad57a0b5df5cee8",
     "vocab_sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
-    "all_completed_page_hashes_match": true
+    "all_completed_page_hashes_match": true,
+    "refined_normalized_search_consistent": true,
+    "all_retained_tags_vocabulary_valid": true
   }
 }
