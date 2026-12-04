@@ -161,16 +161,17 @@
     }
   ],
   "progress": {
-    "completed_page_keys": [],
-    "remaining_page_keys": [
+    "completed_page_keys": [
       "71056106:0",
-      "71056106:1",
+      "71056106:1"
+    ],
+    "remaining_page_keys": [
       "79288120:0",
       "86825657:0",
       "95446418:0"
     ],
-    "completed_pages": 0,
-    "remaining_pages": 5
+    "completed_pages": 2,
+    "remaining_pages": 3
   },
   "output_files": [
     "task.json",
@@ -188,5 +189,5 @@
     "no_scope_expansion": true,
     "no_shared_infrastructure_changes": true
   },
-  "updated_at": "2026-12-04T10:32:00Z"
+  "updated_at": "2026-12-04T10:39:00Z"
 }
