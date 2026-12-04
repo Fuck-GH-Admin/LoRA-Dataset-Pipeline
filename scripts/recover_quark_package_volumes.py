@@ -6,13 +6,19 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from quark_package_export import (
+try:
+    from .quark_package_export import (
     ExportError,
     load_manifest,
     verify_file,
     verify_image_zip_archive,
-    verify_and_extract_image_zip,
-)
+        verify_and_extract_image_zip,
+    )
+except ImportError:
+    from quark_package_export import (
+        ExportError, load_manifest, verify_file,
+        verify_image_zip_archive, verify_and_extract_image_zip,
+    )
 
 
 def recover(artifacts, manifest, package_id, output, extract):
