@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "capacity": 1,
-  "next_ticket": 8,
+  "next_ticket": 9,
   "active": [
     {
       "request_id": "r-round01-02-lam-2",
@@ -64,7 +64,17 @@
       "requested_at": "2026-12-04T05:22:20Z",
       "lease_expires_at": "2026-12-04T09:21:40Z",
       "started_at": null
+    },
+    {
+      "request_id": "r-round01-09-ugoira-8",
+      "task_id": "round01-09-ugoira",
+      "worker_session_id": "worker-round01-09-ugoira-w1319b",
+      "package_id": "1554775-0b5bdbd41b8d-85162550-ugoira",
+      "ticket": 8,
+      "requested_at": "2026-12-04T05:22:51.807Z",
+      "lease_expires_at": "2026-12-04T09:22:17.592Z",
+      "started_at": null
     }
   ],
-  "updated_at": "2026-12-04T05:22:20Z"
+  "updated_at": "2026-12-04T05:22:51.807Z"
 }
