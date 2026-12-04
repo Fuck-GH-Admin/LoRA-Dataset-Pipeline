@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Resolve a manifest-driven manual export or an immutable, active FIFO request."""
+"""Resolve manual diagnostics, Coordinator prefetch batches, or immutable active FIFO requests."""
 import json
 import os
 import re
+import hashlib
 import subprocess
 from pathlib import Path
 from quark_package_export import load_manifest, select_packages, ExportError
@@ -26,9 +27,30 @@ def plan(event_name, ref, event, root):
         raw = (event.get("inputs") or {}).get("package_ids", "")
     else:
         req = json.loads((root / paths[0]).read_text())
-        if req.get("mode") == "coordinator_smoke":
+        if req.get("mode") == "coordinator_prefetch":
+            if queue["active"] or queue["waiting"]:
+                raise ExportError("Coordinator prefetch requires empty FIFO")
+            if Path(paths[0]).stem != req.get("request_id"):
+                raise ExportError("Prefetch request path must match request_id")
+            if not isinstance(req.get("coordinator_session_id"), str) or not req["coordinator_session_id"].strip():
+                raise ExportError("Coordinator prefetch requires coordinator_session_id")
+            if not isinstance(req.get("round_id"), str) or not req["round_id"].strip():
+                raise ExportError("Coordinator prefetch requires round_id")
+            manifest_path = root / "metadata/package-manifest.jsonl"
+            actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            if req.get("manifest_sha256") != actual_manifest_sha:
+                raise ExportError("Coordinator prefetch Manifest SHA-256 mismatch")
+            package_ids = req.get("package_ids")
+            if not isinstance(package_ids, list) or not package_ids or any(not isinstance(x, str) or not x for x in package_ids):
+                raise ExportError("Coordinator prefetch requires a non-empty package_ids array")
+            if len(package_ids) != len(set(package_ids)):
+                raise ExportError("Coordinator prefetch package_ids must be unique")
+            raw = " ".join(package_ids)
+        elif req.get("mode") == "coordinator_smoke":
             if queue["active"] or queue["waiting"]:
                 raise ExportError("Coordinator smoke requires empty FIFO")
+            if Path(paths[0]).stem != req.get("request_id", Path(paths[0]).stem):
+                raise ExportError("Coordinator smoke request path must match request_id")
             raw = req["package_id"]
         else:
             matches = [r for r in queue["active"] if all(req.get(k) == r[k] for k in

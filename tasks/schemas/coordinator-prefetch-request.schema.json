@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/blob/main/tasks/schemas/coordinator-prefetch-request.schema.json",
+  "title": "Coordinator Package Prefetch Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "request_id",
+    "coordinator_session_id",
+    "round_id",
+    "manifest_sha256",
+    "package_ids"
+  ],
+  "properties": {
+    "mode": {
+      "const": "coordinator_prefetch"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,150}$"
+    },
+    "coordinator_session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "round_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "package_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

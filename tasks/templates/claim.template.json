@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "task_id": "replace-this-task-id",
   "coordinator_session_id": "replace-coordinator-session-id",
   "worker_session_id": null,
@@ -23,7 +23,7 @@
     "work_ids": [],
     "pages": [],
     "complete_author": false,
-    "needs_retrieval": true,
+    "needs_retrieval": false,
     "asset_types": [
       "image_zip"
     ]
@@ -53,5 +53,6 @@
   ],
   "result_commit": null,
   "report_path": null,
-  "blocked_reason": null
+  "blocked_reason": null,
+  "checkpoint": null
 }

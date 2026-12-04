@@ -1,4 +1,5 @@
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -35,5 +36,39 @@ class RetrievalPlanTests(unittest.TestCase):
         with self.assertRaises(ExportError):
             plan("workflow_dispatch","refs/heads/main",{"inputs":{"package_ids":"a-001"}},self.root)
     def test_smoke(self):
-        self.write("tasks/retrieval-requests/smoke-001.json",{"mode":"coordinator_smoke","package_id":"a-001"})
+        self.write("tasks/retrieval-requests/smoke-001.json",{"mode":"coordinator_smoke","request_id":"smoke-001","package_id":"a-001"})
         self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":["tasks/retrieval-requests/smoke-001.json"]}},self.root),["a-001"])
+
+    def test_coordinator_prefetch_batch(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-001","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":manifest_sha,"package_ids":["a-001"]}
+        path = "tasks/retrieval-requests/prefetch-round02-001.json"
+        self.write(path, request)
+        self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root),["a-001"])
+
+    def test_coordinator_prefetch_rejects_occupied_fifo(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-002","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":manifest_sha,"package_ids":["a-001"]}
+        path = "tasks/retrieval-requests/prefetch-round02-002.json"
+        self.write(path, request)
+        self.write("tasks/registry/retrieval-queue.json", {"active":[{"request_id":"old"}],"waiting":[]})
+        with self.assertRaises(ExportError):
+            plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
+
+    def test_coordinator_prefetch_rejects_manifest_mismatch(self):
+        request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-003","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":"f"*64,"package_ids":["a-001"]}
+        path = "tasks/retrieval-requests/prefetch-round02-003.json"
+        self.write(path, request)
+        with self.assertRaises(ExportError):
+            plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
+
+    def test_coordinator_prefetch_rejects_duplicate_packages(self):
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-004","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":manifest_sha,"package_ids":["a-001","a-001"]}
+        path = "tasks/retrieval-requests/prefetch-round02-004.json"
+        self.write(path, request)
+        with self.assertRaises(ExportError):
+            plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root)
