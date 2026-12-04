@@ -10,9 +10,9 @@
 
 当前 Round 02 曾启动过 25 个 Worker。开始任何删除前，必须重新读取所有 Round 01 / Round 02 claim：
 
-- 对每个 Round 01 / Round 02 的 claimed/running 任务，检查 claim、checkpoint、result commit 和 GitHub commit history。**连续 60 分钟没有任何有效 checkpoint/result commit 的会话，按用户指定规则视为失效会话**；claim 的 running 状态和未来 lease 时间不构成仍在工作的证据。
+- 对每个 Round 01 / Round 02 的 claimed/running 任务，检查 claim、checkpoint、result commit 和 GitHub commit history。**失联超时固定为 3 小时**：从 `claimed_at` 或最后一次有效 Worker heartbeat/checkpoint/result commit 中较新的时间开始计算；3 小时内没有任何有效响应，才视为失效。不得使用 60 分钟规则。
 - 已有有效提交的任务也纳入本次清洁重跑，不保留其当前工作树结果；Git 历史保留审计。
-- 对 60 分钟内仍有真实进度提交的会话，停止清理并报告具体 task_id，避免破坏正在写入的结果。
+- 对 3 小时内仍有 heartbeat 或真实进度提交的会话，停止清理并报告具体 task_id，避免破坏正在写入的结果。
 - 清理前先将旧 Round 01 / Round 02 claims 设为 cancelled 并清空 owner/lease，删除对应 claim-lock 文件和 reservation；再删除旧结果与计划。不得只删文件而保留可认领状态。
 
 ## 1. 必读与启动检查
@@ -25,7 +25,7 @@
 
 用户授权清理当前工作和测试产物。旧记录通过 Git commit history 仍可追溯；当前 main 工作树清理后只保留新 Round 03 的有效任务和结果。
 
-旧 Worker 停止并获用户确认后，清理：
+旧 Worker 失联超过 3 小时或已完成停止确认后，清理：
 - Round 01 / Round 02 的 Worker claims（含 `round01-07-maycat`）；
 - Round 01 / Round 02 的 `tasks/claim-locks/<task_id>.json` 锁文件；
 - `tasks/results/round01-*`、`tasks/results/round02-*` 及 `infra-fifo-smoke-20261204` 的生成结果；
@@ -101,6 +101,16 @@ Round 01 的 Ugoira 资产和 141193997 的 71 页跨 Package 传输测试是独
 - claim SHA 冲突后不能盲目换新 SHA 重试；必须重新核对锁 owner、claim 状态和 worker_session_id。
 - Worker yield 时先提交 checkpoint、更新 ready_to_resume，再删除自己持有的锁；submitted 锁保留到 Coordinator 验收；Coordinator 在 completed/cancelled/失效接管时释放锁。
 - 已验证的 GitHub create-file 竞争测试：同一路径的两次并发创建得到一次成功、一次 422，证明 create-only 锁路径可提供唯一所有权入口。
+
+
+### 3 小时 Worker 失联与未完成状态
+
+- 每个 Worker 认领时设置 `last_activity_at=claimed_at`、`lease_expires_at=claimed_at+3h`。
+- Worker 每 30 分钟内至少写入一次 `heartbeat` event，并更新 `last_activity_at`、`updated_at`、`lease_expires_at=last_activity_at+3h`。有效 checkpoint/result commit 也更新这些字段。
+- Coordinator 以 claim 的 `last_activity_at`、事件记录、checkpoint/result commit 和 GitHub commit history 交叉判断。只有连续 3 小时无任何有效 Worker 响应，且无更晚的 Worker 写入，才判定失联；不能仅凭 status=running 或 lease 字段作判断。
+- 超时后将 claim 标记为 `failed`，`failure_reason=worker_timeout_no_heartbeat_3h`，追加 `worker_timeout` 事件，清空 `worker_session_id` 与 `lease_expires_at`，清除自己的 `claim_lock_path`，删除 owner 匹配的锁文件。保留 `claimed_at`、checkpoint、result files、result_commit 和 active-scope reservation。
+- `failed` 表示这次 Worker 会话未完成，不是任务成果被删除。Coordinator 读取 checkpoint 后显式转为 `ready_to_resume`，或无 checkpoint 时从头重新分配。重派前确认旧锁已释放、旧 Worker owner 已清空。
+- 不因单页观察耗时、会话仍显示 running 或用户没有收到消息就提前判死；3 小时未响应是唯一失联阈值。Worker 自己必须每 30 分钟 heartbeat。
 
 ## 7. 发布 8 项 Round 03 Worker 任务
 
