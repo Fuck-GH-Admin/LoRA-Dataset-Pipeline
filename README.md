@@ -77,7 +77,7 @@ prompts/
 - Coordinator 启动提示词：[COORDINATOR_SESSION_PROMPT.md](prompts/COORDINATOR_SESSION_PROMPT.md)
 - 所有 Worker 统一使用：[WORKER_SESSION_PROMPT.md](prompts/WORKER_SESSION_PROMPT.md)
 
-**Round 01 的 10 项任务作为历史测试记录保留；其中已提交结果继续验收，未完成任务由 Round 02 Coordinator 按 V1.2 规则取消。Round 02 目标为 25 个 Worker、130 张静态图片页。** [Round 01 任务计划与共享 Artifact](tasks/rounds/round01-plan.json) · [输入预检报告](tasks/rounds/round01-preflight-report.json) · [历史分支退役登记](docs/BRANCH_RETIREMENT_20261204.md) · [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)。只有 main 用于普通数据任务。
+**Round 01 / Round 02 的当前任务与测试产物将在旧 Worker 停止后清理，并按作者一致性规则重新运行 Round 03：8 位作者、123 件视觉作品、172 张图片、11 个 Package、8 个 Worker。** Ugoira 和 141193997 的 71 页传输专项不纳入视觉 Worker。历史提交仍可从 Git commit history 追溯。只有 main 用于普通数据任务。
 
 Coordinator 先完成资源预取、恢复校验和单作者任务发布。用户按 plan 中的 worker_count 启动会话；每个 Worker 只认领一个作者任务，不负责 Quark 取回或 FIFO 等待。
 
