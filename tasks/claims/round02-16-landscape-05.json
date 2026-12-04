@@ -2,10 +2,10 @@
   "task_id": "round02-16-landscape-05",
   "coordinator_session_id": "coordinator-round02-20261204",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "created_at": "2026-12-04T10:05:10.115Z",
-  "updated_at": "2026-12-04T10:08:12.787Z",
+  "updated_at": "2026-12-04T10:29:38.928Z",
   "goal": "以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。",
   "scope": {
     "author_ids": [
@@ -73,13 +73,13 @@
     "schema:1.2",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1",
-    "status:queued"
+    "status:claimed"
   ],
   "output_path": "tasks/results/round02-16-landscape-05/",
-  "worker_session_id": null,
-  "worker_declaration": null,
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "worker_session_id": "worker-round02-16-landscape-05-gpt62-20261204t102938z",
+  "worker_declaration": "Author IDs: 3199975. Packages: 3199975-d7fa3a766df0-0001. Works: 100293439, 100395694, 100660341, 104012871, 111790698. Exact page keys: 100293439:0, 100395694:0, 100660341:0, 104012871:0, 111790698:0. Goal: 以风景、建筑和自然环境的真实主体为中心进行逐页校订，纠正人物标签过度加权。 Execute using Pixiv original metadata, actual images, and existing PixAI v1/Camie v2 predictions; make page-level visual judgments, correct errors and omissions, retain only evidenced identity, and produce V1.2 English Danbooru tags, English/Chinese captions, Chinese search tags and offline vocabulary audit. Expected outputs: tasks/results/round02-16-landscape-05/{task.json,refined.jsonl,normalized.jsonl,search_zh.jsonl,checkpoint.json,report.md}. Out of scope: all other work IDs/pages/authors, Quark/FIFO/retrieval requests or Actions, new tagging models, rerunning successful coarse tagging, source data or shared infrastructure edits.",
+  "claimed_at": "2026-12-04T10:29:38.928Z",
+  "lease_expires_at": "2026-12-04T16:29:38.928Z",
   "events": [
     {
       "at": "2026-12-04T10:05:10.115Z",
@@ -98,6 +98,12 @@
       "event": "queued",
       "by": "coordinator-round02-20261204",
       "note": "Published as queued after shared-resource verification and exact 25-task/109-work/130-page coverage checks. Coordinator did not start a Worker."
+    },
+    {
+      "at": "2026-12-04T10:29:38.928Z",
+      "event": "claimed",
+      "by": "worker-round02-16-landscape-05-gpt62-20261204t102938z",
+      "note": "Atomic Worker claim via current claim-file SHA-CAS; exact reservation verified in active-scope-index; Package cache entries available, SHA-matched and unexpired. Declared exact scope, goal, expected outputs and exclusions. No Quark/FIFO activity."
     }
   ],
   "result_commit": null,
