@@ -21,19 +21,35 @@
   "claimed_at": "2026-12-05T10:21:00Z",
   "lease_expires_at": "2026-12-05T13:21:00.000Z",
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T10:21:00Z",
+  "updated_at": "2026-12-05T10:31:34.256Z",
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b01-01.json"
   ],
-  "resource_request_commit_shas": [],
-  "resource_run_ids": [],
+  "resource_request_commit_shas": [
+    "cd416daa653387b07b9cabd6cbd75b827f75cc0e"
+  ],
+  "resource_run_ids": [
+    47509559171
+  ],
   "preflight_request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b01-preflight-request.json",
-  "preflight_commit_sha": null,
-  "preflight_run_id": null,
-  "resource_status": "pending",
-  "preflight_status": "pending",
+  "preflight_commit_sha": "cd416daa653387b07b9cabd6cbd75b827f75cc0e",
+  "preflight_run_id": 47509559210,
+  "resource_status": "running",
+  "preflight_status": "pass",
+  "preflight_artifact": {
+    "id": 15928206650,
+    "run_id": 47509559210,
+    "name": "round-inputs-47509559210",
+    "size_bytes": 270902,
+    "digest": "sha256:a92cb06233694b2f6d14269b1b6c766fae38d2efbf6a5d486033d0d79858437f",
+    "expires_at": "2026-12-06T10:28:54Z"
+  },
+  "preflight_report": {
+    "status": "pass",
+    "task_count": 23,
+    "raw_shards_verified": 11
+  },
   "package_artifacts": [],
-  "preflight_artifact": null,
   "blocked_reason": null,
   "events": [
     {
@@ -41,6 +57,12 @@
       "event": "claimed_and_batch_created",
       "by": "coordinator-20261205-1821-vg7k7m",
       "note": "Atomic V1.4 author claim; task round-20261205-1821-vg7k7m-a14; 2 static pages across 2 complete works."
+    },
+    {
+      "at": "2026-12-05T10:31:34.256Z",
+      "event": "preflight_passed",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Preflight Artifact verified: Manifest SHA matched, all 11 raw shards passed SHA-256, task metadata and both coarse-tag model rows were complete, no R18/R18G exclusions."
     }
   ]
 }
