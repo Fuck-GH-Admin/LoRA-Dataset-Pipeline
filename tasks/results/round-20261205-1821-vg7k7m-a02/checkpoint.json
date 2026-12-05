@@ -3,7 +3,7 @@
   "task_id": "round-20261205-1821-vg7k7m-a02",
   "round_id": "round-20261205-1821-vg7k7m",
   "worker_session_id": "worker-20261205-p77nmhyx",
-  "status": "in_progress",
+  "status": "completed",
   "completed_page_keys": [
     {
       "work_id": 63564181,
@@ -24,9 +24,7 @@
     {
       "work_id": 65670526,
       "page": 0
-    }
-  ],
-  "remaining_page_keys": [
+    },
     {
       "work_id": 65848366,
       "page": 0
@@ -36,8 +34,9 @@
       "page": 0
     }
   ],
-  "completed_work_count": 5,
-  "remaining_work_count": 2,
+  "remaining_page_keys": [],
+  "completed_work_count": 7,
+  "remaining_work_count": 0,
   "expected_page_count": 7,
   "input_versions": {
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -115,6 +114,20 @@
       "filename": "65670526_p0.png",
       "sha256": "0e56cbbb189263609b627a7ee437d980caf243bce3037bbbf4f1ff03eef86126",
       "decoded": true
+    },
+    {
+      "work_id": 65848366,
+      "page": 0,
+      "filename": "65848366_p0.png",
+      "sha256": "ab6cafda74c9b50d96f0dcb25b425c78abe7142723b1a207d6b4d5275f64499b",
+      "decoded": true
+    },
+    {
+      "work_id": 67311382,
+      "page": 0,
+      "filename": "67311382_p0.png",
+      "sha256": "ee355d9a305a22793a16a66adc6816946de252b631cc8129e3a0b0640b518b1f",
+      "decoded": true
     }
   ],
   "unresolved_items": [
@@ -125,5 +138,6 @@
       "reason": "Unmatched in fixed vocabulary; red sheath retained in captions and canonical sheath/sheathed tags."
     }
   ],
-  "last_completed_at": "2026-12-05T13:05:41Z"
+  "last_completed_at": "2026-12-05T13:17:20.700Z",
+  "submitted_at": "2026-12-05T13:17:20.700Z"
 }
