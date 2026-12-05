@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "round_id": "round-qa-v15",
+  "author_id": 1,
+  "author_name": "Synthetic QA only",
+  "status": "published",
+  "owner_session_id": null,
+  "lease_epoch": 1,
+  "lease_expires_at": null,
+  "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "batch_id": "batch-qa-v15",
+  "package_ids": [
+    "fixture-p"
+  ],
+  "work_ids": [
+    10
+  ],
+  "worker_task_ids": [
+    "batch-qa-v15-1-1"
+  ],
+  "plan_path": "tasks/rounds/batch-qa-v15-plan.json",
+  "resource_requests": [
+    {
+      "path": "tasks/retrieval-requests/prefetch-batch-qa-v15.json",
+      "package_ids": [
+        "fixture-p"
+      ],
+      "commit_sha": null,
+      "run_id": null
+    }
+  ],
+  "preflight_request": {
+    "path": "tasks/rounds/batch-qa-v15-preflight-request.json",
+    "commit_sha": null,
+    "run_id": null
+  },
+  "package_artifacts": [
+    {
+      "package_id": "fixture-p",
+      "delivery_mode": "package_artifact",
+      "archive_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "archive_crc": true,
+      "image_count": 2,
+      "images_decoded": 2,
+      "artifacts": [
+        {
+          "artifact_id": 1,
+          "run_id": 1,
+          "artifact_name": "fixture",
+          "size_bytes": 1,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expires_at": "2030-01-02T00:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "preflight_artifact": {
+    "artifact_id": 1,
+    "run_id": 1,
+    "artifact_name": "fixture",
+    "size_bytes": 1,
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expires_at": "2030-01-02T00:00:00.000Z"
+  },
+  "resource_status": "verified",
+  "preflight_status": "pass",
+  "events": [
+    {
+      "at": "2030-01-01T00:00:00.000Z",
+      "event": "published",
+      "by": "coordinator-qa",
+      "note": "Resources validated against fixed manifest; publish author and all tasks in one commit."
+    }
+  ],
+  "updated_at": "2030-01-01T00:00:00.000Z",
+  "blocked_reason": null
+}
