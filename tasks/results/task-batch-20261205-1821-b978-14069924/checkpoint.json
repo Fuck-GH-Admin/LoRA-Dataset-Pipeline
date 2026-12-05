@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14069924",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "worker_session_id": "worker-gpt6-20261205-1796474431297-14069924",
+  "author_claim_epoch": 1,
+  "status": "complete",
+  "last_activity_at": "2026-12-05T13:00:08.126Z",
+  "lease_expires_at": "2026-12-05T16:00:08.126Z",
+  "input_versions": {
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "coarse_run_id": "pixiv-dual-20261203",
+    "vocab_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": {
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "package_id": "14069924-729e67ee602a-0001",
+    "package_artifact": {
+      "run_id": 47509642324,
+      "artifact_id": 15928735844,
+      "file_name": "quark-package-14069924.zip",
+      "size_bytes": 7195646,
+      "sha256": "00a5f590a3d873b2cc88bdf923c83a22ab5bbe5328a52c72ecb5ea83591da8b4"
+    },
+    "preflight_artifact": {
+      "run_id": 47509642315,
+      "artifact_id": 15928765304,
+      "file_name": "round-inputs-47509642315.zip",
+      "size_bytes": 439422,
+      "sha256": "0b57377622c52c61db4fdb666f0a1895b108f27ff17c0b8bbebb1380ebde1795",
+      "task_preflight_status": "pass",
+      "static_pages": 2,
+      "raw_rows": 2,
+      "pixai_v1": "ok",
+      "camie_v2": "ok"
+    },
+    "package_archive": {
+      "size_bytes": 7192235,
+      "sha256": "92318ec21670d23971b0d1e58fa4eabedd86e7d3b33dbb3b41c9edfe4d8ceddb",
+      "outer_crc": "ok",
+      "inner_zip_crc": "ok",
+      "archive_member_count": 2,
+      "archive_image_member_count": 2,
+      "expected_page_count": 2
+    },
+    "vocabulary_artifact": {
+      "run_id": 47521410790,
+      "artifact_id": 15933661461,
+      "file_name": "shared-danbooru-vocab-47521410790.zip",
+      "size_bytes": 92813928,
+      "sha256": "0e5f127914fd2668cd5e141e19c8afb8e10439403953f65340f997d5807b7051",
+      "compressed_asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "integrity_check": "ok",
+      "version": "danbooru-vocab-2026-12-03-v1"
+    }
+  },
+  "completed_works": [
+    87915756
+  ],
+  "completed_page_keys": [
+    "87915756:0",
+    "87915756:1"
+  ],
+  "remaining_page_keys": [],
+  "page_evidence": [
+    {
+      "page_key": "87915756:0",
+      "filename": "87915756_p0.jpg",
+      "image_sha256": "6188cff4f3ebb3848589675b73de05d109a6c984c161f2a3ba8e32fb0cc4c9ea",
+      "decode_status": "ok"
+    },
+    {
+      "page_key": "87915756:1",
+      "filename": "87915756_p1.jpg",
+      "image_sha256": "bc4cdafe4d1724cf304679dc53d728aba422f35f0451bf2a2ac1bbf35f042157",
+      "decode_status": "ok"
+    }
+  ],
+  "unresolved_items": [],
+  "validation": {
+    "page_key_coverage": "pass",
+    "duplicate_page_keys": 0,
+    "image_sha256": "pass",
+    "image_decode": "pass",
+    "danbooru_vocabulary": "pass",
+    "character_references": "pass",
+    "english_chinese_caption_presence": "pass",
+    "watermark_objects": "pass"
+  }
+}
