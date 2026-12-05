@@ -15,13 +15,13 @@
   "worker_task_ids": [
     "round-20261205-1821-vg7k7m-a22"
   ],
-  "status": "preparing",
-  "owner_session_id": "coordinator-20261205-1821-vg7k7m",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 1,
   "claimed_at": "2026-12-05T10:21:00Z",
-  "lease_expires_at": "2026-12-05T13:21:00.000Z",
+  "lease_expires_at": null,
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T10:31:34.256Z",
+  "updated_at": "2026-12-05T10:37:38.709Z",
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b01-01.json"
   ],
@@ -34,7 +34,7 @@
   "preflight_request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b01-preflight-request.json",
   "preflight_commit_sha": "cd416daa653387b07b9cabd6cbd75b827f75cc0e",
   "preflight_run_id": 47509559210,
-  "resource_status": "running",
+  "resource_status": "verified",
   "preflight_status": "pass",
   "preflight_artifact": {
     "id": 15928206650,
@@ -49,7 +49,38 @@
     "task_count": 23,
     "raw_shards_verified": 11
   },
-  "package_artifacts": [],
+  "package_artifacts": [
+    {
+      "package_id": "26002026-c0b46fb606e6-0001",
+      "artifact_id": 15927754954,
+      "run_id": 47509559171,
+      "name": "quark-package-26002026-c0b46fb606e6-0001-47509559171",
+      "size_bytes": 9443540,
+      "artifact_digest": "sha256:43dcd4f5b2f30c57d41b353e1006b2bd2bf430806b70e4f459581754bc471d4b",
+      "expires_at": "2026-12-06T10:30:42Z",
+      "archive_name": "package-0001.zip",
+      "archive_size": 9440541,
+      "archive_sha256": "cde8599c703e1e13e43f62ce9333061eaefb9eb3470f3e7277bad1d65dcf925d",
+      "volume_count": 1,
+      "verified_volumes": [
+        {
+          "number": 1,
+          "size": 9440541,
+          "sha256": "cde8599c703e1e13e43f62ce9333061eaefb9eb3470f3e7277bad1d65dcf925d"
+        }
+      ],
+      "verification": {
+        "outer_artifact_sha256": "43dcd4f5b2f30c57d41b353e1006b2bd2bf430806b70e4f459581754bc471d4b",
+        "outer_zip_crc": true,
+        "archive_sha256": "cde8599c703e1e13e43f62ce9333061eaefb9eb3470f3e7277bad1d65dcf925d",
+        "archive_zip_crc": true,
+        "page_keys_match": true,
+        "image_count": 1,
+        "images_decoded": 1,
+        "verified_at": "2026-12-05T10:37:38.709Z"
+      }
+    }
+  ],
   "blocked_reason": null,
   "events": [
     {
@@ -63,6 +94,13 @@
       "event": "preflight_passed",
       "by": "coordinator-20261205-1821-vg7k7m",
       "note": "Preflight Artifact verified: Manifest SHA matched, all 11 raw shards passed SHA-256, task metadata and both coarse-tag model rows were complete, no R18/R18G exclusions."
+    },
+    {
+      "at": "2026-12-05T10:37:38.709Z",
+      "event": "resources_verified_and_published",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Package Artifact 15927754954 downloaded and verified: outer Artifact digest/CRC, full archive SHA/CRC, 1 exact page keys and all image decodes. Worker task round-20261205-1821-vg7k7m-a22 is now queued."
     }
-  ]
+  ],
+  "published_at": "2026-12-05T10:37:38.709Z"
 }
