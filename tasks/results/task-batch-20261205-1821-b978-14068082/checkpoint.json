@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14068082",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "author_id": 14068082,
+  "author_claim_epoch": 1,
+  "worker_session_id": "worker-gpt6-20261205-1235z-b978-14068082",
+  "status": "in_progress",
+  "completed_page_keys": [
+    "79053224:0"
+  ],
+  "remaining_page_keys": [
+    "94481734:0"
+  ],
+  "completed_work_ids": [
+    79053224
+  ],
+  "remaining_work_ids": [
+    94481734
+  ],
+  "input_versions": {
+    "tagging_contract": "1.2",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": [
+    {
+      "type": "preflight",
+      "artifact_id": 15928765304,
+      "workflow_run_id": 47509642315,
+      "sha256": "0b57377622c52c61db4fdb666f0a1895b108f27ff17c0b8bbebb1380ebde1795",
+      "status": "verified"
+    },
+    {
+      "type": "package",
+      "artifact_id": 15928785606,
+      "workflow_run_id": 47509642324,
+      "sha256": "a3eb162f87e48cbc70ddef5a4d0b3ed8adc8ff205bd2f1a43a407b104bbf56f2",
+      "package_id": "14068082-b825826f89fe-0001",
+      "archive_sha256": "afe45c9c8cddd7be6898208f93dfb3643023086b9faa384317f0734e2949411f",
+      "status": "verified"
+    },
+    {
+      "type": "vocabulary",
+      "artifact_id": 15932654915,
+      "workflow_run_id": 47521386256,
+      "sha256": "9d98775265e686ceb75a51ff10167833d6ab4322faf0d62383b3793c2187c632",
+      "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "status": "verified"
+    }
+  ],
+  "page_evidence": [
+    {
+      "page_key": "79053224:0",
+      "filename": "79053224_p0.jpg",
+      "image_sha256": "285eb546e77561f01468f5c9c5b6886acc35976cf6967f5a45613fb68858db06",
+      "decode_status": "ok",
+      "width": 3480,
+      "height": 3508
+    }
+  ],
+  "unresolved_items": [],
+  "updated_at": "2026-12-05T12:55:59.944Z"
+}
