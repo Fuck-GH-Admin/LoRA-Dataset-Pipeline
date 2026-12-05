@@ -13,7 +13,7 @@
 - tasks/retrieval-requests/：每个 Coordinator batch 一个不可变 Quark 请求。不同请求可同时触发不同 GitHub Actions。
 - tasks/results/：Worker 独立结果目录。
 
-active-scope-index.json、package-cache.json、retrieval-queue.json 和 claim-locks/ 是旧协议遗留文件；V1.4 不读写它们。它们不是当前工作的互斥中心。
+active-scope-index.json、package-cache.json 和 claim-locks/ 是旧协议遗留文件；V1.4 不读写它们。它们不是当前工作的互斥中心。
 
 ## 2. 作者索引
 

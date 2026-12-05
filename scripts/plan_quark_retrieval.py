@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve normal package exports or Coordinator per-volume Artifact transfers."""
+"""Resolve GitHub-native Coordinator Package export requests without a FIFO."""
 import hashlib
 import json
 import os
@@ -18,8 +18,12 @@ def plan_request(event_name, ref, event, root):
         return empty
     if event_name not in ("workflow_dispatch", "push"):
         return empty
+
     request = None
-    if event_name == "push":
+    delivery_mode = "package_artifact"
+    if event_name == "workflow_dispatch":
+        raw = (event.get("inputs") or {}).get("package_ids", "")
+    else:
         paths = [
             path for path in (event.get("head_commit") or {}).get("added", [])
             if REQUEST.fullmatch(path)
@@ -28,65 +32,29 @@ def plan_request(event_name, ref, event, root):
             return empty
         if len(paths) != 1:
             raise ExportError("Add exactly one immutable retrieval request per commit")
-        request = json.loads((root / paths[0]).read_text(encoding="utf-8"))
-
-    queue = None
-    delivery_mode = "package_artifact"
-    if event_name == "workflow_dispatch":
-        queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
-        if queue["active"] or queue["waiting"]:
-            raise ExportError("Manual diagnostic cannot bypass occupied FIFO")
-        raw = (event.get("inputs") or {}).get("package_ids", "")
-    else:
-        req = request
-        if req.get("mode") == "coordinator_prefetch":
-            request_path = paths[0]
-            if Path(request_path).stem != req.get("request_id"):
-                raise ExportError("Prefetch request path must match request_id")
-            if not isinstance(req.get("coordinator_session_id"), str) or not req["coordinator_session_id"].strip():
-                raise ExportError("Coordinator prefetch requires coordinator_session_id")
-            if not isinstance(req.get("round_id"), str) or not req["round_id"].strip():
-                raise ExportError("Coordinator prefetch requires round_id")
-            manifest_path = root / "metadata/package-manifest.jsonl"
-            actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-            if req.get("manifest_sha256") != actual_manifest_sha:
-                raise ExportError("Coordinator prefetch Manifest SHA-256 mismatch")
-            package_ids = req.get("package_ids")
-            if not isinstance(package_ids, list) or not package_ids or any(not isinstance(x, str) or not x for x in package_ids):
-                raise ExportError("Coordinator prefetch requires a non-empty package_ids array")
-            if len(package_ids) != len(set(package_ids)):
-                raise ExportError("Coordinator prefetch package_ids must be unique")
-            delivery_mode = req.get("delivery_mode", "package_artifact")
-            if delivery_mode not in ("package_artifact", "volume_artifacts"):
-                raise ExportError("Unsupported Coordinator prefetch delivery_mode")
-            raw = " ".join(package_ids)
-        elif req.get("mode") == "coordinator_smoke":
-            queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
-            if queue["active"] or queue["waiting"]:
-                raise ExportError("Coordinator smoke requires empty FIFO")
-            if Path(paths[0]).stem != req.get("request_id", Path(paths[0]).stem):
-                raise ExportError("Coordinator smoke request path must match request_id")
-            raw = req["package_id"]
-        else:
-            queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
-            matches = [
-                item for item in queue["active"]
-                if all(req.get(key) == item[key] for key in
-                       ("request_id", "task_id", "worker_session_id", "package_id", "ticket"))
-            ]
-            if len(matches) != 1:
-                raise ExportError("Request does not match active FIFO permit")
-            permit = matches[0]
-            claim = json.loads(
-                (root / "tasks/claims" / (permit["task_id"] + ".json")).read_text()
-            )
-            if claim["worker_session_id"] != permit["worker_session_id"] or claim["status"] not in ("retrieving", "waiting_retrieval"):
-                raise ExportError("Claim does not own active retrieval")
-            if permit["package_id"] not in claim["scope"]["package_ids"]:
-                raise ExportError("Package outside claim scope")
-            if Path(paths[0]).stem != permit["request_id"]:
-                raise ExportError("Request path must match request_id")
-            raw = permit["package_id"]
+        request_path = paths[0]
+        request = json.loads((root / request_path).read_text(encoding="utf-8"))
+        if request.get("mode") != "coordinator_prefetch":
+            raise ExportError("Unsupported legacy retrieval mode; use coordinator_prefetch")
+        if Path(request_path).stem != request.get("request_id"):
+            raise ExportError("Prefetch request path must match request_id")
+        if not isinstance(request.get("coordinator_session_id"), str) or not request["coordinator_session_id"].strip():
+            raise ExportError("Coordinator prefetch requires coordinator_session_id")
+        if not isinstance(request.get("round_id"), str) or not request["round_id"].strip():
+            raise ExportError("Coordinator prefetch requires round_id")
+        manifest_path = root / "metadata/package-manifest.jsonl"
+        actual_manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        if request.get("manifest_sha256") != actual_manifest_sha:
+            raise ExportError("Coordinator prefetch Manifest SHA-256 mismatch")
+        package_ids = request.get("package_ids")
+        if not isinstance(package_ids, list) or not package_ids or any(not isinstance(x, str) or not x for x in package_ids):
+            raise ExportError("Coordinator prefetch requires a non-empty package_ids array")
+        if len(package_ids) != len(set(package_ids)):
+            raise ExportError("Coordinator prefetch package_ids must be unique")
+        delivery_mode = request.get("delivery_mode", "package_artifact")
+        if delivery_mode not in ("package_artifact", "volume_artifacts"):
+            raise ExportError("Unsupported Coordinator prefetch delivery_mode")
+        raw = " ".join(package_ids)
 
     records = select_packages(
         load_manifest(root / "metadata/package-manifest.jsonl"), raw
@@ -112,7 +80,7 @@ def plan_request(event_name, ref, event, root):
                     "volume_size": volume["size"],
                     "volume_sha256": volume["sha256"],
                 })
-        requested_volume_numbers = req.get("volume_numbers") if event_name == "push" and request else None
+        requested_volume_numbers = request.get("volume_numbers") if request else None
         if requested_volume_numbers is not None:
             if (
                 not isinstance(requested_volume_numbers, list)
@@ -140,14 +108,12 @@ def plan_request(event_name, ref, event, root):
 
 
 def plan(event_name, ref, event, root):
-    """Backward-compatible package-only view used by legacy callers/tests."""
     return plan_request(event_name, ref, event, root)["packages"]
 
 
 if __name__ == "__main__":
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     if os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] == "refs/heads/main":
-        # Push payloads may omit added files; inspect the exact checked-out commit.
         files = subprocess.check_output(
             ["git", "diff", "--name-only", "--diff-filter=A", "HEAD^", "HEAD", "--",
              "tasks/retrieval-requests/"],

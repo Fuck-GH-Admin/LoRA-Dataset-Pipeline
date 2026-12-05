@@ -9,4 +9,4 @@
 - tasks/retrieval-requests/<request_id>.json：不可变 Quark 请求；多个请求并行触发独立 Actions。
 - tasks/results/<task_id>/：Worker 结果。
 
-active-scope-index.json、package-cache.json、retrieval-queue.json 与 claim-locks/ 属于旧 Resource-First FIFO/单 Coordinator 协议，V1.4 不使用。不要为新任务写入这些文件。
+active-scope-index.json、package-cache.json 与 claim-locks/ 属于旧单 Coordinator 协议，V1.4 不使用。不要为新任务写入这些文件。

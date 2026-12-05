@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       package_ids:
-        description: "Exact package IDs (comma/space separated); one verified ordinary Artifact per package. Coordinator diagnostics only if queue is empty."
+        description: "Manual one-off diagnostic export. Coordinator sessions must use immutable prefetch requests."
         required: true
         type: string
   push:

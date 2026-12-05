@@ -23,21 +23,13 @@ class RetrievalPlanTests(unittest.TestCase):
     def test_pr_and_unrelated_push_no_export(self):
         self.assertEqual(plan("pull_request","refs/heads/main",{},self.root),[])
         self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":["README.md"]}},self.root),[])
-    def test_active_claim_request(self):
-        r={"request_id":"req-001","task_id":"task-001","worker_session_id":"worker-001","package_id":"a-001","ticket":1}
-        self.write("tasks/registry/retrieval-queue.json",{"active":[r],"waiting":[]})
-        self.write("tasks/claims/task-001.json",{"worker_session_id":"worker-001","status":"retrieving","scope":{"package_ids":["a-001"]}})
-        self.write("tasks/retrieval-requests/req-001.json",r)
-        event={"head_commit":{"added":["tasks/retrieval-requests/req-001.json"]}}
-        self.assertEqual(plan("push","refs/heads/main",event,self.root),["a-001"])
-        self.write("tasks/claims/task-001.json",{"worker_session_id":"other","status":"retrieving","scope":{"package_ids":["a-001"]}})
+
+    def test_legacy_fifo_request_mode_is_rejected(self):
+        path = "tasks/retrieval-requests/legacy-001.json"
+        self.write(path, {"request_id":"legacy-001","task_id":"task-001","worker_session_id":"worker-001","package_id":"a-001","ticket":1})
+        event = {"head_commit":{"added":[path]}}
         with self.assertRaises(ExportError):
             plan("push","refs/heads/main",event,self.root)
-        with self.assertRaises(ExportError):
-            plan("workflow_dispatch","refs/heads/main",{"inputs":{"package_ids":"a-001"}},self.root)
-    def test_smoke(self):
-        self.write("tasks/retrieval-requests/smoke-001.json",{"mode":"coordinator_smoke","request_id":"smoke-001","package_id":"a-001"})
-        self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":["tasks/retrieval-requests/smoke-001.json"]}},self.root),["a-001"])
 
     def test_coordinator_prefetch_batch(self):
         manifest_path = self.root / "metadata/package-manifest.jsonl"
@@ -47,18 +39,8 @@ class RetrievalPlanTests(unittest.TestCase):
         self.write(path, request)
         self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root),["a-001"])
 
-    def test_coordinator_prefetch_does_not_wait_for_legacy_fifo(self):
-        manifest_path = self.root / "metadata/package-manifest.jsonl"
-        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-        request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-002","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":manifest_sha,"package_ids":["a-001"]}
-        path = "tasks/retrieval-requests/prefetch-round02-002.json"
-        self.write(path, request)
-        self.write("tasks/registry/retrieval-queue.json", {"active":[{"request_id":"old"}],"waiting":[{"request_id":"older"}]})
-        self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root),["a-001"])
-
-
     def test_coordinator_prefetch_does_not_need_legacy_fifo_file(self):
-        (self.root / "tasks/registry/retrieval-queue.json").unlink()
+        (self.root / "tasks/registry/retrieval-queue.json").unlink(missing_ok=True)
         manifest_path = self.root / "metadata/package-manifest.jsonl"
         manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
         request = {
