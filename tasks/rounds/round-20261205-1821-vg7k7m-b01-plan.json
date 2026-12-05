@@ -108,7 +108,7 @@
       "archive_bytes": 4434153,
       "volume_count": 1,
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25670615.json",
-      "status": "preparing"
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a04",
@@ -127,7 +127,7 @@
       "archive_bytes": 5495266,
       "volume_count": 1,
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25672546.json",
-      "status": "preparing"
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a05",
@@ -325,7 +325,7 @@
       "archive_bytes": 7196871,
       "volume_count": 1,
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25884289.json",
-      "status": "preparing"
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a14",
@@ -344,7 +344,7 @@
       "archive_bytes": 10355507,
       "volume_count": 1,
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25896009.json",
-      "status": "preparing"
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a15",
@@ -446,7 +446,7 @@
       "archive_bytes": 16767745,
       "volume_count": 1,
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25991905.json",
-      "status": "preparing"
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a20",
@@ -584,7 +584,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a03.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25670615.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a04",
@@ -603,7 +603,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a04.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25672546.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a05",
@@ -801,7 +801,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a13.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25884289.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a14",
@@ -820,7 +820,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a14.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25896009.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a15",
@@ -922,7 +922,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a19.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25991905.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a20",
@@ -1056,12 +1056,12 @@
       "request_path": "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b01-01.json",
       "request_id": "prefetch-round-20261205-1821-vg7k7m-b01-01",
       "package_count": 23,
-      "status": "retrying",
+      "status": "retrying_one_job",
       "commit_sha": "cd416daa653387b07b9cabd6cbd75b827f75cc0e",
       "run_id": 47509559171,
       "delivery_mode": "package_artifact",
-      "attempts": 2,
-      "verified_package_count": 17,
+      "attempts": 3,
+      "verified_package_count": 22,
       "verified_package_ids": [
         "25662926-ea73180fc861-0001",
         "25664322-8b1d6dbb82b9-0001",
@@ -1082,12 +1082,7 @@
         "26039057-86725866823d-0001"
       ],
       "pending_package_ids": [
-        "25670615-225ff89b4e74-0001",
-        "25672546-77406c193406-0001",
-        "25884289-5ac19abc057f-0001",
-        "25896009-3156c9c848bb-0001",
-        "25903006-33c2d062380c-0001",
-        "25991905-c7448de7e1e9-0001"
+        "25903006-33c2d062380c-0001"
       ],
       "first_attempt_failed_job_ids": [
         145641554815,
@@ -1105,16 +1100,21 @@
         145644607240,
         145644607285
       ],
-      "retry_note": "Requested failed-jobs-only rerun. GitHub exposed a fresh matrix attempt with new IDs for the previously successful exports as well; their already verified first-attempt artifacts remain the registered resources and will not be downloaded again. If another retry is needed, rerun individual failed job IDs rather than the run-level endpoint."
+      "retry_note": "First failed-jobs-only run-level rerun expanded the full matrix. After that attempt, only the remaining failed package job was retried individually with rerun_workflow_job; all other first- or second-attempt verified artifacts remain registered and are not re-downloaded.",
+      "failed_package_ids": [
+        "25903006-33c2d062380c-0001"
+      ],
+      "individual_retry_job_id": 145645636576,
+      "last_error_code": "1007"
     }
   ],
   "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md",
   "claim_schema_path": "tasks/schemas/claim.schema.json",
-  "updated_at": "2026-12-05T10:41:49.458Z",
-  "published_author_count": 17,
-  "published_task_count": 17,
-  "verified_package_count": 17,
-  "verified_static_page_count": 81,
-  "verified_static_work_count": 73,
-  "remaining_author_count": 6
+  "updated_at": "2026-12-05T10:44:36.142Z",
+  "published_author_count": 22,
+  "published_task_count": 22,
+  "verified_package_count": 22,
+  "verified_static_page_count": 90,
+  "verified_static_work_count": 82,
+  "remaining_author_count": 1
 }
