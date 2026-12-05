@@ -1,0 +1,34 @@
+const P=require('../scripts/coordination_protocol.cjs');
+const result=(function tests(P){
+  const now=Date.parse("2030-01-01T00:00:00Z"),at=new Date(now).toISOString(),expiry=new Date(now+86400000).toISOString(),h="a".repeat(64), r={schema_version:"2.0",coordination_version:"1.5",status:"active",round_id:"round-test",manifest_sha256:h,base_commit:"abcdefg",source_run_id:"raw",vocabulary_version:"vocab",annotation_contract:"V1.2",opened_at:at};
+  const artifact={artifact_id:1,run_id:1,artifact_name:"test",size_bytes:1,sha256:h,expires_at:expiry};
+  const a={schema_version:"1.1",round_id:r.round_id,author_id:1,author_name:"test",status:"preparing",owner_session_id:"c",lease_epoch:1,lease_expires_at:expiry,manifest_sha256:h,batch_id:"batch-test",package_ids:["p"],work_ids:[10],worker_task_ids:["task-test"],resource_requests:[{path:"tasks/retrieval-requests/test.json",package_ids:["p"]}],preflight_request:{path:"tasks/rounds/test-preflight-request.json"},events:[],updated_at:at,resource_status:"pending",preflight_status:"pending",package_artifacts:[],preflight_artifact:null};
+  const t={schema_version:"1.3",round_id:r.round_id,task_id:"task-test",coordinator_session_id:"c",operation:"author_batch",status:"draft",stage:"draft",worker_epoch:0,author_claim_path:P.ap(r.round_id,1),author_claim_epoch:1,worker_session_id:null,worker_declaration:null,scope:{author_ids:[1],package_ids:["p"],work_ids:[10],pages:[{work_id:10,page:0},{work_id:10,page:1}],complete_author:true,needs_retrieval:true,asset_types:["image_zip"]},inputs:{manifest_sha256:h,base_commit:r.base_commit,source_run_id:r.source_run_id,vocabulary_version:r.vocabulary_version,schema_version:"1.2"},output_path:"tasks/results/task-test/",created_at:at,updated_at:at,events:[],lease_expires_at:null,last_activity_at:null,checkpoint:null};
+  const evidence={manifest_sha256:h,preflight_status:"pass",preflight_artifact:artifact,package_artifacts:[{package_id:"p",delivery_mode:"package_artifact",archive_sha256:h,archive_crc:true,image_count:2,images_decoded:2,artifacts:[artifact]}]};
+  let passed=[];function test(n,f){f();passed.push(n)}function assert(x){if(!x)throw Error("assert failed")}function rejects(f){let fail=false;try{f()}catch{fail=true}assert(fail)}
+  const pub=P.publish(r,a,[t],"c",1,evidence,now),b=pub.author,q=pub.tasks[0],w=P.claim(r,q,b,"w1",now);
+  test("round validation",()=>P.validateRound(r));
+  test("draft cannot be claimed",()=>assert(!P.eligible(r,t,a,now)));
+  test("publish atomic plan",()=>assert(b.status==="published"&&q.status==="queued"));
+  test("missing resource cannot publish",()=>rejects(()=>P.publish(r,a,[t],"c",1,{...evidence,package_artifacts:[]},now)));
+  test("expired artifact cannot publish",()=>rejects(()=>P.publish(r,a,[t],"c",1,{...evidence,preflight_artifact:{...artifact,expires_at:at}},now)));
+  test("no expired artifact claim",()=>assert(!P.eligible(r,q,{...b,preflight_artifact:{...artifact,expires_at:at}},now)));
+  test("worker declaration type",()=>rejects(()=>P.validateTask({...q,worker_declaration:{}},r)));
+  test("exclusive live claim",()=>rejects(()=>P.claim(r,w,b,"w2",now+1)));
+  test("expired worker reclaim increments fence",()=>assert(P.claim(r,w,b,"w2",now+3*3600000+1).worker_epoch===2));
+  test("old worker rejected",()=>{const w2=P.claim(r,w,b,"w2",now+3*3600000+1);rejects(()=>P.progress(r,w2,b,"w1",1,"visual_refinement",now+3*3600000+2));});
+  test("round closure fences writers",()=>rejects(()=>P.claim({...r,status:"closed",round_id:null},q,b,"w",now)));
+  test("author epoch fences writers",()=>rejects(()=>P.claim(r,q,{...b,lease_epoch:2},"w",now)));
+  test("coordinator takeover preserves requests",()=>{const a2=P.takeover(r,{...a,lease_expires_at:at},"c2",now);assert(a2.lease_epoch===2&&a2.resource_requests[0].path===a.resource_requests[0].path);});
+  test("old coordinator cannot publish",()=>rejects(()=>P.publish(r,{...a,lease_epoch:2},[t],"c",1,evidence,now)));
+  test("terminal Action success awaits verification",()=>assert(P.observe(r,a,"c",1,[{id:1,status:"completed",conclusion:"success",artifacts:[artifact]}],now).resource_status==="awaiting_verification"));
+  test("terminal Action partial failure preserved",()=>assert(P.observe(r,a,"c",1,[{id:1,status:"completed",conclusion:"failure",artifacts:[artifact]}],now).resource_status==="partial"));
+  test("terminal Action all failure blocked",()=>assert(P.observe(r,a,"c",1,[{id:1,status:"completed",conclusion:"failure",artifacts:[]}],now).resource_status==="blocked"));
+  const files=n=>{const keys=["10:0","10:1"].slice(0,n),j=keys.map(page_key=>JSON.stringify({page_key})).join("\n")+"\n";return {"refined.jsonl":j,"normalized.jsonl":j,"search_zh.jsonl":j,"checkpoint.json":JSON.stringify({completed_page_keys:keys,remaining_page_keys:["10:0","10:1"].slice(n)}),"report.md":"fixture"};};
+  test("partial checkpoint",()=>assert(P.outputTransition(r,w,b,"w1",1,files(1),false,now).task.checkpoint.completed_pages===1));
+  test("incomplete submit refused",()=>rejects(()=>P.outputTransition(r,w,b,"w1",1,files(1),true,now)));
+  test("submission clears lease",()=>{const s=P.outputTransition(r,w,b,"w1",1,files(2),true,now);assert(s.task.status==="submitted"&&s.task.lease_expires_at===null&&s.files["tasks/results/task-test/task.json"]);});
+  test("duplicate output rejected",()=>rejects(()=>P.coverage(t,{...files(2),"refined.jsonl":'{"page_key":"10:0"}\n{"page_key":"10:0"}'},true)));
+  test("yield keeps task recoverable",()=>assert(P.release(r,w,b,"w1",1,"pause",now).status==="ready_to_resume"));
+  return {passed,fixture:{r,a,t,evidence,now}};
+})(P); console.log(JSON.stringify({passed:result.passed.length,tests:result.passed},null,2));
