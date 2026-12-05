@@ -1,0 +1,127 @@
+{
+  "checkpoint_version": "1.0",
+  "task_id": "task-batch-20261205-1821-b978-14070121",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "worker_session_id": "worker-gpt6-1796474545993-a5hradc-14070121",
+  "status": "completed",
+  "checkpoint_at": "2026-12-05T13:08:35Z",
+  "completed_page_keys": [
+    "73404012:0",
+    "73543130:0",
+    "74154201:0",
+    "79156761:0",
+    "79762223:0"
+  ],
+  "remaining_page_keys": [],
+  "completed_work_ids": [
+    73404012,
+    73543130,
+    74154201,
+    79156761,
+    79762223
+  ],
+  "completed_page_count": 5,
+  "total_page_count": 5,
+  "input_versions": {
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "raw_run_id": "pixiv-dual-20261203",
+    "vocab_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": {
+    "package_artifact_id": 15928207237,
+    "preflight_artifact_id": 15928765304,
+    "package_id": "14070121-6d171a36e982-0001",
+    "package_archive_sha256": "a0735f0292d6fcfba809701a84113e06d2e3df8f647842d9a1f2286853a4ccb3",
+    "outer_artifact_crc": "passed",
+    "package_volume_sha_and_size": "passed",
+    "inner_archive_sha_and_crc": "passed",
+    "page_paths_and_count": "passed",
+    "image_decode_and_sha": "5/5 passed"
+  },
+  "validation": {
+    "page_key_coverage": "5/5 exact",
+    "duplicate_page_keys": 0,
+    "missing_page_keys": 0,
+    "image_sha_matches": 5,
+    "image_decode_passes": 5,
+    "all_emitted_tags_in_vocab": true,
+    "all_emitted_tags_active": true,
+    "character_references_valid": true,
+    "characters_empty_or_confirmed": true,
+    "english_captions": 5,
+    "chinese_captions": 5,
+    "watermark_objects": 5
+  },
+  "unresolved_items": [
+    {
+      "page_key": "73404012:0",
+      "candidate": "background",
+      "source": "Pixiv: 背景",
+      "vocab_match": "deprecated_unmapped",
+      "reason": "No active canonical tag; the visual scene is represented by scenery and cityscape."
+    },
+    {
+      "page_key": "73404012:0",
+      "candidate": "urban_sprawl",
+      "source": "Pixiv: スプロール現象",
+      "vocab_match": "unmatched",
+      "reason": "No direct canonical tag; represented by urban and cityscape."
+    },
+    {
+      "page_key": "73543130:0",
+      "candidate": "background",
+      "source": "Pixiv: 背景",
+      "vocab_match": "deprecated_unmapped",
+      "reason": "No active canonical tag; represented by scenery and cityscape."
+    },
+    {
+      "page_key": "73543130:0",
+      "candidate": "photobash",
+      "source": "Pixiv: フォトバッシュ",
+      "vocab_match": "unmatched",
+      "reason": "Workflow/production technique, not a visual content tag in the pinned vocabulary."
+    },
+    {
+      "page_key": "74154201:0",
+      "candidate": "background",
+      "source": "Pixiv: 背景",
+      "vocab_match": "deprecated_unmapped",
+      "reason": "No active canonical tag; represented by scenery and cityscape."
+    },
+    {
+      "page_key": "74154201:0",
+      "candidate": "urban_sprawl",
+      "source": "Pixiv: スプロール現象",
+      "vocab_match": "unmatched",
+      "reason": "No direct canonical tag; represented by urban and cityscape."
+    },
+    {
+      "page_key": "74154201:0",
+      "candidate": "高収入求人情報バニラ",
+      "source": "Pixiv tag / visible sign",
+      "vocab_match": "not_applicable",
+      "reason": "Literal advertising text, not a Danbooru visual tag; retained in source metadata."
+    },
+    {
+      "page_key": "79156761:0",
+      "candidate": "background",
+      "source": "Pixiv: 背景",
+      "vocab_match": "deprecated_unmapped",
+      "reason": "No active canonical tag; represented by scenery and cityscape."
+    },
+    {
+      "page_key": "79156761:0",
+      "candidate": "風景10000users入り",
+      "source": "Pixiv tag",
+      "vocab_match": "not_applicable",
+      "reason": "Popularity/ranking marker; excluded from training tags."
+    },
+    {
+      "page_key": "79762223:0",
+      "candidate": "background",
+      "source": "Pixiv: 背景",
+      "vocab_match": "deprecated_unmapped",
+      "reason": "No active canonical tag; represented by scenery and cityscape."
+    }
+  ]
+}
