@@ -47,7 +47,7 @@
 - Quark 取回代码自动重试临时网盘错误：1007、53000、429、5xx、网络中断、连接重置、超时等，最多六次，指数退避并加入随机抖动；明确的授权失效、权限拒绝、文件不存在等永久错误快速失败。重试成功后继续校验，不重复下载已成功 Package。超过重试次数时只重跑失败 Job，不重跑成功 Job。
 - 实际下载每个 Package Artifact 到工作区，核对 Manifest SHA、Artifact 内容、分卷 SHA/size/顺序、完整 ZIP SHA-256、ZIP CRC、页路径、图片数和图片解码。Action 绿勾不是实际恢复通过。
 - 普通聚合 Artifact 超过当前连接器 100 MB 物化限制时，使用 Manifest 原始分卷 Artifact，逐卷下载并重组；每个原始卷不超过 45,000,000 bytes。
-- Artifact 只作为短期交付物，保留期 1 天；不建设共享 Package 存储池，不把 Artifact 当长期仓库。每个 author claim 记录本作者任务所需的 preflight Artifact 和 Package Artifact ID、run ID、名称、大小、过期时间。
+- Artifact 只作为短期交付物，保留期 1 天；不建设共享 Package 存储池，不把 Artifact 当长期仓库。每个 author claim 记录 resource_request_paths、resource_request_commit_shas、resource_run_ids、preflight_commit_sha、preflight_run_id、resource_status、preflight_status，以及本作者任务所需的 preflight Artifact 和 Package Artifact ID、run ID、名称、大小、过期时间。恢复会话只读取这些已登记的 run ID，不扫描全仓库 Actions 历史。
 - 某作者的全部任务依赖已验证后，将该作者 claim 改为 published，清空 Coordinator lease；对应 Worker claims 改为 queued，并同步资源引用。不同作者可以分别发布，不等待整个批次或其他 Coordinator 完成。
 - 若资源暂时失败，保留 author claim 和 batch 状态，说明失败 Package/Job；不要阻塞其他作者。可以继续扫描新窗口。不得启动 Worker 会话。
 

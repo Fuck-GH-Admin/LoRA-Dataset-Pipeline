@@ -18,12 +18,18 @@
     "work_ids",
     "worker_task_ids",
     "plan_path",
-    "resource_request_path",
     "preflight_request_path",
     "package_artifacts",
     "preflight_artifact",
     "events",
-    "updated_at"
+    "updated_at",
+    "resource_request_paths",
+    "resource_request_commit_shas",
+    "resource_run_ids",
+    "preflight_commit_sha",
+    "preflight_run_id",
+    "resource_status",
+    "preflight_status"
   ],
   "properties": {
     "schema_version": {
@@ -103,9 +109,6 @@
       "uniqueItems": true
     },
     "plan_path": {
-      "type": "string"
-    },
-    "resource_request_path": {
       "type": "string"
     },
     "preflight_request_path": {
@@ -239,6 +242,62 @@
       "type": [
         "string",
         "null"
+      ]
+    },
+    "resource_request_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "resource_request_commit_shas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{40}$"
+      },
+      "uniqueItems": true
+    },
+    "resource_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "preflight_commit_sha": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{40}$"
+    },
+    "preflight_run_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "resource_status": {
+      "enum": [
+        "pending",
+        "queued",
+        "running",
+        "partial",
+        "verified",
+        "blocked"
+      ]
+    },
+    "preflight_status": {
+      "enum": [
+        "pending",
+        "queued",
+        "running",
+        "pass",
+        "blocked"
       ]
     }
   }
