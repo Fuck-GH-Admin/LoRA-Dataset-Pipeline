@@ -402,7 +402,7 @@ def download_volume(
 ) -> Path:
     children: list[dict[str, Any]] = []
     matches: list[dict[str, Any]] = []
-    for listing_attempt in range(1, 4):
+    for listing_attempt in range(1, QUARK_MAX_ATTEMPTS + 1):
         children = browser.browse(target_fid)
         matches = [item for item in children if browser.item_name(item) == volume["file"]]
         if len(matches) == 1:
@@ -411,13 +411,13 @@ def download_volume(
             raise ExportError(
                 f"Quark volume {volume['file']!r} expected one exact match, found {len(matches)}."
             )
-        if listing_attempt < 3:
+        if listing_attempt < QUARK_MAX_ATTEMPTS:
             delay = _quark_retry_delay(listing_attempt)
             print(f"Quark listing did not yet show the requested volume; retrying in {delay:.1f}s.", flush=True)
             time.sleep(delay)
     if len(matches) != 1:
         raise ExportError(
-            f"Quark volume {volume['file']!r} was not found after 3 directory listings."
+            f"Quark volume {volume['file']!r} was not found after 6 directory listings."
         )
 
     item = matches[0]

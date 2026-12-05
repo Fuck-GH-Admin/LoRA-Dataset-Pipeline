@@ -146,5 +146,43 @@ class QuarkRetryTests(unittest.TestCase):
             self.assertEqual(attempts["count"],1)
 
 
+    def test_download_retries_temporary_listing_miss_until_volume_appears(self):
+        payload = b"eventually-visible-volume"
+        expected_sha = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cli = root / "scripts" / "quark-drive.cjs"
+            cli.parent.mkdir(parents=True)
+            cli.write_text("", encoding="utf-8")
+            browser = QuarkBrowser(cli, root / "work", {})
+            listing = {"count":0}
+            def fake_browse(fid):
+                listing["count"] += 1
+                if listing["count"] < 4:
+                    return []
+                return [{"filename":"volume.zip.001","fid":"file-fid","file_type":"1","size":len(payload)}]
+            browser.browse = fake_browse
+            attempts = {"count":0}
+            def fake_run_cli(cli_path,args,env,timeout=1800):
+                attempts["count"] += 1
+                output_dir = Path(args[args.index("--output-dir") + 1])
+                output_dir.mkdir(parents=True,exist_ok=True)
+                (output_dir / "volume.zip.001").write_bytes(payload)
+                return (
+                    subprocess.CompletedProcess(["node"],0,"",""),
+                    [{"action":"download","type":"result","code":0,"msg":"ok"}],
+                )
+            with patch("quark_package_export.run_cli",side_effect=fake_run_cli), patch("quark_package_export.time.sleep"):
+                result=download_volume(
+                    browser,"folder-fid",
+                    {"file":"volume.zip.001","size":len(payload),"sha256":expected_sha},
+                    root/"volumes",{},
+                )
+            self.assertEqual(listing["count"],4)
+            self.assertEqual(attempts["count"],1)
+            self.assertEqual(result.read_bytes(),payload)
+
+
+
 if __name__ == "__main__":
     unittest.main()
