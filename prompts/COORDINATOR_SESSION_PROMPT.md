@@ -18,7 +18,7 @@
 - 读取 metadata/author-index-manifest.json，确认 source_manifest_sha256 与当前轮次一致；再读取 metadata/author-index.jsonl。该索引由 scripts/build_author_index.py 从 Package Manifest 生成，已包含作者、静态作品、页码、Package 依赖。不要每轮重建或重新遍历全数据集。
 - 生成随机起点 n，选取随机窗口 x（建议 16—32 条），从 n 开始顺序扫描，越过索引末尾时回到开头。只处理 static_page_count 大于 0 的作者；Ugoira 不混入普通静态批次。
 - 作者认领路径固定为 tasks/author-claims/<round_id>-<author_id>.json。路径不存在表示可尝试认领；status=published/completed/excluded 或有效租约中的 claimed/preparing 都直接跳过。
-- 首次认领使用 Git Data API：读取当前 main head/tree，确认候选作者认领文件不存在；在同一个 tree/commit 中写入本批所有 author claim、Worker draft claims、batch plan、一个 preflight request 和一个 Quark retrieval request；用 update_ref(expected_sha=读取时的 main SHA, force=false) 原子推进 main。成功即同时取得本批作者所有权并发布两个 Action 请求。
+- 首次认领使用 Git Data API：读取当前 main head/tree，确认候选作者认领文件不存在；在同一个 tree/commit 中写入本批所有 author claim、Worker draft claims、batch plan、一个 preflight request 和一个 Quark retrieval request；用 update_ref(expected_sha=读取时的 main SHA, force=false) 原子推进 main。成功即同时取得本批作者所有权并发布两个 Action 请求。author claim 初始化时必须写 resource_request_paths、resource_request_commit_shas、resource_run_ids（初始可为空数组）、preflight_commit_sha（初始可为 null）、preflight_run_id（初始可为 null）、resource_status=pending、preflight_status=pending。
 - 若 update_ref 因 main 前进而冲突，重新读取 main，只复查本批作者认领路径：已出现且租约有效/已发布的作者跳过；其余候选重新构建 tree 并重试。不得 force push、覆盖别人认领或因为分支冲突等待。
 - 已存在的 author claim 若为 claimed/preparing 且 lease_expires_at 已过期，可用当前 blob SHA-CAS 接管，lease_epoch 加一并更换 owner_session_id。published/completed/excluded 永不被普通扫描重新认领。
 - 每次更新 author claim、发布任务或写入资源状态前，都要核对 owner_session_id 与 lease_epoch。旧 owner 恢复后发现 epoch 已变化，立即停止写入。租约只用于恢复失联会话，不是全局锁。
@@ -38,7 +38,7 @@
 - 从作者索引汇总去重 package_ids；为每位作者生成 task_id 和完整 page keys。每个任务 status=draft，author_claim_path 与 author_claim_epoch 指向其作者认领记录。
 - 写入一个 batch plan，包含所有 draft task；写入一个 preflight request；写入一个 coordinator_prefetch request，package_ids 去重且不超过 GitHub Matrix 256 项上限。若超过 256 个 Package，拆成多个独立请求文件/提交，每个请求不超过 256 个 Package；不要按图片数拆分。
 - 将 author claims、draft claims、batch plan、preflight request、Quark request 尽可能放在同一个 Git tree/commit 中。这样两个 GitHub Actions 工作流由同一提交触发并行执行。不要创建 FIFO 请求，不检查全局 FIFO 是否为空。
-- 资源请求文件不可变。接管旧 author claim 时，先查它记录的 batch_id、request path 和 commit SHA；已有请求就查询原 Action 并接续，不要重复下载成功 Package。
+- 资源请求文件不可变。提交后立即按对应 commit SHA 查询 Actions run，并把 request path、commit SHA、run ID 写回每个相关 author claim；预检 run ID 同样写回。每次检查只查询 claim 中登记的 run ID，不搜索全仓库 Actions。接管旧 author claim 时，先查它记录的 batch_id、request path、commit SHA 和 run ID；已有请求就接续，不要重复下载成功 Package。若 Package 数超过 256，拆成多个 request，每个 request 独立提交并将所有路径/SHA/run ID 追加到 author claim。
 
 ## 5. 资源准备与发布
 

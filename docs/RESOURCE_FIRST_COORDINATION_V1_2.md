@@ -26,7 +26,7 @@ scripts/build_author_index.py 从 metadata/package-manifest.jsonl 生成 author-
 - 所有 Coordinator 使用同一个 active round，但不互相通信、不互相等待、不维护共享游标。
 - 每个 Coordinator 随机选择作者索引位置 n，随机选择局部窗口 x（建议 16—32），从 n 顺序扫描 x 位作者；可回绕。
 - 对每个作者生成唯一 author claim 路径。首次认领通过 Git Data tree/commit 和 update_ref(expected_sha) 原子写入。两个 Coordinator 同时竞争同一作者时，只有一个分支更新成功；失败方读取新 main，若目标 claim 已存在则跳过，若只是其他路径使 main 前进则基于新 tree 重试。
-- 一个局部窗口中成功认领的作者组成一个 batch。一个 batch 只创建一个 preflight request 和一个 Quark retrieval request；两个工作流由同一 commit 触发并行运行。
+- 一个局部窗口中成功认领的作者组成一个 batch。一个 batch 创建一个 preflight request 和一个或多个 Quark retrieval request；普通情况下两个工作流由同一 commit 触发并行运行。超过 256 个 Package 时，Quark requests 分批提交，每个请求独立触发 Action。
 - 不设置全局 Coordinator 数量、Worker 数量、Action 槽位或 Package 队列。不同作者/批次互不依赖。
 
 ## 4. 作者与任务粒度
@@ -40,7 +40,7 @@ scripts/build_author_index.py 从 metadata/package-manifest.jsonl 生成 author-
 ## 5. 原子认领和恢复
 
 - 作者首次认领与批量任务发布使用 GitHub Git Tree + Commit + update_ref(expected_sha)；不得 force push。
-- author claim 有 owner_session_id、lease_expires_at 和 lease_epoch。租约过期后可通过 blob SHA-CAS 接管并递增 epoch。每次发布前核对 epoch；旧 owner 恢复后不能写入新 owner 的任务。
+- author claim 有 owner_session_id、lease_expires_at 和 lease_epoch。租约过期后可通过 blob SHA-CAS 接管并递增 epoch。每次发布前核对 epoch；旧 owner 恢复后不能写入新 owner 的任务。author claim 同时持久化 resource_request_paths、resource_request_commit_shas、resource_run_ids、preflight_commit_sha、preflight_run_id、resource_status 和 preflight_status；Coordinator 恢复时只检查这些登记的 run，不扫描全仓库 Actions 历史。
 - Worker 直接对 tasks/claims/<task_id>.json 执行 SHA-CAS，将 queued 改为 claimed。无需额外锁文件。409/422 后重读目标文件；如果状态已变化就跳过，如果仍可认领则用最新 SHA 重试。
 - Worker task 必须携带 author_claim_path 和 author_claim_epoch；只有当前 author claim 为 published 且 epoch 一致时才可认领。
 - Coordinator 资源准备完成后发布单个作者的任务，不等待其他作者或整个批次完成。每个 Worker 只认领一个任务。

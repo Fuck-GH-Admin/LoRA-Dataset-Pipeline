@@ -4,7 +4,7 @@
 
 ## Coordinator batch 请求
 
-- 每个 Coordinator 从随机作者窗口取得若干完整作者后，汇总并去重这些作者的 package_ids。
+- 每个 Coordinator 从随机作者窗口取得若干完整作者后，汇总并去重这些作者的 package_ids。每个 author claim 初始化时记录 request 路径数组、request commit SHA 数组、Action run ID 数组及资源/预检状态。
 - 在 batch plan 同一提交中创建一个不可变文件：tasks/retrieval-requests/<request_id>.json。
 - 请求符合 tasks/schemas/coordinator-prefetch-request.schema.json，包含 mode=coordinator_prefetch、request_id、coordinator_session_id、round_id、batch_id、manifest_sha256、author_ids、package_ids、delivery_mode。
 - 每个请求独立触发 Quark package export workflow。多个 Coordinator 可以同时提交不同 request；不检查 FIFO、不要求 FIFO 为空、不申请许可、不互相等待。
