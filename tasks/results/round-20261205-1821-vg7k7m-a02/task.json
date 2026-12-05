@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round-20261205-1821-vg7k7m-a02",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "author_id": 25664322,
+  "author_name": "倖月蛍",
+  "worker_session_id": "worker-20261205-p77nmhyx",
+  "status": "submitted",
+  "package_id": "25664322-8b1d6dbb82b9-0001",
+  "scope": {
+    "complete_author": true,
+    "work_ids": [
+      63564181,
+      63673652,
+      63920782,
+      64400639,
+      65670526,
+      65848366,
+      67311382
+    ],
+    "page_keys": [
+      {
+        "work_id": 63564181,
+        "page": 0
+      },
+      {
+        "work_id": 63673652,
+        "page": 0
+      },
+      {
+        "work_id": 63920782,
+        "page": 0
+      },
+      {
+        "work_id": 64400639,
+        "page": 0
+      },
+      {
+        "work_id": 65670526,
+        "page": 0
+      },
+      {
+        "work_id": 65848366,
+        "page": 0
+      },
+      {
+        "work_id": 67311382,
+        "page": 0
+      }
+    ],
+    "expected_works": 7,
+    "expected_pages": 7
+  },
+  "input_versions": {
+    "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "resource_evidence": {
+    "preflight_artifact": {
+      "artifact_id": 15928206650,
+      "run_id": 47509559210,
+      "sha256": "a92cb06233694b2f6d14269b1b6c766fae38d2efbf6a5d486033d0d79858437f",
+      "size_bytes": 270902,
+      "status": "pass",
+      "input_manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5"
+    },
+    "package_artifact": {
+      "artifact_id": 15928775362,
+      "run_id": 47509559171,
+      "artifact_sha256": "ef2e4aa765d661ab847d1ae5c5068a4137b3faab881ee51e3101b15ef4138b91",
+      "package_id": "25664322-8b1d6dbb82b9-0001",
+      "archive_sha256": "e56382665061024ce924edecc94d382acb4f2e5c2674734d63f2011c2961b03e",
+      "archive_size": 34529818,
+      "outer_zip_crc": true,
+      "inner_zip_crc": true,
+      "manifest_page_count": 7,
+      "archive_image_count": 7,
+      "decoded_image_count": 7,
+      "image_sha256_matches": 7
+    },
+    "vocabulary_artifact": {
+      "artifact_id": 15933661461,
+      "run_id": 47521410790,
+      "artifact_sha256": "0e5f127914fd2668cd5e141e19c8afb8e10439403953f65340f997d5807b7051",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "compressed_asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "sqlite_integrity_check": "ok",
+      "final_tag_count": 161
+    }
+  },
+  "results": {
+    "refined_path": "tasks/results/round-20261205-1821-vg7k7m-a02/refined.jsonl",
+    "normalized_path": "tasks/results/round-20261205-1821-vg7k7m-a02/normalized.jsonl",
+    "search_zh_path": "tasks/results/round-20261205-1821-vg7k7m-a02/search_zh.jsonl",
+    "checkpoint_path": "tasks/results/round-20261205-1821-vg7k7m-a02/checkpoint.json",
+    "report_path": "tasks/results/round-20261205-1821-vg7k7m-a02/report.md"
+  },
+  "validation": {
+    "page_keys_exact": true,
+    "duplicate_page_keys": 0,
+    "missing_page_keys": 0,
+    "image_sha_matches": 7,
+    "images_decoded": 7,
+    "outer_artifact_crc": true,
+    "inner_package_crc": true,
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "all_final_tags_valid": true,
+    "character_references_valid": true,
+    "watermark_checked": true
+  },
+  "unresolved_tag_candidates": [
+    {
+      "work_id": 64400639,
+      "page": 0,
+      "candidate": "red_scabbard",
+      "reason": "Unmatched in fixed vocabulary; retained descriptively and replaced by canonical sheath/sheathed tags."
+    }
+  ],
+  "submitted_at": "2026-12-05T13:18:10.734Z",
+  "result_commit": "1356e523e6709a2f84e24206bbafca3ff73bc120",
+  "report_path": "tasks/results/round-20261205-1821-vg7k7m-a02/report.md"
+}
