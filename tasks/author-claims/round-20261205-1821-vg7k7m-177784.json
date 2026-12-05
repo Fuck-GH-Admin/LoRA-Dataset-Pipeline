@@ -21,17 +21,21 @@
   "claimed_at": "2026-12-05T10:52:24.662Z",
   "lease_expires_at": "2026-12-05T13:52:24.662Z",
   "created_at": "2026-12-05T10:52:24.662Z",
-  "updated_at": "2026-12-05T10:52:24.662Z",
+  "updated_at": "2026-12-05T10:54:24.840Z",
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b02-01.json"
   ],
-  "resource_request_commit_shas": [],
-  "resource_run_ids": [],
+  "resource_request_commit_shas": [
+    "c16435f01220d769e2c45ccb7a7617a47dcc582b"
+  ],
+  "resource_run_ids": [
+    47511693130
+  ],
   "preflight_request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b02-preflight-request.json",
-  "preflight_commit_sha": null,
-  "preflight_run_id": null,
-  "resource_status": "pending",
-  "preflight_status": "pending",
+  "preflight_commit_sha": "c16435f01220d769e2c45ccb7a7617a47dcc582b",
+  "preflight_run_id": 47511693131,
+  "resource_status": "running",
+  "preflight_status": "running",
   "package_artifacts": [],
   "preflight_artifact": null,
   "blocked_reason": null,
@@ -41,6 +45,12 @@
       "event": "claimed_and_batch_created",
       "by": "coordinator-20261205-1821-vg7k7m",
       "note": "Atomic V1.4 author claim; 1 Worker task(s); 25 static pages across 18 complete works."
+    },
+    {
+      "at": "2026-12-05T10:54:24.840Z",
+      "event": "action_runs_registered",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Request commit c16435f01220d769e2c45ccb7a7617a47dcc582b; Quark run 47511693130; preflight run 47511693131."
     }
   ]
 }
