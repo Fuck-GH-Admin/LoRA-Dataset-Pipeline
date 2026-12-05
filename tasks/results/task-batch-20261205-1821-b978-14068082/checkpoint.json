@@ -5,19 +5,17 @@
   "author_id": 14068082,
   "author_claim_epoch": 1,
   "worker_session_id": "worker-gpt6-20261205-1235z-b978-14068082",
-  "status": "in_progress",
+  "status": "complete",
   "completed_page_keys": [
-    "79053224:0"
-  ],
-  "remaining_page_keys": [
+    "79053224:0",
     "94481734:0"
   ],
+  "remaining_page_keys": [],
   "completed_work_ids": [
-    79053224
-  ],
-  "remaining_work_ids": [
+    79053224,
     94481734
   ],
+  "remaining_work_ids": [],
   "input_versions": {
     "tagging_contract": "1.2",
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -59,8 +57,22 @@
       "decode_status": "ok",
       "width": 3480,
       "height": 3508
+    },
+    {
+      "page_key": "94481734:0",
+      "filename": "94481734_p0.jpg",
+      "image_sha256": "d0b990f8134a93ad2c6266280d78d8d61931129569295b948a32f2bd38593271",
+      "decode_status": "ok",
+      "width": 2480,
+      "height": 3508
     }
   ],
+  "vocabulary_validation": {
+    "status": "passed",
+    "version": "danbooru-vocab-2026-12-03-v1",
+    "unresolved_tags": 0,
+    "deprecated_unmapped_final_tags": 0
+  },
   "unresolved_items": [],
-  "updated_at": "2026-12-05T12:55:59.944Z"
+  "updated_at": "2026-12-05T12:58:17.035Z"
 }
