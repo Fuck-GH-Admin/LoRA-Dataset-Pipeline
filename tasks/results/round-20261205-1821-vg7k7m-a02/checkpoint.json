@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round-20261205-1821-vg7k7m-a02",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "worker_session_id": "worker-20261205-p77nmhyx",
+  "status": "in_progress",
+  "completed_page_keys": [
+    {
+      "work_id": 63564181,
+      "page": 0
+    },
+    {
+      "work_id": 63673652,
+      "page": 0
+    },
+    {
+      "work_id": 63920782,
+      "page": 0
+    },
+    {
+      "work_id": 64400639,
+      "page": 0
+    },
+    {
+      "work_id": 65670526,
+      "page": 0
+    }
+  ],
+  "remaining_page_keys": [
+    {
+      "work_id": 65848366,
+      "page": 0
+    },
+    {
+      "work_id": 67311382,
+      "page": 0
+    }
+  ],
+  "completed_work_count": 5,
+  "remaining_work_count": 2,
+  "expected_page_count": 7,
+  "input_versions": {
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocab_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "resource_evidence": {
+    "preflight_artifact": {
+      "artifact_id": 15928206650,
+      "run_id": 47509559210,
+      "sha256": "a92cb06233694b2f6d14269b1b6c766fae38d2efbf6a5d486033d0d79858437f",
+      "size_bytes": 270902,
+      "status": "pass",
+      "input_manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5"
+    },
+    "package_artifact": {
+      "artifact_id": 15928775362,
+      "run_id": 47509559171,
+      "artifact_sha256": "ef2e4aa765d661ab847d1ae5c5068a4137b3faab881ee51e3101b15ef4138b91",
+      "package_id": "25664322-8b1d6dbb82b9-0001",
+      "archive_sha256": "e56382665061024ce924edecc94d382acb4f2e5c2674734d63f2011c2961b03e",
+      "archive_size": 34529818,
+      "outer_zip_crc": true,
+      "inner_zip_crc": true,
+      "manifest_page_count": 7,
+      "archive_image_count": 7,
+      "decoded_image_count": 7,
+      "image_sha256_matches": 7
+    },
+    "vocabulary_artifact": {
+      "artifact_id": 15933661461,
+      "run_id": 47521410790,
+      "artifact_sha256": "0e5f127914fd2668cd5e141e19c8afb8e10439403953f65340f997d5807b7051",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "compressed_asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "sqlite_integrity_check": "ok",
+      "final_tag_count": 161
+    }
+  },
+  "image_evidence": [
+    {
+      "work_id": 63564181,
+      "page": 0,
+      "filename": "63564181_p0.jpg",
+      "sha256": "3075dbfd953cd648caf38ce0bfc84a62e50e15a5a9de03b2b3f404858f9660c7",
+      "decoded": true
+    },
+    {
+      "work_id": 63673652,
+      "page": 0,
+      "filename": "63673652_p0.png",
+      "sha256": "1f06d7bb78ede0b487f4029bba042021cb231d5aa83953ba5e8ca32571954a71",
+      "decoded": true
+    },
+    {
+      "work_id": 63920782,
+      "page": 0,
+      "filename": "63920782_p0.png",
+      "sha256": "5f99f2cafa1e6c6d24a37306495add2a63e897f34c7038277786688cb8a27959",
+      "decoded": true
+    },
+    {
+      "work_id": 64400639,
+      "page": 0,
+      "filename": "64400639_p0.png",
+      "sha256": "eb885cf7e670b5c2746f268d44795f7da7210137649a79ae192a1143bf047628",
+      "decoded": true
+    },
+    {
+      "work_id": 65670526,
+      "page": 0,
+      "filename": "65670526_p0.png",
+      "sha256": "0e56cbbb189263609b627a7ee437d980caf243bce3037bbbf4f1ff03eef86126",
+      "decoded": true
+    }
+  ],
+  "unresolved_items": [
+    {
+      "work_id": 64400639,
+      "page": 0,
+      "candidate": "red_scabbard",
+      "reason": "Unmatched in fixed vocabulary; red sheath retained in captions and canonical sheath/sheathed tags."
+    }
+  ],
+  "last_completed_at": "2026-12-05T13:05:41Z"
+}
