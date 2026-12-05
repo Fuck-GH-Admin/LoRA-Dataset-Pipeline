@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "round": "round-20261205-1821-vg7k7m",
   "batch_id": "round-20261205-1821-vg7k7m-b02",
-  "status": "preparing",
+  "status": "preparing_resources_with_exclusions",
   "coordinator_session_id": "coordinator-20261205-1821-vg7k7m",
   "created_at": "2026-12-05T10:53:45.467Z",
   "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
@@ -112,7 +112,7 @@
         "round-20261205-1821-vg7k7m-b02-a04"
       ],
       "worker_task_count": 1,
-      "status": "preparing"
+      "status": "excluded"
     },
     {
       "index_position": 190,
@@ -565,7 +565,7 @@
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-b02-a04.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-176236.json",
       "author_claim_epoch": 1,
-      "status": "draft"
+      "status": "blocked"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-b02-a05",
@@ -1185,7 +1185,28 @@
   },
   "preflight": {
     "request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b02-preflight-request.json",
-    "status": "pending"
+    "status": "blocked",
+    "commit_sha": "c16435f01220d769e2c45ccb7a7617a47dcc582b",
+    "run_id": 47511693131,
+    "artifact": {
+      "id": 15928529528,
+      "run_id": 47511693131,
+      "name": "round-inputs-47511693131",
+      "size_bytes": 662951,
+      "digest": "sha256:08611df2ab10fdc1bc636596bb7c8260afcc5d601d2c1e2d2a920a22c989bdf2",
+      "expires_at": "2026-12-06T10:54:06Z"
+    },
+    "report": {
+      "task_count": 30,
+      "passed": 29,
+      "blocked": 1,
+      "excluded_authors": [
+        176236
+      ],
+      "excluded_rating_work_ids": [
+        107287599
+      ]
+    }
   },
   "resource_requests": [
     {
@@ -1194,10 +1215,22 @@
       "package_count": 29,
       "package_volume_count": 34,
       "delivery_mode": "volume_artifacts",
-      "status": "pending",
-      "largest_package_bytes": 150447631
+      "status": "running",
+      "largest_package_bytes": 150447631,
+      "run_id": 47511693130,
+      "commit_sha": "c16435f01220d769e2c45ccb7a7617a47dcc582b",
+      "excluded_package_ids": [
+        "176236-ff880d855e13-0001"
+      ],
+      "excluded_author_ids": [
+        176236
+      ],
+      "note": "Quark request was immutable and started concurrently with preflight; the excluded package artifact, if produced, is intentionally not linked to any Worker task."
     }
   ],
   "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md",
-  "claim_schema_path": "tasks/schemas/claim.schema.json"
+  "claim_schema_path": "tasks/schemas/claim.schema.json",
+  "updated_at": "2026-12-05T10:58:01.340Z",
+  "excluded_author_count": 1,
+  "preflight_passed_task_count": 29
 }
