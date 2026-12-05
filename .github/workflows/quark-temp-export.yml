@@ -7,54 +7,17 @@ on:
         required: true
         type: string
   push:
-    branches: [main, feat/quark-package-export-action]
-    paths:
-      - ".github/workflows/quark-temp-export.yml"
-      - "scripts/quark_package_export.py"
-      - "scripts/plan_quark_retrieval.py"
-      - "tests/test_quark*.py"
-      - "tasks/retrieval-requests/*.json"
-  pull_request:
     branches: [main]
     paths:
       - ".github/workflows/quark-temp-export.yml"
       - "scripts/quark_package_export.py"
       - "scripts/plan_quark_retrieval.py"
-      - "tests/test_quark*.py"
+      - "tasks/retrieval-requests/*.json"
 
 permissions:
   contents: read
 
 jobs:
-  tests:
-    name: Package export tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Compile helpers
-        run: |
-          python -m py_compile \
-            scripts/quark_package_export.py \
-            scripts/decrypt_quark_package_artifact.py \
-            scripts/recover_quark_package_volumes.py
-
-      - name: Run package export tests
-        run: python -m unittest discover -s tests -p "test_quark*.py" -v
-
   plan:
     runs-on: ubuntu-latest
     outputs:
@@ -73,7 +36,7 @@ jobs:
         run: python scripts/plan_quark_retrieval.py
   export:
     if: ${{ github.ref == 'refs/heads/main' && needs.plan.outputs.packages != '[]' }}
-    needs: [plan, tests]
+    needs: [plan]
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:

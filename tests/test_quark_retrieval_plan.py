@@ -56,6 +56,26 @@ class RetrievalPlanTests(unittest.TestCase):
         self.write("tasks/registry/retrieval-queue.json", {"active":[{"request_id":"old"}],"waiting":[{"request_id":"older"}]})
         self.assertEqual(plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root),["a-001"])
 
+
+    def test_coordinator_prefetch_does_not_need_legacy_fifo_file(self):
+        (self.root / "tasks/registry/retrieval-queue.json").unlink()
+        manifest_path = self.root / "metadata/package-manifest.jsonl"
+        manifest_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        request = {
+            "mode":"coordinator_prefetch",
+            "request_id":"prefetch-no-fifo-001",
+            "coordinator_session_id":"coordinator-a",
+            "round_id":"round-a",
+            "manifest_sha256":manifest_sha,
+            "package_ids":["a-001"],
+        }
+        path = "tasks/retrieval-requests/prefetch-no-fifo-001.json"
+        self.write(path, request)
+        self.assertEqual(
+            plan("push","refs/heads/main",{"head_commit":{"added":[path]}},self.root),
+            ["a-001"],
+        )
+
     def test_coordinator_prefetch_rejects_manifest_mismatch(self):
         request = {"mode":"coordinator_prefetch","request_id":"prefetch-round02-003","coordinator_session_id":"coordinator-round02","round_id":"02","manifest_sha256":"f"*64,"package_ids":["a-001"]}
         path = "tasks/retrieval-requests/prefetch-round02-003.json"
