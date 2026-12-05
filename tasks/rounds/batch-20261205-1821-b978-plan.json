@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "round": "round-20261205-1821-vg7k7m",
   "batch_id": "batch-20261205-1821-b978",
-  "status": "preparing",
+  "status": "partially_published",
   "coordinator_session_id": "coordinator-20261205-1821-b978",
   "created_at": "2026-12-05T10:21:00Z",
   "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
@@ -164,7 +164,9 @@
       "task_id": "task-batch-20261205-1821-b978-14068082",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14068082.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14068082.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14069924,
@@ -177,7 +179,9 @@
       "task_id": "task-batch-20261205-1821-b978-14069924",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14069924.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14069924.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14070121,
@@ -190,7 +194,9 @@
       "task_id": "task-batch-20261205-1821-b978-14070121",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14070121.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14070121.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14082155,
@@ -203,7 +209,9 @@
       "task_id": "task-batch-20261205-1821-b978-14082155",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14082155.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14082155.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "queued",
+      "status": "preparing"
     },
     {
       "author_id": 14085931,
@@ -216,7 +224,9 @@
       "task_id": "task-batch-20261205-1821-b978-14085931",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14085931.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14085931.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14098487,
@@ -229,7 +239,9 @@
       "task_id": "task-batch-20261205-1821-b978-14098487",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14098487.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14098487.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14103812,
@@ -242,7 +254,9 @@
       "task_id": "task-batch-20261205-1821-b978-14103812",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14103812.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14103812.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14109822,
@@ -255,7 +269,9 @@
       "task_id": "task-batch-20261205-1821-b978-14109822",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14109822.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14109822.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14111864,
@@ -268,7 +284,9 @@
       "task_id": "task-batch-20261205-1821-b978-14111864",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14111864.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14111864.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14112962,
@@ -281,7 +299,9 @@
       "task_id": "task-batch-20261205-1821-b978-14112962",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14112962.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14112962.json",
-      "preflight_status": "blocked"
+      "preflight_status": "blocked",
+      "resource_status": "blocked",
+      "status": "excluded"
     },
     {
       "author_id": 14120755,
@@ -294,7 +314,9 @@
       "task_id": "task-batch-20261205-1821-b978-14120755",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14120755.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14120755.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "queued",
+      "status": "preparing"
     },
     {
       "author_id": 14155217,
@@ -307,7 +329,9 @@
       "task_id": "task-batch-20261205-1821-b978-14155217",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14155217.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14155217.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14158664,
@@ -320,7 +344,9 @@
       "task_id": "task-batch-20261205-1821-b978-14158664",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14158664.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14158664.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14161677,
@@ -333,7 +359,9 @@
       "task_id": "task-batch-20261205-1821-b978-14161677",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14161677.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14161677.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14162609,
@@ -346,7 +374,9 @@
       "task_id": "task-batch-20261205-1821-b978-14162609",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14162609.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14162609.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14165905,
@@ -359,7 +389,9 @@
       "task_id": "task-batch-20261205-1821-b978-14165905",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14165905.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14165905.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14169540,
@@ -372,7 +404,9 @@
       "task_id": "task-batch-20261205-1821-b978-14169540",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14169540.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14169540.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "queued",
+      "status": "preparing"
     },
     {
       "author_id": 14171585,
@@ -385,7 +419,9 @@
       "task_id": "task-batch-20261205-1821-b978-14171585",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14171585.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14171585.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14183952,
@@ -398,7 +434,9 @@
       "task_id": "task-batch-20261205-1821-b978-14183952",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14183952.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14183952.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14205429,
@@ -411,7 +449,9 @@
       "task_id": "task-batch-20261205-1821-b978-14205429",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14205429.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14205429.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14212110,
@@ -424,7 +464,9 @@
       "task_id": "task-batch-20261205-1821-b978-14212110",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14212110.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14212110.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14220182,
@@ -437,7 +479,9 @@
       "task_id": "task-batch-20261205-1821-b978-14220182",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14220182.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14220182.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14225962,
@@ -450,7 +494,9 @@
       "task_id": "task-batch-20261205-1821-b978-14225962",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14225962.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14225962.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14240994,
@@ -463,7 +509,9 @@
       "task_id": "task-batch-20261205-1821-b978-14240994",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14240994.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14240994.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14260069,
@@ -476,7 +524,9 @@
       "task_id": "task-batch-20261205-1821-b978-14260069",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14260069.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14260069.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14263910,
@@ -489,7 +539,9 @@
       "task_id": "task-batch-20261205-1821-b978-14263910",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14263910.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14263910.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "queued",
+      "status": "preparing"
     },
     {
       "author_id": 14264762,
@@ -502,7 +554,9 @@
       "task_id": "task-batch-20261205-1821-b978-14264762",
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14264762.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14264762.json",
-      "preflight_status": "pass"
+      "preflight_status": "pass",
+      "resource_status": "queued",
+      "status": "preparing"
     }
   ],
   "coverage": {
@@ -517,7 +571,12 @@
     "eligible_author_count": 26,
     "excluded_author_count": 1,
     "eligible_static_pages": 181,
-    "excluded_static_pages": 4
+    "excluded_static_pages": 4,
+    "published_author_count": 21,
+    "published_work_count": 98,
+    "published_static_pages": 126,
+    "published_package_count": 21,
+    "pending_author_count": 5
   },
   "preflight": {
     "status": "partial",
