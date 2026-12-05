@@ -50,21 +50,30 @@
       "event": "preflight_passed",
       "by": "coordinator-20261205-1821-b978",
       "note": "Shared preflight passed: all static pages, metadata and raw model records are present and in scope."
+    },
+    {
+      "at": "2026-12-05T10:39:00Z",
+      "event": "volume_artifact_fallback",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Package archive is 125,944,387 bytes (>100 MB connector limit); requested Manifest's three original volumes through tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-volume-14264762-01.json (commit 92d59180004a431680b2c61c7bd99e7f991b7020, run 47510422373). The aggregate artifact will not be used."
     }
   ],
-  "updated_at": "2026-12-05T10:31:00Z",
+  "updated_at": "2026-12-05T10:39:00Z",
   "blocked_reason": null,
   "resource_request_paths": [
-    "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json"
+    "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json",
+    "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-volume-14264762-01.json"
   ],
   "resource_request_commit_shas": [
-    "173816bca4f515e3c04fe7e42862d8361e8c4aee"
+    "173816bca4f515e3c04fe7e42862d8361e8c4aee",
+    "92d59180004a431680b2c61c7bd99e7f991b7020"
   ],
   "resource_run_ids": [
-    47509642324
+    47509642324,
+    47510422373
   ],
   "preflight_commit_sha": "173816bca4f515e3c04fe7e42862d8361e8c4aee",
   "preflight_run_id": 47509642315,
-  "resource_status": "queued",
+  "resource_status": "running",
   "preflight_status": "pass"
 }
