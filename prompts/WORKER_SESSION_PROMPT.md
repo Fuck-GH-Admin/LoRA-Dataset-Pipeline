@@ -9,7 +9,7 @@
 ## 1. 随机寻找任务
 
 1. 读取 tasks/registry/current-round.json，必须为 active。读取 metadata/author-index.jsonl。
-2. 随机选择一个作者索引起点，之后顺序扫描一段作者；遇到没有 author claim、未发布、资源未就绪或已完成的作者直接跳过。扫描到末尾可以回绕。不要扫描/审计整个仓库任务目录。
+2. 随机选择一个作者索引起点，之后顺序扫描一段作者；维护本会话内存中的 visited author index 集合，避免重复扫同一批。遇到没有 author claim、未发布、资源未就绪或已完成的作者直接跳过。扫描到末尾可以回绕。不要扫描/审计整个仓库任务目录。
 3. 对作者读取 tasks/author-claims/<round_id>-<author_id>.json。只接受 status=published 的作者认领记录。
 4. 读取该记录的 worker_task_ids，逐个读取对应 tasks/claims/<task_id>.json。只接受 status=queued 或 ready_to_resume，且 author_claim_epoch 与当前 author claim 的 lease_epoch 一致的任务。
 5. 所有任务同等优先；可以随机起点后顺序尝试。不要按 Coordinator 来源、作者名或创建时间区别任务。

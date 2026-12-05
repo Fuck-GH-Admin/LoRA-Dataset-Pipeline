@@ -16,7 +16,7 @@
 ## 2. 随机扫描并原子认领作者
 
 - 读取 metadata/author-index-manifest.json，确认 source_manifest_sha256 与当前轮次一致；再读取 metadata/author-index.jsonl。该索引由 scripts/build_author_index.py 从 Package Manifest 生成，已包含作者、静态作品、页码、Package 依赖。不要每轮重建或重新遍历全数据集。
-- 生成随机起点 n，选取随机窗口 x（建议 16—32 条），从 n 开始顺序扫描，越过索引末尾时回到开头。只处理 static_page_count 大于 0 的作者；Ugoira 不混入普通静态批次。
+- 生成随机起点 n，选取随机窗口 x（建议 16—32 条），从 n 开始顺序扫描，越过索引末尾时回到开头。维护本会话内存中的 visited author index 集合；新窗口只扫描尚未访问的位置，避免随机重复扫同一批作者。只处理 static_page_count 大于 0 的作者；Ugoira 不混入普通静态批次。
 - 作者认领路径固定为 tasks/author-claims/<round_id>-<author_id>.json。路径不存在表示可尝试认领；status=published/completed/excluded 或有效租约中的 claimed/preparing 都直接跳过。
 - 首次认领使用 Git Data API：读取当前 main head/tree，确认候选作者认领文件不存在；在同一个 tree/commit 中写入本批所有 author claim、Worker draft claims、batch plan、一个 preflight request 和一个 Quark retrieval request；用 update_ref(expected_sha=读取时的 main SHA, force=false) 原子推进 main。成功即同时取得本批作者所有权并发布两个 Action 请求。author claim 初始化时必须写 resource_request_paths、resource_request_commit_shas、resource_run_ids（初始可为空数组）、preflight_commit_sha（初始可为 null）、preflight_run_id（初始可为 null）、resource_status=pending、preflight_status=pending。
 - 若 update_ref 因 main 前进而冲突，重新读取 main，只复查本批作者认领路径：已出现且租约有效/已发布的作者跳过；其余候选重新构建 tree 并重试。不得 force push、覆盖别人认领或因为分支冲突等待。
@@ -53,7 +53,7 @@
 
 ## 6. 扫描停止条件
 
-- 当前窗口没有可认领作者，就随机选择新的起点继续。
+- 当前窗口没有可认领作者，就从尚未访问的索引位置随机选择新的起点继续；本会话不重复扫描已访问作者。
 - 已扫描完整个作者索引且没有任何未认领/租约过期作者时，停止本会话并报告作者池暂时耗尽；不要轮询等待。
 - 本会话只汇报自己认领的作者、batch、Action、已发布 Worker task 和真实阻塞。不要报告或重做其他 Coordinator 的工作。
 - 不使用外部服务器、数据库、Redis、固定并发槽位、FIFO、全局 Package 缓存或中心调度器。

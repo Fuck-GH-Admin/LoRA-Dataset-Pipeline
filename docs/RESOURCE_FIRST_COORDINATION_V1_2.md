@@ -24,7 +24,7 @@ scripts/build_author_index.py 从 metadata/package-manifest.jsonl 生成 author-
 ## 3. Coordinator 随机认领
 
 - 所有 Coordinator 使用同一个 active round，但不互相通信、不互相等待、不维护共享游标。
-- 每个 Coordinator 随机选择作者索引位置 n，随机选择局部窗口 x（建议 16—32），从 n 顺序扫描 x 位作者；可回绕。
+- 每个 Coordinator 随机选择作者索引位置 n，随机选择局部窗口 x（建议 16—32），从 n 顺序扫描 x 位作者；可回绕。每个会话只在本地内存记录已扫描索引位置，随机新起点只选未访问位置，避免重复扫描；不需要共享游标。
 - 对每个作者生成唯一 author claim 路径。首次认领通过 Git Data tree/commit 和 update_ref(expected_sha) 原子写入。两个 Coordinator 同时竞争同一作者时，只有一个分支更新成功；失败方读取新 main，若目标 claim 已存在则跳过，若只是其他路径使 main 前进则基于新 tree 重试。
 - 一个局部窗口中成功认领的作者组成一个 batch。一个 batch 创建一个 preflight request 和一个或多个 Quark retrieval request；普通情况下两个工作流由同一 commit 触发并行运行。超过 256 个 Package 时，Quark requests 分批提交，每个请求独立触发 Action。
 - 不设置全局 Coordinator 数量、Worker 数量、Action 槽位或 Package 队列。不同作者/批次互不依赖。
