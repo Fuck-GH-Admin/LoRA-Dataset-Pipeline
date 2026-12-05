@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round-20261205-1519-01-a18",
+  "coordinator_session_id": "coordinator-20261205-1519-01",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of the full static Pixiv archive for 工藤える (author ID 54891433), preserving every page and complete-work coverage.",
+  "worker_declaration": null,
+  "tags": [
+    "author:54891433",
+    "package:54891433-ae406f66f36d-0001",
+    "operation:author-batch",
+    "schema:v1.2",
+    "status:draft",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1"
+  ],
+  "scope": {
+    "author_ids": [
+      54891433
+    ],
+    "package_ids": [
+      "54891433-ae406f66f36d-0001"
+    ],
+    "work_ids": [
+      115936565,
+      115966341,
+      117270516,
+      119038277,
+      120869949,
+      125038091,
+      125366833,
+      132935529,
+      133096877,
+      138089651,
+      147074934,
+      148655700
+    ],
+    "pages": [
+      {
+        "work_id": 115936565,
+        "page": 0
+      },
+      {
+        "work_id": 115966341,
+        "page": 0
+      },
+      {
+        "work_id": 117270516,
+        "page": 0
+      },
+      {
+        "work_id": 119038277,
+        "page": 0
+      },
+      {
+        "work_id": 119038277,
+        "page": 1
+      },
+      {
+        "work_id": 119038277,
+        "page": 2
+      },
+      {
+        "work_id": 119038277,
+        "page": 3
+      },
+      {
+        "work_id": 119038277,
+        "page": 4
+      },
+      {
+        "work_id": 119038277,
+        "page": 5
+      },
+      {
+        "work_id": 120869949,
+        "page": 0
+      },
+      {
+        "work_id": 125038091,
+        "page": 0
+      },
+      {
+        "work_id": 125038091,
+        "page": 1
+      },
+      {
+        "work_id": 125366833,
+        "page": 0
+      },
+      {
+        "work_id": 125366833,
+        "page": 1
+      },
+      {
+        "work_id": 125366833,
+        "page": 2
+      },
+      {
+        "work_id": 125366833,
+        "page": 3
+      },
+      {
+        "work_id": 125366833,
+        "page": 4
+      },
+      {
+        "work_id": 125366833,
+        "page": 5
+      },
+      {
+        "work_id": 132935529,
+        "page": 0
+      },
+      {
+        "work_id": 133096877,
+        "page": 0
+      },
+      {
+        "work_id": 133096877,
+        "page": 1
+      },
+      {
+        "work_id": 133096877,
+        "page": 2
+      },
+      {
+        "work_id": 138089651,
+        "page": 0
+      },
+      {
+        "work_id": 138089651,
+        "page": 1
+      },
+      {
+        "work_id": 138089651,
+        "page": 2
+      },
+      {
+        "work_id": 138089651,
+        "page": 3
+      },
+      {
+        "work_id": 138089651,
+        "page": 4
+      },
+      {
+        "work_id": 138089651,
+        "page": 5
+      },
+      {
+        "work_id": 138089651,
+        "page": 6
+      },
+      {
+        "work_id": 138089651,
+        "page": 7
+      },
+      {
+        "work_id": 147074934,
+        "page": 0
+      },
+      {
+        "work_id": 147074934,
+        "page": 1
+      },
+      {
+        "work_id": 147074934,
+        "page": 2
+      },
+      {
+        "work_id": 147074934,
+        "page": 3
+      },
+      {
+        "work_id": 147074934,
+        "page": 4
+      },
+      {
+        "work_id": 147074934,
+        "page": 5
+      },
+      {
+        "work_id": 147074934,
+        "page": 6
+      },
+      {
+        "work_id": 147074934,
+        "page": 7
+      },
+      {
+        "work_id": 147074934,
+        "page": 8
+      },
+      {
+        "work_id": 148655700,
+        "page": 0
+      },
+      {
+        "work_id": 148655700,
+        "page": 1
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": false,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:115936565:0",
+    "image:115966341:0",
+    "image:117270516:0",
+    "image:119038277:0",
+    "image:119038277:1",
+    "image:119038277:2",
+    "image:119038277:3",
+    "image:119038277:4",
+    "image:119038277:5",
+    "image:120869949:0",
+    "image:125038091:0",
+    "image:125038091:1",
+    "image:125366833:0",
+    "image:125366833:1",
+    "image:125366833:2",
+    "image:125366833:3",
+    "image:125366833:4",
+    "image:125366833:5",
+    "image:132935529:0",
+    "image:133096877:0",
+    "image:133096877:1",
+    "image:133096877:2",
+    "image:138089651:0",
+    "image:138089651:1",
+    "image:138089651:2",
+    "image:138089651:3",
+    "image:138089651:4",
+    "image:138089651:5",
+    "image:138089651:6",
+    "image:138089651:7",
+    "image:147074934:0",
+    "image:147074934:1",
+    "image:147074934:2",
+    "image:147074934:3",
+    "image:147074934:4",
+    "image:147074934:5",
+    "image:147074934:6",
+    "image:147074934:7",
+    "image:147074934:8",
+    "image:148655700:0",
+    "image:148655700:1"
+  ],
+  "inputs": {
+    "base_commit": "5d60c7822dff15a97ef02c4d9f1c1f388bcfba43",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/round-20261205-1519-01-a18/",
+  "expected_coverage": "12 complete works / 41 static pages / 1 Package; full static-author scope.",
+  "task_instructions": "Read each work's original Pixiv JSON first (Tags, title and description), then inspect every assigned image page visually. Use existing PixAI v1 and Camie v2 predictions only as candidates; do not rerun coarse tagging. Correct omissions, false positives, ambiguity and subject hierarchy from the actual image. Do not default to people as the main subject: scenery, architecture, environment, objects and composition must remain primary when the image supports that reading. Keep per-page English Danbooru-normalized tags, separate Chinese search tags, English Caption, Chinese Caption and a characters mapping with explicit evidence; do not invent identities. Use the fixed Danbooru vocabulary snapshot and record unresolved terms. Set watermark to {present:false,note:null} or {present:true,note:\"...\"} only for a visually disruptive large watermark; small signatures, logos and artist marks do not count. Do not alter source images. Preserve all assigned page keys and do not split works. If any page appears to be R18/R18G or otherwise outside the ordinary visual batch, stop that page and report it to the Coordinator instead of silently skipping or mixing it.",
+  "created_at": "2026-12-05T07:19:00Z",
+  "updated_at": "2026-12-05T07:19:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-05T07:19:00Z",
+      "event": "draft_created",
+      "by": "coordinator-20261205-1519-01",
+      "note": "Coordinator-created Resource-First V1.3 draft; one complete static author; not claimable before resources and ready_for_workers pointer."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "checkpoint": null,
+  "claim_lock_path": null,
+  "last_activity_at": null,
+  "failure_reason": null
+}
