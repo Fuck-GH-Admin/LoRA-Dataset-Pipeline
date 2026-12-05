@@ -1,12 +1,15 @@
 {
   "schema_version": "2.0",
   "coordination_version": "1.5",
-  "status": "active",
-  "round_id": "round-qa-v15",
-  "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "base_commit": "abcdefg",
-  "source_run_id": "fixture",
-  "vocabulary_version": "fixture",
+  "status": "idle",
+  "round_id": null,
+  "manifest_sha256": null,
+  "base_commit": null,
+  "source_run_id": null,
+  "vocabulary_version": null,
   "annotation_contract": "V1.2",
-  "opened_at": "2030-01-01T00:00:00.000Z"
+  "opened_at": null,
+  "closed_at": "2026-12-05T19:47:27.745Z",
+  "last_cancelled_round_id": "round-20261205-1821-vg7k7m",
+  "last_cancel_reason": "User directed retirement of all old Coordinator outputs before a fresh V1.5 run; six submitted Worker result sets retained."
 }

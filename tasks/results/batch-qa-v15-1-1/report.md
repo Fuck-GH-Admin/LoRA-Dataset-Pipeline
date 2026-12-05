@@ -1,1 +1,0 @@
-Synthetic protocol QA, no image annotation.
