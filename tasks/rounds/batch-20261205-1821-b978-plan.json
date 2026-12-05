@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "round": "round-20261205-1821-vg7k7m",
   "batch_id": "batch-20261205-1821-b978",
-  "status": "partially_published",
+  "status": "complete",
   "coordinator_session_id": "coordinator-20261205-1821-b978",
   "created_at": "2026-12-05T10:21:00Z",
   "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
@@ -19,137 +19,164 @@
     {
       "task_id": "task-batch-20261205-1821-b978-14068082",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14068082.json",
-      "author_id": 14068082
+      "author_id": 14068082,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14069924",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14069924.json",
-      "author_id": 14069924
+      "author_id": 14069924,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14070121",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14070121.json",
-      "author_id": 14070121
+      "author_id": 14070121,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14082155",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14082155.json",
-      "author_id": 14082155
+      "author_id": 14082155,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14085931",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14085931.json",
-      "author_id": 14085931
+      "author_id": 14085931,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14098487",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14098487.json",
-      "author_id": 14098487
+      "author_id": 14098487,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14103812",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14103812.json",
-      "author_id": 14103812
+      "author_id": 14103812,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14109822",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14109822.json",
-      "author_id": 14109822
+      "author_id": 14109822,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14111864",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14111864.json",
-      "author_id": 14111864
+      "author_id": 14111864,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14112962",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14112962.json",
-      "author_id": 14112962
+      "author_id": 14112962,
+      "status": "blocked"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14120755",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14120755.json",
-      "author_id": 14120755
+      "author_id": 14120755,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14155217",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14155217.json",
-      "author_id": 14155217
+      "author_id": 14155217,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14158664",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14158664.json",
-      "author_id": 14158664
+      "author_id": 14158664,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14161677",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14161677.json",
-      "author_id": 14161677
+      "author_id": 14161677,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14162609",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14162609.json",
-      "author_id": 14162609
+      "author_id": 14162609,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14165905",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14165905.json",
-      "author_id": 14165905
+      "author_id": 14165905,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14169540",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14169540.json",
-      "author_id": 14169540
+      "author_id": 14169540,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14171585",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14171585.json",
-      "author_id": 14171585
+      "author_id": 14171585,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14183952",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14183952.json",
-      "author_id": 14183952
+      "author_id": 14183952,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14205429",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14205429.json",
-      "author_id": 14205429
+      "author_id": 14205429,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14212110",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14212110.json",
-      "author_id": 14212110
+      "author_id": 14212110,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14220182",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14220182.json",
-      "author_id": 14220182
+      "author_id": 14220182,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14225962",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14225962.json",
-      "author_id": 14225962
+      "author_id": 14225962,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14240994",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14240994.json",
-      "author_id": 14240994
+      "author_id": 14240994,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14260069",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14260069.json",
-      "author_id": 14260069
+      "author_id": 14260069,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14263910",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14263910.json",
-      "author_id": 14263910
+      "author_id": 14263910,
+      "status": "queued"
     },
     {
       "task_id": "task-batch-20261205-1821-b978-14264762",
       "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14264762.json",
-      "author_id": 14264762
+      "author_id": 14264762,
+      "status": "queued"
     }
   ],
   "selected_authors": [
@@ -210,8 +237,8 @@
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14082155.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14082155.json",
       "preflight_status": "pass",
-      "resource_status": "queued",
-      "status": "preparing"
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14085931,
@@ -315,8 +342,8 @@
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14120755.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14120755.json",
       "preflight_status": "pass",
-      "resource_status": "queued",
-      "status": "preparing"
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14155217,
@@ -405,8 +432,8 @@
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14169540.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14169540.json",
       "preflight_status": "pass",
-      "resource_status": "queued",
-      "status": "preparing"
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14171585,
@@ -540,8 +567,8 @@
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14263910.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14263910.json",
       "preflight_status": "pass",
-      "resource_status": "queued",
-      "status": "preparing"
+      "resource_status": "verified",
+      "status": "published"
     },
     {
       "author_id": 14264762,
@@ -555,8 +582,8 @@
       "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14264762.json",
       "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14264762.json",
       "preflight_status": "pass",
-      "resource_status": "queued",
-      "status": "preparing"
+      "resource_status": "verified",
+      "status": "published"
     }
   ],
   "coverage": {
@@ -572,11 +599,12 @@
     "excluded_author_count": 1,
     "eligible_static_pages": 181,
     "excluded_static_pages": 4,
-    "published_author_count": 21,
-    "published_work_count": 98,
-    "published_static_pages": 126,
-    "published_package_count": 21,
-    "pending_author_count": 5
+    "published_author_count": 26,
+    "published_work_count": 108,
+    "published_static_pages": 181,
+    "published_package_count": 26,
+    "pending_author_count": 0,
+    "blocked_task_count": 1
   },
   "preflight": {
     "status": "partial",
@@ -595,5 +623,17 @@
       86509867
     ]
   },
-  "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md"
+  "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md",
+  "completed_at": "2026-12-05T10:53:00Z",
+  "resource_preparation": {
+    "status": "verified",
+    "package_run_id": 47509642324,
+    "volume_run_id": 47510422373,
+    "verified_author_count": 26,
+    "verified_package_count": 26,
+    "excluded_author_ids": [
+      14112962
+    ],
+    "verification": "Artifact SHA-256/size; volume SHA-256/size/order; complete ZIP SHA-256/size/CRC; Manifest page paths/count; image decode"
+  }
 }

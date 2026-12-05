@@ -3,10 +3,10 @@
   "round_id": "round-20261205-1821-vg7k7m",
   "author_id": 14169540,
   "author_name": "chaboEX",
-  "status": "preparing",
-  "owner_session_id": "coordinator-20261205-1821-b978",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-05T13:21:00Z",
+  "lease_expires_at": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "batch-20261205-1821-b978",
   "package_ids": [
@@ -20,7 +20,21 @@
   ],
   "plan_path": "tasks/rounds/batch-20261205-1821-b978-plan.json",
   "preflight_request_path": "tasks/rounds/batch-20261205-1821-b978-preflight-request.json",
-  "package_artifacts": [],
+  "package_artifacts": [
+    {
+      "package_id": "14169540-cda77afa31e1-0001",
+      "delivery_mode": "package_artifact",
+      "run_id": 47509642324,
+      "artifacts": [
+        {
+          "artifact_id": 15928577814,
+          "artifact_name": "quark-package-14169540-cda77afa31e1-0001-47509642324",
+          "size_bytes": 1848850,
+          "expires_at": "2026-12-06T10:44:25Z"
+        }
+      ]
+    }
+  ],
   "preflight_artifact": {
     "run_id": 47509642315,
     "artifact_id": 15928765304,
@@ -38,16 +52,28 @@
       "at": "2026-12-05T10:22:00Z",
       "event": "requests_registered",
       "by": "coordinator-20261205-1821-b978",
-      "note": "Registered immutable Quark request tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json at commit 173816bca4f515e3c04fe7e42862d8361e8c4aee (run 47509642324) and shared preflight run 47509642315."
+      "note": "Registered shared preflight and Quark retrieval requests in the atomic batch commit."
     },
     {
       "at": "2026-12-05T10:31:00Z",
       "event": "preflight_passed",
       "by": "coordinator-20261205-1821-b978",
       "note": "Shared preflight passed: all static pages, metadata and raw model records are present and in scope."
+    },
+    {
+      "at": "2026-12-05T10:53:00Z",
+      "event": "package_artifact_verified",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Quark code 1007 required failed-Job reruns; final run attempt 3 succeeded. Downloaded and verified Artifact SHA-256/size, outer and inner ZIP CRC, archive SHA-256/size, Manifest page paths/count, volume metadata and all image decodes."
+    },
+    {
+      "at": "2026-12-05T10:53:00Z",
+      "event": "published",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Published after preflight pass and actual Package resource verification; Worker claim is queued."
     }
   ],
-  "updated_at": "2026-12-05T10:31:00Z",
+  "updated_at": "2026-12-05T10:53:00Z",
   "blocked_reason": null,
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json"
@@ -60,6 +86,6 @@
   ],
   "preflight_commit_sha": "173816bca4f515e3c04fe7e42862d8361e8c4aee",
   "preflight_run_id": 47509642315,
-  "resource_status": "queued",
+  "resource_status": "verified",
   "preflight_status": "pass"
 }
