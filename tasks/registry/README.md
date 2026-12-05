@@ -1,12 +1,2 @@
-# Shared Registry — GitHub 原生随机作者协作 V1.4
-
-唯一共享轮次身份：current-round.json。首个 Coordinator 通过 SHA-CAS 初始化 active round；其他 Coordinator 加入同一轮次。
-
-作者任务认领不使用全局索引或 FIFO：
-- tasks/author-claims/<round_id>-<author_id>.json：作者级唯一认领、Coordinator 租约和 fencing epoch。
-- tasks/claims/<task_id>.json：统一 Worker task，Worker 直接 SHA-CAS 认领。
-- tasks/rounds/<batch_id>-plan.json：Coordinator 局部随机窗口的任务计划。
-- tasks/retrieval-requests/<request_id>.json：不可变 Quark 请求；多个请求并行触发独立 Actions。
-- tasks/results/<task_id>/：Worker 结果。
-
-active-scope-index.json、package-cache.json 与 claim-locks/ 属于旧单 Coordinator 协议，V1.4 不使用。不要为新任务写入这些文件。
+# Shared Registry — V1.5
+当前唯一有效协议：docs/RESOURCE_FIRST_COORDINATION_V1_2.md。所有状态转换使用 scripts/coordination_protocol.cjs，禁止手写状态文件或单独更新索引。current-round.json 是唯一共享轮次身份；retained-submissions.json 是旧轮次保留的真实提交范围。已发布索引和租约索引随 claim 在同一 Git ref CAS 提交；旧 active-scope-index、package-cache、claim-locks 不用于新轮次。

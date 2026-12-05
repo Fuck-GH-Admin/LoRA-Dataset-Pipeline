@@ -1,13 +1,15 @@
 {
   "schema_version": "2.0",
-  "status": "active",
-  "round_id": "round-20261205-1821-vg7k7m",
-  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
-  "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
-  "source_run_id": "pixiv-dual-20261203",
-  "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+  "coordination_version": "1.5",
+  "status": "idle",
+  "round_id": null,
+  "manifest_sha256": null,
+  "base_commit": null,
+  "source_run_id": null,
+  "vocabulary_version": null,
   "annotation_contract": "V1.2",
-  "opened_at": "2026-12-05T10:21:00Z",
-  "last_cancelled_round_id": "round-20261205-1519-01",
-  "last_cancel_reason": "User stopped the 25-package test batch; its tasks are not claimable."
+  "opened_at": null,
+  "closed_at": "2026-12-05T19:47:27.745Z",
+  "last_cancelled_round_id": "round-20261205-1821-vg7k7m",
+  "last_cancel_reason": "User directed retirement of all old Coordinator outputs before a fresh V1.5 run; six submitted Worker result sets retained."
 }

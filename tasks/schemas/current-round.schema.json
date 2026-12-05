@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "V1.4 Shared Round Pointer",
+  "title": "V1.5 Shared Round Pointer",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,7 +12,8 @@
     "source_run_id",
     "vocabulary_version",
     "annotation_contract",
-    "opened_at"
+    "opened_at",
+    "coordination_version"
   ],
   "properties": {
     "schema_version": {
@@ -77,6 +78,16 @@
         "string",
         "null"
       ]
+    },
+    "coordination_version": {
+      "const": "1.5"
+    },
+    "closed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
     }
   },
   "allOf": [

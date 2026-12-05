@@ -2,12 +2,12 @@
 
 Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据、索引、双模型粗标、词表、工具和精标结果；夸克保存原始图片归档。GPT 负责真实视觉精标。
 
-## 当前协作方式：GitHub 原生随机作者认领
+## 当前协作方式：GitHub 原生发布任务池 V1.5
 
 - 不需要单一 Coordinator。任意数量的 Coordinator 使用同一提示词，各自从 metadata/author-index.jsonl 随机选择起点和作者窗口。
 - 作者认领通过 GitHub Git Tree + Commit + update_ref(expected_sha) 原子完成。撞车就跳过；分支前进但目标作者仍未认领时，刷新 main 后重试。
 - 一个作者由一个 Coordinator 负责；约 60 页以内完整交给一个 Worker，明显更大的作者按完整作品拆分。
-- 每个 Coordinator 的 Worker 任务完全同构，进入同一个可认领任务池。Worker 随机起点后顺序扫描作者任务，直接对任务文件 SHA-CAS 认领；不需要单独锁文件。
+- 每个 Coordinator 发布同构任务。Worker 只从当前轮次发布队列和已过期的 Worker 租约索引随机认领，绝不扫描全量作者。状态转换由 scripts/coordination_protocol.cjs 原子执行；索引、状态、结果同步提交。
 - Coordinator 批次的 preflight 和 Quark Action 并行运行。不同 Coordinator 可以同时提交不同请求；没有 FIFO、全局资源池、固定 Action 槽位或外部服务器。
 - Quark 调用自动重试临时错误，最多六次、指数退避加随机抖动；永久授权/权限/路径错误快速失败。
 - 当前没有活动轮次。首个 Coordinator 通过 CAS 初始化轮次，其他 Coordinator 加入同一轮次。
@@ -16,7 +16,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 
 - [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
-- [Resource-First V1.4 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)（保留原文件路径）
+- [Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)（保留原文件路径）
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 
 ## 必读文档
@@ -24,7 +24,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 1. [Pixiv 数据集存储与取回规范](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)
 2. [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)
 3. [本地粗标与 Danbooru 词表操作](docs/LOCAL_TAGGING_AND_VOCAB.md)
-4. [Resource-First V1.4 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)
+4. [Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)
 
 ## 核心输入
 
@@ -40,7 +40,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 
 - tasks/registry/current-round.json：共享轮次身份，不是调度器。
 - tasks/author-claims/：每轮每作者一个原子认领记录。
-- tasks/claims/：所有 Coordinator 创建的同构 Worker 任务；Worker 直接 SHA-CAS 认领。
+- tasks/claims/：权威 Worker task；tasks/published/<round>/ 与 tasks/leased/<round>/：已发布与过期租约候选索引。通过统一模块 Git ref CAS 转换。
 - tasks/rounds/：Coordinator 随机窗口的 batch plan 和 preflight request。
 - tasks/retrieval-requests/：不可变 Quark request。
 - tasks/results/：Worker 独立结果目录。
