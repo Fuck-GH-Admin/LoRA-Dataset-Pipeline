@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V1.4 Author Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "round_id",
+    "author_id",
+    "author_name",
+    "status",
+    "owner_session_id",
+    "lease_epoch",
+    "lease_expires_at",
+    "manifest_sha256",
+    "batch_id",
+    "package_ids",
+    "work_ids",
+    "worker_task_ids",
+    "plan_path",
+    "resource_request_path",
+    "preflight_request_path",
+    "package_artifacts",
+    "preflight_artifact",
+    "events",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "round_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_id": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "author_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "claimed",
+        "preparing",
+        "published",
+        "completed",
+        "blocked",
+        "excluded"
+      ]
+    },
+    "owner_session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lease_epoch": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "lease_expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "work_ids": {
+      "type": "array",
+      "items": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "worker_task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "plan_path": {
+      "type": "string"
+    },
+    "resource_request_path": {
+      "type": "string"
+    },
+    "preflight_request_path": {
+      "type": "string"
+    },
+    "package_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_id",
+          "delivery_mode",
+          "run_id",
+          "artifacts"
+        ],
+        "properties": {
+          "package_id": {
+            "type": "string"
+          },
+          "delivery_mode": {
+            "enum": [
+              "package_artifact",
+              "volume_artifacts"
+            ]
+          },
+          "run_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_id",
+                "artifact_name",
+                "size_bytes",
+                "expires_at"
+              ],
+              "properties": {
+                "artifact_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "artifact_name": {
+                  "type": "string"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "volume_number": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "preflight_artifact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "artifact_id",
+        "artifact_name",
+        "expires_at"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_name": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "event",
+          "by",
+          "note"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

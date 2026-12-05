@@ -1,11 +1,9 @@
-# Task Queue and Claims
+# Worker Task Claims — V1.4
 
-Authoritative records: tasks/claims/<task_id>.json. Use the current-round pointer and the Resource-First V1.3 coordination spec. No hard-coded historical rounds.
+tasks/claims/<task_id>.json 是统一 Worker 任务记录。所有 Coordinator 创建的任务使用相同 Schema、标注规范和验收要求；不按创建者区分优先级。
 
-Coordinator creates draft claims using the template, prepares all inputs, reserves page conflict keys through SHA-CAS, changes claims to queued, and only then publishes the ready_for_workers pointer. Each visual claim contains exactly one author and complete assigned works; Packages are shared read-only inputs.
+Worker 从 author-index 的随机起点顺序扫描，读取当前 round 的 author claim，再从其 worker_task_ids 中寻找 queued 或 ready_to_resume 任务。每个 task 的 author_claim_path 与 author_claim_epoch 必须匹配当前 published author claim。
 
-Worker selects one queued or ready_to_resume task in the active plan. First acquire the unique create-only lock in tasks/claim-locks; re-read the claim and update it with current SHA only if still unowned and eligible. Never overwrite another owner. Check the active round and ownership before every write.
+认领直接使用任务文件当前 blob SHA 做 GitHub update_file SHA-CAS：queued/ready_to_resume -> claimed。若出现 409/422，重新读取目标文件；状态已变化则跳过，仍可认领则用最新 SHA 重试。无需单独 claim-lock 文件。不同任务文件的写入冲突也只需刷新该文件 SHA 后重试。
 
-Worker checkpoints at each work or at most five pages, heartbeats at most every 30 minutes, and submits results without releasing scope or lock. A voluntary yield commits progress, changes status to ready_to_resume and releases only the owner's lock. Coordinator verifies three full hours without activity before timeout, preserves partial results, and explicitly reassigns. Worker never enters historical FIFO states.
-
-See ../schemas/claim.schema.json, ../templates/claim.template.json, ../claim-locks/README.md, ../registry/README.md, ../../docs/RESOURCE_FIRST_COORDINATION_V1_2.md.
+Worker 只认领一项任务。心跳最多间隔 30 分钟；3 小时无有效活动由 Coordinator 核查后恢复。Worker 提交后保留任务记录，Coordinator 验收后标记 completed。

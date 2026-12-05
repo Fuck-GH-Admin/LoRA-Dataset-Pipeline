@@ -1,10 +1,12 @@
-# Shared Task Registry — Resource-First V1.3
+# Shared Registry — GitHub 原生随机作者协作 V1.4
 
-- current-round.json：当前轮次唯一入口，idle/preparing/ready_for_workers/closed。Coordinator 通过最新 blob SHA CAS 更新；Worker 只接受 ready_for_workers 的计划成员。
-- active-scope-index.json：Coordinator CAS 预留、释放精确图片页范围。
-- package-cache.json：Coordinator 实际恢复校验后的共享只读 Package Artifact。支持普通单包或原始分卷。
-- retrieval-queue.json：旧 FIFO 兼容文件，新 Worker 禁止写入。
-- ../claim-locks/<task_id>.json：Worker create-only 唯一锁。所有写入前重新确认当前轮次、锁和 claim owner。
-- ../rounds/<round_id>-plan.json 与 <round_id>-resource-readiness.json：由 Coordinator 在实际运行时创建，不沿用旧轮次。
+唯一共享轮次身份：current-round.json。首个 Coordinator 通过 SHA-CAS 初始化 active round；其他 Coordinator 加入同一轮次。
 
-新轮资源全部 ready 后才发布任务并切换指针；每个 Worker 仅认领一个单作者任务。详见 ../../docs/RESOURCE_FIRST_COORDINATION_V1_2.md。当前 idle 不意味着需要自行发布任务。历史记录不参与当前队列。
+作者任务认领不使用全局索引或 FIFO：
+- tasks/author-claims/<round_id>-<author_id>.json：作者级唯一认领、Coordinator 租约和 fencing epoch。
+- tasks/claims/<task_id>.json：统一 Worker task，Worker 直接 SHA-CAS 认领。
+- tasks/rounds/<batch_id>-plan.json：Coordinator 局部随机窗口的任务计划。
+- tasks/retrieval-requests/<request_id>.json：不可变 Quark 请求；多个请求并行触发独立 Actions。
+- tasks/results/<task_id>/：Worker 结果。
+
+active-scope-index.json、package-cache.json、retrieval-queue.json 与 claim-locks/ 属于旧 Resource-First FIFO/单 Coordinator 协议，V1.4 不使用。不要为新任务写入这些文件。

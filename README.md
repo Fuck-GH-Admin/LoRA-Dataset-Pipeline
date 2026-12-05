@@ -1,50 +1,52 @@
 # LoRA Dataset Pipeline
 
-Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据、索引、双模型粗标、词表、工具和标注结果；夸克保存原始图片归档。后续由 GPT 直接视觉精标。
+Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据、索引、双模型粗标、词表、工具和精标结果；夸克保存原始图片归档。GPT 负责真实视觉精标。
 
-## 当前入口
+## 当前协作方式：GitHub 原生随机作者认领
 
-**环境处于已重置的 idle 状态，无已发布任务。** Round 01—03 的运行记录已从 main 当前工作树清除；旧轮次、旧分支与试点 Artifact 不参与调度。新一轮由独立 Coordinator 按现行规范准备，不由维护会话发布。最新状态只查 tasks/registry/current-round.json、实际 claim 与结果，不以此处历史说明代替。
+- 不需要单一 Coordinator。任意数量的 Coordinator 使用同一提示词，各自从 metadata/author-index.jsonl 随机选择起点和作者窗口。
+- 作者认领通过 GitHub Git Tree + Commit + update_ref(expected_sha) 原子完成。撞车就跳过；分支前进但目标作者仍未认领时，刷新 main 后重试。
+- 一个作者由一个 Coordinator 负责；约 60 页以内完整交给一个 Worker，明显更大的作者按完整作品拆分。
+- 每个 Coordinator 的 Worker 任务完全同构，进入同一个可认领任务池。Worker 随机起点后顺序扫描作者任务，直接对任务文件 SHA-CAS 认领；不需要单独锁文件。
+- Coordinator 批次的 preflight 和 Quark Action 并行运行。不同 Coordinator 可以同时提交不同请求；没有 FIFO、全局资源池、固定 Action 槽位或外部服务器。
+- Quark 调用自动重试临时错误，最多六次、指数退避加随机抖动；永久授权/权限/路径错误快速失败。
+- 当前没有活动轮次。首个 Coordinator 通过 CAS 初始化轮次，其他 Coordinator 加入同一轮次。
 
-- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)：先启动此会话，完成全轮资源准备与任务发布。
-- [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)：Coordinator 报告所有资源就绪后，启动相同提示词的独立 Worker 会话。
-- [Resource-First V1.3 协调规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)（保留原路径）：角色、单作者任务、唯一认领、检查点、心跳、验收。
-- 本次干净重跑目标 25 个 Worker；按实际作者范围扩大样本，约 60 页以内完整交给一人，只有大作者按完整作品拆分。不能凑数拆小作者，也不能无声降为 8。Worker 不负责 Quark/FIFO/资源准备。
-- [当前轮次指针](tasks/registry/current-round.json)：Worker 只认领其 ready_for_workers 计划中的任务。
+## 启动入口
 
-## 必读文档（所有新会话）
+- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
+- [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
+- [Resource-First V1.4 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)（保留原文件路径）
+- [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 
-按顺序完整阅读，不使用旧会话摘要替代：
+## 必读文档
 
 1. [Pixiv 数据集存储与取回规范](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)
 2. [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)
 3. [本地粗标与 Danbooru 词表操作](docs/LOCAL_TAGGING_AND_VOCAB.md)
-4. [Resource-First V1.3 多会话协调规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)
+4. [Resource-First V1.4 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)
 
-另读 [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md) 与实际任务锁、Schema、脚本。只有 Coordinator 负责准备资源；普通精标任务只写 main 的独立任务目录。
+## 核心输入
 
-## 保留的真实输入与实现
+- 原始 Pixiv 元数据：metadata/db.sqlite、metadata/pixiv_downloads/、metadata/catalog.sqlite、metadata/package-manifest.jsonl。
+- 作者扫描索引：metadata/author-index.jsonl，由 scripts/build_author_index.py 从 Manifest 确定性生成；metadata/author-index-manifest.json 记录源 Manifest SHA-256。
+- 双模型粗标：tags/raw/pixiv-dual-20261203/run-manifest.json；不重跑成功粗标。
+- 离线 Danbooru：vocab/manifest.json、scripts/vocab/query.py 和固定版本 Release。
+- 视觉数据契约 V1.2；水印只记录影响观感的大水印，小签名不算。
+- 普通 ZIP ≤450,000,000 bytes，原始传输分卷 ≤45,000,000 bytes；聚合 Artifact 超过连接器 100 MB 物化限制时按原始分卷恢复。
+- Actions Artifact 只短期中转，保留 1 天，不作为长期数据源。真实多 Coordinator 并发、真实多 Worker 精标仍需后续实际生产验收；本次不再进行固定25包测试。
 
-- 原始 Pixiv 元数据：metadata/db.sqlite、metadata/pixiv_downloads/、metadata/catalog.sqlite、metadata/package-manifest.jsonl。已发布清单记录 5,602 个 Package、5,439 位作者、32,065 张静态图片页；本轮由实际清单核实。
-- 双模型粗标：tags/raw/pixiv-dual-20261203/run-manifest.json（11 分片，两个模型各 32,029 页成功、36 失败）；不重跑成功粗标。
-- 离线 Danbooru：vocab/manifest.json、scripts/vocab/query.py、固定版本 Release 与 SHA 校验。
-- 取回实现：PR #1—4 已合并，普通单包取回、原始分卷 Artifact、单卷失败重试均保留。单包真实证据 [Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)；三卷取回证据 [Run 47346065732](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47346065732) 与 [Run 47347478220](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47347478220)。历史证据不能替代本轮实际恢复验证。
-- 普通 ZIP 不超过 450,000,000 bytes，原始夸克分卷不超过 45,000,000 bytes。连接器已知单文件物化限制 100 MB；需要时逐卷 Artifact 下载恢复，不把存储限制当图片数限制。
-- 普通视觉批次与 R18、R18G、Ugoira 独立；完整作品和作者范围由 Coordinator 规划。视觉数据契约仍为 V1.2；水印只记录影响观感的大水印，小签名不算。
-- [旧分支及历史资源处置](docs/BRANCH_RETIREMENT_20261204.md)。历史样本 datasets/pixiv-20261201-500 是早期测试导出（包含原始资料副本），不作为当前任务输入。保留原始 JSON/Manifest 与已发布双模型粗标，不清除基础设施。
-- 尚未完成真实新轮多 Worker 并发视觉验收；不得声称生产全部通过。
+## 当前目录约定
 
-## 任务目录
+- tasks/registry/current-round.json：共享轮次身份，不是调度器。
+- tasks/author-claims/：每轮每作者一个原子认领记录。
+- tasks/claims/：所有 Coordinator 创建的同构 Worker 任务；Worker 直接 SHA-CAS 认领。
+- tasks/rounds/：Coordinator 随机窗口的 batch plan 和 preflight request。
+- tasks/retrieval-requests/：不可变 Quark request。
+- tasks/results/：Worker 独立结果目录。
+- active-scope-index.json、package-cache.json、retrieval-queue.json、claim-locks/：旧协议遗留，不参与 V1.4。
 
-- tasks/registry/current-round.json：当前轮次唯一入口。
-- tasks/registry/active-scope-index.json：Coordinator CAS 页范围预留。
-- tasks/registry/package-cache.json：已验证的共享 Package Artifact（空登记不代表远端历史 Artifact 被删除）。
-- tasks/registry/retrieval-queue.json：历史兼容文件，新 Worker 不写入。
-- tasks/claims/ 与 tasks/claim-locks/：唯一任务记录及 create-only 锁。
-- tasks/rounds/、tasks/results/、tasks/retrieval-requests/：新轮运行时按规范生成；当前不预建旧任务。
-- tasks/schemas/、tasks/templates/、scripts/、tests/、.github/workflows/：公共基础设施。
-
-> 凭证永远不进入 Git、日志或 Artifact。仅使用获授权的公开普通素材中转；quark-skill 是已保留的 vendored CLI。
+> 凭证永远不进入 Git、日志或 Artifact。只中转获授权的公开普通素材；quark-skill 是已保留的 vendored CLI。
 
 ---
 

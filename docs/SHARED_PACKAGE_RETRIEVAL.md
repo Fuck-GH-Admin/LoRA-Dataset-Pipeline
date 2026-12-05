@@ -1,22 +1,38 @@
-# 共享 Package 取回操作 — Resource-First V1.3
+# 共享 Package 取回操作 — GitHub 原生并行 V1.4
 
-正式入口：main 的 .github/workflows/quark-temp-export.yml。新 Worker 禁止调用 Quark、触发取回、申请 FIFO 或创建 retrieval request；只有 Coordinator 统一准备。本文件替代此前 Worker FIFO 操作步骤；V1.1 历史协议仅供审计。
+图片长期保存在夸克。GitHub Actions 只负责按 Package 取回、校验并生成短期 Artifact；不建设共享 Package 存储池，不把 Artifact 当长期数据源。
 
-## Coordinator 预取
+## Coordinator batch 请求
 
-1. 按当前轮次计划去重所有依赖 Package；核对 Manifest SHA、空 FIFO、没有仍在运行的旧取回 Action。复用旧 Artifact 只允许在仍有效且本轮实际恢复校验通过后登记。空 package-cache 表示无已验证登记，不表示远端文件已删除。
-2. 在 main 单独新建不可变 tasks/retrieval-requests/<request_id>.json，符合 tasks/schemas/coordinator-prefetch-request.schema.json。字段 mode=coordinator_prefetch、request_id（匹配文件名）、coordinator_session_id、round_id（当前唯一轮次）、manifest_sha256（完整 Manifest 文件 SHA-256）、去重 package_ids、delivery_mode（package_artifact 或 volume_artifacts）。不覆盖旧请求。文件创建提交触发 Action；通过该提交 SHA 查询真实 run，检查 plan、export job 和 Artifact。
-3. 取回每次 matrix 最多 256 项，Action 内 max-parallel=1，Coordinator 不并行发多个取回请求。成功包不重复取回；失败新建请求。普通 Artifact 只有预计且实际小于当前连接器单文件物化上限（已知 100 MB）时才使用；留封装余量。超过限制或估算不安全时选择 volume_artifacts。
-4. 普通 Artifact 包含 packages/<package_id>/package.json 与 archive 原始 ZIP。下载到实际工作区后运行 scripts/recover_quark_package_artifact.py --artifact <zip> --manifest <manifest.jsonl> --package-id <id> --output <new-dir> --extract。
-5. volume_artifacts 模式按 Manifest 原始卷（每卷原始字节 <=45,000,000）上传独立 Artifact。Artifact 外层 ZIP 有少量元数据开销，不能将原始卷 45 MB 约束误作外层精确上限。卷名 quark-volume-<package_id>-<number>-<run_id>。逐卷下载，使用 scripts/recover_quark_package_volumes.py --manifest <manifest.jsonl> --package-id <id> --artifact <v1.zip> --artifact <v2.zip> ... --output <new-dir> --extract。只重试失败卷时使用新 request_id、单一 package_id、volume_numbers 数组。不要重试已验证卷。
-6. 确认外层 CRC、元数据、卷 SHA/size/集合、完整归档 SHA/size、内层 CRC、Manifest 页路径/图片数/提取文件哈希，并实际确认图片可解码。不能下载原始字节或不能恢复时标记阻塞，不以 Action 成功代替。普通 Ugoira 归档保存原始字节但不进入普通视觉任务。
-7. 使用 tasks/schemas/package-cache.schema.json 的相应 delivery_mode 和当前 blob SHA CAS 记录可用资源。普通记录使用顶层 artifact_run_id、artifact_id、artifact_name、artifact_size_bytes；分卷记录使用 volume_artifacts 数组，每项 number、file、size、sha256、artifact_run_id、artifact_id、artifact_name、artifact_size_bytes、expires_at；顶层记录完整 archive_sha256、manifest_archive_sha256、verified_at、最早 expires_at、status、source_task_id（可为本轮准备 ID）。不能用一个虚构聚合 ID 代表全部卷。卷编号唯一、完整，和 Manifest 精确一致。报告写入本轮 readiness 记录。
-8. 所有资源实际有效且校验通过后才按协调规范发布本轮 Worker。Artifact 期限以实际 API expires_at 为准，临近过期应提前检查；失效只重取失效包/卷。不得将 Artifact 当长期存储。
+- 每个 Coordinator 从随机作者窗口取得若干完整作者后，汇总并去重这些作者的 package_ids。
+- 在 batch plan 同一提交中创建一个不可变文件：tasks/retrieval-requests/<request_id>.json。
+- 请求符合 tasks/schemas/coordinator-prefetch-request.schema.json，包含 mode=coordinator_prefetch、request_id、coordinator_session_id、round_id、batch_id、manifest_sha256、author_ids、package_ids、delivery_mode。
+- 每个请求独立触发 Quark package export workflow。多个 Coordinator 可以同时提交不同 request；不检查 FIFO、不要求 FIFO 为空、不申请许可、不互相等待。
+- 单个 request 最多 256 个 Package（GitHub Matrix 平台限制）；超过时拆成多个独立 request，不按图片数量限制。
 
-## Worker
+## GitHub Actions 执行
 
-仅从当前 plan/readiness 和 package-cache 获取本任务已验证 Artifact，在本工作区重复完整恢复校验，然后逐页真实精标。不得访问未分配范围；资源不可用时报告 Coordinator，不能自行触发取回。详细认领与恢复规则见 RESOURCE_FIRST_COORDINATION_V1_2.md。
+- 普通 Package Matrix 和 volume Matrix 均不设置 max-parallel: 1；不添加项目级固定并发槽位。GitHub 根据当前计划、Runner 可用量和自身并发配额调度。
+- 每个 Package 独立 Job、独立 Artifact。普通 Artifact retention-days=1。
+- 聚合 Artifact 若超过当前连接器 100 MB 物化限制，Coordinator 请求 volume_artifacts 模式；每个 Manifest 原始 volume 不超过 45,000,000 bytes，独立 Artifact 上传。
+- 一个 Package 的 Quark 失败不应取消其他 Package Job（fail-fast=false）。成功 Job 保留，不因其他 Job 失败而重新取回。
 
-## 历史证据及安全边界
+## Quark 自动重试策略
 
-PR #1—4 已合并。真实普通 Artifact [Run 47181180475](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47181180475)；分卷及单卷重试 [Run 47346065732](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47346065732) 和 [Run 47347478220](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47347478220)。旧 Artifact 不能冒充新轮已就绪。公网素材无需额外 RSA/AES；仅限获授权可中转的普通素材，凭证不得进入 Git、日志或 Artifact。历史分支不参与运行。
+脚本 scripts/quark_package_export.py 在真正调用 Quark CLI 的 browse/download 层执行有界自动重试：
+
+- 可重试：Quark 1007、53000、HTTP 429、HTTP 5xx、ETIMEDOUT、ECONNRESET、连接中断、DNS 临时错误、网络异常、CLI 超时、下载结果不完整或传输后 SHA/size 校验失败。
+- 最多六次尝试；指数退避并加入随机抖动，最大等待 120 秒。若响应中带 Retry-After，优先遵守。
+- 永久错误快速失败：授权失效、401/403 权限拒绝、明确文件不存在、FID 无效、参数错误或 Manifest/路径不一致。
+- 日志只记录错误类别、Quark code、尝试次数和等待时间，不打印 Token、Cookie、原始授权配置或敏感 FID。
+- 自动重试耗尽后，Coordinator 只重跑失败 Job；已成功 Package 不重复下载。若为永久错误，记录 blocked 原因，不无限重试。
+
+## 本地恢复验证
+
+普通 Artifact 使用 scripts/recover_quark_package_artifact.py；分卷 Artifact 使用 scripts/recover_quark_package_volumes.py。必须真实下载到工作区并验证外层 Artifact CRC、Manifest volume SHA/size、分卷完整性、完整归档 SHA-256、ZIP CRC、页路径、图片数量和解码。Action 绿勾本身不是恢复验证。
+
+Worker 只从所属 author claim 读取本任务的 Artifact 引用并下载。Worker 不调用 Quark CLI、不创建 retrieval request、不使用 FIFO。
+
+## Artifact 生命周期
+
+Artifact 仅作短期传输，保留 1 天。没有消费者或下载失败时，资源状态留在对应 author claim，后续 Coordinator 可接续；不把 Artifact 列表作为共享资源池。Artifact 过期后仅重取对应失败/过期 Package。

@@ -56,6 +56,20 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_ids": {
+      "type": "array",
+      "items": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      },
+      "uniqueItems": true
     }
   }
 }

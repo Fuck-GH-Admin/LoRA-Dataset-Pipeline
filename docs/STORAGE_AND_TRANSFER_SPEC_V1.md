@@ -275,14 +275,14 @@ PixivUtil2 保存的 Ugoira 原始帧 ZIP 是作品原始资产，不按普通�
 - 每次上传完成后，先验证远端文件数量、大小和 SHA-256，再把 package 标记为可用。
 - 批量上传保留可恢复的进度台账和分卷校验结果。重启后复用已完成的分卷，继续传输和校验剩余分卷。完整归档通过回读校验后，清理该归档的本地暂存副本。
 
-## 8. 多会话与任务隔离
+## 8. 多会话与任务隔离（V1.4）
 
-- 每个任务使用唯一 `task_id`。
-- 任务输入记录作品 ID、检索条件、目标模型/标注器和所需 package。
-- 不同会话写入不同任务目录或结果文件，避免覆盖。
-- 原始 JSON、原始 `db.sqlite` 和图片归档均视为只读输入。
-- 模型输出写入独立的 generated/reviewed 标签结果，不覆盖 Pixiv 原始 Tags。
-- 相同作品的任务可以并行读取；对同一结果文件的写入必须通过独立文件或受控合并完成。
+- 任意数量 Coordinator 可以同时工作；不使用外部服务或全局调度器。
+- Coordinator 从静态作者索引随机扫描，按作者级 claim 原子认领；同一作者同一轮只有一个有效 owner。
+- 每个 Worker task 只含一个作者；大作者按完整作品拆分。所有 Worker task 使用同一 Schema 和提示词。
+- Worker 直接对任务文件执行 SHA-CAS 认领，不再使用单独锁文件。
+- Package Artifact 由所属 author claim 记录短期引用；不建立共享长期 Package 缓存。原始 JSON、db.sqlite 和图片归档均只读。
+- 详见 docs/RESOURCE_FIRST_COORDINATION_V1_2.md 的 V1.4 协议。
 
 ## 9. 上传前检查清单
 

@@ -52,5 +52,5 @@ jobs:
         with:
           name: round-inputs-${{ github.run_id }}
           path: /tmp/round-inputs/
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: error
