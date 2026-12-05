@@ -2,18 +2,41 @@
   "schema_version": "1.2",
   "task_id": "task-batch-20261205-1821-b978-14085931",
   "coordinator_session_id": "coordinator-20261205-1821-b978",
-  "worker_session_id": null,
+  "worker_session_id": "worker-gpt6-20261205-1796474609371-14085931",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "goal": "Complete visual refinement of the full static Pixiv archive for MiFa@お仕事募集中 (author ID 14085931), preserving every page and complete-work coverage.",
-  "worker_declaration": null,
+  "worker_declaration": {
+    "declared_at": "2026-12-05T12:43:29.371Z",
+    "goal": "Complete visual refinement of the full static Pixiv archive for MiFa@お仕事募集中 (author ID 14085931), preserving every page and complete-work coverage.",
+    "scope": {
+      "author_id": 14085931,
+      "work_ids": [
+        78374490
+      ],
+      "page_keys": [
+        "78374490:0",
+        "78374490:1",
+        "78374490:2",
+        "78374490:3"
+      ],
+      "package_ids": [
+        "14085931-c9b2cb4de122-0001"
+      ]
+    },
+    "artifact_ids": [
+      15928835523,
+      15928765304
+    ],
+    "statement": "I will inspect only the four assigned static pages, preserve complete author/work/page coverage, and submit V1.2 outputs."
+  },
   "tags": [
     "author:14085931",
     "package:14085931-c9b2cb4de122-0001",
     "operation:author-batch",
     "schema:v1.2",
-    "status:queued",
+    "status:claimed",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1"
   ],
@@ -68,9 +91,9 @@
   "expected_coverage": "1 complete static author / 1 works / 4 pages / 1 Package(s).",
   "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md exactly and use docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md V1.2. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned image. Reconcile existing PixAI v1 and Camie v2 coarse candidates without rerunning coarse tagging. Make page-level visual judgments; scenery, buildings and natural environments must remain primary when the image makes them primary. Use the fixed Danbooru offline vocabulary. Output English Danbooru tags, English Caption, Chinese Caption and separate Chinese search tags. For confirmed fictional identities, use the characters dictionary with normalized character name, work attribution evidence and explicit Caption [key|称呼] mapping; never invent uncertain identities. Record watermark only for large, visually disruptive overlays; small signatures, logos and artist marks do not count. Do not modify source images. Preserve exact page coverage. Report any R18/R18G or out-of-scope image to the Coordinator. Caption length is unrestricted.",
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T10:55:00Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "updated_at": "2026-12-05T12:43:29.371Z",
+  "claimed_at": "2026-12-05T12:43:29.371Z",
+  "lease_expires_at": "2026-12-05T15:43:29.371Z",
   "events": [
     {
       "at": "2026-12-05T10:21:00Z",
@@ -83,6 +106,12 @@
       "event": "published",
       "by": "coordinator-20261205-1821-b978",
       "note": "Author claim published after preflight pass and actual Package Artifact verification; task is queued for a Worker."
+    },
+    {
+      "at": "2026-12-05T12:43:29.371Z",
+      "event": "claimed",
+      "by": "worker-gpt6-20261205-1796474609371-14085931",
+      "note": "Worker claimed this single task by task-file SHA-CAS; current round, published author claim, epoch 1, and verified artifacts checked."
     }
   ],
   "result_commit": null,
@@ -90,7 +119,7 @@
   "blocked_reason": null,
   "checkpoint": null,
   "claim_lock_path": null,
-  "last_activity_at": null,
+  "last_activity_at": "2026-12-05T12:43:29.371Z",
   "failure_reason": null,
   "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14085931.json",
   "author_claim_epoch": 1,
