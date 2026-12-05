@@ -4,14 +4,14 @@
   "task_id": "batch-qa-v15-1-1",
   "batch_id": "batch-qa-v15",
   "coordinator_session_id": "coordinator-qa",
-  "worker_session_id": null,
+  "worker_session_id": "worker-qa-a",
   "operation": "author_batch",
-  "status": "queued",
-  "stage": "queued",
+  "status": "claimed",
+  "stage": "claimed",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
-  "worker_declaration": null,
-  "worker_epoch": 0,
+  "worker_declaration": "worker-qa-a executes exactly batch-qa-v15-1-1; 2 assigned static pages.",
+  "worker_epoch": 1,
   "tags": [],
   "scope": {
     "author_ids": [
@@ -55,15 +55,21 @@
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2030-01-01T00:00:00.000Z",
   "updated_at": "2030-01-01T00:00:00.000Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
-  "last_activity_at": null,
+  "claimed_at": "2030-01-01T00:00:00.000Z",
+  "lease_expires_at": "2030-01-01T03:00:00.000Z",
+  "last_activity_at": "2030-01-01T00:00:00.000Z",
   "events": [
     {
       "at": "2030-01-01T00:00:00.000Z",
       "event": "queued",
       "by": "coordinator-qa",
       "note": "Ready for Worker."
+    },
+    {
+      "at": "2030-01-01T00:00:00.000Z",
+      "event": "claimed",
+      "by": "worker-qa-a",
+      "note": "Atomic task claim; previous owner fenced by worker_epoch."
     }
   ],
   "result_commit": null,
