@@ -21,7 +21,7 @@
   "claimed_at": "2026-12-05T10:52:24.662Z",
   "lease_expires_at": null,
   "created_at": "2026-12-05T10:52:24.662Z",
-  "updated_at": "2026-12-05T10:56:29.030Z",
+  "updated_at": "2026-12-05T10:57:13.463Z",
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b02-01.json"
   ],
@@ -42,7 +42,7 @@
     "run_id": 47511693131,
     "name": "round-inputs-47511693131",
     "size_bytes": 662951,
-    "digest": "sha256:08611df2ab10fdc1bc636596596f",
+    "digest": "sha256:08611df2ab10fdc1bc636596bb7c8260afcc5d601d2c1e2d2a920a22c989bdf2",
     "expires_at": "2026-12-06T10:54:06Z"
   },
   "blocked_reason": "Preflight excluded work_id 107287599 by the ordinary static-batch rating gate; author is excluded from this batch.",
@@ -64,6 +64,12 @@
       "event": "excluded_by_preflight",
       "by": "coordinator-20261205-1821-vg7k7m",
       "note": "Preflight report lists excluded_rating_work_ids=[107287599]. Author claim released; no Worker task will be published. Quark request is immutable and already running; any resulting Package artifact will remain unreferenced."
+    },
+    {
+      "at": "2026-12-05T10:57:13.463Z",
+      "event": "preflight_blocked",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Preflight excluded work_id 107287599; no Worker publication."
     }
   ],
   "excluded_at": "2026-12-05T10:56:29.030Z",
