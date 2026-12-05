@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14082155",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "status": "submitted",
+  "author_id": 14082155,
+  "author_claim_epoch": 1,
+  "worker_session_id": "worker-gpt6-20261205-1241z-14082155-v14",
+  "claimed_at": "2026-12-05T12:41:44Z",
+  "submitted_at": "2026-12-05T12:57:51Z",
+  "scope": {
+    "author_ids": [
+      14082155
+    ],
+    "package_ids": [
+      "14082155-2f5b7fdc0813-0001"
+    ],
+    "work_ids": [
+      66425117
+    ],
+    "pages": [
+      {
+        "work_id": 66425117,
+        "page": 0,
+        "page_key": "66425117:0"
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "goal": "Visually refine the assigned Pixiv page using original metadata, the actual image, both existing coarse-tag records, and the pinned Danbooru vocabulary.",
+  "worker_declaration": {
+    "declared_at": "2026-12-05T12:41:44Z",
+    "artifact_ids": [
+      15928682567,
+      15928765304
+    ],
+    "statement": "Inspect only the assigned page, reuse Coordinator-prepared Artifacts, preserve exact page coverage, and submit V1.2 outputs."
+  },
+  "inputs": {
+    "raw_run_id": "pixiv-dual-20261203",
+    "tagging_schema_version": "1.2",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "package_id": "14082155-2f5b7fdc0813-0001",
+    "package_artifact_id": 15928682567,
+    "preflight_artifact_id": 15928765304
+  },
+  "result_paths": [
+    "task.json",
+    "refined.jsonl",
+    "normalized.jsonl",
+    "search_zh.jsonl",
+    "checkpoint.json",
+    "report.md"
+  ],
+  "validation_summary": {
+    "expected_page_keys": [
+      "66425117:0"
+    ],
+    "completed_page_keys": [
+      "66425117:0"
+    ],
+    "remaining_page_keys": [],
+    "image_sha256_match": true,
+    "archive_crc_passed": true,
+    "vocabulary_validation": "passed"
+  }
+}

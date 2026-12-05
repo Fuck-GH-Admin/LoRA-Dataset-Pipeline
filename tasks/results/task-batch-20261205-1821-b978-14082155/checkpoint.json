@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14082155",
+  "worker_session_id": "worker-gpt6-20261205-1241z-14082155-v14",
+  "checkpointed_at": "2026-12-05T12:57:51Z",
+  "status": "complete",
+  "expected_page_keys": [
+    "66425117:0"
+  ],
+  "completed_page_keys": [
+    "66425117:0"
+  ],
+  "remaining_page_keys": [],
+  "input_versions": {
+    "raw_run_id": "pixiv-dual-20261203",
+    "pixai_v1_status": "ok",
+    "camie_v2_status": "ok",
+    "tagging_contract": "1.2",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": {
+    "preflight": {
+      "artifact_id": 15928765304,
+      "artifact_sha256": "0b57377622c52c61db4fdb666f0a1895b108f27ff17c0b8bbebb1380ebde1795",
+      "artifact_size_bytes": 439422,
+      "status": "pass",
+      "raw_rows": 1,
+      "raw_model_status": {
+        "pixai_v1": "ok",
+        "camie_v2": "ok"
+      },
+      "missing_raw_keys": [],
+      "excluded_rating_work_ids": []
+    },
+    "package": {
+      "artifact_id": 15928682567,
+      "artifact_sha256": "15219b5e8f5b6beb4081b3534bc4f632ea5598866e2ceec95930b9865784ec49",
+      "artifact_size_bytes": 448975,
+      "package_id": "14082155-2f5b7fdc0813-0001",
+      "asset_type": "image_zip",
+      "archive_name": "package-0001.zip",
+      "archive_size": 445987,
+      "archive_sha256": "80d7a01a5659c07ecad8a9b7f8c671ef69729851b18125b175d2ec91841a8c32",
+      "outer_artifact_crc": "passed",
+      "volume_manifest": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 445987,
+          "sha256": "80d7a01a5659c07ecad8a9b7f8c671ef69729851b18125b175d2ec91841a8c32"
+        }
+      ],
+      "verified_volumes_match_manifest": true,
+      "complete_zip_crc": "passed",
+      "archive_member_count": 1,
+      "archive_image_member_count": 1,
+      "expected_page_count": 1,
+      "page_path": "ㅤㅤㅤㅤ (14082155)/66425117_p0.jpg",
+      "recovery_script_blob_sha": "7284e0109426504616c954df7569088a32aeb4fe",
+      "helper_source_blob_sha": "55c17987c06e9efc7bb7bfc6be59165a32502beb"
+    },
+    "image": {
+      "page_key": "66425117:0",
+      "filename": "66425117_p0.jpg",
+      "sha256": "dfca64affa3854abe383dcbaea387764155c986bd9cbaf1c4d5294967d42397c",
+      "expected_sha256": "dfca64affa3854abe383dcbaea387764155c986bd9cbaf1c4d5294967d42397c",
+      "sha256_match": true,
+      "size_bytes": 445811,
+      "width": 2357,
+      "height": 1767,
+      "format": "JPEG",
+      "decode_status": "ok",
+      "decoded_with": "Pillow Image.verify + Image.load"
+    },
+    "vocabulary": {
+      "artifact_id": 15933661461,
+      "artifact_sha256": "0e5f127914fd2668cd5e141e19c8afb8e10439403953f65340f997d5807b7051",
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "compressed_asset_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "sqlite_integrity_check": "ok",
+      "validated_tag_count": 34,
+      "unmatched_tags": [],
+      "alias_used": false
+    }
+  },
+  "unresolved_items": [
+    "The specific phosphophyllite_(ll) variant is not confirmed; the generic Phosphophyllite identity is confirmed and used.",
+    "The Camie spoilers meta candidate is not established by available source evidence and is omitted.",
+    "Both models produce high sensitive scores, but visual inspection found no R18/R18G content; scores remain screening signals."
+  ],
+  "validation": {
+    "page_key_coverage_exact": true,
+    "expected_page_count": 1,
+    "observed_page_count": 1,
+    "duplicate_page_keys": [],
+    "missing_page_keys": [],
+    "image_sha256_match": true,
+    "image_decode": "ok",
+    "outer_artifact_crc": "passed",
+    "volume_size_sha_and_set_match": true,
+    "complete_archive_sha256_match": true,
+    "complete_zip_crc": "passed",
+    "archive_image_count_matches_manifest": true,
+    "vocabulary_integrity_check": "ok",
+    "vocabulary_tags_validated": 34,
+    "character_references_valid": [
+      "c1"
+    ],
+    "caption_placeholders_valid": true,
+    "watermark_object_present": true
+  }
+}
