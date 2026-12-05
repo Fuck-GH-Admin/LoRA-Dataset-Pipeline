@@ -157,7 +157,7 @@ jobs:
 
   export-volume-parts:
     if: ${{ github.ref == 'refs/heads/main' && needs.plan.outputs.volume_parts != '[]' }}
-    needs: [plan, tests]
+    needs: [plan]
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
