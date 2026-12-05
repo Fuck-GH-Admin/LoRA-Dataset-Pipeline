@@ -24,7 +24,12 @@
   "plan_path": "tasks/rounds/batch-20261205-1821-b978-plan.json",
   "preflight_request_path": "tasks/rounds/batch-20261205-1821-b978-preflight-request.json",
   "package_artifacts": [],
-  "preflight_artifact": null,
+  "preflight_artifact": {
+    "run_id": 47509642315,
+    "artifact_id": 15928765304,
+    "artifact_name": "round-inputs-47509642315",
+    "expires_at": "2026-12-06T10:29:56Z"
+  },
   "events": [
     {
       "at": "2026-12-05T10:21:00Z",
@@ -37,9 +42,15 @@
       "event": "requests_registered",
       "by": "coordinator-20261205-1821-b978",
       "note": "Registered immutable Quark request tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json at commit 173816bca4f515e3c04fe7e42862d8361e8c4aee (run 47509642324) and shared preflight run 47509642315."
+    },
+    {
+      "at": "2026-12-05T10:31:00Z",
+      "event": "preflight_passed",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Shared preflight passed: all static pages, metadata and raw model records are present and in scope."
     }
   ],
-  "updated_at": "2026-12-05T10:22:00Z",
+  "updated_at": "2026-12-05T10:31:00Z",
   "blocked_reason": null,
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json"
@@ -53,5 +64,5 @@
   "preflight_commit_sha": "173816bca4f515e3c04fe7e42862d8361e8c4aee",
   "preflight_run_id": 47509642315,
   "resource_status": "queued",
-  "preflight_status": "running"
+  "preflight_status": "pass"
 }
