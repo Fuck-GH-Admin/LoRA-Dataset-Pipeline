@@ -13,7 +13,7 @@
     "package:14220182-be06dba0d469-0001",
     "operation:author-batch",
     "schema:v1.2",
-    "status:draft",
+    "status:queued",
     "source:pixiv-dual-20261203",
     "vocab:danbooru-vocab-2026-12-03-v1"
   ],
@@ -51,9 +51,9 @@
   },
   "output_path": "tasks/results/task-batch-20261205-1821-b978-14220182/",
   "expected_coverage": "1 complete static author / 1 works / 1 pages / 1 Package(s).",
-  "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md and docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md (V1.2) exactly. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned original image. Reconcile existing PixAI v1 and Camie v2 candidates without rerunning coarse tagging. Determine primary focus from the actual image; do not assume people are the subject, and preserve scenery, architecture, environment, objects, creatures and composition as primary when appropriate. Produce English Danbooru-normalized training tags, separate Chinese search tags, English and Chinese Captions, and an explicit characters dictionary with [key|natural phrase] placeholders only for confirmed fictional identities. Do not invent identities or unseen details. Record watermark per page only for large visually disruptive overlays; small signatures, logos and artist marks do not count. Do not alter source images. Preserve exact assigned page coverage. If a page is R18/R18G or otherwise outside ordinary scope, stop and report it to the Coordinator.",
+  "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md exactly and use docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md V1.2. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned image. Reconcile existing PixAI v1 and Camie v2 coarse candidates without rerunning coarse tagging. Make page-level visual judgments; scenery, buildings and natural environments must remain primary when the image makes them primary. Use the fixed Danbooru offline vocabulary. Output English Danbooru tags, English Caption, Chinese Caption and separate Chinese search tags. For confirmed fictional identities, use the characters dictionary with normalized character name, work attribution evidence and explicit Caption [key|称呼] mapping; never invent uncertain identities. Record watermark only for large, visually disruptive overlays; small signatures, logos and artist marks do not count. Do not modify source images. Preserve exact page coverage. Report any R18/R18G or out-of-scope image to the Coordinator. Caption length is unrestricted.",
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T10:44:00Z",
+  "updated_at": "2026-12-05T10:55:00Z",
   "claimed_at": null,
   "lease_expires_at": null,
   "events": [
@@ -61,13 +61,13 @@
       "at": "2026-12-05T10:21:00Z",
       "event": "draft_created",
       "by": "coordinator-20261205-1821-b978",
-      "note": "Created in batch-20261205-1821-b978; remains non-claimable until this author's preflight and Package Artifact are verified and the author claim is published."
+      "note": "Created in batch-20261205-1821-b978; one complete static author."
     },
     {
-      "at": "2026-12-05T10:44:00Z",
+      "at": "2026-12-05T10:55:00Z",
       "event": "published",
       "by": "coordinator-20261205-1821-b978",
-      "note": "Author claim published after preflight and actual resource verification; task is queued for a Worker."
+      "note": "Author claim published after preflight pass and actual Package Artifact verification; task is queued for a Worker."
     }
   ],
   "result_commit": null,
