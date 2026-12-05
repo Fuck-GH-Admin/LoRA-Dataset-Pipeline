@@ -9,9 +9,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/quark-temp-export.yml"
-      - "scripts/quark_package_export.py"
-      - "scripts/plan_quark_retrieval.py"
       - "tasks/retrieval-requests/*.json"
 
 permissions:
