@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14070121",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "status": "submitted",
+  "worker_session_id": "worker-gpt6-1796474545993-a5hradc-14070121",
+  "author_id": 14070121,
+  "author_name": "おかゆゆゆ",
+  "author_claim_epoch": 1,
+  "package_ids": [
+    "14070121-6d171a36e982-0001"
+  ],
+  "scope": {
+    "work_ids": [
+      73404012,
+      73543130,
+      74154201,
+      79156761,
+      79762223
+    ],
+    "page_keys": [
+      "73404012:0",
+      "73543130:0",
+      "74154201:0",
+      "79156761:0",
+      "79762223:0"
+    ],
+    "page_count": 5
+  },
+  "inputs": {
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "raw_run_id": "pixiv-dual-20261203",
+    "vocab_version": "danbooru-vocab-2026-12-03-v1",
+    "package_artifact_id": 15928207237,
+    "preflight_artifact_id": 15928765304,
+    "package_archive_sha256": "a0735f0292d6fcfba809701a84113e06d2e3df8f647842d9a1f2286853a4ccb3"
+  },
+  "outputs": [
+    "task.json",
+    "refined.jsonl",
+    "normalized.jsonl",
+    "search_zh.jsonl",
+    "checkpoint.json",
+    "report.md"
+  ],
+  "coverage": {
+    "expected_page_keys": [
+      "73404012:0",
+      "73543130:0",
+      "74154201:0",
+      "79156761:0",
+      "79762223:0"
+    ],
+    "submitted_page_keys": [
+      "73404012:0",
+      "73543130:0",
+      "74154201:0",
+      "79156761:0",
+      "79762223:0"
+    ],
+    "complete": true
+  },
+  "counts": {
+    "works": 5,
+    "pages": 5,
+    "characters_confirmed": 0,
+    "unresolved_tag_candidates": 10,
+    "watermarks_present": 0
+  },
+  "submitted_at": "2026-12-05T13:08:35Z"
+}
