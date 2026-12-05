@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "round": "round-20261205-1821-vg7k7m",
+  "batch_id": "batch-20261205-1821-b978",
+  "status": "preparing",
+  "coordinator_session_id": "coordinator-20261205-1821-b978",
+  "created_at": "2026-12-05T10:21:00Z",
+  "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "inputs": {
+    "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "annotation_contract": "V1.2",
+    "claim_schema_version": "1.2"
+  },
+  "tasks": [
+    {
+      "task_id": "task-batch-20261205-1821-b978-14068082",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14068082.json",
+      "author_id": 14068082
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14069924",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14069924.json",
+      "author_id": 14069924
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14070121",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14070121.json",
+      "author_id": 14070121
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14082155",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14082155.json",
+      "author_id": 14082155
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14085931",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14085931.json",
+      "author_id": 14085931
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14098487",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14098487.json",
+      "author_id": 14098487
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14103812",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14103812.json",
+      "author_id": 14103812
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14109822",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14109822.json",
+      "author_id": 14109822
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14111864",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14111864.json",
+      "author_id": 14111864
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14112962",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14112962.json",
+      "author_id": 14112962
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14120755",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14120755.json",
+      "author_id": 14120755
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14155217",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14155217.json",
+      "author_id": 14155217
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14158664",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14158664.json",
+      "author_id": 14158664
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14161677",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14161677.json",
+      "author_id": 14161677
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14162609",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14162609.json",
+      "author_id": 14162609
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14165905",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14165905.json",
+      "author_id": 14165905
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14169540",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14169540.json",
+      "author_id": 14169540
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14171585",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14171585.json",
+      "author_id": 14171585
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14183952",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14183952.json",
+      "author_id": 14183952
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14205429",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14205429.json",
+      "author_id": 14205429
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14212110",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14212110.json",
+      "author_id": 14212110
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14220182",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14220182.json",
+      "author_id": 14220182
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14225962",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14225962.json",
+      "author_id": 14225962
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14240994",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14240994.json",
+      "author_id": 14240994
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14260069",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14260069.json",
+      "author_id": 14260069
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14263910",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14263910.json",
+      "author_id": 14263910
+    },
+    {
+      "task_id": "task-batch-20261205-1821-b978-14264762",
+      "claim_path": "tasks/claims/task-batch-20261205-1821-b978-14264762.json",
+      "author_id": 14264762
+    }
+  ],
+  "selected_authors": [
+    {
+      "author_id": 14068082,
+      "author_name": "儚音",
+      "static_page_count": 2,
+      "static_work_count": 2,
+      "package_ids": [
+        "14068082-b825826f89fe-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14068082",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14068082.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14068082.json"
+    },
+    {
+      "author_id": 14069924,
+      "author_name": "betock＠DL同人発売中",
+      "static_page_count": 2,
+      "static_work_count": 1,
+      "package_ids": [
+        "14069924-729e67ee602a-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14069924",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14069924.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14069924.json"
+    },
+    {
+      "author_id": 14070121,
+      "author_name": "おかゆゆゆ",
+      "static_page_count": 5,
+      "static_work_count": 5,
+      "package_ids": [
+        "14070121-6d171a36e982-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14070121",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14070121.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14070121.json"
+    },
+    {
+      "author_id": 14082155,
+      "author_name": "ㅤㅤㅤㅤ",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14082155-2f5b7fdc0813-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14082155",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14082155.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14082155.json"
+    },
+    {
+      "author_id": 14085931,
+      "author_name": "MiFa@お仕事募集中",
+      "static_page_count": 4,
+      "static_work_count": 1,
+      "package_ids": [
+        "14085931-c9b2cb4de122-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14085931",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14085931.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14085931.json"
+    },
+    {
+      "author_id": 14098487,
+      "author_name": "逐致ZHLu",
+      "static_page_count": 4,
+      "static_work_count": 3,
+      "package_ids": [
+        "14098487-82498131934a-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14098487",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14098487.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14098487.json"
+    },
+    {
+      "author_id": 14103812,
+      "author_name": "不想当画家的Leo",
+      "static_page_count": 9,
+      "static_work_count": 8,
+      "package_ids": [
+        "14103812-a2c02ab306a6-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14103812",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14103812.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14103812.json"
+    },
+    {
+      "author_id": 14109822,
+      "author_name": "秋秋冰qqb",
+      "static_page_count": 2,
+      "static_work_count": 2,
+      "package_ids": [
+        "14109822-440e26024d74-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14109822",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14109822.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14109822.json"
+    },
+    {
+      "author_id": 14111864,
+      "author_name": "涼色",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14111864-a14dbca7da1f-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14111864",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14111864.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14111864.json"
+    },
+    {
+      "author_id": 14112962,
+      "author_name": "あやみ@1日目(火)マ18ab",
+      "static_page_count": 4,
+      "static_work_count": 1,
+      "package_ids": [
+        "14112962-6b6ebd9a8b12-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14112962",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14112962.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14112962.json"
+    },
+    {
+      "author_id": 14120755,
+      "author_name": "奈良の鹿",
+      "static_page_count": 2,
+      "static_work_count": 1,
+      "package_ids": [
+        "14120755-1e716d38cfc1-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14120755",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14120755.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14120755.json"
+    },
+    {
+      "author_id": 14155217,
+      "author_name": "defaultkavy",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14155217-3315c6416f95-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14155217",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14155217.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14155217.json"
+    },
+    {
+      "author_id": 14158664,
+      "author_name": "Alucard_Pie",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14158664-eea745869a08-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14158664",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14158664.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14158664.json"
+    },
+    {
+      "author_id": 14161677,
+      "author_name": "MAaaaaaackia",
+      "static_page_count": 22,
+      "static_work_count": 4,
+      "package_ids": [
+        "14161677-a0fdd9dbc02e-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14161677",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14161677.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14161677.json"
+    },
+    {
+      "author_id": 14162609,
+      "author_name": "箱hako",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14162609-efeca6a1babd-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14162609",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14162609.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14162609.json"
+    },
+    {
+      "author_id": 14165905,
+      "author_name": "Li Flag",
+      "static_page_count": 54,
+      "static_work_count": 52,
+      "package_ids": [
+        "14165905-a9cfd410319e-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14165905",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14165905.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14165905.json"
+    },
+    {
+      "author_id": 14169540,
+      "author_name": "chaboEX",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14169540-cda77afa31e1-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14169540",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14169540.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14169540.json"
+    },
+    {
+      "author_id": 14171585,
+      "author_name": "フルーツラビット",
+      "static_page_count": 5,
+      "static_work_count": 3,
+      "package_ids": [
+        "14171585-c5cee2f14d35-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14171585",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14171585.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14171585.json"
+    },
+    {
+      "author_id": 14183952,
+      "author_name": "野良猫ヶ原",
+      "static_page_count": 2,
+      "static_work_count": 2,
+      "package_ids": [
+        "14183952-31944b1c130e-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14183952",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14183952.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14183952.json"
+    },
+    {
+      "author_id": 14205429,
+      "author_name": "Enji@新刊委託中",
+      "static_page_count": 4,
+      "static_work_count": 4,
+      "package_ids": [
+        "14205429-9fc2deb616e9-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14205429",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14205429.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14205429.json"
+    },
+    {
+      "author_id": 14212110,
+      "author_name": "そゐち _ sowiti",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14212110-b9f8cc87771d-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14212110",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14212110.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14212110.json"
+    },
+    {
+      "author_id": 14220182,
+      "author_name": "羽衣若时",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14220182-be06dba0d469-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14220182",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14220182.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14220182.json"
+    },
+    {
+      "author_id": 14225962,
+      "author_name": "非成太妃糖",
+      "static_page_count": 3,
+      "static_work_count": 3,
+      "package_ids": [
+        "14225962-afcf4a36dabd-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14225962",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14225962.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14225962.json"
+    },
+    {
+      "author_id": 14240994,
+      "author_name": "annei",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14240994-9b1009985e54-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14240994",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14240994.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14240994.json"
+    },
+    {
+      "author_id": 14260069,
+      "author_name": "kay",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14260069-ac3afb19c512-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14260069",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14260069.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14260069.json"
+    },
+    {
+      "author_id": 14263910,
+      "author_name": "キズ",
+      "static_page_count": 1,
+      "static_work_count": 1,
+      "package_ids": [
+        "14263910-88099a4c149e-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14263910",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14263910.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14263910.json"
+    },
+    {
+      "author_id": 14264762,
+      "author_name": "きのこ姫",
+      "static_page_count": 50,
+      "static_work_count": 6,
+      "package_ids": [
+        "14264762-6c549a3f80d2-0001"
+      ],
+      "task_id": "task-batch-20261205-1821-b978-14264762",
+      "claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14264762.json",
+      "worker_claim_path": "tasks/claims/task-batch-20261205-1821-b978-14264762.json"
+    }
+  ],
+  "coverage": {
+    "author_count": 27,
+    "work_count": 109,
+    "static_page_count": 185,
+    "package_count": 27,
+    "expected_page_keys": 185,
+    "missing_page_keys": 0,
+    "duplicate_page_keys": 0,
+    "split_works": 0
+  },
+  "preflight": {
+    "status": "pending",
+    "request_path": "tasks/rounds/batch-20261205-1821-b978-preflight-request.json",
+    "report_artifact": null
+  },
+  "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md"
+}

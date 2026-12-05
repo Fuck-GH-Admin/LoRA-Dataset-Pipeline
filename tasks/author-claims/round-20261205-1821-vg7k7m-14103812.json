@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "author_id": 14103812,
+  "author_name": "不想当画家的Leo",
+  "status": "preparing",
+  "owner_session_id": "coordinator-20261205-1821-b978",
+  "lease_epoch": 1,
+  "lease_expires_at": "2026-12-05T13:21:00Z",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "batch_id": "batch-20261205-1821-b978",
+  "package_ids": [
+    "14103812-a2c02ab306a6-0001"
+  ],
+  "work_ids": [
+    97969032,
+    128062764,
+    131397183,
+    136536371,
+    137085705,
+    139594173,
+    143461043,
+    143617287
+  ],
+  "worker_task_ids": [
+    "task-batch-20261205-1821-b978-14103812"
+  ],
+  "plan_path": "tasks/rounds/batch-20261205-1821-b978-plan.json",
+  "preflight_request_path": "tasks/rounds/batch-20261205-1821-b978-preflight-request.json",
+  "package_artifacts": [],
+  "preflight_artifact": null,
+  "events": [
+    {
+      "at": "2026-12-05T10:21:00Z",
+      "event": "claimed",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Atomically claimed from author-index window 1941-1967; preparing preflight and 1 Package(s)."
+    }
+  ],
+  "updated_at": "2026-12-05T10:21:00Z",
+  "blocked_reason": null,
+  "resource_request_paths": [
+    "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json"
+  ],
+  "resource_request_commit_shas": [],
+  "resource_run_ids": [],
+  "preflight_commit_sha": null,
+  "preflight_run_id": null,
+  "resource_status": "pending",
+  "preflight_status": "pending"
+}

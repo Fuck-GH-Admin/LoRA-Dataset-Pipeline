@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.2",
+  "task_id": "task-batch-20261205-1821-b978-14161677",
+  "coordinator_session_id": "coordinator-20261205-1821-b978",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of the full static Pixiv archive for MAaaaaaackia (author ID 14161677), preserving every page and complete-work coverage.",
+  "worker_declaration": null,
+  "tags": [
+    "author:14161677",
+    "package:14161677-a0fdd9dbc02e-0001",
+    "operation:author-batch",
+    "schema:v1.2",
+    "status:draft",
+    "source:pixiv-dual-20261203",
+    "vocab:danbooru-vocab-2026-12-03-v1"
+  ],
+  "scope": {
+    "author_ids": [
+      14161677
+    ],
+    "package_ids": [
+      "14161677-a0fdd9dbc02e-0001"
+    ],
+    "work_ids": [
+      89210183,
+      96001269,
+      135226638,
+      136155056
+    ],
+    "pages": [
+      {
+        "work_id": 89210183,
+        "page": 0
+      },
+      {
+        "work_id": 96001269,
+        "page": 0
+      },
+      {
+        "work_id": 135226638,
+        "page": 0
+      },
+      {
+        "work_id": 135226638,
+        "page": 1
+      },
+      {
+        "work_id": 135226638,
+        "page": 2
+      },
+      {
+        "work_id": 135226638,
+        "page": 3
+      },
+      {
+        "work_id": 135226638,
+        "page": 4
+      },
+      {
+        "work_id": 135226638,
+        "page": 5
+      },
+      {
+        "work_id": 135226638,
+        "page": 6
+      },
+      {
+        "work_id": 135226638,
+        "page": 7
+      },
+      {
+        "work_id": 135226638,
+        "page": 8
+      },
+      {
+        "work_id": 135226638,
+        "page": 9
+      },
+      {
+        "work_id": 135226638,
+        "page": 10
+      },
+      {
+        "work_id": 135226638,
+        "page": 11
+      },
+      {
+        "work_id": 135226638,
+        "page": 12
+      },
+      {
+        "work_id": 135226638,
+        "page": 13
+      },
+      {
+        "work_id": 135226638,
+        "page": 14
+      },
+      {
+        "work_id": 135226638,
+        "page": 15
+      },
+      {
+        "work_id": 135226638,
+        "page": 16
+      },
+      {
+        "work_id": 135226638,
+        "page": 17
+      },
+      {
+        "work_id": 135226638,
+        "page": 18
+      },
+      {
+        "work_id": 136155056,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:89210183:0",
+    "image:96001269:0",
+    "image:135226638:0",
+    "image:135226638:1",
+    "image:135226638:2",
+    "image:135226638:3",
+    "image:135226638:4",
+    "image:135226638:5",
+    "image:135226638:6",
+    "image:135226638:7",
+    "image:135226638:8",
+    "image:135226638:9",
+    "image:135226638:10",
+    "image:135226638:11",
+    "image:135226638:12",
+    "image:135226638:13",
+    "image:135226638:14",
+    "image:135226638:15",
+    "image:135226638:16",
+    "image:135226638:17",
+    "image:135226638:18",
+    "image:136155056:0"
+  ],
+  "inputs": {
+    "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/task-batch-20261205-1821-b978-14161677/",
+  "expected_coverage": "1 complete static author / 4 works / 22 pages / 1 Package(s).",
+  "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md and docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md (V1.2) exactly. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned original image. Reconcile existing PixAI v1 and Camie v2 candidates without rerunning coarse tagging. Determine primary focus from the actual image; do not assume people are the subject, and preserve scenery, architecture, environment, objects, creatures and composition as primary when appropriate. Produce English Danbooru-normalized training tags, separate Chinese search tags, English and Chinese Captions, and an explicit characters dictionary with [key|natural phrase] placeholders only for confirmed fictional identities. Do not invent identities or unseen details. Record watermark per page only for large visually disruptive overlays; small signatures, logos and artist marks do not count. Do not alter source images. Preserve exact assigned page coverage. If a page is R18/R18G or otherwise outside ordinary scope, stop and report it to the Coordinator.",
+  "created_at": "2026-12-05T10:21:00Z",
+  "updated_at": "2026-12-05T10:21:00Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "events": [
+    {
+      "at": "2026-12-05T10:21:00Z",
+      "event": "draft_created",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Created in batch-20261205-1821-b978; remains non-claimable until this author's preflight and Package Artifact are verified and the author claim is published."
+    }
+  ],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "checkpoint": null,
+  "claim_lock_path": null,
+  "last_activity_at": null,
+  "failure_reason": null,
+  "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14161677.json",
+  "author_claim_epoch": 1,
+  "batch_id": "batch-20261205-1821-b978"
+}
