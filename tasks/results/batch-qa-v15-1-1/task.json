@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.3",
+  "task_id": "batch-qa-v15-1-1",
+  "round_id": "round-qa-v15",
+  "author_id": 1,
+  "worker_session_id": "worker-qa-b",
+  "worker_epoch": 2,
+  "status": "submitted",
+  "scope": {
+    "author_ids": [
+      1
+    ],
+    "package_ids": [
+      "fixture-p"
+    ],
+    "work_ids": [
+      10
+    ],
+    "pages": [
+      {
+        "work_id": 10,
+        "page": 0
+      },
+      {
+        "work_id": 10,
+        "page": 1
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "input_versions": {
+    "base_commit": "abcdefg",
+    "manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_run_id": "fixture",
+    "vocabulary_version": "fixture",
+    "schema_version": "1.2"
+  },
+  "submitted_at": "2030-01-01T03:00:03.000Z",
+  "completed_page_keys": [
+    "10:0",
+    "10:1"
+  ],
+  "remaining_page_keys": []
+}
