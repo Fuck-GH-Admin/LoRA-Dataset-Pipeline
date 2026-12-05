@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "source_manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "package_count": 5602,
+  "author_count": 5439,
+  "static_work_count": 22572,
+  "static_page_count": 32065,
+  "description": "Deterministic scan index derived from metadata/package-manifest.jsonl. Rebuild with scripts/build_author_index.py when the source Manifest changes."
+}

@@ -1,9 +1,13 @@
 {
-  "schema_version": "1.0",
-  "status": "preparing",
-  "round_id": "round-20261205-1519-01",
-  "coordinator_session_id": "coordinator-20261205-1519-01",
-  "plan_path": "tasks/rounds/round-20261205-1519-01-plan.json",
-  "readiness_path": "tasks/rounds/round-20261205-1519-01-resource-readiness.json",
-  "reset_base_commit": "9849ed0a8a87971bc145b5f78e0f10db827606a1"
+  "schema_version": "2.0",
+  "status": "idle",
+  "round_id": null,
+  "manifest_sha256": null,
+  "base_commit": null,
+  "source_run_id": null,
+  "vocabulary_version": null,
+  "annotation_contract": "V1.2",
+  "opened_at": null,
+  "last_cancelled_round_id": "round-20261205-1519-01",
+  "last_cancel_reason": "User stopped the 25-package test batch; its tasks are not claimable."
 }
