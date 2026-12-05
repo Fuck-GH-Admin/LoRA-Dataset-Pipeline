@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "batch_id": "round-20261205-1821-vg7k7m-b02",
+  "author_id": 173369,
+  "author_name": "魔界の住民_TIA A-12b",
+  "static_page_count": 3,
+  "static_work_count": 3,
+  "package_ids": [
+    "173369-c432bb2e831d-0001"
+  ],
+  "task_ids": [
+    "round-20261205-1821-vg7k7m-b02-a01"
+  ],
+  "worker_task_ids": [
+    "round-20261205-1821-vg7k7m-b02-a01"
+  ],
+  "status": "preparing",
+  "owner_session_id": "coordinator-20261205-1821-vg7k7m",
+  "lease_epoch": 1,
+  "claimed_at": "2026-12-05T10:52:24.662Z",
+  "lease_expires_at": "2026-12-05T13:52:24.662Z",
+  "created_at": "2026-12-05T10:52:24.662Z",
+  "updated_at": "2026-12-05T10:52:24.662Z",
+  "resource_request_paths": [
+    "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b02-01.json"
+  ],
+  "resource_request_commit_shas": [],
+  "resource_run_ids": [],
+  "preflight_request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b02-preflight-request.json",
+  "preflight_commit_sha": null,
+  "preflight_run_id": null,
+  "resource_status": "pending",
+  "preflight_status": "pending",
+  "package_artifacts": [],
+  "preflight_artifact": null,
+  "blocked_reason": null,
+  "events": [
+    {
+      "at": "2026-12-05T10:52:24.662Z",
+      "event": "claimed_and_batch_created",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Atomic V1.4 author claim; 1 Worker task(s); 3 static pages across 3 complete works."
+    }
+  ]
+}
