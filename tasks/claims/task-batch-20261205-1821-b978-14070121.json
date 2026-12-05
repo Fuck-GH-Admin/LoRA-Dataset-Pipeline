@@ -2,12 +2,40 @@
   "schema_version": "1.2",
   "task_id": "task-batch-20261205-1821-b978-14070121",
   "coordinator_session_id": "coordinator-20261205-1821-b978",
-  "worker_session_id": null,
+  "worker_session_id": "worker-gpt6-1796474545993-a5hradc-14070121",
   "operation": "author_batch",
-  "status": "queued",
+  "status": "claimed",
   "priority": 50,
   "goal": "Complete visual refinement of the full static Pixiv archive for おかゆゆゆ (author ID 14070121), preserving every page and complete-work coverage.",
-  "worker_declaration": null,
+  "worker_declaration": {
+    "declared_at": "2026-12-05T12:42:26.381Z",
+    "goal": "Complete visual refinement of the full static Pixiv archive for おかゆゆゆ (author ID 14070121), preserving every page and complete-work coverage.",
+    "scope": {
+      "author_id": 14070121,
+      "work_ids": [
+        73404012,
+        73543130,
+        74154201,
+        79156761,
+        79762223
+      ],
+      "page_keys": [
+        "73404012:0",
+        "73543130:0",
+        "74154201:0",
+        "79156761:0",
+        "79762223:0"
+      ],
+      "package_ids": [
+        "14070121-6d171a36e982-0001"
+      ]
+    },
+    "artifact_ids": [
+      15928207237,
+      15928765304
+    ],
+    "statement": "I will inspect only the 5 assigned static pages, preserve complete page coverage, and submit V1.2 outputs."
+  },
   "tags": [
     "author:14070121",
     "package:14070121-6d171a36e982-0001",
@@ -77,9 +105,9 @@
   "expected_coverage": "1 complete static author / 5 works / 5 pages / 1 Package(s).",
   "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md exactly and use docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md V1.2. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned image. Reconcile existing PixAI v1 and Camie v2 coarse candidates without rerunning coarse tagging. Make page-level visual judgments; scenery, buildings and natural environments must remain primary when the image makes them primary. Use the fixed Danbooru offline vocabulary. Output English Danbooru tags, English Caption, Chinese Caption and separate Chinese search tags. For confirmed fictional identities, use the characters dictionary with normalized character name, work attribution evidence and explicit Caption [key|称呼] mapping; never invent uncertain identities. Record watermark only for large, visually disruptive overlays; small signatures, logos and artist marks do not count. Do not modify source images. Preserve exact page coverage. Report any R18/R18G or out-of-scope image to the Coordinator. Caption length is unrestricted.",
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T10:55:00Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
+  "updated_at": "2026-12-05T12:42:30.002Z",
+  "claimed_at": "2026-12-05T12:42:30.002Z",
+  "lease_expires_at": "2026-12-05T15:42:30.002Z",
   "events": [
     {
       "at": "2026-12-05T10:21:00Z",
@@ -92,6 +120,12 @@
       "event": "published",
       "by": "coordinator-20261205-1821-b978",
       "note": "Author claim published after preflight pass and actual Package Artifact verification; task is queued for a Worker."
+    },
+    {
+      "at": "2026-12-05T12:42:30.002Z",
+      "event": "claimed",
+      "by": "worker-gpt6-1796474545993-a5hradc-14070121",
+      "note": "Worker claimed this single task by SHA-CAS after refreshing the latest blob SHA; author claim epoch and current-round ownership verified."
     }
   ],
   "result_commit": null,
@@ -99,7 +133,7 @@
   "blocked_reason": null,
   "checkpoint": null,
   "claim_lock_path": null,
-  "last_activity_at": null,
+  "last_activity_at": "2026-12-05T12:42:30.002Z",
   "failure_reason": null,
   "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14070121.json",
   "author_claim_epoch": 1,
