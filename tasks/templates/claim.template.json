@@ -59,7 +59,7 @@
   "claim_lock_path": null,
   "last_activity_at": null,
   "failure_reason": null,
-  "author_claim_path": "tasks/author-claims/REPLACE_ROUND-REPLACE_AUTHOR.json",
+  "author_claim_path": "tasks/author-claims/round-placeholder-123.json",
   "author_claim_epoch": 1,
   "batch_id": "replace-batch-id"
 }

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V1.4 Shared Round Pointer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "round_id",
+    "manifest_sha256",
+    "base_commit",
+    "source_run_id",
+    "vocabulary_version",
+    "annotation_contract",
+    "opened_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "status": {
+      "enum": [
+        "idle",
+        "active",
+        "closed"
+      ]
+    },
+    "round_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifest_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "base_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vocabulary_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "annotation_contract": {
+      "const": "V1.2"
+    },
+    "opened_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_cancelled_round_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_cancel_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "round_id",
+          "manifest_sha256",
+          "base_commit",
+          "source_run_id",
+          "vocabulary_version",
+          "opened_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "idle",
+              "closed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "round_id": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

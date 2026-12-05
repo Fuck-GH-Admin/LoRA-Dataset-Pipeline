@@ -1,4 +1,5 @@
 import subprocess
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from quark_package_export import (
     _quark_retryable,
     _quark_retry_delay,
     run_cli,
+    download_volume,
 )
 
 
@@ -74,6 +76,74 @@ class QuarkRetryTests(unittest.TestCase):
                 items = browser.browse("root")
             self.assertEqual(attempts["count"], 5)
             self.assertEqual(items[0]["filename"], "one.zip")
+
+
+    def test_download_retries_transient_quark_error_then_verifies_sha(self):
+        payload = b"verified-quark-volume"
+        expected_sha = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cli = root / "scripts" / "quark-drive.cjs"
+            cli.parent.mkdir(parents=True)
+            cli.write_text("", encoding="utf-8")
+            work = root / "work"
+            browser = QuarkBrowser(cli, work, {})
+            browser.browse = lambda fid: [{
+                "filename": "volume.zip.001", "fid": "file-fid",
+                "file_type": "1", "size": len(payload)
+            }]
+            attempts = {"count": 0}
+
+            def fake_run_cli(cli_path, args, env, timeout=1800):
+                attempts["count"] += 1
+                output_dir = Path(args[args.index("--output-dir") + 1])
+                if attempts["count"] < 3:
+                    return (
+                        subprocess.CompletedProcess(["node"], 1, "", ""),
+                        [{"action":"download","type":"result","code":53000,"msg":"server internal error"}],
+                    )
+                output_dir.mkdir(parents=True, exist_ok=True)
+                (output_dir / "volume.zip.001").write_bytes(payload)
+                return (
+                    subprocess.CompletedProcess(["node"], 0, "", ""),
+                    [{"action":"download","type":"result","code":0,"msg":"ok"}],
+                )
+
+            with patch("quark_package_export.run_cli", side_effect=fake_run_cli), patch("quark_package_export.time.sleep"):
+                result = download_volume(
+                    browser, "folder-fid",
+                    {"file":"volume.zip.001","size":len(payload),"sha256":expected_sha},
+                    work / "volumes", {},
+                )
+            self.assertEqual(attempts["count"], 3)
+            self.assertEqual(result.read_bytes(), payload)
+
+    def test_download_stops_immediately_on_permanent_permission_error(self):
+        payload = b"unused"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cli = root / "scripts" / "quark-drive.cjs"
+            cli.parent.mkdir(parents=True)
+            cli.write_text("", encoding="utf-8")
+            browser = QuarkBrowser(cli, root / "work", {})
+            browser.browse = lambda fid: [{
+                "filename":"volume.zip.001","fid":"file-fid","file_type":"1","size":len(payload)
+            }]
+            attempts = {"count":0}
+            def fake_run_cli(cli_path,args,env,timeout=1800):
+                attempts["count"] += 1
+                return (
+                    subprocess.CompletedProcess(["node"],1,"",""),
+                    [{"action":"download","type":"result","code":403,"msg":"permission denied"}],
+                )
+            with patch("quark_package_export.run_cli",side_effect=fake_run_cli), patch("quark_package_export.time.sleep"):
+                with self.assertRaises(Exception):
+                    download_volume(
+                        browser,"folder-fid",
+                        {"file":"volume.zip.001","size":len(payload),"sha256":hashlib.sha256(payload).hexdigest()},
+                        root/"volumes",{},
+                    )
+            self.assertEqual(attempts["count"],1)
 
 
 if __name__ == "__main__":

@@ -359,7 +359,7 @@
     },
     "author_claim_path": {
       "type": "string",
-      "pattern": "^tasks/author-claims/[a-z0-9][a-z0-9-]{1,180}\\\\.json$"
+      "pattern": "^tasks/author-claims/[a-z0-9][a-z0-9-]{1,180}\\.json$"
     },
     "author_claim_epoch": {
       "type": "integer",
@@ -393,6 +393,25 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "author_batch"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "author_claim_path",
+          "author_claim_epoch",
+          "batch_id"
+        ]
       }
     }
   ]
