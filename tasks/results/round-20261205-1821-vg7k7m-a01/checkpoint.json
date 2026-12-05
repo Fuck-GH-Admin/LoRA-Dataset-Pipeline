@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.2",
+  "task_id": "round-20261205-1821-vg7k7m-a01",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "author_id": 25662926,
+  "author_claim_epoch": 1,
+  "worker_session_id": "worker-202612051238-5kep6v",
+  "status": "completed",
+  "completed_page_keys": [
+    "78245087:0"
+  ],
+  "remaining_page_keys": [],
+  "completed_work_ids": [
+    78245087
+  ],
+  "remaining_work_ids": [],
+  "input_versions": {
+    "tagging_contract": "1.2",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": [
+    {
+      "type": "preflight",
+      "artifact_id": 15928206650,
+      "workflow_run_id": 47509559210,
+      "sha256": "a92cb06233694b2f6d14269b1b6c766fae38d2efbf6a5d486033d0d79858437f",
+      "status": "verified",
+      "size_bytes": 270902
+    },
+    {
+      "type": "package",
+      "artifact_id": 15928440846,
+      "workflow_run_id": 47509559171,
+      "sha256": "59a633b2b6542bb9e19b4074d8e44edcd36c8386b72bcd9cd8fd8235d44adc91",
+      "package_id": "25662926-ea73180fc861-0001",
+      "archive_sha256": "7332d005ab3e8b588175b769d7092c46d3c417c7e4906d8ef534996bb7b3ecf5",
+      "status": "verified",
+      "size_bytes": 1785436,
+      "outer_zip_crc": true,
+      "archive_zip_crc": true,
+      "volume_sha256": "7332d005ab3e8b588175b769d7092c46d3c417c7e4906d8ef534996bb7b3ecf5"
+    },
+    {
+      "type": "vocabulary",
+      "artifact_id": 15849504196,
+      "workflow_run_id": 47352528489,
+      "sha256": "fd58ed0d275399b4f75880364ad2190cb83b4c779cd654c1cf7ae1090effbaf6",
+      "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "status": "verified",
+      "size_bytes": 92813928
+    }
+  ],
+  "page_evidence": [
+    {
+      "page_key": "78245087:0",
+      "filename": "78245087_p0.png",
+      "image_sha256": "d1eb81f62a8d54af9a45163e3081b444407d34de593494fa2a416ad925bf89fd",
+      "decode_status": "ok",
+      "format": "PNG",
+      "width": 1400,
+      "height": 1980
+    }
+  ],
+  "unresolved_items": [
+    "The plush's exact species is not confirmed; generic stuffed_animal, antlers and deer_antlers tags are retained without asserting reindeer."
+  ],
+  "updated_at": "2026-12-05T13:04:44.717Z"
+}
