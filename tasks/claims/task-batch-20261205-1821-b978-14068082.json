@@ -4,7 +4,7 @@
   "coordinator_session_id": "coordinator-20261205-1821-b978",
   "worker_session_id": "worker-gpt6-20261205-1235z-b978-14068082",
   "operation": "author_batch",
-  "status": "claimed",
+  "status": "submitted",
   "priority": 50,
   "goal": "Complete visual refinement of the full static Pixiv archive for 儚音 (author ID 14068082), preserving every page and complete-work coverage.",
   "worker_declaration": {
@@ -81,9 +81,9 @@
   "expected_coverage": "1 complete static author / 2 works / 2 pages / 1 Package(s).",
   "task_instructions": "Follow prompts/WORKER_SESSION_PROMPT.md exactly and use docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md V1.2. Process only this task's assigned pages. For each work, read the original Pixiv JSON Tags, title and description before inspecting every assigned image. Reconcile existing PixAI v1 and Camie v2 coarse candidates without rerunning coarse tagging. Make page-level visual judgments; scenery, buildings and natural environments must remain primary when the image makes them primary. Use the fixed Danbooru offline vocabulary. Output English Danbooru tags, English Caption, Chinese Caption and separate Chinese search tags. For confirmed fictional identities, use the characters dictionary with normalized character name, work attribution evidence and explicit Caption [key|称呼] mapping; never invent uncertain identities. Record watermark only for large, visually disruptive overlays; small signatures, logos and artist marks do not count. Do not modify source images. Preserve exact page coverage. Report any R18/R18G or out-of-scope image to the Coordinator. Caption length is unrestricted.",
   "created_at": "2026-12-05T10:21:00Z",
-  "updated_at": "2026-12-05T12:59:05.502Z",
+  "updated_at": "2026-12-05T13:01:20.418Z",
   "claimed_at": "2026-12-05T12:39:23.870Z",
-  "lease_expires_at": "2026-12-05T15:59:05.502Z",
+  "lease_expires_at": "2026-12-05T16:01:20.418Z",
   "events": [
     {
       "at": "2026-12-05T10:21:00Z",
@@ -120,16 +120,23 @@
       "event": "heartbeat",
       "by": "worker-gpt6-20261205-1235z-b978-14068082",
       "note": "Normalized and Chinese search outputs committed; all assigned pages covered."
+    },
+    {
+      "at": "2026-12-05T13:01:20.418Z",
+      "event": "submitted",
+      "by": "worker-gpt6-20261205-1235z-b978-14068082",
+      "note": "All assigned pages refined; six required result files committed and verified."
     }
   ],
-  "result_commit": null,
-  "report_path": null,
+  "result_commit": "8e96cbec95034e0b79b8ef533ab87fa8e89e1e20",
+  "report_path": "tasks/results/task-batch-20261205-1821-b978-14068082/report.md",
   "blocked_reason": null,
   "checkpoint": null,
   "claim_lock_path": null,
-  "last_activity_at": "2026-12-05T12:59:05.502Z",
+  "last_activity_at": "2026-12-05T13:01:20.418Z",
   "failure_reason": null,
   "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-14068082.json",
   "author_claim_epoch": 1,
-  "batch_id": "batch-20261205-1821-b978"
+  "batch_id": "batch-20261205-1821-b978",
+  "submitted_at": "2026-12-05T13:01:20.418Z"
 }
