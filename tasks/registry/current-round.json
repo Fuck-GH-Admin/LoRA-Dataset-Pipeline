@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "status": "idle",
-  "round_id": null,
-  "coordinator_session_id": null,
-  "plan_path": null,
-  "readiness_path": null,
+  "status": "preparing",
+  "round_id": "round-20261205-1519-01",
+  "coordinator_session_id": "coordinator-20261205-1519-01",
+  "plan_path": "tasks/rounds/round-20261205-1519-01-plan.json",
+  "readiness_path": "tasks/rounds/round-20261205-1519-01-resource-readiness.json",
   "reset_base_commit": "9849ed0a8a87971bc145b5f78e0f10db827606a1"
 }
