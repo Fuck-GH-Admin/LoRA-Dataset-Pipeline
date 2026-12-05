@@ -39,8 +39,6 @@ def plan_request(event_name, ref, event, root):
     else:
         req = request
         if req.get("mode") == "coordinator_prefetch":
-            if queue["active"] or queue["waiting"]:
-                raise ExportError("Coordinator prefetch requires empty FIFO")
             request_path = paths[0]
             if Path(request_path).stem != req.get("request_id"):
                 raise ExportError("Prefetch request path must match request_id")

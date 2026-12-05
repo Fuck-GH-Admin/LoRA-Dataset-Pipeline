@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import re
 import shutil
 import stat
@@ -193,17 +194,108 @@ def _cli_result(rows: list[dict[str, Any]], action: str) -> dict[str, Any] | Non
     )
 
 
+
+
+QUARK_MAX_ATTEMPTS = 6
+QUARK_RETRYABLE_CODES = {1007, 408, 409, 425, 429, 500, 502, 503, 504, 520, 521, 522, 524}
+QUARK_PERMANENT_ERROR = re.compile(
+    r"unauthori[sz]ed|invalid token|token expired|permission denied|access denied|forbidden|"
+    r"file not found|no such file|not found|invalid fid|invalid parameter|"
+    r"无权限|授权失效|令牌失效|token过期|文件不存在|目录不存在",
+    re.IGNORECASE,
+)
+QUARK_TRANSIENT_ERROR = re.compile(
+    r"1007|53000|429|\\b(?:http|status code|status)\\s*[:=]?\\s*5\\d\\d\\b|"
+    r"etimedout|econnreset|econnrefused|eai_again|enotfound|ehostunreach|epipe|"
+    r"socket hang up|connection reset|connection refused|network error|network unavailable|"
+    r"fetch failed|timed out|timeout|temporary|temporarily|try again|server busy|"
+    r"internal server|too many requests|rate limit|"
+    r"服务器内部异常|网络异常|网络错误|请求超时|连接重置|连接失败|频率限制|服务繁忙|系统繁忙",
+    re.IGNORECASE,
+)
+
+
+def _quark_code(result: dict[str, Any] | None) -> int | None:
+    if not result:
+        return None
+    try:
+        return int(result.get("code"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _quark_diagnostic(result: dict[str, Any] | None, process: subprocess.CompletedProcess[str]) -> str:
+    parts = []
+    if result:
+        for key in ("msg", "message", "error", "detail"):
+            value = result.get(key)
+            if isinstance(value, str):
+                parts.append(value)
+    if process.stderr:
+        parts.append(process.stderr)
+    if process.stdout:
+        parts.append(process.stdout[-2000:])
+    return " ".join(parts).lower()
+
+
+def _quark_retryable(result: dict[str, Any] | None, process: subprocess.CompletedProcess[str]) -> bool:
+    code = _quark_code(result)
+    diagnostic = _quark_diagnostic(result, process)
+    if QUARK_PERMANENT_ERROR.search(diagnostic):
+        return False
+    if code in QUARK_RETRYABLE_CODES:
+        return True
+    if code is not None and 400 <= code < 500:
+        return False
+    if code is not None and code >= 500:
+        return True
+    if QUARK_TRANSIENT_ERROR.search(diagnostic):
+        return True
+    # Quark sometimes returns an opaque non-zero code without a useful message.
+    return process.returncode != 0 or code not in (None, 0)
+
+
+def _quark_retry_after(result: dict[str, Any] | None) -> float:
+    if not result:
+        return 0.0
+    candidates = [result, result.get("data") if isinstance(result.get("data"), dict) else {}]
+    for candidate in candidates:
+        for key in ("retry_after", "retryAfter", "retry_after_seconds"):
+            try:
+                value = float(candidate.get(key))
+                if value > 0:
+                    return min(value, 120.0)
+            except (TypeError, ValueError):
+                pass
+    return 0.0
+
+
+def _quark_retry_delay(attempt: int, result: dict[str, Any] | None = None) -> float:
+    # Exponential backoff with jitter; honor a server-provided Retry-After hint when present.
+    base = min(60.0, 2.0 ** max(0, attempt - 1))
+    jittered = base + random.uniform(0.0, min(5.0, base * 0.25))
+    return min(120.0, max(jittered, _quark_retry_after(result)))
+
+
 def run_cli(cli: Path, args: list[str], env: dict[str, str], timeout: int = 1800) -> tuple[subprocess.CompletedProcess[str], list[dict[str, Any]]]:
-    process = subprocess.run(
-        ["node", str(cli), *args],
-        cwd=str(cli.parent.parent),
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
+    command = ["node", str(cli), *args]
+    try:
+        process = subprocess.run(
+            command,
+            cwd=str(cli.parent.parent),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired as exc:
+        stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        stderr = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+        process = subprocess.CompletedProcess(
+            command, 124, stdout, (stderr + "\nQuark CLI subprocess timed out").strip()
+        )
     rows: list[dict[str, Any]] = []
-    for line in process.stdout.splitlines():
+    for line in (process.stdout or "").splitlines():
         try:
             value = json.loads(line)
         except json.JSONDecodeError:
@@ -222,9 +314,13 @@ class QuarkBrowser:
 
     def browse(self, fid: str) -> list[dict[str, Any]]:
         self.counter += 1
-        task_dir = self.work_dir / "browse" / f"dir-{self.counter:06d}"
-        task_dir.mkdir(parents=True, exist_ok=True)
-        for attempt in range(1, 4):
+        base_dir = self.work_dir / "browse" / f"dir-{self.counter:06d}"
+        base_dir.mkdir(parents=True, exist_ok=True)
+        result = None
+        process = subprocess.CompletedProcess([], 1, "", "browse did not complete")
+        for attempt in range(1, QUARK_MAX_ATTEMPTS + 1):
+            task_dir = base_dir / f"attempt-{attempt}"
+            task_dir.mkdir(parents=True, exist_ok=True)
             process, rows = run_cli(
                 self.cli,
                 ["browse", "--parent-fid", str(fid), "--all", "--task-dir", str(task_dir)],
@@ -232,32 +328,29 @@ class QuarkBrowser:
                 timeout=900,
             )
             result = _cli_result(rows, "browse")
-            if process.returncode == 0 and result and result.get("code") == 0:
+            if process.returncode == 0 and _quark_code(result) == 0:
                 break
-            code = None if not result else result.get("code")
-            # Never emit raw CLI output, URLs, authorization fields, or FIDs.
-            diagnostic = " ".join([str((result or {}).get("msg", "")), process.stderr]).lower()
-            known = {
-                "timeout": r"etimedout|timed out|timeout|超时",
-                "connection_reset": r"econnreset|socket hang up|connection reset",
-                "connection_refused": r"econnrefused|connection refused",
-                "dns": r"enotfound|eai_again|getaddrinfo|name resolution",
-                "tls": r"certificate|ssl|tls|self.signed",
-                "http_401": r"(?<!\d)401(?!\d)",
-                "http_403": r"(?<!\d)403(?!\d)",
-                "http_429": r"(?<!\d)429(?!\d)",
-                "http_5xx": r"\b(?:http|status code|status)\s*[:=]?\s*5\d\d\b",
-                "authorization": r"unauthori[sz]ed|invalid.token|token.expired|未授权|授权失效|认证失败|token过期",
-                "network": r"network error|fetch failed|网络错误|网络异常",
-                "parse": r"unexpected token|invalid json|json parse|not valid json",
-            }
-            kinds = ",".join(label for label, pattern in known.items() if re.search(pattern, diagnostic)) or "unclassified"
-            print(f"Quark browse failure: directory_step={self.counter}, attempt={attempt}, exit={process.returncode}, code={code}, diagnostic={kinds}", flush=True)
-            if code != 1007 or attempt == 3:
-                raise ExportError(f"Quark browse failed (exit={process.returncode}, code={code}).")
-            time.sleep(4 * attempt)
+            code = _quark_code(result)
+            diagnostic = _quark_diagnostic(result, process)
+            kind = "quark_" + str(code) if code is not None else (
+                "network_or_timeout" if QUARK_TRANSIENT_ERROR.search(diagnostic) else "unknown"
+            )
+            print(
+                f"Quark browse failure: directory_step={self.counter}, attempt={attempt}, "
+                f"exit={process.returncode}, code={code}, diagnostic={kind}",
+                flush=True,
+            )
+            if attempt >= QUARK_MAX_ATTEMPTS or not _quark_retryable(result, process):
+                raise ExportError(
+                    f"Quark browse failed after {attempt} attempt(s) "
+                    f"(exit={process.returncode}, code={code})."
+                )
+            shutil.rmtree(task_dir, ignore_errors=True)
+            delay = _quark_retry_delay(attempt, result)
+            print(f"Retrying Quark browse after {delay:.1f}s.", flush=True)
+            time.sleep(delay)
 
-        file_path = ((result.get("data") or {}).get("file_path"))
+        file_path = ((result or {}).get("data") or {}).get("file_path")
         if not file_path:
             raise ExportError("Quark browse did not return its inventory file.")
         inventory_path = Path(str(file_path)).resolve()
@@ -307,12 +400,26 @@ def download_volume(
     target_dir: Path,
     env: dict[str, str],
 ) -> Path:
-    children = browser.browse(target_fid)
-    matches = [item for item in children if browser.item_name(item) == volume["file"]]
+    children: list[dict[str, Any]] = []
+    matches: list[dict[str, Any]] = []
+    for listing_attempt in range(1, 4):
+        children = browser.browse(target_fid)
+        matches = [item for item in children if browser.item_name(item) == volume["file"]]
+        if len(matches) == 1:
+            break
+        if len(matches) > 1:
+            raise ExportError(
+                f"Quark volume {volume['file']!r} expected one exact match, found {len(matches)}."
+            )
+        if listing_attempt < 3:
+            delay = _quark_retry_delay(listing_attempt)
+            print(f"Quark listing did not yet show the requested volume; retrying in {delay:.1f}s.", flush=True)
+            time.sleep(delay)
     if len(matches) != 1:
         raise ExportError(
-            f"Quark volume {volume['file']!r} expected one exact match, found {len(matches)}."
+            f"Quark volume {volume['file']!r} was not found after 3 directory listings."
         )
+
     item = matches[0]
     if browser.is_folder(item):
         raise ExportError(f"Quark volume {volume['file']!r} resolved to a directory.")
@@ -330,7 +437,7 @@ def download_volume(
 
     target_dir.mkdir(parents=True, exist_ok=True)
     last_error = "download did not complete"
-    for attempt in range(1, 5):
+    for attempt in range(1, QUARK_MAX_ATTEMPTS + 1):
         attempt_dir = target_dir / f"attempt-{attempt}"
         if attempt_dir.exists():
             shutil.rmtree(attempt_dir)
@@ -344,14 +451,15 @@ def download_volume(
         result = _cli_result(rows, "download")
         found = [path for path in attempt_dir.rglob("*") if path.is_file()]
         exact = [path for path in found if path.name == volume["file"]]
-        if process.returncode == 0 and result and result.get("code") == 0:
+        retryable = True
+        if process.returncode == 0 and _quark_code(result) == 0:
             if len(exact) == 1:
                 source = exact[0]
             elif len(found) == 1:
                 source = found[0]
             else:
-                last_error = "download output did not contain one unambiguous file"
                 source = None
+                last_error = "download output did not contain one unambiguous file"
             if source is not None:
                 destination = target_dir / volume["file"]
                 if destination.exists():
@@ -362,13 +470,28 @@ def download_volume(
                     shutil.rmtree(attempt_dir, ignore_errors=True)
                     return destination
                 except ExportError as exc:
-                    last_error = str(exc)
+                    last_error = "download size or SHA-256 verification failed"
+                    destination.unlink(missing_ok=True)
         else:
-            last_error = f"Quark download failed (exit={process.returncode}, code={None if not result else result.get('code')})"
+            code = _quark_code(result)
+            last_error = f"Quark download failed (exit={process.returncode}, code={code})"
+            retryable = _quark_retryable(result, process)
+
         shutil.rmtree(attempt_dir, ignore_errors=True)
-        if attempt < 4:
-            time.sleep(4 * attempt)
-    raise ExportError(f"Could not download verified volume {volume['file']!r}: {last_error}")
+        if attempt >= QUARK_MAX_ATTEMPTS or not retryable:
+            break
+        delay = _quark_retry_delay(attempt, result)
+        print(
+            f"Quark download retry: file={volume['file']}, attempt={attempt + 1}/"
+            f"{QUARK_MAX_ATTEMPTS}, delay={delay:.1f}s",
+            flush=True,
+        )
+        time.sleep(delay)
+
+    raise ExportError(
+        f"Could not download verified volume {volume['file']!r} "
+        f"after {attempt} attempt(s): {last_error}"
+    )
 
 
 def _safe_zip_parts(name: str) -> tuple[str, ...]:
