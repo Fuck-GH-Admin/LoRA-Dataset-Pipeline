@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "round_id": "round-20261205-1821-vg7k7m",
+  "batch_id": "round-20261205-1821-vg7k7m-b01",
+  "author_id": 25786514,
+  "author_name": "画失联",
+  "static_page_count": 1,
+  "static_work_count": 1,
+  "package_ids": [
+    "25786514-0ad6b3e76136-0001"
+  ],
+  "task_ids": [
+    "round-20261205-1821-vg7k7m-a08"
+  ],
+  "worker_task_ids": [
+    "round-20261205-1821-vg7k7m-a08"
+  ],
+  "status": "preparing",
+  "owner_session_id": "coordinator-20261205-1821-vg7k7m",
+  "lease_epoch": 1,
+  "claimed_at": "2026-12-05T10:21:00Z",
+  "lease_expires_at": "2026-12-05T13:21:00.000Z",
+  "created_at": "2026-12-05T10:21:00Z",
+  "updated_at": "2026-12-05T10:21:00Z",
+  "resource_request_paths": [
+    "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b01-01.json"
+  ],
+  "resource_request_commit_shas": [],
+  "resource_run_ids": [],
+  "preflight_request_path": "tasks/rounds/round-20261205-1821-vg7k7m-b01-preflight-request.json",
+  "preflight_commit_sha": null,
+  "preflight_run_id": null,
+  "resource_status": "pending",
+  "preflight_status": "pending",
+  "package_artifacts": [],
+  "preflight_artifact": null,
+  "blocked_reason": null,
+  "events": [
+    {
+      "at": "2026-12-05T10:21:00Z",
+      "event": "claimed_and_batch_created",
+      "by": "coordinator-20261205-1821-vg7k7m",
+      "note": "Atomic V1.4 author claim; task round-20261205-1821-vg7k7m-a08; 1 static pages across 1 complete works."
+    }
+  ]
+}
