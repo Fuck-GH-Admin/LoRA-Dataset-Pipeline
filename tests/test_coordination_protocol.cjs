@@ -33,5 +33,7 @@ const result=(function tests(P){
   test("constructor creates exact scope and immutable requests",()=>{const z=P.makeBatch(r,"c","batch-constructor",[{author_id:2,author_name:"sample",works:[{work_id:11,page_numbers:[0,1],package_ids:["p"]}]}],"package_artifact",now);assert(z.tasks.length===1&&z.tasks[0].conflict_keys.length===2&&Object.keys(z.files).length===3);});
   test("lease index includes expiry and task id",()=>assert(P.leaseMarker(r.round_id,w).endsWith("-task-test.json")));
   test("artifact live identity rejects mismatch",()=>rejects(()=>P.matchEvidence(evidence,[],null,now)));
+  test("checkpoint cannot lose completed keys",()=>{const first=P.outputTransition(r,w,b,"w1",1,files(1),false,now).task;const j='{"page_key":"10:1"}\n';const swapped={"refined.jsonl":j,"normalized.jsonl":j,"search_zh.jsonl":j,"checkpoint.json":JSON.stringify({completed_page_keys:["10:1"],remaining_page_keys:["10:0"]})};rejects(()=>P.outputTransition(r,first,b,"w1",1,swapped,false,now));});
+  test("coordinator lease index carries expiry",()=>assert(P.coordinatorMarker(r.round_id,a).endsWith("-1.json")));
   return {passed,fixture:{r,a,t,evidence,now}};
 })(P); console.log(JSON.stringify({passed:result.passed.length,tests:result.passed},null,2));
