@@ -30,9 +30,10 @@ def plan_request(event_name, ref, event, root):
             raise ExportError("Add exactly one immutable retrieval request per commit")
         request = json.loads((root / paths[0]).read_text(encoding="utf-8"))
 
-    queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
+    queue = None
     delivery_mode = "package_artifact"
     if event_name == "workflow_dispatch":
+        queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
         if queue["active"] or queue["waiting"]:
             raise ExportError("Manual diagnostic cannot bypass occupied FIFO")
         raw = (event.get("inputs") or {}).get("package_ids", "")
@@ -60,12 +61,14 @@ def plan_request(event_name, ref, event, root):
                 raise ExportError("Unsupported Coordinator prefetch delivery_mode")
             raw = " ".join(package_ids)
         elif req.get("mode") == "coordinator_smoke":
+            queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
             if queue["active"] or queue["waiting"]:
                 raise ExportError("Coordinator smoke requires empty FIFO")
             if Path(paths[0]).stem != req.get("request_id", Path(paths[0]).stem):
                 raise ExportError("Coordinator smoke request path must match request_id")
             raw = req["package_id"]
         else:
+            queue = json.loads((root / "tasks/registry/retrieval-queue.json").read_text())
             matches = [
                 item for item in queue["active"]
                 if all(req.get(key) == item[key] for key in

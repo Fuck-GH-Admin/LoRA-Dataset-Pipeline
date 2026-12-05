@@ -65,7 +65,7 @@ class QuarkRetryTests(unittest.TestCase):
                     proc = subprocess.CompletedProcess(["node"], 1, "", "")
                     return proc, [{"action": "browse", "type": "result", "code": 1007, "msg": "temporary"}]
                 inventory = task_dir / "inventory.jsonl"
-                inventory.write_text('{"filename":"one.zip","fid":"123","file_type":"1"}\\n', encoding="utf-8")
+                inventory.write_text('{"filename":"one.zip","fid":"123","file_type":"1"}\n', encoding="utf-8")
                 proc = subprocess.CompletedProcess(["node"], 0, "", "")
                 return proc, [{"action": "browse", "type": "result", "code": 0, "data": {"file_path": str(inventory)}}]
 
