@@ -31,18 +31,28 @@
       "at": "2026-12-05T10:21:00Z",
       "event": "claimed",
       "by": "coordinator-20261205-1821-b978",
-      "note": "Atomically claimed from author-index window 1941-1967; preparing preflight and 1 Package(s)."
+      "note": "Atomically claimed from author-index window 1941-1967; preparing preflight and Package retrieval."
+    },
+    {
+      "at": "2026-12-05T10:22:00Z",
+      "event": "requests_registered",
+      "by": "coordinator-20261205-1821-b978",
+      "note": "Registered immutable Quark request tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json at commit 173816bca4f515e3c04fe7e42862d8361e8c4aee (run 47509642324) and shared preflight run 47509642315."
     }
   ],
-  "updated_at": "2026-12-05T10:21:00Z",
+  "updated_at": "2026-12-05T10:22:00Z",
   "blocked_reason": null,
   "resource_request_paths": [
     "tasks/retrieval-requests/prefetch-batch-20261205-1821-b978-01.json"
   ],
-  "resource_request_commit_shas": [],
-  "resource_run_ids": [],
-  "preflight_commit_sha": null,
-  "preflight_run_id": null,
-  "resource_status": "pending",
-  "preflight_status": "pending"
+  "resource_request_commit_shas": [
+    "173816bca4f515e3c04fe7e42862d8361e8c4aee"
+  ],
+  "resource_run_ids": [
+    47509642324
+  ],
+  "preflight_commit_sha": "173816bca4f515e3c04fe7e42862d8361e8c4aee",
+  "preflight_run_id": 47509642315,
+  "resource_status": "queued",
+  "preflight_status": "running"
 }
