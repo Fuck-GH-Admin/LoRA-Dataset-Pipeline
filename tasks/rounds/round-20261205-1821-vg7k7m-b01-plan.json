@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "round": "round-20261205-1821-vg7k7m",
   "batch_id": "round-20261205-1821-vg7k7m-b01",
-  "status": "preparing_resources",
+  "status": "partially_published",
   "coordinator_session_id": "coordinator-20261205-1821-vg7k7m",
   "created_at": "2026-12-05T10:21:00Z",
   "base_commit": "523f79073cdfbceb7ec94507d250a27b6c3bc19a",
@@ -63,7 +63,8 @@
       "page_count": 1,
       "archive_bytes": 1782509,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25662926.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25662926.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a02",
@@ -86,7 +87,8 @@
       "page_count": 7,
       "archive_bytes": 34529818,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25664322.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25664322.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a03",
@@ -105,7 +107,8 @@
       "page_count": 3,
       "archive_bytes": 4434153,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25670615.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25670615.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a04",
@@ -123,7 +126,8 @@
       "page_count": 2,
       "archive_bytes": 5495266,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25672546.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25672546.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a05",
@@ -161,7 +165,8 @@
       "page_count": 24,
       "archive_bytes": 37483101,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25760573.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25760573.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a06",
@@ -178,7 +183,8 @@
       "page_count": 1,
       "archive_bytes": 13807284,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25763287.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25763287.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a07",
@@ -206,7 +212,8 @@
       "page_count": 14,
       "archive_bytes": 77180021,
       "volume_count": 2,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25782197.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25782197.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a08",
@@ -223,7 +230,8 @@
       "page_count": 1,
       "archive_bytes": 1471786,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25786514.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25786514.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a09",
@@ -240,7 +248,8 @@
       "page_count": 1,
       "archive_bytes": 2147711,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25789224.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25789224.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a10",
@@ -257,7 +266,8 @@
       "page_count": 1,
       "archive_bytes": 26361396,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25794895.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25794895.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a11",
@@ -276,7 +286,8 @@
       "page_count": 5,
       "archive_bytes": 3687515,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25808993.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25808993.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a12",
@@ -295,7 +306,8 @@
       "page_count": 3,
       "archive_bytes": 10326915,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25862763.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25862763.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a13",
@@ -312,7 +324,8 @@
       "page_count": 1,
       "archive_bytes": 7196871,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25884289.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25884289.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a14",
@@ -330,7 +343,8 @@
       "page_count": 2,
       "archive_bytes": 10355507,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25896009.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25896009.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a15",
@@ -347,7 +361,8 @@
       "page_count": 1,
       "archive_bytes": 13975423,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25903006.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25903006.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a16",
@@ -369,7 +384,8 @@
       "page_count": 6,
       "archive_bytes": 25871080,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25915682.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25915682.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a17",
@@ -386,7 +402,8 @@
       "page_count": 2,
       "archive_bytes": 10783514,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25964693.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25964693.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a18",
@@ -410,7 +427,8 @@
       "page_count": 9,
       "archive_bytes": 15550258,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25969990.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25969990.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a19",
@@ -427,7 +445,8 @@
       "page_count": 1,
       "archive_bytes": 16767745,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25991905.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25991905.json",
+      "status": "preparing"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a20",
@@ -444,7 +463,8 @@
       "page_count": 1,
       "archive_bytes": 13993955,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25994386.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25994386.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a21",
@@ -461,7 +481,8 @@
       "page_count": 1,
       "archive_bytes": 112152,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26001869.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26001869.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a22",
@@ -478,7 +499,8 @@
       "page_count": 1,
       "archive_bytes": 9440541,
       "volume_count": 1,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26002026.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26002026.json",
+      "status": "published"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a23",
@@ -497,7 +519,8 @@
       "page_count": 3,
       "archive_bytes": 45024753,
       "volume_count": 2,
-      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26039057.json"
+      "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26039057.json",
+      "status": "published"
     }
   ],
   "tasks": [
@@ -516,7 +539,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a01.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25662926.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a02",
@@ -539,7 +563,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a02.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25664322.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a03",
@@ -558,7 +583,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a03.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25670615.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a04",
@@ -576,7 +602,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a04.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25672546.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a05",
@@ -614,7 +641,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a05.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25760573.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a06",
@@ -631,7 +659,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a06.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25763287.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a07",
@@ -659,7 +688,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a07.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25782197.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a08",
@@ -676,7 +706,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a08.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25786514.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a09",
@@ -693,7 +724,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a09.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25789224.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a10",
@@ -710,7 +742,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a10.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25794895.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a11",
@@ -729,7 +762,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a11.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25808993.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a12",
@@ -748,7 +782,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a12.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25862763.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a13",
@@ -765,7 +800,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a13.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25884289.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a14",
@@ -783,7 +819,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a14.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25896009.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a15",
@@ -800,7 +837,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a15.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25903006.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a16",
@@ -822,7 +860,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a16.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25915682.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a17",
@@ -839,7 +878,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a17.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25964693.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a18",
@@ -863,7 +903,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a18.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25969990.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a19",
@@ -880,7 +921,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a19.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25991905.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "draft"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a20",
@@ -897,7 +939,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a20.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-25994386.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a21",
@@ -914,7 +957,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a21.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26001869.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a22",
@@ -931,7 +975,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a22.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26002026.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     },
     {
       "task_id": "round-20261205-1821-vg7k7m-a23",
@@ -950,7 +995,8 @@
       "complete_author": true,
       "claim_path": "tasks/claims/round-20261205-1821-vg7k7m-a23.json",
       "author_claim_path": "tasks/author-claims/round-20261205-1821-vg7k7m-26039057.json",
-      "author_claim_epoch": 1
+      "author_claim_epoch": 1,
+      "status": "queued"
     }
   ],
   "coverage": {
@@ -1010,13 +1056,65 @@
       "request_path": "tasks/retrieval-requests/prefetch-round-20261205-1821-vg7k7m-b01-01.json",
       "request_id": "prefetch-round-20261205-1821-vg7k7m-b01-01",
       "package_count": 23,
-      "status": "running",
+      "status": "retrying",
       "commit_sha": "cd416daa653387b07b9cabd6cbd75b827f75cc0e",
       "run_id": 47509559171,
-      "delivery_mode": "package_artifact"
+      "delivery_mode": "package_artifact",
+      "attempts": 2,
+      "verified_package_count": 17,
+      "verified_package_ids": [
+        "25662926-ea73180fc861-0001",
+        "25664322-8b1d6dbb82b9-0001",
+        "25760573-cbe87802b75c-0001",
+        "25763287-bd61ec9589ef-0001",
+        "25782197-5f669aadfaec-0001",
+        "25786514-0ad6b3e76136-0001",
+        "25789224-6edf7f1b7e2c-0001",
+        "25794895-3eb912f891c0-0001",
+        "25808993-423c66bc36c2-0001",
+        "25862763-3041367d5788-0001",
+        "25915682-f69bb0faa1ba-0001",
+        "25964693-459725194f34-0001",
+        "25969990-571ade447cea-0001",
+        "25994386-e4c464edff4f-0001",
+        "26001869-bf7c7dea974c-0001",
+        "26002026-c0b46fb606e6-0001",
+        "26039057-86725866823d-0001"
+      ],
+      "pending_package_ids": [
+        "25670615-225ff89b4e74-0001",
+        "25672546-77406c193406-0001",
+        "25884289-5ac19abc057f-0001",
+        "25896009-3156c9c848bb-0001",
+        "25903006-33c2d062380c-0001",
+        "25991905-c7448de7e1e9-0001"
+      ],
+      "first_attempt_failed_job_ids": [
+        145641554815,
+        145641554872,
+        145641554910,
+        145641554962,
+        145641554991,
+        145641555070
+      ],
+      "retry_attempt_job_ids": [
+        145644607177,
+        145644607178,
+        145644607207,
+        145644607234,
+        145644607240,
+        145644607285
+      ],
+      "retry_note": "Requested failed-jobs-only rerun. GitHub exposed a fresh matrix attempt with new IDs for the previously successful exports as well; their already verified first-attempt artifacts remain the registered resources and will not be downloaded again. If another retry is needed, rerun individual failed job IDs rather than the run-level endpoint."
     }
   ],
   "worker_prompt_path": "prompts/WORKER_SESSION_PROMPT.md",
   "claim_schema_path": "tasks/schemas/claim.schema.json",
-  "updated_at": "2026-12-05T10:31:34.256Z"
+  "updated_at": "2026-12-05T10:41:49.458Z",
+  "published_author_count": 17,
+  "published_task_count": 17,
+  "verified_package_count": 17,
+  "verified_static_page_count": 81,
+  "verified_static_work_count": 73,
+  "remaining_author_count": 6
 }
