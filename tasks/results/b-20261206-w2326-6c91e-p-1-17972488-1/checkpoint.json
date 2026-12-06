@@ -11,10 +11,10 @@
     "87313288:0",
     "89378417:0",
     "97808200:0",
-    "100589898:0"
+    "100589898:0",
+    "105936542:0"
   ],
   "remaining_page_keys": [
-    "105936542:0",
     "110983184:0",
     "117101832:0",
     "117101832:1",
@@ -78,6 +78,12 @@
         "stack_of_clothes unmatched",
         "clothes and tied_up deprecated_unmapped",
         "mermaid vital status unknown"
+      ]
+    },
+    {
+      "page_key": "105936542:0",
+      "items": [
+        "cropped_person unmatched; left figure not identifiable"
       ]
     }
   ]
