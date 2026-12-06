@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.3",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "c1206-q7h4nc-pkg-40497746-1",
+  "batch_id": "c1206-q7h4nc-pkg",
+  "coordinator_session_id": "coord-20261206-0907-q7h4nc",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "stage": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of assigned static pages.",
+  "worker_declaration": null,
+  "worker_epoch": 0,
+  "tags": [],
+  "scope": {
+    "author_ids": [
+      40497746
+    ],
+    "package_ids": [
+      "40497746-e4b5af09ac6a-0001"
+    ],
+    "work_ids": [
+      77414471,
+      78145926,
+      78411108,
+      78653286,
+      83636320,
+      85248116,
+      95226137,
+      95394439,
+      105247731,
+      106740232,
+      118016131,
+      127290593,
+      130411537,
+      133811617,
+      135499085,
+      138124887
+    ],
+    "pages": [
+      {
+        "work_id": 77414471,
+        "page": 0
+      },
+      {
+        "work_id": 78145926,
+        "page": 0
+      },
+      {
+        "work_id": 78411108,
+        "page": 0
+      },
+      {
+        "work_id": 78653286,
+        "page": 0
+      },
+      {
+        "work_id": 78653286,
+        "page": 1
+      },
+      {
+        "work_id": 83636320,
+        "page": 0
+      },
+      {
+        "work_id": 85248116,
+        "page": 0
+      },
+      {
+        "work_id": 95226137,
+        "page": 0
+      },
+      {
+        "work_id": 95394439,
+        "page": 0
+      },
+      {
+        "work_id": 105247731,
+        "page": 0
+      },
+      {
+        "work_id": 106740232,
+        "page": 0
+      },
+      {
+        "work_id": 118016131,
+        "page": 0
+      },
+      {
+        "work_id": 127290593,
+        "page": 0
+      },
+      {
+        "work_id": 130411537,
+        "page": 0
+      },
+      {
+        "work_id": 133811617,
+        "page": 0
+      },
+      {
+        "work_id": 135499085,
+        "page": 0
+      },
+      {
+        "work_id": 138124887,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:77414471:0",
+    "image:78145926:0",
+    "image:78411108:0",
+    "image:78653286:0",
+    "image:78653286:1",
+    "image:83636320:0",
+    "image:85248116:0",
+    "image:95226137:0",
+    "image:95394439:0",
+    "image:105247731:0",
+    "image:106740232:0",
+    "image:118016131:0",
+    "image:127290593:0",
+    "image:130411537:0",
+    "image:133811617:0",
+    "image:135499085:0",
+    "image:138124887:0"
+  ],
+  "inputs": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/c1206-q7h4nc-pkg-40497746-1/",
+  "expected_coverage": "17 static pages; 16 complete works",
+  "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
+  "created_at": "2026-12-06T09:09:34.888Z",
+  "updated_at": "2026-12-06T09:09:34.888Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "last_activity_at": null,
+  "events": [],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "failure_reason": null,
+  "checkpoint": null,
+  "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-40497746.json",
+  "author_claim_epoch": 1
+}

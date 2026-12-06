@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "author_id": 40497746,
+  "author_name": "古弥月",
+  "status": "preparing",
+  "owner_session_id": "coord-20261206-0907-q7h4nc",
+  "lease_epoch": 1,
+  "lease_expires_at": "2026-12-06T12:09:34.888Z",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "batch_id": "c1206-q7h4nc-pkg",
+  "package_ids": [
+    "40497746-e4b5af09ac6a-0001"
+  ],
+  "work_ids": [
+    77414471,
+    78145926,
+    78411108,
+    78653286,
+    83636320,
+    85248116,
+    95226137,
+    95394439,
+    105247731,
+    106740232,
+    118016131,
+    127290593,
+    130411537,
+    133811617,
+    135499085,
+    138124887
+  ],
+  "worker_task_ids": [
+    "c1206-q7h4nc-pkg-40497746-1"
+  ],
+  "plan_path": "tasks/rounds/c1206-q7h4nc-pkg-plan.json",
+  "resource_requests": [
+    {
+      "path": "tasks/retrieval-requests/prefetch-c1206-q7h4nc-pkg.json",
+      "package_ids": [
+        "40497746-e4b5af09ac6a-0001"
+      ],
+      "commit_sha": null,
+      "run_id": null
+    }
+  ],
+  "preflight_request": {
+    "path": "tasks/rounds/c1206-q7h4nc-pkg-preflight-request.json",
+    "commit_sha": null,
+    "run_id": null
+  },
+  "package_artifacts": [],
+  "preflight_artifact": null,
+  "resource_status": "pending",
+  "preflight_status": "pending",
+  "events": [],
+  "updated_at": "2026-12-06T09:09:34.888Z",
+  "blocked_reason": null
+}
