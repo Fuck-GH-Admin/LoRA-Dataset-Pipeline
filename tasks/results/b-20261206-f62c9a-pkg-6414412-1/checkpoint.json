@@ -15,14 +15,14 @@
     "96196596:0",
     "99213500:0",
     "100166245:0",
-    "101391817:0"
-  ],
-  "remaining_page_keys": [
+    "101391817:0",
     "105421612:0",
     "105447304:0",
     "129487065:0",
     "131903675:0",
-    "133670637:0",
+    "133670637:0"
+  ],
+  "remaining_page_keys": [
     "134825297:0",
     "138183066:0",
     "139179287:0",
@@ -82,6 +82,12 @@
       "candidate": "cumulus_cloud",
       "match": "unmatched",
       "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
+    },
+    {
+      "page_key": "129487065:0",
+      "candidate": "light_brown_hair",
+      "match": "deprecated_unmapped",
+      "reason": "Deprecated without active alias in fixed snapshot; light hair color retained in captions."
     }
   ]
 }
