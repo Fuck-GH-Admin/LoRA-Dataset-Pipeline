@@ -6,8 +6,8 @@
   "coordinator_session_id": "coord-20261206-0907-q7h4nc",
   "worker_session_id": "worker-20261206-2329-71ac93ef",
   "operation": "author_batch",
-  "status": "claimed",
-  "stage": "claimed",
+  "status": "running",
+  "stage": "resource_download",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-2329-71ac93ef executes exactly c1206-q7h4nc-pkg-40497746-1; 17 assigned static pages.",
@@ -144,10 +144,10 @@
   "expected_coverage": "17 static pages; 16 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:34.888Z",
-  "updated_at": "2026-12-06T15:33:23.844Z",
+  "updated_at": "2026-12-06T15:34:52.687Z",
   "claimed_at": "2026-12-06T15:33:23.844Z",
-  "lease_expires_at": "2026-12-06T18:33:23.844Z",
-  "last_activity_at": "2026-12-06T15:33:23.844Z",
+  "lease_expires_at": "2026-12-06T18:34:52.687Z",
+  "last_activity_at": "2026-12-06T15:34:52.687Z",
   "events": [
     {
       "at": "2026-12-06T09:18:40.466Z",
@@ -160,6 +160,12 @@
       "event": "claimed",
       "by": "worker-20261206-2329-71ac93ef",
       "note": "Atomic task claim; previous owner fenced by worker_epoch."
+    },
+    {
+      "at": "2026-12-06T15:34:52.687Z",
+      "event": "stage:resource_download",
+      "by": "worker-20261206-2329-71ac93ef",
+      "note": "Worker progress."
     }
   ],
   "result_commit": null,
