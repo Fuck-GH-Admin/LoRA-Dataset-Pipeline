@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "round": "round-20261206-0906-k8m2qv",
+  "batch_id": "b-20261206-r4n8x-p-2",
+  "coordinator_session_id": "coord-20261206-0906-r4n8x",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "tasks": [
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26385162-1",
+      "author_id": 26385162,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26385162-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26404381-1",
+      "author_id": 26404381,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26404381-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26502313-1",
+      "author_id": 26502313,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26502313-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26502669-1",
+      "author_id": 26502669,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26502669-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26503386-1",
+      "author_id": 26503386,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26503386-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26528223-1",
+      "author_id": 26528223,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26528223-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26549464-1",
+      "author_id": 26549464,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26549464-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26562085-1",
+      "author_id": 26562085,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26562085-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26587155-1",
+      "author_id": 26587155,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26587155-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26660861-1",
+      "author_id": 26660861,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26660861-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26690900-1",
+      "author_id": 26690900,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26690900-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26697841-1",
+      "author_id": 26697841,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26697841-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26734711-1",
+      "author_id": 26734711,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26734711-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26747035-1",
+      "author_id": 26747035,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26747035-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26750883-1",
+      "author_id": 26750883,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26750883-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26766100-1",
+      "author_id": 26766100,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26766100-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26848837-1",
+      "author_id": 26848837,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26848837-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26880949-1",
+      "author_id": 26880949,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26880949-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26890058-1",
+      "author_id": 26890058,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26890058-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26944489-1",
+      "author_id": 26944489,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26944489-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26944516-1",
+      "author_id": 26944516,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26944516-1.json"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26973259-1",
+      "author_id": 26973259,
+      "claim_path": "tasks/claims/b-20261206-r4n8x-p-2-26973259-1.json"
+    }
+  ]
+}

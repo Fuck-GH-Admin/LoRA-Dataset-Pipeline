@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.3",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "b-20261206-r4n8x-p-2-26766100-1",
+  "batch_id": "b-20261206-r4n8x-p-2",
+  "coordinator_session_id": "coord-20261206-0906-r4n8x",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "stage": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of assigned static pages.",
+  "worker_declaration": null,
+  "worker_epoch": 0,
+  "tags": [],
+  "scope": {
+    "author_ids": [
+      26766100
+    ],
+    "package_ids": [
+      "26766100-fda41bd69d98-0001"
+    ],
+    "work_ids": [
+      74952352
+    ],
+    "pages": [
+      {
+        "work_id": 74952352,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:74952352:0"
+  ],
+  "inputs": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/b-20261206-r4n8x-p-2-26766100-1/",
+  "expected_coverage": "1 static pages; 1 complete works",
+  "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
+  "created_at": "2026-12-06T09:10:24.764Z",
+  "updated_at": "2026-12-06T09:10:24.764Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "last_activity_at": null,
+  "events": [],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "failure_reason": null,
+  "checkpoint": null,
+  "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-26766100.json",
+  "author_claim_epoch": 1
+}
