@@ -1,15 +1,12 @@
 {
   "schema_version": "2.0",
   "coordination_version": "1.5",
-  "status": "idle",
-  "round_id": null,
-  "manifest_sha256": null,
-  "base_commit": null,
-  "source_run_id": null,
-  "vocabulary_version": null,
+  "status": "active",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+  "source_run_id": "pixiv-dual-20261203",
+  "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
   "annotation_contract": "V1.2",
-  "opened_at": null,
-  "closed_at": "2026-12-05T19:47:27.745Z",
-  "last_cancelled_round_id": "round-20261205-1821-vg7k7m",
-  "last_cancel_reason": "User directed retirement of all old Coordinator outputs before a fresh V1.5 run; six submitted Worker result sets retained."
+  "opened_at": "2026-12-06T09:07:26.485Z"
 }
