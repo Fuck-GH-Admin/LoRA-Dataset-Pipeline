@@ -10,14 +10,14 @@
     "75846596:0",
     "78361380:0",
     "83564584:0",
-    "86742093:0"
-  ],
-  "remaining_page_keys": [
+    "86742093:0",
     "88797782:0",
     "96196596:0",
     "99213500:0",
     "100166245:0",
-    "101391817:0",
+    "101391817:0"
+  ],
+  "remaining_page_keys": [
     "105421612:0",
     "105447304:0",
     "129487065:0",
@@ -68,6 +68,18 @@
     {
       "page_key": "83564584:0",
       "candidate": "dark_hair",
+      "match": "unmatched",
+      "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
+    },
+    {
+      "page_key": "99213500:0",
+      "candidate": "cumulus_cloud",
+      "match": "unmatched",
+      "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
+    },
+    {
+      "page_key": "100166245:0",
+      "candidate": "cumulus_cloud",
       "match": "unmatched",
       "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
     }
