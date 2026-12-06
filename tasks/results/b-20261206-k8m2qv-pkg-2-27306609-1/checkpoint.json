@@ -14,14 +14,14 @@
     "99320006:1",
     "100602524:0",
     "103492917:0",
-    "106333463:0"
-  ],
-  "remaining_page_keys": [
+    "106333463:0",
     "107880584:0",
     "108092991:0",
     "108898054:0",
     "124806789:0",
-    "127037828:0",
+    "127037828:0"
+  ],
+  "remaining_page_keys": [
     "135037481:0"
   ],
   "input_versions": {
@@ -97,7 +97,35 @@
       "match": "deprecated_unmapped",
       "canonical": null,
       "category": null
+    },
+    {
+      "page_key": "107880584:0",
+      "candidate": "dark_hair",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "108092991:0",
+      "candidate": "portal",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "108092991:0",
+      "candidate": "night_sky",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "108092991:0",
+      "candidate": "black_footwear",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
     }
   ],
-  "updated_at": "2026-12-06T15:45:19.083Z"
+  "updated_at": "2026-12-06T15:46:49.740Z"
 }
