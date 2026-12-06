@@ -19,11 +19,10 @@
     "117101832:2",
     "117101832:3",
     "117101832:4",
-    "125759866:0"
-  ],
-  "remaining_page_keys": [
+    "125759866:0",
     "127596131:0"
   ],
+  "remaining_page_keys": [],
   "input_versions": {
     "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -109,6 +108,12 @@
       "items": [
         "Head-side pointed structures uncertain; no horns or ears asserted."
       ]
+    },
+    {
+      "page_key": "127596131:0",
+      "items": [
+        "Legwear material not reliably distinguishable; named franchise candidates rejected by original-work evidence."
+      ]
     }
   ],
   "duplicate_page_pairs": [
@@ -116,5 +121,24 @@
       "110983184:0",
       "117101832:1"
     ]
-  ]
+  ],
+  "validation": {
+    "page_count": 16,
+    "work_count": 12,
+    "distinct_image_hashes": 15,
+    "image_sha256_match_count": 16,
+    "normalized_tag_assignments": 529,
+    "unique_canonical_tags": 245,
+    "focus_counts": {
+      "balanced": 9,
+      "character": 4,
+      "mixed": 2,
+      "scenery": 1
+    },
+    "bilingual_caption_count": 16,
+    "large_watermark_count": 0,
+    "page_key_coverage": "pass",
+    "character_key_references": "pass",
+    "vocabulary_category_checks": "pass"
+  }
 }
