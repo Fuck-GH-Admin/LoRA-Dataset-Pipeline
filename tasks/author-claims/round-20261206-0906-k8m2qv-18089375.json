@@ -3,10 +3,10 @@
   "round_id": "round-20261206-0906-k8m2qv",
   "author_id": 18089375,
   "author_name": "老虚之脸",
-  "status": "preparing",
-  "owner_session_id": "coord-20261206-0907-w2326-6c91e",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:22:33.739Z",
+  "lease_expires_at": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-w2326-6c91e-p-1",
   "package_ids": [
@@ -37,19 +37,51 @@
     "commit_sha": "ef2f9638dfa401fda0dc91c13bad07cc57913b7e",
     "run_id": 47631573575
   },
-  "package_artifacts": [],
-  "preflight_artifact": null,
-  "resource_status": "running",
-  "preflight_status": "awaiting_verification",
+  "package_artifacts": [
+    {
+      "package_id": "18089375-a77125721b09-0001",
+      "delivery_mode": "package_artifact",
+      "archive_sha256": "13dfd1dafed7510f3346235dd0cf26df6c5d94d6e6dbf21db2a709a6ecbb9455",
+      "archive_crc": true,
+      "image_count": 4,
+      "images_decoded": 4,
+      "artifacts": [
+        {
+          "artifact_id": 15980157240,
+          "run_id": 47631573582,
+          "artifact_name": "quark-package-18089375-a77125721b09-0001-47631573582",
+          "size_bytes": 14209442,
+          "sha256": "2a7cf80d707f6df5839d96a6ab47cc478fd7a8149b83a2041629cb2a77a0bdf7",
+          "expires_at": "2026-12-07T09:11:18Z"
+        }
+      ]
+    }
+  ],
+  "preflight_artifact": {
+    "artifact_id": 15980505346,
+    "run_id": 47631573575,
+    "artifact_name": "round-inputs-47631573575",
+    "size_bytes": 208105,
+    "sha256": "822b0d5ca9303dbbe4936d1d870681a47e3b630c9e206dbac3db41a90010010f",
+    "expires_at": "2026-12-07T09:09:22Z"
+  },
+  "resource_status": "verified",
+  "preflight_status": "pass",
   "events": [
     {
       "at": "2026-12-06T09:22:33.739Z",
       "event": "resource_observed",
       "by": "coord-20261206-0907-w2326-6c91e",
       "note": "GitHub Actions observed; successful upload is not verified package."
+    },
+    {
+      "at": "2026-12-06T09:23:05.173Z",
+      "event": "published",
+      "by": "coord-20261206-0907-w2326-6c91e",
+      "note": "Resources validated against fixed manifest; publish author and all tasks in one commit."
     }
   ],
-  "updated_at": "2026-12-06T09:22:33.739Z",
+  "updated_at": "2026-12-06T09:23:05.173Z",
   "blocked_reason": null,
   "resource_observation": {
     "observed_at": "2026-12-06T09:22:33.739Z",
