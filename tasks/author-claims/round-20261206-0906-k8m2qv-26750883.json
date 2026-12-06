@@ -6,7 +6,7 @@
   "status": "preparing",
   "owner_session_id": "coord-20261206-0906-r4n8x",
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:10:24.764Z",
+  "lease_expires_at": "2026-12-06T12:29:27.731Z",
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-r4n8x-p-2",
   "package_ids": [
@@ -28,20 +28,228 @@
       "package_ids": [
         "26750883-5250f7095633-0001"
       ],
-      "commit_sha": null,
-      "run_id": null
+      "commit_sha": "e73d7e25f14b16950753e255b78c31d803b33c05",
+      "run_id": 47631698561
     }
   ],
   "preflight_request": {
     "path": "tasks/rounds/b-20261206-r4n8x-p-2-preflight-request.json",
-    "commit_sha": null,
-    "run_id": null
+    "commit_sha": "e73d7e25f14b16950753e255b78c31d803b33c05",
+    "run_id": 47631698554
   },
   "package_artifacts": [],
   "preflight_artifact": null,
-  "resource_status": "pending",
-  "preflight_status": "pending",
-  "events": [],
-  "updated_at": "2026-12-06T09:10:24.764Z",
-  "blocked_reason": null
+  "resource_status": "partial",
+  "preflight_status": "awaiting_verification",
+  "events": [
+    {
+      "at": "2026-12-06T09:29:27.731Z",
+      "event": "resource_observed",
+      "by": "coord-20261206-0906-r4n8x",
+      "note": "GitHub Actions observed; successful upload is not verified package."
+    }
+  ],
+  "updated_at": "2026-12-06T09:29:27.731Z",
+  "blocked_reason": null,
+  "resource_observation": {
+    "observed_at": "2026-12-06T09:29:27.731Z",
+    "runs": [
+      {
+        "id": 47631698561,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "e73d7e25f14b16950753e255b78c31d803b33c05",
+        "artifacts": [
+          {
+            "artifact_id": 15980880969,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26766100-fda41bd69d98-0001-47631698561",
+            "size_bytes": 5465389,
+            "sha256": "3891a75c6fa69924c50f1a6f9784498bf1cabbc2d537a106608e5619cd01b441",
+            "expires_at": "2026-12-07T09:26:40Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980775702,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26502669-26ec72ddbf00-0001-47631698561",
+            "size_bytes": 5693461,
+            "sha256": "1137c56ae54b429ad35aa86ff906d5e916b63848fcaa7c55f775af7c71913590",
+            "expires_at": "2026-12-07T09:22:36Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980730489,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26690900-b4cd53bfd600-0001-47631698561",
+            "size_bytes": 3147635,
+            "sha256": "80552c6d5b6d5f4d428188435a03ac7ee14f0ba57fc1733194827a3fd363a936",
+            "expires_at": "2026-12-07T09:22:45Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980711806,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26528223-7dd16f3abc86-0001-47631698561",
+            "size_bytes": 92690336,
+            "sha256": "1a92eb53aec205601a21b9667183819c065ed24df52e349aaf968c486092054a",
+            "expires_at": "2026-12-07T09:27:03Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980572943,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26697841-14fea229ca00-0001-47631698561",
+            "size_bytes": 5173298,
+            "sha256": "324c02d34112b5f26bc64fd23d610b1956a0a9a1bffb07ffb4e031f42ea0fc5f",
+            "expires_at": "2026-12-07T09:26:39Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980566761,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26944516-d83f04f213ca-0001-47631698561",
+            "size_bytes": 72008168,
+            "sha256": "d0b9d40b4e25e3193a160261aa71fcf6bc2809f40b99df1d017b8a720f788b22",
+            "expires_at": "2026-12-07T09:19:07Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980561664,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26587155-0d8869b0eeb1-0001-47631698561",
+            "size_bytes": 2229052,
+            "sha256": "75fd6a128473a3133350151cb84a8d0be04e4c600e8881de15d67115168c7f7c",
+            "expires_at": "2026-12-07T09:18:31Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980541830,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26734711-3b933ba748ed-0001-47631698561",
+            "size_bytes": 5327206,
+            "sha256": "496dad407c7a315b8f8db06b5137312c0d85fd24e59ef544e0098301f5754d44",
+            "expires_at": "2026-12-07T09:17:56Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980139313,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26944489-99da688afa51-0001-47631698561",
+            "size_bytes": 3605059,
+            "sha256": "94dee7af8c986efb6a07b2940921acbf7a39c47c47cad25b28f0f5f3aa3a7e56",
+            "expires_at": "2026-12-07T09:26:42Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980083807,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26848837-e10e62b6004f-0001-47631698561",
+            "size_bytes": 4200927,
+            "sha256": "6d15f02c762b672d0b9b61f54708b47a1552047e3ff893cf1ec2ae4f364a2e86",
+            "expires_at": "2026-12-07T09:19:19Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980073718,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26973259-b61689285071-0001-47631698561",
+            "size_bytes": 1436317,
+            "sha256": "e5d4510ea00bc195b2fb3c5f3d2c56f949645a4986eb7a6302eb3a21352ee3f1",
+            "expires_at": "2026-12-07T09:18:49Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980058612,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26880949-839edc64b48a-0001-47631698561",
+            "size_bytes": 2170282,
+            "sha256": "26bb01263439a0219dbe1387d5f26bb32fba1a6990ff31a31e5dc1451a190ce8",
+            "expires_at": "2026-12-07T09:28:42Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15980018857,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26502313-db40730ca9d2-0001-47631698561",
+            "size_bytes": 62247930,
+            "sha256": "de972eb6df093c1eadcc165d51607046de6e6a3bc591954627ee00e697ca7845",
+            "expires_at": "2026-12-07T09:19:14Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979904247,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26750883-5250f7095633-0001-47631698561",
+            "size_bytes": 85825574,
+            "sha256": "44efa0dd40e2d2f5a39c2a6bf58cb4910c12a07a3e9345b9c583b818563242ea",
+            "expires_at": "2026-12-07T09:21:06Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979784707,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26549464-40b1c1c80771-0001-47631698561",
+            "size_bytes": 3548179,
+            "sha256": "5d4d8694d95b5db91ff73c29a5c435e9ee390f4252f96bd256067a8b8020d43d",
+            "expires_at": "2026-12-07T09:18:34Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979759452,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26503386-8c8a4b5ead7c-0001-47631698561",
+            "size_bytes": 9580065,
+            "sha256": "6f47d506aa9f0c18c2885defd93d4f0194cff0e9a8ea94c4949e460d8cf4f142",
+            "expires_at": "2026-12-07T09:18:46Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979589261,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26404381-fe94fac2350a-0001-47631698561",
+            "size_bytes": 43625980,
+            "sha256": "3ec13948284cfe0395e1b2348baed0e8bffb015b3759369d85764e60fc605e7a",
+            "expires_at": "2026-12-07T09:18:57Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979519561,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26747035-7915cba7bb3c-0001-47631698561",
+            "size_bytes": 3995741,
+            "sha256": "f78cf25f70218b038d6dd45660cbc2e09e64d7e5e3de9c7539d980702a7dd51a",
+            "expires_at": "2026-12-07T09:20:34Z",
+            "expired": false
+          },
+          {
+            "artifact_id": 15979429594,
+            "run_id": 47631698561,
+            "artifact_name": "quark-package-26660861-cfd2ac873805-0001-47631698561",
+            "size_bytes": 1309183,
+            "sha256": "6f67c2aa51478bb73e1724aedfdf1120e5e97ab5c00fd9ee16a807917a00db6a",
+            "expires_at": "2026-12-07T09:18:02Z",
+            "expired": false
+          }
+        ]
+      }
+    ]
+  },
+  "preflight_observation": {
+    "id": 47631698554,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "e73d7e25f14b16950753e255b78c31d803b33c05",
+    "artifacts": [
+      {
+        "artifact_id": 15979837847,
+        "run_id": 47631698554,
+        "artifact_name": "round-inputs-47631698554",
+        "size_bytes": 273282,
+        "sha256": "85eadc700a86bfa58a56867de14720c62da7a7e6f56cf644560f4dc6f5f5a5b6",
+        "expires_at": "2026-12-07T09:10:52Z",
+        "expired": false
+      }
+    ]
+  }
 }
