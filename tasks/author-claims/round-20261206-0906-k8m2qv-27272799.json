@@ -3,10 +3,10 @@
   "round_id": "round-20261206-0906-k8m2qv",
   "author_id": 27272799,
   "author_name": "ましろるか",
-  "status": "preparing",
-  "owner_session_id": "coord-20261206-recover-1530-93d4fa",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 2,
-  "lease_expires_at": "2026-12-06T18:40:09.233Z",
+  "lease_expires_at": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-k8m2qv-pkg-2",
   "package_ids": [
@@ -34,10 +34,38 @@
     "commit_sha": "3090f5b40f89745db1fcf41348ebb2c29c4af8c5",
     "run_id": 47631588764
   },
-  "package_artifacts": [],
-  "preflight_artifact": null,
-  "resource_status": "partial",
-  "preflight_status": "awaiting_verification",
+  "package_artifacts": [
+    {
+      "package_id": "27272799-6e2039346397-0001",
+      "delivery_mode": "package_artifact",
+      "archive_sha256": "f73cb5754f801868d1d24a337c0717c629b2560fc77474f638b52bc29c444fb2",
+      "archive_crc": true,
+      "image_count": 1,
+      "images_decoded": 1,
+      "artifacts": [
+        {
+          "artifact_id": 15979953186,
+          "run_id": 47631588794,
+          "artifact_name": "quark-package-27272799-6e2039346397-0001-47631588794",
+          "size_bytes": 441776,
+          "sha256": "75ab7df9af346af48aa7ea91881b09a381b6af015abf34223c6aff31fa8af044",
+          "expires_at": "2026-12-07T09:13:26Z",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "preflight_artifact": {
+    "artifact_id": 15980420672,
+    "run_id": 47631588764,
+    "artifact_name": "round-inputs-47631588764",
+    "size_bytes": 223417,
+    "sha256": "f7f377c8d0b4b2056261c63a745561740ceb2cd508fff00268a385b8cb99da91",
+    "expires_at": "2026-12-07T09:09:31Z",
+    "expired": false
+  },
+  "resource_status": "verified",
+  "preflight_status": "pass",
   "events": [
     {
       "at": "2026-12-06T15:38:05.081Z",
@@ -50,9 +78,15 @@
       "event": "resource_observed",
       "by": "coord-20261206-recover-1530-93d4fa",
       "note": "GitHub Actions observed; successful upload is not verified package."
+    },
+    {
+      "at": "2026-12-06T15:40:38.873Z",
+      "event": "published",
+      "by": "coord-20261206-recover-1530-93d4fa",
+      "note": "Resources validated against fixed manifest; publish author and all tasks in one commit."
     }
   ],
-  "updated_at": "2026-12-06T15:40:09.233Z",
+  "updated_at": "2026-12-06T15:40:38.873Z",
   "blocked_reason": null,
   "resource_observation": {
     "observed_at": "2026-12-06T15:40:09.233Z",
