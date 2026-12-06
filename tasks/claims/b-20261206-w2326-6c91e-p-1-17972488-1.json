@@ -4,14 +4,14 @@
   "task_id": "b-20261206-w2326-6c91e-p-1-17972488-1",
   "batch_id": "b-20261206-w2326-6c91e-p-1",
   "coordinator_session_id": "coord-20261206-0907-w2326-6c91e",
-  "worker_session_id": null,
+  "worker_session_id": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
   "operation": "author_batch",
-  "status": "queued",
-  "stage": "queued",
+  "status": "claimed",
+  "stage": "claimed",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
-  "worker_declaration": null,
-  "worker_epoch": 0,
+  "worker_declaration": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c executes exactly b-20261206-w2326-6c91e-p-1-17972488-1; 16 assigned static pages.",
+  "worker_epoch": 1,
   "tags": [],
   "scope": {
     "author_ids": [
@@ -135,16 +135,22 @@
   "expected_coverage": "16 static pages; 12 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:00.442Z",
-  "updated_at": "2026-12-06T09:27:57.832Z",
-  "claimed_at": null,
-  "lease_expires_at": null,
-  "last_activity_at": null,
+  "updated_at": "2026-12-06T15:30:09.196Z",
+  "claimed_at": "2026-12-06T15:30:09.196Z",
+  "lease_expires_at": "2026-12-06T18:30:09.196Z",
+  "last_activity_at": "2026-12-06T15:30:09.196Z",
   "events": [
     {
       "at": "2026-12-06T09:27:57.832Z",
       "event": "queued",
       "by": "coord-20261206-0907-w2326-6c91e",
       "note": "Ready for Worker."
+    },
+    {
+      "at": "2026-12-06T15:30:09.196Z",
+      "event": "claimed",
+      "by": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
+      "note": "Atomic task claim; previous owner fenced by worker_epoch."
     }
   ],
   "result_commit": null,
