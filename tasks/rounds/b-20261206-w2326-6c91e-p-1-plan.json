@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "round": "round-20261206-0906-k8m2qv",
+  "batch_id": "b-20261206-w2326-6c91e-p-1",
+  "coordinator_session_id": "coord-20261206-0907-w2326-6c91e",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "tasks": [
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17917616-1",
+      "author_id": 17917616,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17917616-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17919667-1",
+      "author_id": 17919667,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17919667-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17965402-1",
+      "author_id": 17965402,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17965402-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17972488-1",
+      "author_id": 17972488,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17972488-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17973022-1",
+      "author_id": 17973022,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17973022-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17985171-1",
+      "author_id": 17985171,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17985171-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17987943-1",
+      "author_id": 17987943,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17987943-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17996145-1",
+      "author_id": 17996145,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-17996145-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18002190-1",
+      "author_id": 18002190,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18002190-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18012222-1",
+      "author_id": 18012222,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18012222-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18030901-1",
+      "author_id": 18030901,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18030901-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18031096-1",
+      "author_id": 18031096,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18031096-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18031396-1",
+      "author_id": 18031396,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18031396-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18054080-1",
+      "author_id": 18054080,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18054080-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18063654-1",
+      "author_id": 18063654,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18063654-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18075074-1",
+      "author_id": 18075074,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18075074-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18081364-1",
+      "author_id": 18081364,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18081364-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18082427-1",
+      "author_id": 18082427,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18082427-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18089375-1",
+      "author_id": 18089375,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18089375-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18089465-1",
+      "author_id": 18089465,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18089465-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18090998-1",
+      "author_id": 18090998,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18090998-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18125932-1",
+      "author_id": 18125932,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18125932-1.json"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18137698-1",
+      "author_id": 18137698,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-p-1-18137698-1.json"
+    }
+  ]
+}
