@@ -17,14 +17,14 @@
     "78145926:0",
     "78411108:0",
     "78653286:0",
-    "78653286:1"
-  ],
-  "remaining_page_keys": [
+    "78653286:1",
     "83636320:0",
     "85248116:0",
     "95226137:0",
     "95394439:0",
-    "105247731:0",
+    "105247731:0"
+  ],
+  "remaining_page_keys": [
     "106740232:0",
     "118016131:0",
     "127290593:0",
@@ -57,5 +57,12 @@
       "status": "ok"
     }
   },
-  "unresolved_items": []
+  "unresolved_items": [
+    {
+      "page_key": "95226137:0",
+      "candidate": "japanese_text",
+      "match": "deprecated_unmapped",
+      "reason": "Japanese greeting is visible, but candidate is deprecated/unmapped in this snapshot. Retained in Caption."
+    }
+  ]
 }
