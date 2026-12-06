@@ -6,10 +6,10 @@
   "worker_epoch": 1,
   "author_claim_epoch": 1,
   "completed_page_keys": [
-    "117191450:0"
+    "117191450:0",
+    "131464175:0"
   ],
   "remaining_page_keys": [
-    "131464175:0",
     "138085573:0"
   ],
   "input_versions": {
@@ -54,5 +54,5 @@
     }
   },
   "unresolved_items": [],
-  "updated_at": "2026-12-06T15:42:18.242Z"
+  "updated_at": "2026-12-06T15:44:56.087Z"
 }
