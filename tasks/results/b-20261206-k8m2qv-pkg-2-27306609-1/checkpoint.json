@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.2",
+  "task_id": "b-20261206-k8m2qv-pkg-2-27306609-1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "worker_session_id": "worker-mxc0064d-o48juks994m",
+  "worker_epoch": 1,
+  "author_claim_epoch": 1,
+  "completed_page_keys": [
+    "94577417:0",
+    "96365847:0",
+    "97186422:0",
+    "97663247:0"
+  ],
+  "remaining_page_keys": [
+    "99320006:0",
+    "99320006:1",
+    "100602524:0",
+    "103492917:0",
+    "106333463:0",
+    "107880584:0",
+    "108092991:0",
+    "108898054:0",
+    "124806789:0",
+    "127037828:0",
+    "135037481:0"
+  ],
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "protocol_commit": "2436b0e9f2ec860770fd5c2568dd0fd905385612"
+  },
+  "artifact_evidence": {
+    "preflight": {
+      "id": 15980420672,
+      "sha256": "f7f377c8d0b4b2056261c63a745561740ceb2cd508fff00268a385b8cb99da91",
+      "size": 223417
+    },
+    "package": {
+      "id": 15979314200,
+      "sha256": "fa893c222f7c29dc66eae7438a2dd758431f0aac6c82b758f585ad7b0bab2048",
+      "size": 42224678,
+      "archive_sha256": "4d04cb1ebd70811c82b07f181a8704f7dfb8d0a4f58efca9b64ae85c81fbb5e1",
+      "archive_size": 42214964,
+      "crc_pass": true,
+      "volumes_verified": 1,
+      "images_decoded": 15,
+      "all_image_sha256_match": true
+    },
+    "vocab": {
+      "id": 15949459080,
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "integrity": "ok"
+    }
+  },
+  "unresolved": [
+    {
+      "page_key": "94577417:0",
+      "candidate": "night_sky",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "94577417:0",
+      "candidate": "distant_mountains",
+      "match": "unmatched",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "96365847:0",
+      "candidate": "light",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "97186422:0",
+      "candidate": "night_sky",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
+    },
+    {
+      "page_key": "97663247:0",
+      "candidate": "road_markings",
+      "match": "unmatched",
+      "canonical": null,
+      "category": null
+    }
+  ],
+  "updated_at": "2026-12-06T15:43:35.585Z"
+}

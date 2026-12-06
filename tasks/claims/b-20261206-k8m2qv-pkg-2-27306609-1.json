@@ -7,7 +7,7 @@
   "worker_session_id": "worker-mxc0064d-o48juks994m",
   "operation": "author_batch",
   "status": "running",
-  "stage": "normalization",
+  "stage": "checkpoint",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-mxc0064d-o48juks994m executes exactly b-20261206-k8m2qv-pkg-2-27306609-1; 15 assigned static pages.",
@@ -132,10 +132,10 @@
   "expected_coverage": "15 static pages; 14 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:11.387Z",
-  "updated_at": "2026-12-06T15:40:59.512Z",
+  "updated_at": "2026-12-06T15:43:35.587Z",
   "claimed_at": "2026-12-06T15:30:29.246Z",
-  "lease_expires_at": "2026-12-06T18:40:59.512Z",
-  "last_activity_at": "2026-12-06T15:40:59.512Z",
+  "lease_expires_at": "2026-12-06T18:43:35.587Z",
+  "last_activity_at": "2026-12-06T15:43:35.587Z",
   "events": [
     {
       "at": "2026-12-06T09:16:49.764Z",
@@ -172,13 +172,30 @@
       "event": "stage:normalization",
       "by": "worker-mxc0064d-o48juks994m",
       "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:43:35.587Z",
+      "event": "checkpoint",
+      "by": "worker-mxc0064d-o48juks994m",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
   "failure_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/b-20261206-k8m2qv-pkg-2-27306609-1/checkpoint.json",
+    "completed_pages": 4,
+    "remaining_pages": 11,
+    "completed_page_keys": [
+      "94577417:0",
+      "96365847:0",
+      "97186422:0",
+      "97663247:0"
+    ],
+    "updated_at": "2026-12-06T15:43:35.587Z"
+  },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-27306609.json",
   "author_claim_epoch": 1
 }
