@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.3",
+  "task_id": "c1206-q7h4nc-pkg-40104144-1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "author_id": 40104144,
+  "worker_session_id": "worker-20261206-1529-v9j4k2",
+  "worker_epoch": 1,
+  "status": "submitted",
+  "scope": {
+    "author_ids": [
+      40104144
+    ],
+    "package_ids": [
+      "40104144-22b6379363ab-0001"
+    ],
+    "work_ids": [
+      127451950
+    ],
+    "pages": [
+      {
+        "work_id": 127451950,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "submitted_at": "2026-12-06T15:43:19.931Z",
+  "completed_page_keys": [
+    "127451950:0"
+  ],
+  "remaining_page_keys": []
+}
