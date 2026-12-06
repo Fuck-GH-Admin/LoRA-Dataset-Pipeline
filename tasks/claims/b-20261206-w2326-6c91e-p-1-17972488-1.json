@@ -135,10 +135,10 @@
   "expected_coverage": "16 static pages; 12 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:00.442Z",
-  "updated_at": "2026-12-06T15:49:26.880Z",
+  "updated_at": "2026-12-06T15:50:38.902Z",
   "claimed_at": "2026-12-06T15:30:09.196Z",
-  "lease_expires_at": "2026-12-06T18:49:26.880Z",
-  "last_activity_at": "2026-12-06T15:49:26.880Z",
+  "lease_expires_at": "2026-12-06T18:50:38.902Z",
+  "last_activity_at": "2026-12-06T15:50:38.902Z",
   "events": [
     {
       "at": "2026-12-06T09:27:57.832Z",
@@ -205,6 +205,12 @@
       "event": "checkpoint",
       "by": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
       "note": "Outputs and claim committed atomically; commit identity is Git history."
+    },
+    {
+      "at": "2026-12-06T15:50:38.902Z",
+      "event": "checkpoint",
+      "by": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
@@ -213,16 +219,17 @@
   "failure_reason": null,
   "checkpoint": {
     "path": "tasks/results/b-20261206-w2326-6c91e-p-1-17972488-1/checkpoint.json",
-    "completed_pages": 5,
-    "remaining_pages": 11,
+    "completed_pages": 6,
+    "remaining_pages": 10,
     "completed_page_keys": [
       "83200090:0",
       "83880422:0",
       "84719613:0",
       "87313288:0",
-      "89378417:0"
+      "89378417:0",
+      "97808200:0"
     ],
-    "updated_at": "2026-12-06T15:49:26.880Z"
+    "updated_at": "2026-12-06T15:50:38.902Z"
   },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-17972488.json",
   "author_claim_epoch": 1
