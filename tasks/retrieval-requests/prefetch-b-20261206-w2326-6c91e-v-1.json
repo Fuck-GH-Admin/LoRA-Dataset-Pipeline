@@ -1,0 +1,15 @@
+{
+  "mode": "coordinator_prefetch",
+  "request_id": "prefetch-b-20261206-w2326-6c91e-v-1",
+  "coordinator_session_id": "coord-20261206-0907-w2326-6c91e",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "batch_id": "b-20261206-w2326-6c91e-v-1",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "author_ids": [
+    18059658
+  ],
+  "package_ids": [
+    "18059658-3e508b84f236-0001"
+  ],
+  "delivery_mode": "volume_artifacts"
+}

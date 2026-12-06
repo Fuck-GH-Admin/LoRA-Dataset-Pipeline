@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "round": "round-20261206-0906-k8m2qv",
+  "batch_id": "b-20261206-w2326-6c91e-v-1",
+  "coordinator_session_id": "coord-20261206-0907-w2326-6c91e",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "tasks": [
+    {
+      "task_id": "b-20261206-w2326-6c91e-v-1-18059658-1",
+      "author_id": 18059658,
+      "claim_path": "tasks/claims/b-20261206-w2326-6c91e-v-1-18059658-1.json"
+    }
+  ]
+}
