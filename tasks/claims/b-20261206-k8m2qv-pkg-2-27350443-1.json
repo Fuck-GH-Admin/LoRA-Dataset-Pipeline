@@ -6,8 +6,8 @@
   "coordinator_session_id": "coord-20261206-0906-k8m2qv",
   "worker_session_id": "worker-v15-k4abi9eiv6-mxbzzzjw",
   "operation": "author_batch",
-  "status": "running",
-  "stage": "normalization",
+  "status": "submitted",
+  "stage": "submitted",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-v15-k4abi9eiv6-mxbzzzjw executes exactly b-20261206-k8m2qv-pkg-2-27350443-1; 1 assigned static pages.",
@@ -49,10 +49,10 @@
   "expected_coverage": "1 static pages; 1 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:11.387Z",
-  "updated_at": "2026-12-06T15:41:07.600Z",
+  "updated_at": "2026-12-06T15:43:25.546Z",
   "claimed_at": "2026-12-06T15:31:16.534Z",
-  "lease_expires_at": "2026-12-06T18:41:07.600Z",
-  "last_activity_at": "2026-12-06T15:41:07.600Z",
+  "lease_expires_at": null,
+  "last_activity_at": "2026-12-06T15:43:25.546Z",
   "events": [
     {
       "at": "2026-12-06T09:17:38.400Z",
@@ -89,13 +89,27 @@
       "event": "stage:normalization",
       "by": "worker-v15-k4abi9eiv6-mxbzzzjw",
       "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:43:25.546Z",
+      "event": "submitted",
+      "by": "worker-v15-k4abi9eiv6-mxbzzzjw",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
-  "report_path": null,
+  "report_path": "tasks/results/b-20261206-k8m2qv-pkg-2-27350443-1/report.md",
   "blocked_reason": null,
   "failure_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/b-20261206-k8m2qv-pkg-2-27350443-1/checkpoint.json",
+    "completed_pages": 1,
+    "remaining_pages": 0,
+    "completed_page_keys": [
+      "123799611:0"
+    ],
+    "updated_at": "2026-12-06T15:43:25.546Z"
+  },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-27350443.json",
   "author_claim_epoch": 1
 }

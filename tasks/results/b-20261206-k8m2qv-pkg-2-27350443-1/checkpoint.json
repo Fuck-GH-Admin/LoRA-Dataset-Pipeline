@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.2",
+  "task_id": "b-20261206-k8m2qv-pkg-2-27350443-1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "worker_session_id": "worker-v15-k4abi9eiv6-mxbzzzjw",
+  "worker_epoch": 1,
+  "author_claim_epoch": 1,
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "protocol_commit": "cb99b5c0371f1b2b9ce4a138252baf144d37a126",
+  "completed_page_keys": [
+    "123799611:0"
+  ],
+  "remaining_page_keys": [],
+  "completed_pages": 1,
+  "remaining_pages": 0,
+  "resource_evidence": {
+    "preflight": {
+      "artifact_id": 15980420672,
+      "run_id": 47631588764,
+      "size_bytes": 223417,
+      "sha256": "f7f377c8d0b4b2056261c63a745561740ceb2cd508fff00268a385b8cb99da91",
+      "crc_pass": true,
+      "task_preflight": "pass",
+      "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5"
+    },
+    "package": {
+      "package_id": "27350443-e9699880d881-0001",
+      "artifact_id": 15979753434,
+      "run_id": 47631588794,
+      "size_bytes": 694004,
+      "sha256": "1b7e4ce7dee5883231dc19bcdfad8241192d55661cace352b3ebb7bf4252c3be",
+      "crc_pass": true,
+      "archive_size": 691028,
+      "archive_sha256": "361ece76ac47b33876ff2489cbcf6134b244118a1ed9e1f9bd6bb6b06ac7df90",
+      "archive_crc_pass": true,
+      "volumes": [
+        {
+          "number": 1,
+          "file": "package-0001.zip.001",
+          "size": 691028,
+          "sha256": "361ece76ac47b33876ff2489cbcf6134b244118a1ed9e1f9bd6bb6b06ac7df90"
+        }
+      ],
+      "archive_member_count": 1,
+      "images_decoded": 1,
+      "image_count": 1,
+      "manifest_page_path": "Leviathan (27350443)/123799611_p0.jpg",
+      "image_sha256": "c878dcee965c247c9135cb301f0b031cf9f93aefbe9ad19e40fe270c7e11556f",
+      "raw_sha_match": true
+    },
+    "vocab": {
+      "artifact_id": 15949459080,
+      "run_id": 47561621853,
+      "size_bytes": 92813928,
+      "sha256": "1f483ce447be5f9c12374481b1786076da3db4ea2b653751f7a9a87356d148d4",
+      "crc_pass": true,
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "check_status": "ok"
+    }
+  },
+  "unresolved_items": [
+    {
+      "kind": "identity",
+      "candidate": "background armored figures",
+      "reason": "No source evidence for individual identities; several faces hidden by helmets. Do not infer named characters or exact gender count."
+    },
+    {
+      "kind": "identity",
+      "candidate": "Aria Danbooru character tag",
+      "reason": "Author explicitly identifies an OC but no supported canonical identity tag; retain source name only."
+    }
+  ],
+  "recovery_note": "Connector could not directly transport the Python source to the offline runtime. Recovery entry point was copied verbatim from the pinned commit; its relevant dependency functions were transcribed from that same pinned source and run locally. The scoped preflight Manifest was verified via its full locked Artifact digest and report, not by downloading the entire global Manifest.",
+  "updated_at": "2026-12-06T15:43:25.546Z"
+}
