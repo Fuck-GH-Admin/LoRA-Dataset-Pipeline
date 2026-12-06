@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.3",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "b-20261206-k8m2qv-vol-3-27354041-1",
+  "batch_id": "b-20261206-k8m2qv-vol-3",
+  "coordinator_session_id": "coord-20261206-0906-k8m2qv",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "stage": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of assigned static pages.",
+  "worker_declaration": null,
+  "worker_epoch": 0,
+  "tags": [],
+  "scope": {
+    "author_ids": [
+      27354041
+    ],
+    "package_ids": [
+      "27354041-900b23e8ee90-0001",
+      "27354041-900b23e8ee90-0002"
+    ],
+    "work_ids": [
+      80493013,
+      94827274,
+      95513983,
+      97720327,
+      98755370,
+      101562765,
+      103520944,
+      103908106,
+      105540001,
+      105763396,
+      105992370,
+      113185433,
+      113381285,
+      113565660,
+      114136922,
+      114334012,
+      114815227,
+      115187383,
+      115418244,
+      115581029,
+      116612260,
+      133800311,
+      139962435,
+      140120576,
+      140164193,
+      140198461,
+      140359053,
+      140638836,
+      141051593,
+      141481475,
+      142093323
+    ],
+    "pages": [
+      {
+        "work_id": 80493013,
+        "page": 0
+      },
+      {
+        "work_id": 94827274,
+        "page": 0
+      },
+      {
+        "work_id": 95513983,
+        "page": 0
+      },
+      {
+        "work_id": 97720327,
+        "page": 0
+      },
+      {
+        "work_id": 98755370,
+        "page": 0
+      },
+      {
+        "work_id": 98755370,
+        "page": 1
+      },
+      {
+        "work_id": 101562765,
+        "page": 0
+      },
+      {
+        "work_id": 101562765,
+        "page": 1
+      },
+      {
+        "work_id": 103520944,
+        "page": 0
+      },
+      {
+        "work_id": 103520944,
+        "page": 1
+      },
+      {
+        "work_id": 103908106,
+        "page": 0
+      },
+      {
+        "work_id": 105540001,
+        "page": 0
+      },
+      {
+        "work_id": 105540001,
+        "page": 1
+      },
+      {
+        "work_id": 105763396,
+        "page": 0
+      },
+      {
+        "work_id": 105992370,
+        "page": 0
+      },
+      {
+        "work_id": 113185433,
+        "page": 0
+      },
+      {
+        "work_id": 113185433,
+        "page": 1
+      },
+      {
+        "work_id": 113381285,
+        "page": 0
+      },
+      {
+        "work_id": 113565660,
+        "page": 0
+      },
+      {
+        "work_id": 113565660,
+        "page": 1
+      },
+      {
+        "work_id": 114136922,
+        "page": 0
+      },
+      {
+        "work_id": 114334012,
+        "page": 0
+      },
+      {
+        "work_id": 114815227,
+        "page": 0
+      },
+      {
+        "work_id": 114815227,
+        "page": 1
+      },
+      {
+        "work_id": 115187383,
+        "page": 0
+      },
+      {
+        "work_id": 115187383,
+        "page": 1
+      },
+      {
+        "work_id": 115418244,
+        "page": 0
+      },
+      {
+        "work_id": 115418244,
+        "page": 1
+      },
+      {
+        "work_id": 115581029,
+        "page": 0
+      },
+      {
+        "work_id": 116612260,
+        "page": 0
+      },
+      {
+        "work_id": 116612260,
+        "page": 1
+      },
+      {
+        "work_id": 116612260,
+        "page": 2
+      },
+      {
+        "work_id": 133800311,
+        "page": 0
+      },
+      {
+        "work_id": 133800311,
+        "page": 1
+      },
+      {
+        "work_id": 139962435,
+        "page": 0
+      },
+      {
+        "work_id": 140120576,
+        "page": 0
+      },
+      {
+        "work_id": 140164193,
+        "page": 0
+      },
+      {
+        "work_id": 140198461,
+        "page": 0
+      },
+      {
+        "work_id": 140359053,
+        "page": 0
+      },
+      {
+        "work_id": 140638836,
+        "page": 0
+      },
+      {
+        "work_id": 141051593,
+        "page": 0
+      },
+      {
+        "work_id": 141481475,
+        "page": 0
+      },
+      {
+        "work_id": 141481475,
+        "page": 1
+      },
+      {
+        "work_id": 142093323,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:80493013:0",
+    "image:94827274:0",
+    "image:95513983:0",
+    "image:97720327:0",
+    "image:98755370:0",
+    "image:98755370:1",
+    "image:101562765:0",
+    "image:101562765:1",
+    "image:103520944:0",
+    "image:103520944:1",
+    "image:103908106:0",
+    "image:105540001:0",
+    "image:105540001:1",
+    "image:105763396:0",
+    "image:105992370:0",
+    "image:113185433:0",
+    "image:113185433:1",
+    "image:113381285:0",
+    "image:113565660:0",
+    "image:113565660:1",
+    "image:114136922:0",
+    "image:114334012:0",
+    "image:114815227:0",
+    "image:114815227:1",
+    "image:115187383:0",
+    "image:115187383:1",
+    "image:115418244:0",
+    "image:115418244:1",
+    "image:115581029:0",
+    "image:116612260:0",
+    "image:116612260:1",
+    "image:116612260:2",
+    "image:133800311:0",
+    "image:133800311:1",
+    "image:139962435:0",
+    "image:140120576:0",
+    "image:140164193:0",
+    "image:140198461:0",
+    "image:140359053:0",
+    "image:140638836:0",
+    "image:141051593:0",
+    "image:141481475:0",
+    "image:141481475:1",
+    "image:142093323:0"
+  ],
+  "inputs": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/b-20261206-k8m2qv-vol-3-27354041-1/",
+  "expected_coverage": "44 static pages; 31 complete works",
+  "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
+  "created_at": "2026-12-06T09:10:40.042Z",
+  "updated_at": "2026-12-06T09:10:40.042Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "last_activity_at": null,
+  "events": [],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "failure_reason": null,
+  "checkpoint": null,
+  "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-27354041.json",
+  "author_claim_epoch": 1
+}
