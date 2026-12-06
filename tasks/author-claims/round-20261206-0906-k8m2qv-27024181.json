@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "author_id": 27024181,
+  "author_name": "笠木梨Ceey",
+  "status": "preparing",
+  "owner_session_id": "coord-20261206-0906-r4n8x",
+  "lease_epoch": 1,
+  "lease_expires_at": "2026-12-06T12:13:03.304Z",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "batch_id": "b-20261206-r4n8x-v-2",
+  "package_ids": [
+    "27024181-17fac5b0d8f3-0001"
+  ],
+  "work_ids": [
+    83489392,
+    87553328,
+    89069757,
+    89204346,
+    94374720,
+    97786311,
+    98479450,
+    99272695,
+    129043895,
+    129072035,
+    129137163,
+    129206868,
+    129386609,
+    129459366,
+    129633741,
+    129667130,
+    129704035,
+    129782708,
+    129782817,
+    129854729,
+    129855076,
+    129855258,
+    129865200,
+    129891704,
+    129891750,
+    129899061,
+    129969798,
+    129988962,
+    130012023,
+    130058192,
+    130128385,
+    130242390,
+    130242597,
+    130358850,
+    130449547,
+    130449607,
+    130485830,
+    130486014,
+    130669739,
+    130669945,
+    143805179,
+    143920392,
+    144292833,
+    144335879
+  ],
+  "worker_task_ids": [
+    "b-20261206-r4n8x-v-2-27024181-1"
+  ],
+  "plan_path": "tasks/rounds/b-20261206-r4n8x-v-2-plan.json",
+  "resource_requests": [
+    {
+      "path": "tasks/retrieval-requests/prefetch-b-20261206-r4n8x-v-2.json",
+      "package_ids": [
+        "27024181-17fac5b0d8f3-0001"
+      ],
+      "commit_sha": null,
+      "run_id": null
+    }
+  ],
+  "preflight_request": {
+    "path": "tasks/rounds/b-20261206-r4n8x-v-2-preflight-request.json",
+    "commit_sha": null,
+    "run_id": null
+  },
+  "package_artifacts": [],
+  "preflight_artifact": null,
+  "resource_status": "pending",
+  "preflight_status": "pending",
+  "events": [],
+  "updated_at": "2026-12-06T09:13:03.304Z",
+  "blocked_reason": null
+}
