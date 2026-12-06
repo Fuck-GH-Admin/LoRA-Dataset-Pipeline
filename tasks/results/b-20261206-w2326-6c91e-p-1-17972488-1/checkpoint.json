@@ -8,10 +8,10 @@
     "83200090:0",
     "83880422:0",
     "84719613:0",
-    "87313288:0"
+    "87313288:0",
+    "89378417:0"
   ],
   "remaining_page_keys": [
-    "89378417:0",
     "97808200:0",
     "100589898:0",
     "105936542:0",
@@ -69,6 +69,15 @@
       "page_key": "87313288:0",
       "items": [
         "Ambiguous red area near lower face; no unsupported blood or intent annotation."
+      ]
+    },
+    {
+      "page_key": "89378417:0",
+      "items": [
+        "unnamed character identities",
+        "stack_of_clothes unmatched",
+        "clothes and tied_up deprecated_unmapped",
+        "mermaid vital status unknown"
       ]
     }
   ]
