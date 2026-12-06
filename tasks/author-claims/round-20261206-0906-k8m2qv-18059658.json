@@ -3,10 +3,10 @@
   "round_id": "round-20261206-0906-k8m2qv",
   "author_id": 18059658,
   "author_name": "栞音",
-  "status": "preparing",
-  "owner_session_id": "coord-20261206-0907-w2326-6c91e",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:26:36.461Z",
+  "lease_expires_at": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-w2326-6c91e-v-1",
   "package_ids": [
@@ -46,19 +46,70 @@
     "commit_sha": "d79bec8d9b0602c118932484d0678d9b7fd00761",
     "run_id": 47631647749
   },
-  "package_artifacts": [],
-  "preflight_artifact": null,
-  "resource_status": "awaiting_verification",
-  "preflight_status": "awaiting_verification",
+  "package_artifacts": [
+    {
+      "package_id": "18059658-3e508b84f236-0001",
+      "delivery_mode": "volume_artifacts",
+      "archive_sha256": "8aa29fcb05b0aaeb4e50936c4ab0283d3b21bc8cea92ca983f8861fa12a803d4",
+      "archive_crc": true,
+      "image_count": 28,
+      "images_decoded": 28,
+      "artifacts": [
+        {
+          "artifact_id": 15980492730,
+          "run_id": 47631647761,
+          "artifact_name": "quark-volume-18059658-3e508b84f236-0001-1-47631647761",
+          "size_bytes": 45000887,
+          "sha256": "9525e75d94c679d7bb8d0f7f8298ae43b04606376e596f773856314ea64e7eb3",
+          "expires_at": "2026-12-07T09:23:26Z",
+          "volume_number": 1
+        },
+        {
+          "artifact_id": 15980865500,
+          "run_id": 47631647761,
+          "artifact_name": "quark-volume-18059658-3e508b84f236-0001-2-47631647761",
+          "size_bytes": 45000887,
+          "sha256": "07d7c61887a5897d45e1b368b5945e4f6d49ac59b7ed5b1837e4a11f56aff2e5",
+          "expires_at": "2026-12-07T09:23:17Z",
+          "volume_number": 2
+        },
+        {
+          "artifact_id": 15979958445,
+          "run_id": 47631647761,
+          "artifact_name": "quark-volume-18059658-3e508b84f236-0001-3-47631647761",
+          "size_bytes": 6343041,
+          "sha256": "86729254889ee4663f4859ee656575b8195699b333384028ca9f3545a48d8e1d",
+          "expires_at": "2026-12-07T09:15:22Z",
+          "volume_number": 3
+        }
+      ]
+    }
+  ],
+  "preflight_artifact": {
+    "artifact_id": 15980381039,
+    "run_id": 47631647749,
+    "artifact_name": "round-inputs-47631647749",
+    "size_bytes": 52913,
+    "sha256": "a06d7ad73dcde1d006dffbe4b03f763e776accbf3904c868f6f26d12d08dc2ee",
+    "expires_at": "2026-12-07T09:10:32Z"
+  },
+  "resource_status": "verified",
+  "preflight_status": "pass",
   "events": [
     {
       "at": "2026-12-06T09:26:36.461Z",
       "event": "resource_observed",
       "by": "coord-20261206-0907-w2326-6c91e",
       "note": "GitHub Actions observed; successful upload is not verified package."
+    },
+    {
+      "at": "2026-12-06T09:27:08.461Z",
+      "event": "published",
+      "by": "coord-20261206-0907-w2326-6c91e",
+      "note": "Resources validated against fixed manifest; publish author and all tasks in one commit."
     }
   ],
-  "updated_at": "2026-12-06T09:26:36.461Z",
+  "updated_at": "2026-12-06T09:27:08.461Z",
   "blocked_reason": null,
   "resource_observation": {
     "observed_at": "2026-12-06T09:26:36.461Z",
