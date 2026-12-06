@@ -3,10 +3,10 @@
   "round_id": "round-20261206-0906-k8m2qv",
   "author_id": 27306609,
   "author_name": "犀将",
-  "status": "preparing",
-  "owner_session_id": "coord-20261206-0906-k8m2qv",
+  "status": "published",
+  "owner_session_id": null,
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:16:22.483Z",
+  "lease_expires_at": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-k8m2qv-pkg-2",
   "package_ids": [
@@ -47,19 +47,53 @@
     "commit_sha": "3090f5b40f89745db1fcf41348ebb2c29c4af8c5",
     "run_id": 47631588764
   },
-  "package_artifacts": [],
-  "preflight_artifact": null,
-  "resource_status": "running",
-  "preflight_status": "awaiting_verification",
+  "package_artifacts": [
+    {
+      "package_id": "27306609-93b311917928-0001",
+      "delivery_mode": "package_artifact",
+      "archive_sha256": "4d04cb1ebd70811c82b07f181a8704f7dfb8d0a4f58efca9b64ae85c81fbb5e1",
+      "archive_crc": true,
+      "image_count": 15,
+      "images_decoded": 15,
+      "artifacts": [
+        {
+          "artifact_id": 15979314200,
+          "run_id": 47631588794,
+          "artifact_name": "quark-package-27306609-93b311917928-0001-47631588794",
+          "size_bytes": 42224678,
+          "sha256": "fa893c222f7c29dc66eae7438a2dd758431f0aac6c82b758f585ad7b0bab2048",
+          "expires_at": "2026-12-07T09:12:35Z",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "preflight_artifact": {
+    "artifact_id": 15980420672,
+    "run_id": 47631588764,
+    "artifact_name": "round-inputs-47631588764",
+    "size_bytes": 223417,
+    "sha256": "f7f377c8d0b4b2056261c63a745561740ceb2cd508fff00268a385b8cb99da91",
+    "expires_at": "2026-12-07T09:09:31Z",
+    "expired": false
+  },
+  "resource_status": "verified",
+  "preflight_status": "pass",
   "events": [
     {
       "at": "2026-12-06T09:16:22.483Z",
       "event": "resource_observed",
       "by": "coord-20261206-0906-k8m2qv",
       "note": "GitHub Actions observed; successful upload is not verified package."
+    },
+    {
+      "at": "2026-12-06T09:16:49.764Z",
+      "event": "published",
+      "by": "coord-20261206-0906-k8m2qv",
+      "note": "Resources validated against fixed manifest; publish author and all tasks in one commit."
     }
   ],
-  "updated_at": "2026-12-06T09:16:22.483Z",
+  "updated_at": "2026-12-06T09:16:49.764Z",
   "blocked_reason": null,
   "resource_observation": {
     "observed_at": "2026-12-06T09:16:22.483Z",
