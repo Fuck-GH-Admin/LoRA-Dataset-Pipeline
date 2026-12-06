@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "c1206-q7h4nc-pkg-40151389-1",
+  "worker_session_id": "worker-20261206-mxbzzjnk-qwaha75bwt",
+  "worker_epoch": 1,
+  "author_claim_epoch": 1,
+  "completed_page_keys": [
+    "76857479:0"
+  ],
+  "remaining_page_keys": [
+    "81359076:0"
+  ],
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1"
+  },
+  "artifact_evidence": {
+    "package_artifact_id": 15980771085,
+    "package_artifact_sha256": "afe8084b44ae127b1fd1bb1c9a401e1eb9c43e7e9fd8dfb50a64bd266b2f508b",
+    "package_artifact_size": 6745440,
+    "preflight_artifact_id": 15979992473,
+    "preflight_artifact_sha256": "5bc55729d992e7ce85d5731e47ee3a4fcbb2b29073e9287903a0fb471c0c4774",
+    "preflight_artifact_size": 274267,
+    "archive_sha256": "5067dd058c12139b8e8a0ddb9b1b836a29ff5fc255035bbc6b2167526e1546c0",
+    "archive_size": 6741991,
+    "crc_ok": true,
+    "volume_hash_size_verified": true,
+    "decoded_images": 2,
+    "scope_hash_verified": true,
+    "vocab_artifact_id": 15949459080,
+    "vocab_artifact_sha256": "1f483ce447be5f9c12374481b1786076da3db4ea2b653751f7a9a87356d148d4",
+    "vocab_sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2"
+  },
+  "unresolved_items": [
+    {
+      "candidate": "distant_figure",
+      "reason": "snapshot unmatched; tiny background figures described in caption"
+    },
+    {
+      "candidate": "hand_on_forehead",
+      "reason": "deprecated; use verified shading_eyes"
+    },
+    {
+      "candidate": "horse",
+      "reason": "small quadruped species not secure; retain animal"
+    }
+  ]
+}
