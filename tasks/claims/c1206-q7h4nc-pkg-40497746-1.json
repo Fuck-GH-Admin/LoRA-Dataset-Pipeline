@@ -7,7 +7,7 @@
   "worker_session_id": "worker-20261206-2329-71ac93ef",
   "operation": "author_batch",
   "status": "running",
-  "stage": "visual_refinement",
+  "stage": "normalization",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-2329-71ac93ef executes exactly c1206-q7h4nc-pkg-40497746-1; 17 assigned static pages.",
@@ -144,10 +144,10 @@
   "expected_coverage": "17 static pages; 16 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:34.888Z",
-  "updated_at": "2026-12-06T15:46:08.740Z",
+  "updated_at": "2026-12-06T15:49:04.480Z",
   "claimed_at": "2026-12-06T15:33:23.844Z",
-  "lease_expires_at": "2026-12-06T18:46:08.740Z",
-  "last_activity_at": "2026-12-06T15:46:08.740Z",
+  "lease_expires_at": "2026-12-06T18:49:04.480Z",
+  "last_activity_at": "2026-12-06T15:49:04.480Z",
   "events": [
     {
       "at": "2026-12-06T09:18:40.466Z",
@@ -176,6 +176,12 @@
     {
       "at": "2026-12-06T15:46:08.740Z",
       "event": "stage:visual_refinement",
+      "by": "worker-20261206-2329-71ac93ef",
+      "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:49:04.480Z",
+      "event": "stage:normalization",
       "by": "worker-20261206-2329-71ac93ef",
       "note": "Worker progress."
     }
