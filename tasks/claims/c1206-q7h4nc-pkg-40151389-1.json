@@ -6,8 +6,8 @@
   "coordinator_session_id": "coord-20261206-0907-q7h4nc",
   "worker_session_id": "worker-20261206-mxbzzjnk-qwaha75bwt",
   "operation": "author_batch",
-  "status": "running",
-  "stage": "checkpoint",
+  "status": "submitted",
+  "stage": "submitted",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-mxbzzjnk-qwaha75bwt executes exactly c1206-q7h4nc-pkg-40151389-1; 2 assigned static pages.",
@@ -55,10 +55,10 @@
   "expected_coverage": "2 static pages; 2 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:34.888Z",
-  "updated_at": "2026-12-06T15:38:29.230Z",
+  "updated_at": "2026-12-06T15:40:22.334Z",
   "claimed_at": "2026-12-06T15:30:00.129Z",
-  "lease_expires_at": "2026-12-06T18:38:29.230Z",
-  "last_activity_at": "2026-12-06T15:38:29.230Z",
+  "lease_expires_at": null,
+  "last_activity_at": "2026-12-06T15:40:22.334Z",
   "events": [
     {
       "at": "2026-12-06T09:35:33.261Z",
@@ -101,20 +101,27 @@
       "event": "checkpoint",
       "by": "worker-20261206-mxbzzjnk-qwaha75bwt",
       "note": "Outputs and claim committed atomically; commit identity is Git history."
+    },
+    {
+      "at": "2026-12-06T15:40:22.334Z",
+      "event": "submitted",
+      "by": "worker-20261206-mxbzzjnk-qwaha75bwt",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
-  "report_path": null,
+  "report_path": "tasks/results/c1206-q7h4nc-pkg-40151389-1/report.md",
   "blocked_reason": null,
   "failure_reason": null,
   "checkpoint": {
     "path": "tasks/results/c1206-q7h4nc-pkg-40151389-1/checkpoint.json",
-    "completed_pages": 1,
-    "remaining_pages": 1,
+    "completed_pages": 2,
+    "remaining_pages": 0,
     "completed_page_keys": [
-      "76857479:0"
+      "76857479:0",
+      "81359076:0"
     ],
-    "updated_at": "2026-12-06T15:38:29.230Z"
+    "updated_at": "2026-12-06T15:40:22.334Z"
   },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-40151389.json",
   "author_claim_epoch": 1

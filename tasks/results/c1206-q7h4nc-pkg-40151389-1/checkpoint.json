@@ -6,11 +6,10 @@
   "worker_epoch": 1,
   "author_claim_epoch": 1,
   "completed_page_keys": [
-    "76857479:0"
-  ],
-  "remaining_page_keys": [
+    "76857479:0",
     "81359076:0"
   ],
+  "remaining_page_keys": [],
   "input_versions": {
     "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -46,6 +45,44 @@
     {
       "candidate": "horse",
       "reason": "small quadruped species not secure; retain animal"
+    },
+    {
+      "candidate": "pointed_arch",
+      "reason": "snapshot unmatched; retained arch, gothic_architecture and described in caption",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "hooded_figure",
+      "reason": "snapshot unmatched; retained hooded_cloak and silhouette",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "volumetric_lighting",
+      "reason": "snapshot unmatched; retained backlighting and light_rays",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "long_train",
+      "reason": "snapshot unmatched; described in caption",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "stained_glass",
+      "reason": "bright window panes and tracery visible but colored glass not established",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "death_(entity)",
+      "reason": "not supported by Pixiv original metadata or visual identity; omitted",
+      "page_key": "81359076:0"
+    },
+    {
+      "candidate": "bloodborne",
+      "reason": "model-only similarity; original Pixiv metadata does not support franchise attribution",
+      "page_key": "81359076:0"
     }
-  ]
+  ],
+  "visual_reviewed_pages": 2,
+  "vocab_lookup": "local pinned SQLite snapshot; exact and alias resolution using repository query.py",
+  "recovery_note": "Pinned recover_quark_package_artifact.py entry point executed locally with scope-only reproduced helper dependencies because direct raw GitHub network unavailable; actual artifact, archive, volume, image and vocabulary hashes and CRC verified."
 }
