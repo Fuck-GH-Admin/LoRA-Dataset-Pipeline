@@ -6,8 +6,8 @@
   "coordinator_session_id": "coord-20261206-0906-r4n8x",
   "worker_session_id": null,
   "operation": "author_batch",
-  "status": "draft",
-  "stage": "draft",
+  "status": "queued",
+  "stage": "queued",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": null,
@@ -302,11 +302,18 @@
   "expected_coverage": "51 static pages; 4 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:10:24.764Z",
-  "updated_at": "2026-12-06T09:10:24.764Z",
+  "updated_at": "2026-12-06T09:29:58.106Z",
   "claimed_at": null,
   "lease_expires_at": null,
   "last_activity_at": null,
-  "events": [],
+  "events": [
+    {
+      "at": "2026-12-06T09:29:58.106Z",
+      "event": "queued",
+      "by": "coord-20261206-0906-r4n8x",
+      "note": "Ready for Worker."
+    }
+  ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
