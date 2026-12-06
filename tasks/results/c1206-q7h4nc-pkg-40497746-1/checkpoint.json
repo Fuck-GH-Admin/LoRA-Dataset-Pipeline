@@ -22,14 +22,14 @@
     "85248116:0",
     "95226137:0",
     "95394439:0",
-    "105247731:0"
-  ],
-  "remaining_page_keys": [
+    "105247731:0",
     "106740232:0",
     "118016131:0",
     "127290593:0",
     "130411537:0",
-    "133811617:0",
+    "133811617:0"
+  ],
+  "remaining_page_keys": [
     "135499085:0",
     "138124887:0"
   ],
@@ -63,6 +63,12 @@
       "candidate": "japanese_text",
       "match": "deprecated_unmapped",
       "reason": "Japanese greeting is visible, but candidate is deprecated/unmapped in this snapshot. Retained in Caption."
+    },
+    {
+      "page_key": "133811617:0",
+      "candidate": "vertical_image",
+      "match": "unmatched",
+      "reason": "Snapshot has no canonical match; retained as composition description."
     }
   ]
 }
