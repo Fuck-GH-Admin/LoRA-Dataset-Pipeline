@@ -6,8 +6,8 @@
   "coordinator_session_id": "coord-20261206-0906-f62c9a",
   "worker_session_id": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
   "operation": "author_batch",
-  "status": "running",
-  "stage": "checkpoint",
+  "status": "submitted",
+  "stage": "submitted",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7 executes exactly b-20261206-f62c9a-pkg-6414412-1; 20 assigned static pages.",
@@ -163,10 +163,10 @@
   "expected_coverage": "20 static pages; 20 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:20.766Z",
-  "updated_at": "2026-12-06T15:50:29.108Z",
+  "updated_at": "2026-12-06T15:54:53.728Z",
   "claimed_at": "2026-12-06T15:32:56.756Z",
-  "lease_expires_at": "2026-12-06T18:50:29.108Z",
-  "last_activity_at": "2026-12-06T15:50:29.108Z",
+  "lease_expires_at": null,
+  "last_activity_at": "2026-12-06T15:54:53.728Z",
   "events": [
     {
       "at": "2026-12-06T09:21:58.250Z",
@@ -221,16 +221,22 @@
       "event": "checkpoint",
       "by": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
       "note": "Outputs and claim committed atomically; commit identity is Git history."
+    },
+    {
+      "at": "2026-12-06T15:54:53.728Z",
+      "event": "submitted",
+      "by": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
-  "report_path": null,
+  "report_path": "tasks/results/b-20261206-f62c9a-pkg-6414412-1/report.md",
   "blocked_reason": null,
   "failure_reason": null,
   "checkpoint": {
     "path": "tasks/results/b-20261206-f62c9a-pkg-6414412-1/checkpoint.json",
-    "completed_pages": 15,
-    "remaining_pages": 5,
+    "completed_pages": 20,
+    "remaining_pages": 0,
     "completed_page_keys": [
       "74542351:0",
       "75846596:0",
@@ -246,9 +252,14 @@
       "105447304:0",
       "129487065:0",
       "131903675:0",
-      "133670637:0"
+      "133670637:0",
+      "134825297:0",
+      "138183066:0",
+      "139179287:0",
+      "141170280:0",
+      "141371150:0"
     ],
-    "updated_at": "2026-12-06T15:50:29.108Z"
+    "updated_at": "2026-12-06T15:54:53.728Z"
   },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-6414412.json",
   "author_claim_epoch": 1

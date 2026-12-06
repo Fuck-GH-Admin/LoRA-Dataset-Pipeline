@@ -20,15 +20,14 @@
     "105447304:0",
     "129487065:0",
     "131903675:0",
-    "133670637:0"
-  ],
-  "remaining_page_keys": [
+    "133670637:0",
     "134825297:0",
     "138183066:0",
     "139179287:0",
     "141170280:0",
     "141371150:0"
   ],
+  "remaining_page_keys": [],
   "input_versions": {
     "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
     "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
@@ -62,14 +61,14 @@
     {
       "page_key": "74542351:0",
       "candidate": "dark_hair",
-      "match": "unmatched",
-      "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
+      "match": "deprecated_unmapped",
+      "reason": "Deprecated without an active alias in the fixed vocabulary; visual hair color retained in captions."
     },
     {
       "page_key": "83564584:0",
       "candidate": "dark_hair",
-      "match": "unmatched",
-      "reason": "No exact or active-alias match in fixed snapshot; visual detail retained in captions."
+      "match": "deprecated_unmapped",
+      "reason": "Deprecated without an active alias in the fixed vocabulary; visual hair color retained in captions."
     },
     {
       "page_key": "99213500:0",
@@ -88,6 +87,14 @@
       "candidate": "light_brown_hair",
       "match": "deprecated_unmapped",
       "reason": "Deprecated without active alias in fixed snapshot; light hair color retained in captions."
+    },
+    {
+      "page_key": "139179287:0",
+      "candidate": "wet_sand",
+      "match": "exact",
+      "category": 3,
+      "status": "semantic_category_conflict",
+      "reason": "Fixed snapshot resolves wet_sand to a copyright-category entry, not the depicted wet beach. Keep sand, wet_ground and visual description instead; exclude the conflicting name."
     }
   ]
 }
