@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.3",
+  "task_id": "b-20261206-r4n8x-p-2-26502313-1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "author_id": 26502313,
+  "worker_session_id": "worker-20261206-4qgwjx1t9r-rzc9t9cij4",
+  "worker_epoch": 1,
+  "status": "submitted",
+  "scope": {
+    "author_ids": [
+      26502313
+    ],
+    "package_ids": [
+      "26502313-db40730ca9d2-0001"
+    ],
+    "work_ids": [
+      117191450,
+      131464175,
+      138085573
+    ],
+    "pages": [
+      {
+        "work_id": 117191450,
+        "page": 0
+      },
+      {
+        "work_id": 131464175,
+        "page": 0
+      },
+      {
+        "work_id": 138085573,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "submitted_at": "2026-12-06T15:46:36.890Z",
+  "completed_page_keys": [
+    "117191450:0",
+    "131464175:0",
+    "138085573:0"
+  ],
+  "remaining_page_keys": []
+}
