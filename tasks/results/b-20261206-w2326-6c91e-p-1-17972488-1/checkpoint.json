@@ -13,14 +13,14 @@
     "97808200:0",
     "100589898:0",
     "105936542:0",
-    "110983184:0"
-  ],
-  "remaining_page_keys": [
+    "110983184:0",
     "117101832:0",
     "117101832:1",
     "117101832:2",
     "117101832:3",
-    "117101832:4",
+    "117101832:4"
+  ],
+  "remaining_page_keys": [
     "125759866:0",
     "127596131:0"
   ],
@@ -85,6 +85,30 @@
       "items": [
         "cropped_person unmatched; left figure not identifiable"
       ]
+    },
+    {
+      "page_key": "117101832:0",
+      "items": [
+        "Foreground animal species uncertain"
+      ]
+    },
+    {
+      "page_key": "117101832:2",
+      "items": [
+        "airborne deprecated_unmapped; impact not shown"
+      ]
+    },
+    {
+      "page_key": "117101832:4",
+      "items": [
+        "Cafe worker gender unclear"
+      ]
     }
+  ],
+  "duplicate_page_pairs": [
+    [
+      "110983184:0",
+      "117101832:1"
+    ]
   ]
 }
