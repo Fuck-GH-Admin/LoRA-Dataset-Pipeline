@@ -4,10 +4,10 @@
   "task_id": "c1206-q7h4nc-pkg-40203886-1",
   "batch_id": "c1206-q7h4nc-pkg",
   "coordinator_session_id": "coord-20261206-0907-q7h4nc",
-  "worker_session_id": "worker-mxc01uwc-nwn6bm3k0gb-73swavuq4xc",
+  "worker_session_id": null,
   "operation": "author_batch",
-  "status": "claimed",
-  "stage": "claimed",
+  "status": "ready_to_resume",
+  "stage": "checkpoint",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-mxc01uwc-nwn6bm3k0gb-73swavuq4xc executes exactly c1206-q7h4nc-pkg-40203886-1; 4 assigned static pages.",
@@ -67,10 +67,10 @@
   "expected_coverage": "4 static pages; 4 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:34.888Z",
-  "updated_at": "2026-12-06T15:32:03.000Z",
+  "updated_at": "2026-12-06T15:34:37.007Z",
   "claimed_at": "2026-12-06T15:32:03.000Z",
-  "lease_expires_at": "2026-12-06T18:32:03.000Z",
-  "last_activity_at": "2026-12-06T15:32:03.000Z",
+  "lease_expires_at": null,
+  "last_activity_at": "2026-12-06T15:34:37.007Z",
   "events": [
     {
       "at": "2026-12-06T09:28:32.613Z",
@@ -83,12 +83,18 @@
       "event": "claimed",
       "by": "worker-mxc01uwc-nwn6bm3k0gb-73swavuq4xc",
       "note": "Atomic task claim; previous owner fenced by worker_epoch."
+    },
+    {
+      "at": "2026-12-06T15:34:37.007Z",
+      "event": "yield",
+      "by": "worker-mxc01uwc-nwn6bm3k0gb-73swavuq4xc",
+      "note": "Code Mode exceeded maximum number of tool calls on repeated resource_download transitions during concurrent main ref updates; no visual input processed or output produced."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "failure_reason": null,
+  "failure_reason": "Code Mode exceeded maximum number of tool calls on repeated resource_download transitions during concurrent main ref updates; no visual input processed or output produced.",
   "checkpoint": null,
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-40203886.json",
   "author_claim_epoch": 1
