@@ -5,10 +5,10 @@
   "worker_session_id": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
   "worker_epoch": 1,
   "completed_page_keys": [
-    "83200090:0"
+    "83200090:0",
+    "83880422:0"
   ],
   "remaining_page_keys": [
-    "83880422:0",
     "84719613:0",
     "87313288:0",
     "89378417:0",
@@ -57,6 +57,12 @@
       "items": [
         "unnamed character identities",
         "night_sky deprecated_unmapped"
+      ]
+    },
+    {
+      "page_key": "83880422:0",
+      "items": [
+        "unnamed character identities"
       ]
     }
   ]
