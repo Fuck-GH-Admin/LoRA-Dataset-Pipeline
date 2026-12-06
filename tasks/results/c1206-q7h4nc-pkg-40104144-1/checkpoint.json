@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.2",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "c1206-q7h4nc-pkg-40104144-1",
+  "worker_session_id": "worker-20261206-1529-v9j4k2",
+  "worker_epoch": 1,
+  "author_claim_epoch": 1,
+  "completed_page_keys": [
+    "127451950:0"
+  ],
+  "remaining_page_keys": [],
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "artifact_evidence": {
+    "package": {
+      "artifact_id": 15979719661,
+      "run_id": 47631621181,
+      "size_bytes": 1938203,
+      "sha256": "a5a11c4d623cebd8cdbb767548f366676dcd204e808eb4fccf091cf9e73d7fcb",
+      "crc": "pass",
+      "package_id": "40104144-22b6379363ab-0001",
+      "archive_size": 1935246,
+      "archive_sha256": "d542027c5f94f5d395cce36162b43884dc1317c9dec6d3ce11d2cc7e384275db",
+      "archive_crc": "pass",
+      "manifest_verified": true,
+      "volume_count": 1,
+      "images_decoded": 1
+    },
+    "preflight": {
+      "artifact_id": 15979992473,
+      "run_id": 47631621116,
+      "size_bytes": 274267,
+      "sha256": "5bc55729d992e7ce85d5731e47ee3a4fcbb2b29073e9287903a0fb471c0c4774",
+      "crc": "pass",
+      "status": "pass"
+    },
+    "vocabulary": {
+      "artifact_id": 15933661461,
+      "run_id": 47521410790,
+      "size_bytes": 92813928,
+      "sha256": "0e5f127914fd2668cd5e141e19c8afb8e10439403953f65340f997d5807b7051",
+      "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "integrity": "ok",
+      "version": "danbooru-vocab-2026-12-03-v1"
+    }
+  },
+  "image_evidence": [
+    {
+      "page_key": "127451950:0",
+      "sha256": "c0d4c0255b55bf487229669a6de84b79b0e0be11e7b26a8d4288ffd05900ecdb",
+      "width": 1667,
+      "height": 2500,
+      "decode": "ok",
+      "visual_review": true
+    }
+  ],
+  "unresolved_items": [
+    {
+      "candidate": "giant_scissors",
+      "match": "unmatched",
+      "reason": "Exact vocabulary entry absent; use scissors and preserve size in captions."
+    },
+    {
+      "candidate": "scissor_blade",
+      "match": "active_alias",
+      "canonical": "scissor_blade_(kill_la_kill)",
+      "reason": "Alias refers to a specific franchise object, not this original monster; not adopted."
+    }
+  ]
+}
