@@ -4,9 +4,9 @@
   "author_id": 27272799,
   "author_name": "ましろるか",
   "status": "preparing",
-  "owner_session_id": "coord-20261206-0906-k8m2qv",
-  "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:09:11.387Z",
+  "owner_session_id": "coord-20261206-recover-1530-93d4fa",
+  "lease_epoch": 2,
+  "lease_expires_at": "2026-12-06T18:38:05.081Z",
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-k8m2qv-pkg-2",
   "package_ids": [
@@ -38,7 +38,14 @@
   "preflight_artifact": null,
   "resource_status": "pending",
   "preflight_status": "pending",
-  "events": [],
-  "updated_at": "2026-12-06T09:09:11.387Z",
+  "events": [
+    {
+      "at": "2026-12-06T15:38:05.081Z",
+      "event": "takeover",
+      "by": "coord-20261206-recover-1530-93d4fa",
+      "note": "Resume existing immutable requests; do not start duplicate retrieval."
+    }
+  ],
+  "updated_at": "2026-12-06T15:38:05.081Z",
   "blocked_reason": null
 }
