@@ -7,7 +7,7 @@
   "worker_session_id": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
   "operation": "author_batch",
   "status": "running",
-  "stage": "normalization",
+  "stage": "checkpoint",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7 executes exactly b-20261206-f62c9a-pkg-6414412-1; 20 assigned static pages.",
@@ -163,10 +163,10 @@
   "expected_coverage": "20 static pages; 20 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:20.766Z",
-  "updated_at": "2026-12-06T15:42:49.399Z",
+  "updated_at": "2026-12-06T15:44:24.991Z",
   "claimed_at": "2026-12-06T15:32:56.756Z",
-  "lease_expires_at": "2026-12-06T18:42:49.399Z",
-  "last_activity_at": "2026-12-06T15:42:49.399Z",
+  "lease_expires_at": "2026-12-06T18:44:24.991Z",
+  "last_activity_at": "2026-12-06T15:44:24.991Z",
   "events": [
     {
       "at": "2026-12-06T09:21:58.250Z",
@@ -203,13 +203,31 @@
       "event": "stage:normalization",
       "by": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
       "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:44:24.991Z",
+      "event": "checkpoint",
+      "by": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
   "failure_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/b-20261206-f62c9a-pkg-6414412-1/checkpoint.json",
+    "completed_pages": 5,
+    "remaining_pages": 15,
+    "completed_page_keys": [
+      "74542351:0",
+      "75846596:0",
+      "78361380:0",
+      "83564584:0",
+      "86742093:0"
+    ],
+    "updated_at": "2026-12-06T15:44:24.991Z"
+  },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-6414412.json",
   "author_claim_epoch": 1
 }
