@@ -4,10 +4,10 @@
   "task_id": "c1206-q7h4nc-pkg-40519109-1",
   "batch_id": "c1206-q7h4nc-pkg",
   "coordinator_session_id": "coord-20261206-0907-q7h4nc",
-  "worker_session_id": "worker-20261206-2329-7c8f1ab6d302",
+  "worker_session_id": null,
   "operation": "author_batch",
-  "status": "running",
-  "stage": "resource_download",
+  "status": "ready_to_resume",
+  "stage": "checkpoint",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-2329-7c8f1ab6d302 executes exactly c1206-q7h4nc-pkg-40519109-1; 1 assigned static pages.",
@@ -49,10 +49,10 @@
   "expected_coverage": "1 static pages; 1 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:34.888Z",
-  "updated_at": "2026-12-06T15:34:54.058Z",
+  "updated_at": "2026-12-06T15:39:49.518Z",
   "claimed_at": "2026-12-06T15:33:40.470Z",
-  "lease_expires_at": "2026-12-06T18:34:54.058Z",
-  "last_activity_at": "2026-12-06T15:34:54.058Z",
+  "lease_expires_at": null,
+  "last_activity_at": "2026-12-06T15:39:49.518Z",
   "events": [
     {
       "at": "2026-12-06T09:45:15.317Z",
@@ -71,12 +71,18 @@
       "event": "stage:resource_download",
       "by": "worker-20261206-2329-7c8f1ab6d302",
       "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:39:49.518Z",
+      "event": "yield",
+      "by": "worker-20261206-2329-7c8f1ab6d302",
+      "note": "Verified preflight/package SHA/size/CRC and full PNG decode; fixed vocab release binary cannot be fetched via connector or container. Stage writes repeatedly exceeded Code Mode call budget under concurrent main updates. No refined rows submitted."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
-  "failure_reason": null,
+  "failure_reason": "Verified preflight/package SHA/size/CRC and full PNG decode; fixed vocab release binary cannot be fetched via connector or container. Stage writes repeatedly exceeded Code Mode call budget under concurrent main updates. No refined rows submitted.",
   "checkpoint": null,
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-40519109.json",
   "author_claim_epoch": 1
