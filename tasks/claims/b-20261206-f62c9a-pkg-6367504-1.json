@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.3",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "b-20261206-f62c9a-pkg-6367504-1",
+  "batch_id": "b-20261206-f62c9a-pkg",
+  "coordinator_session_id": "coord-20261206-0906-f62c9a",
+  "worker_session_id": null,
+  "operation": "author_batch",
+  "status": "draft",
+  "stage": "draft",
+  "priority": 50,
+  "goal": "Complete visual refinement of assigned static pages.",
+  "worker_declaration": null,
+  "worker_epoch": 0,
+  "tags": [],
+  "scope": {
+    "author_ids": [
+      6367504
+    ],
+    "package_ids": [
+      "6367504-e6e352b01364-0001"
+    ],
+    "work_ids": [
+      86401389,
+      86483654,
+      86696792,
+      93149698,
+      93307021,
+      94233503,
+      94387916,
+      94985633,
+      95172166,
+      95182385,
+      96564009,
+      97943297,
+      103571211,
+      111151150,
+      125989214
+    ],
+    "pages": [
+      {
+        "work_id": 86401389,
+        "page": 0
+      },
+      {
+        "work_id": 86483654,
+        "page": 0
+      },
+      {
+        "work_id": 86696792,
+        "page": 0
+      },
+      {
+        "work_id": 93149698,
+        "page": 0
+      },
+      {
+        "work_id": 93307021,
+        "page": 0
+      },
+      {
+        "work_id": 94233503,
+        "page": 0
+      },
+      {
+        "work_id": 94387916,
+        "page": 0
+      },
+      {
+        "work_id": 94985633,
+        "page": 0
+      },
+      {
+        "work_id": 95172166,
+        "page": 0
+      },
+      {
+        "work_id": 95182385,
+        "page": 0
+      },
+      {
+        "work_id": 96564009,
+        "page": 0
+      },
+      {
+        "work_id": 97943297,
+        "page": 0
+      },
+      {
+        "work_id": 103571211,
+        "page": 0
+      },
+      {
+        "work_id": 111151150,
+        "page": 0
+      },
+      {
+        "work_id": 125989214,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "conflict_keys": [
+    "image:86401389:0",
+    "image:86483654:0",
+    "image:86696792:0",
+    "image:93149698:0",
+    "image:93307021:0",
+    "image:94233503:0",
+    "image:94387916:0",
+    "image:94985633:0",
+    "image:95172166:0",
+    "image:95182385:0",
+    "image:96564009:0",
+    "image:97943297:0",
+    "image:103571211:0",
+    "image:111151150:0",
+    "image:125989214:0"
+  ],
+  "inputs": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "output_path": "tasks/results/b-20261206-f62c9a-pkg-6367504-1/",
+  "expected_coverage": "15 static pages; 15 complete works",
+  "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
+  "created_at": "2026-12-06T09:09:20.766Z",
+  "updated_at": "2026-12-06T09:09:20.766Z",
+  "claimed_at": null,
+  "lease_expires_at": null,
+  "last_activity_at": null,
+  "events": [],
+  "result_commit": null,
+  "report_path": null,
+  "blocked_reason": null,
+  "failure_reason": null,
+  "checkpoint": null,
+  "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-6367504.json",
+  "author_claim_epoch": 1
+}
