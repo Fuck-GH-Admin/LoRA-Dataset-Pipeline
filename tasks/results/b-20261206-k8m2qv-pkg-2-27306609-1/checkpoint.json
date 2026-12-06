@@ -9,14 +9,14 @@
     "94577417:0",
     "96365847:0",
     "97186422:0",
-    "97663247:0"
-  ],
-  "remaining_page_keys": [
+    "97663247:0",
     "99320006:0",
     "99320006:1",
     "100602524:0",
     "103492917:0",
-    "106333463:0",
+    "106333463:0"
+  ],
+  "remaining_page_keys": [
     "107880584:0",
     "108092991:0",
     "108898054:0",
@@ -90,7 +90,14 @@
       "match": "unmatched",
       "canonical": null,
       "category": null
+    },
+    {
+      "page_key": "99320006:1",
+      "candidate": "japanese_text",
+      "match": "deprecated_unmapped",
+      "canonical": null,
+      "category": null
     }
   ],
-  "updated_at": "2026-12-06T15:43:35.585Z"
+  "updated_at": "2026-12-06T15:45:19.083Z"
 }
