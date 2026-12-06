@@ -7,7 +7,7 @@
   "worker_session_id": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
   "operation": "author_batch",
   "status": "running",
-  "stage": "visual_refinement",
+  "stage": "normalization",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c executes exactly b-20261206-w2326-6c91e-p-1-17972488-1; 16 assigned static pages.",
@@ -135,10 +135,10 @@
   "expected_coverage": "16 static pages; 12 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:00.442Z",
-  "updated_at": "2026-12-06T15:36:39.714Z",
+  "updated_at": "2026-12-06T15:39:46.510Z",
   "claimed_at": "2026-12-06T15:30:09.196Z",
-  "lease_expires_at": "2026-12-06T18:36:39.714Z",
-  "last_activity_at": "2026-12-06T15:36:39.714Z",
+  "lease_expires_at": "2026-12-06T18:39:46.510Z",
+  "last_activity_at": "2026-12-06T15:39:46.510Z",
   "events": [
     {
       "at": "2026-12-06T09:27:57.832Z",
@@ -167,6 +167,12 @@
     {
       "at": "2026-12-06T15:36:39.714Z",
       "event": "stage:visual_refinement",
+      "by": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
+      "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:39:46.510Z",
+      "event": "stage:normalization",
       "by": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
       "note": "Worker progress."
     }
