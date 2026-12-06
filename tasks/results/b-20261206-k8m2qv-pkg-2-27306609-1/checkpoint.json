@@ -19,11 +19,10 @@
     "108092991:0",
     "108898054:0",
     "124806789:0",
-    "127037828:0"
-  ],
-  "remaining_page_keys": [
+    "127037828:0",
     "135037481:0"
   ],
+  "remaining_page_keys": [],
   "input_versions": {
     "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
     "source_run_id": "pixiv-dual-20261203",
@@ -125,7 +124,14 @@
       "match": "deprecated_unmapped",
       "canonical": null,
       "category": null
+    },
+    {
+      "page_key": "135037481:0",
+      "candidate": "cumulus_cloud",
+      "match": "unmatched",
+      "canonical": null,
+      "category": null
     }
   ],
-  "updated_at": "2026-12-06T15:46:49.740Z"
+  "updated_at": "2026-12-06T15:48:13.884Z"
 }

@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.3",
+  "task_id": "b-20261206-k8m2qv-pkg-2-27306609-1",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "author_id": 27306609,
+  "worker_session_id": "worker-mxc0064d-o48juks994m",
+  "worker_epoch": 1,
+  "status": "submitted",
+  "scope": {
+    "author_ids": [
+      27306609
+    ],
+    "package_ids": [
+      "27306609-93b311917928-0001"
+    ],
+    "work_ids": [
+      94577417,
+      96365847,
+      97186422,
+      97663247,
+      99320006,
+      100602524,
+      103492917,
+      106333463,
+      107880584,
+      108092991,
+      108898054,
+      124806789,
+      127037828,
+      135037481
+    ],
+    "pages": [
+      {
+        "work_id": 94577417,
+        "page": 0
+      },
+      {
+        "work_id": 96365847,
+        "page": 0
+      },
+      {
+        "work_id": 97186422,
+        "page": 0
+      },
+      {
+        "work_id": 97663247,
+        "page": 0
+      },
+      {
+        "work_id": 99320006,
+        "page": 0
+      },
+      {
+        "work_id": 99320006,
+        "page": 1
+      },
+      {
+        "work_id": 100602524,
+        "page": 0
+      },
+      {
+        "work_id": 103492917,
+        "page": 0
+      },
+      {
+        "work_id": 106333463,
+        "page": 0
+      },
+      {
+        "work_id": 107880584,
+        "page": 0
+      },
+      {
+        "work_id": 108092991,
+        "page": 0
+      },
+      {
+        "work_id": 108898054,
+        "page": 0
+      },
+      {
+        "work_id": 124806789,
+        "page": 0
+      },
+      {
+        "work_id": 127037828,
+        "page": 0
+      },
+      {
+        "work_id": 135037481,
+        "page": 0
+      }
+    ],
+    "complete_author": true,
+    "needs_retrieval": true,
+    "asset_types": [
+      "image_zip"
+    ]
+  },
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "submitted_at": "2026-12-06T15:48:13.886Z",
+  "completed_page_keys": [
+    "94577417:0",
+    "96365847:0",
+    "97186422:0",
+    "97663247:0",
+    "99320006:0",
+    "99320006:1",
+    "100602524:0",
+    "103492917:0",
+    "106333463:0",
+    "107880584:0",
+    "108092991:0",
+    "108898054:0",
+    "124806789:0",
+    "127037828:0",
+    "135037481:0"
+  ],
+  "remaining_page_keys": []
+}
