@@ -7,7 +7,7 @@
   "worker_session_id": "worker-20261206-2330-74c9e1b25f8d46ab",
   "operation": "author_batch",
   "status": "running",
-  "stage": "normalization",
+  "stage": "checkpoint",
   "priority": 50,
   "goal": "Complete visual refinement of assigned static pages.",
   "worker_declaration": "worker-20261206-2330-74c9e1b25f8d46ab executes exactly b-20261206-w2326-6c91e-p-1-18030901-1; 2 assigned static pages.",
@@ -54,10 +54,10 @@
   "expected_coverage": "2 static pages; 1 complete works",
   "task_instructions": "Use V1.2 tagging contract and V1.5 Worker protocol.",
   "created_at": "2026-12-06T09:09:00.442Z",
-  "updated_at": "2026-12-06T15:41:17.687Z",
+  "updated_at": "2026-12-06T15:44:25.271Z",
   "claimed_at": "2026-12-06T15:32:05.711Z",
-  "lease_expires_at": "2026-12-06T18:41:17.687Z",
-  "last_activity_at": "2026-12-06T15:41:17.687Z",
+  "lease_expires_at": "2026-12-06T18:44:25.271Z",
+  "last_activity_at": "2026-12-06T15:44:25.271Z",
   "events": [
     {
       "at": "2026-12-06T09:24:17.819Z",
@@ -94,13 +94,28 @@
       "event": "stage:normalization",
       "by": "worker-20261206-2330-74c9e1b25f8d46ab",
       "note": "Worker progress."
+    },
+    {
+      "at": "2026-12-06T15:44:25.271Z",
+      "event": "checkpoint",
+      "by": "worker-20261206-2330-74c9e1b25f8d46ab",
+      "note": "Outputs and claim committed atomically; commit identity is Git history."
     }
   ],
   "result_commit": null,
   "report_path": null,
   "blocked_reason": null,
   "failure_reason": null,
-  "checkpoint": null,
+  "checkpoint": {
+    "path": "tasks/results/b-20261206-w2326-6c91e-p-1-18030901-1/checkpoint.json",
+    "completed_pages": 2,
+    "remaining_pages": 0,
+    "completed_page_keys": [
+      "85774811:0",
+      "85774811:1"
+    ],
+    "updated_at": "2026-12-06T15:44:25.271Z"
+  },
   "author_claim_path": "tasks/author-claims/round-20261206-0906-k8m2qv-18030901.json",
   "author_claim_epoch": 1
 }

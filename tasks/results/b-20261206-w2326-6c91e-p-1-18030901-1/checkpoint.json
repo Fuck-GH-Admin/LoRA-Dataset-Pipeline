@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.2",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "task_id": "b-20261206-w2326-6c91e-p-1-18030901-1",
+  "worker_session_id": "worker-20261206-2330-74c9e1b25f8d46ab",
+  "worker_epoch": 1,
+  "author_claim_epoch": 1,
+  "completed_page_keys": [
+    "85774811:0",
+    "85774811:1"
+  ],
+  "remaining_page_keys": [],
+  "input_versions": {
+    "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+    "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+    "source_run_id": "pixiv-dual-20261203",
+    "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+    "schema_version": "1.2"
+  },
+  "resource_evidence": {
+    "preflight": {
+      "artifact_id": 15980505346,
+      "run_id": 47631573575,
+      "size_bytes": 208105,
+      "sha256": "822b0d5ca9303dbbe4936d1d870681a47e3b630c9e206dbac3db41a90010010f",
+      "crc": true,
+      "scope_rows": 2,
+      "preflight_status": "pass"
+    },
+    "package": {
+      "package_id": "18030901-ddff3d84c744-0001",
+      "artifact_id": 15980097764,
+      "run_id": 47631573582,
+      "size_bytes": 4438913,
+      "sha256": "de596ca3acaf4f188a08e76a0c3fe7cf86ed101b077505f86fb0ec1056e06f86",
+      "crc": true,
+      "archive_sha256": "b5219b4fb7d28dd1f94176a7bc6cdc1fd1022c0b84683a4ed6de138dd05b5784",
+      "archive_size": 4435630,
+      "archive_crc": true,
+      "verified_volume_count": 1,
+      "manifest_pages": 2,
+      "images_decoded": 2,
+      "paths_verified": true,
+      "recovery_script": "scripts/recover_quark_package_artifact.py",
+      "recovery_execution": "Pinned script copied from connector and executed locally with its unchanged required helper definitions; no Quark access."
+    },
+    "vocabulary": {
+      "artifact_id": 15949459080,
+      "run_id": 47561621853,
+      "artifact_sha256": "1f483ce447be5f9c12374481b1786076da3db4ea2b653751f7a9a87356d148d4",
+      "artifact_size": 92813928,
+      "crc": true,
+      "compressed_sha256": "8ba9d9c0e93cc6ef142ac06508dbcfbf0e5cd608291b8ec2a655cc73fabd1fac",
+      "sqlite_sha256": "8c4021043d275345a1fb63ee8d5f3656b47c04f4d731cf54dcb60e126cab84a2",
+      "sqlite_size": 199147520,
+      "version": "danbooru-vocab-2026-12-03-v1",
+      "check_status": "ok",
+      "query_method": "scripts/vocab/query.py resolve against hash-verified SQLite"
+    }
+  },
+  "images": [
+    {
+      "page_key": "85774811:0",
+      "sha256": "ddf9b3aa6eaca1cc6633716187cc66218335bfed3e619839267541f1995653ae",
+      "size_bytes": 2272364,
+      "width": 3632,
+      "height": 2972,
+      "decode_status": "ok",
+      "visual_observation": true
+    },
+    {
+      "page_key": "85774811:1",
+      "sha256": "b61fe9f05ac1786c54391a40edf5e31793b659ed6ec409e69123f7ca2a10d315",
+      "size_bytes": 2162944,
+      "width": 4195,
+      "height": 3404,
+      "decode_status": "ok",
+      "visual_observation": true
+    }
+  ],
+  "unresolved_items": [
+    {
+      "page_key": "85774811:0",
+      "detail": "Chinese names for Wild Geese and Anko left null rather than guessing; both character identities and canonical tags confirmed."
+    }
+  ],
+  "validation": {
+    "duplicate_page_keys": false,
+    "exact_scope_coverage": true,
+    "image_hashes_match_raw": true,
+    "caption_refs_valid": true,
+    "offline_vocab_exact": true,
+    "general_tags_exclude_character_and_copyright": true,
+    "watermark_objects_present": true,
+    "all_pages_observed": true
+  }
+}
