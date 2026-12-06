@@ -6,7 +6,7 @@
   "status": "preparing",
   "owner_session_id": "coord-20261206-0906-f62c9a",
   "lease_epoch": 1,
-  "lease_expires_at": "2026-12-06T12:09:20.766Z",
+  "lease_expires_at": "2026-12-06T12:11:54.872Z",
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "batch_id": "b-20261206-f62c9a-pkg",
   "package_ids": [
@@ -30,20 +30,56 @@
       "package_ids": [
         "6357652-971902d92594-0001"
       ],
-      "commit_sha": null,
-      "run_id": null
+      "commit_sha": "01aeaae96c72759797202f4675b94180fa8fdf39",
+      "run_id": 47631602663
     }
   ],
   "preflight_request": {
     "path": "tasks/rounds/b-20261206-f62c9a-pkg-preflight-request.json",
-    "commit_sha": null,
-    "run_id": null
+    "commit_sha": "01aeaae96c72759797202f4675b94180fa8fdf39",
+    "run_id": 47631602744
   },
   "package_artifacts": [],
   "preflight_artifact": null,
-  "resource_status": "pending",
-  "preflight_status": "pending",
-  "events": [],
-  "updated_at": "2026-12-06T09:09:20.766Z",
-  "blocked_reason": null
+  "resource_status": "running",
+  "preflight_status": "awaiting_verification",
+  "events": [
+    {
+      "at": "2026-12-06T09:11:54.872Z",
+      "event": "resource_observed",
+      "by": "coord-20261206-0906-f62c9a",
+      "note": "GitHub Actions observed; successful upload is not verified package."
+    }
+  ],
+  "updated_at": "2026-12-06T09:11:54.872Z",
+  "blocked_reason": null,
+  "resource_observation": {
+    "observed_at": "2026-12-06T09:11:54.872Z",
+    "runs": [
+      {
+        "id": 47631602663,
+        "status": "queued",
+        "conclusion": null,
+        "head_sha": "01aeaae96c72759797202f4675b94180fa8fdf39",
+        "artifacts": []
+      }
+    ]
+  },
+  "preflight_observation": {
+    "id": 47631602744,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "01aeaae96c72759797202f4675b94180fa8fdf39",
+    "artifacts": [
+      {
+        "artifact_id": 15980555341,
+        "run_id": 47631602744,
+        "artifact_name": "round-inputs-47631602744",
+        "size_bytes": 252217,
+        "sha256": "adbe48de8ed3855e3ec2f694fa073eb9a6f58f3b9c07ceb61fb41faf1561e832",
+        "expires_at": "2026-12-07T09:10:28Z",
+        "expired": false
+      }
+    ]
+  }
 }
