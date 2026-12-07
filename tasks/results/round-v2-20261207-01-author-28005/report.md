@@ -1,0 +1,1 @@
+V2.2 slot 2: 1 real image verified against Artifact plan, original metadata and both coarse models read, visual annotation and offline vocabulary verification completed. Work 23285498 page 0 checkpoint confirmed; inherited 0, newly saved 1, remaining 0. Confirmed two character identities; two vocabulary candidates recorded as unresolved, not included in normalized tags.
