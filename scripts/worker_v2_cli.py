@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Production Worker entrypoint for single-task and sequential batch sessions."""
+"""Production Worker entrypoint for single-task, bounded and continuous sessions."""
 import argparse, datetime as dt, hashlib, json, re, sqlite3, subprocess, sys
+from functools import cache
 from pathlib import Path
 from coordination_v2 import Core, DB, ROOT, VOCAB, LEASE, ProtocolError, obj, scope_keys, key
 from coordinator_v2_cli import archive_complete_author, manifest, MANIFEST_SHA, need
@@ -30,6 +31,17 @@ def candidates(c,rid):
         if r["stage"]=="resource_unavailable":continue
         if all(artifact_live(resources.get(pid)) for pid in json.loads(r["scope"])["package_ids"]):out.append(r["id"])
     return out
+
+def claim_next(c, rid, session, slot):
+    @cache
+    def package_live(pid):
+        row = c.db.execute("""SELECT json_object('mode',json_extract(evidence,'$.mode'),
+                                                 'artifacts',json_extract(evidence,'$.artifacts'))
+                              FROM verified_packages WHERE round_id=? AND package_id=?""",
+                           (rid, pid)).fetchone()
+        return artifact_live(json.loads(row[0]) if row else None)
+
+    return c.claim_next(rid, session, slot, package_live=package_live)
 
 def task(c,rid,tid,session,epoch,submitted=False):
     if submitted:
@@ -145,10 +157,12 @@ def checkpoint(c,rid,tid,session,epoch,payload,complete):
     finally:vocab.close()
     return c.save(rid,tid,session,epoch,records,complete,payload.get("report"))
 
-def resume(c, rid, tid, session, epoch):
+def resume(c, rid, tid, session, epoch, *, keys_only=False):
     # Keep ownership, page keys and records in the same read snapshot during concurrent saves/takeovers.
     with c.snapshot():
         receipt = c.detail(task(c, rid, tid, session, epoch, submitted=True))
+        if keys_only:
+            return receipt
         rows = c.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? ORDER BY work_id,page", (tid,))
         receipt["records"] = [{name: json.loads(row[name]) for name in row.keys()} for row in rows]
     return receipt
@@ -175,12 +189,18 @@ def main():
     q.add_argument("--session",required=True)
     q.add_argument("--slot",type=int,required=True)
     q.add_argument("--max-new-pages", type=int, help="remaining page budget for a follow-up slot (0 closes after archive)")
+    q=sub.add_parser("claim-next",help="claim or replay one numbered task in a continuous session")
+    q.add_argument("--round",required=True)
+    q.add_argument("--session",required=True)
+    q.add_argument("--slot",type=int,required=True)
     q=sub.add_parser("session-state",help="read only this session's latest assignment and lease")
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
     for cmd in ("plan","inputs","resume","resource-verified","heartbeat","checkpoint","submit","release","archive"):
         q=sub.add_parser(cmd);q.add_argument("--round",required=True);q.add_argument("--task",required=True);q.add_argument("--session",required=True);q.add_argument("--epoch",type=int,required=True)
         if cmd=="inputs":q.add_argument("--work",type=int)
+        if cmd=="resume":
+            q.add_argument("--keys-only", action="store_true", help="return task progress without the saved annotation bodies")
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
         if cmd=="release":
             q.add_argument("--reason",required=True)
@@ -189,6 +209,8 @@ def main():
             disposition.add_argument("--review-page",nargs=2,type=int,action="append",default=[],metavar=("WORK_ID","PAGE"))
     a=p.parse_args();c=Core(a.db)
     try:
+        if a.command not in ("state", "session-state"):
+            c.assert_session_open(a.round, a.session)
         if a.command=="state":
             with c.snapshot():
                 r=c.status();rid=c.active_id()
@@ -198,6 +220,8 @@ def main():
         elif a.command=="claim-batch":
             eligible=[] if a.max_new_pages == 0 else candidates(c,a.round)
             r=c.claim_batch(a.round,a.session,a.slot,eligible,a.max_new_pages)
+        elif a.command=="claim-next":
+            r=claim_next(c,a.round,a.session,a.slot)
         elif a.command=="session-state":
             with c.snapshot():
                 r=c.session_state(a.round,a.session)
@@ -205,7 +229,7 @@ def main():
             rid,tid,session,epoch=a.round,a.task,a.session,a.epoch
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
             elif a.command=="inputs":r=inputs(c,rid,tid,session,epoch,a.work)
-            elif a.command=="resume":r=resume(c,rid,tid,session,epoch)
+            elif a.command=="resume":r=resume(c,rid,tid,session,epoch,keys_only=a.keys_only)
             elif a.command=="resource-verified":r=verified(c,rid,tid,session,epoch,read_input())
             elif a.command=="heartbeat":
                 if a.stage!="resource_download":need(has_verification(c,rid,tid,session,epoch),"verification required")

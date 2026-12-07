@@ -247,6 +247,7 @@ def dispatch(c,rid,session,op):
         # Serialize only short Git writes. The Actions themselves run independently.
         with (ROOT/"state/github-dispatch.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
+            c.assert_session_open(rid, session)
             r=gh("contents/"+path+"?ref=main",missing=True)
             if r is None:
                 need(row["commit_sha"] is None,"previously dispatched request disappeared; no redispatch")
@@ -393,6 +394,15 @@ def pending_archives(c, rid):
                            ORDER BY author_id""", (rid,))
     return {"round_id": rid, "authors": [r["author_id"] for r in rows]}
 
+def handoff_queue(c, rid):
+    c.active(rid)
+    rows = c.db.execute("""SELECT a.author_id, a.owner AS previous_session, a.epoch
+        FROM authors a JOIN events e ON e.round_id=a.round_id AND e.entity=a.owner
+          AND e.action='session_retired' AND e.actor='operator'
+        WHERE a.round_id=? AND a.status='preparing' AND a.lease=0
+        ORDER BY a.author_id""", (rid,))
+    return {"round_id": rid, "authors": [dict(row) for row in rows]}
+
 
 def archive_complete_author(c, rid, aid, actor, worker_slot=None):
     """Archive immutable complete-author output; a Worker acknowledges only its own slot."""
@@ -423,6 +433,7 @@ def archive_complete_author(c, rid, aid, actor, worker_slot=None):
     regpath="tasks/registry/retained-submissions.json"
     with (ROOT/"state/github-dispatch.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
+        c.assert_session_open(rid, actor)
         parent=gh("git/ref/heads/main")["object"]["sha"]
         ledger=json.loads(raw_remote(regpath,parent));old=[v for v in ledger["submissions"] if v["author_id"]==aid]
         if old:
@@ -568,6 +579,7 @@ def restore_resource(c, rid, tid, session, epoch, evidence):
     pids = sorted(pid for pid, _, _ in prepared)
     with c.tx():
         c.active(rid)
+        c.assert_session_open(rid, session)
         receipt = replay()
         if receipt:
             return receipt
@@ -592,6 +604,8 @@ def main():
     sub=parser.add_subparsers(dest="command",required=True)
     p=sub.add_parser("init");p.add_argument("--round",required=True)
     sub.add_parser("state")
+    p=sub.add_parser("handoff-queue",help="list prepared or preparing authors released by an operator retirement")
+    p.add_argument("--round",required=True)
     p=sub.add_parser("archive-pending",help="list complete authors awaiting GitHub archival")
     p.add_argument("--round",required=True)
     p=sub.add_parser("archive-author",help="retry a complete author's verified archive as a registered coordinator")
@@ -625,8 +639,11 @@ def main():
     a=parser.parse_args();c=Core(a.db)
     try:
         setup(c)
+        if getattr(a, "session", None) and a.command != "status":
+            c.assert_session_open(a.round, a.session)
         if a.command=="init":r=init(c,a.round)
         elif a.command=="state":r=c.status()
+        elif a.command=="handoff-queue":r=handoff_queue(c,a.round)
         elif a.command=="archive-pending":r=pending_archives(c,a.round)
         elif a.command=="archive-author":r=archive_complete_author(c,a.round,a.author,a.session)
         elif a.command=="resource-queue":r=resource_queue(c,a.round)

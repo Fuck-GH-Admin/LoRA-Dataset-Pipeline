@@ -15,7 +15,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "2.1"
+VERSION = "2.2"
 ROOT = Path("/srv/lora-dataset-pipeline")
 SOURCE = ROOT / "source"
 DB = ROOT / "state/coordination.sqlite3"
@@ -191,6 +191,62 @@ class Core:
                         (self.clock(), rid, actor, action, str(entity) if entity is not None else None,
                          obj(detail or {})))
 
+    def _retirement(self, rid, session):
+        return self.db.execute("""SELECT detail FROM events WHERE round_id=? AND entity=?
+            AND action='session_retired' AND actor='operator' LIMIT 1""", (rid, session)).fetchone()
+
+    def assert_session_open(self, rid, session):
+        identity(session)
+        require(self._retirement(rid, session) is None, "session retired by operator")
+
+    def retire_sessions(self, rid, workers, coordinators):
+        workers = sorted({identity(s) for s in workers})
+        coordinators = sorted({identity(s) for s in coordinators})
+        require(workers or coordinators, "specify at least one session")
+        require(set(workers).isdisjoint(coordinators), "a session may have only one retirement role")
+        receipts = []
+        with self.tx():
+            self.active(rid)
+            for role, sessions in (("worker", workers), ("coordinator", coordinators)):
+                for session in sessions:
+                    prior = self._retirement(rid, session)
+                    if prior:
+                        receipt = load(prior[0])
+                        require(receipt["role"] == role, "retirement role mismatch")
+                    else:
+                        receipt = self._retire_session(rid, role, session)
+                        self.event(rid, "operator", "session_retired", session, receipt)
+                    receipts.append(receipt)
+        return {"status": "sessions_retired", "round_id": rid, "sessions": receipts,
+                "released_tasks": sum(len(r.get("tasks", [])) for r in receipts),
+                "saved_pages_retained": sum(t["saved_pages"] for r in receipts for t in r.get("tasks", [])),
+                "preparing_authors_released": sum(len(r.get("preparing_authors", [])) for r in receipts)}
+
+    def _retire_session(self, rid, role, session):
+        receipt = {"session": session, "role": role}
+        if role == "worker":
+            known = self.db.execute("""SELECT 1 FROM worker_bindings WHERE round_id=? AND session=?
+                UNION ALL SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1""",
+                (rid, session, rid, session)).fetchone()
+            require(known is not None, "unknown Worker session: " + session)
+            receipt["tasks"] = [dict(row) for row in self.db.execute("""SELECT t.id, t.epoch,
+                (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) AS saved_pages
+                FROM tasks t WHERE t.round_id=? AND t.owner=? AND t.status IN ('claimed','running') ORDER BY t.id""",
+                (rid, session))]
+            self.db.execute("""UPDATE tasks SET status='ready',owner=NULL,epoch=epoch+1,lease=0,stage='released',
+                reason='operator retired worker session' WHERE round_id=? AND owner=? AND status IN ('claimed','running')""",
+                (rid, session))
+        else:
+            known = self.db.execute("""SELECT 1 FROM reservations WHERE round_id=? AND session=?
+                UNION ALL SELECT 1 FROM authors WHERE round_id=? AND owner=? LIMIT 1""",
+                (rid, session, rid, session)).fetchone()
+            require(known is not None, "unknown Coordinator session: " + session)
+            receipt["preparing_authors"] = [row[0] for row in self.db.execute("""SELECT author_id FROM authors
+                WHERE round_id=? AND owner=? AND status='preparing' ORDER BY author_id""", (rid, session))]
+            self.db.execute("""UPDATE authors SET epoch=epoch+1,lease=0
+                WHERE round_id=? AND owner=? AND status='preparing'""", (rid, session))
+        return receipt
+
     def open_round(self, rid, manifest_sha, base_commit, retained):
         identity(rid)
         require(HEX.fullmatch(manifest_sha), "invalid manifest digest")
@@ -245,6 +301,7 @@ class Core:
         # No remote I/O in transaction. Reusing op_id is idempotent.
         with self.tx():
             self.active(rid)
+            self.assert_session_open(rid, session)
             old = self.db.execute("SELECT session,result FROM reservations WHERE round_id=? AND op_id=?",
                                   (rid, op_id)).fetchone()
             if old:
@@ -290,12 +347,30 @@ class Core:
         identity(session)
         with self.tx():
             self.active(rid)
+            self.assert_session_open(rid, session)
             a = self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
-            require(a is not None and a["status"] == "preparing" and a["lease"] <= self.clock(), "author not recoverable")
+            require(a is not None, "author not recoverable")
+            if a["status"] == "ready":
+                # A lost maintenance handoff response can be replayed by its current owner.
+                if a["owner"] == session and self.db.execute("""SELECT 1 FROM events WHERE round_id=?
+                    AND entity=? AND action='recover_author' AND actor=? AND json_extract(detail,'$.epoch')=?
+                    AND json_extract(detail,'$.maintenance')=1 LIMIT 1""",
+                    (rid, str(aid), session, a["epoch"])).fetchone():
+                    return a["epoch"]
+                retired = self._retirement(rid, a["owner"])
+                require(retired is not None and load(retired[0])["role"] == "coordinator",
+                        "published author coordinator is still registered")
+                lease = 0
+            else:
+                require(a["status"] == "preparing" and a["lease"] <= self.clock(), "author not recoverable")
+                lease = self.clock() + LEASE
             epoch = a["epoch"] + 1
             self.db.execute("UPDATE authors SET owner=?,epoch=?,lease=? WHERE round_id=? AND author_id=?",
-                            (session, epoch, self.clock()+LEASE, rid, aid))
-            self.event(rid, session, "recover_author", aid, {"epoch": epoch})
+                            (session, epoch, lease, rid, aid))
+            detail = {"epoch": epoch}
+            if a["status"] == "ready":
+                detail["maintenance"] = True
+            self.event(rid, session, "recover_author", aid, detail)
             return epoch
 
     def renew_author(self, rid, aid, session, epoch):
@@ -385,8 +460,9 @@ class Core:
         t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
         return t
 
-    def _pick_task(self, rid, eligible_ids, pages=0, authors=(), max_new_pages=None):
-        query = """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+    def _pick_task(self, rid, eligible_ids, pages=0, authors=(), max_new_pages=None, *, package_live=None):
+        query = """SELECT t.id, t.author_id, json_extract(t.scope,'$.package_ids') AS package_ids
+                   FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
                    WHERE t.round_id=:rid AND a.status='ready' AND t.stage IS NOT 'resource_unavailable' AND
                    (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=:now))
                    AND (:eligible IS NULL OR t.id IN (SELECT value FROM json_each(:eligible)))"""
@@ -398,25 +474,49 @@ class Core:
         if pages:
             query += """ AND json_array_length(t.scope,'$.pages') <= :max_task_pages
                          AND (:authors IS NULL OR t.author_id IN (SELECT value FROM json_each(:authors)))
-                         ORDER BY abs(json_array_length(t.scope,'$.pages') - :wanted), random() LIMIT 1"""
+                         ORDER BY abs(json_array_length(t.scope,'$.pages') - :wanted), random()"""
             params.update(max_task_pages=min(BATCH_STANDALONE - 1, BATCH_MAX_PAGES - pages),
                           authors=obj(sorted(authors)) if len(authors) >= BATCH_MAX_AUTHORS else None,
                           wanted=BATCH_TARGET - pages)
         else:
-            query += " ORDER BY random() LIMIT 1"
-        return self.db.execute(query, params).fetchone()
+            query += " ORDER BY random()"
+        if package_live is None:
+            return self.db.execute(query + " LIMIT 1", params).fetchone()
+        for candidate in self.db.execute(query, params):
+            if all(package_live(pid) for pid in load(candidate["package_ids"])):
+                return candidate
+        return None
 
-    def _assign_task(self, rid, session, task):
+    def _assign_task(self, rid, session, task, *, continuous=False):
         tid = task["id"]
         self.db.execute("UPDATE tasks SET status='claimed',owner=?,epoch=epoch+1,lease=?,stage='claimed',reason=NULL WHERE id=?",
                         (session, self.clock()+LEASE, tid))
-        self.event(rid, session, "claim", tid, {"epoch": task["epoch"]+1})
-        return self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?", (tid,)).fetchone())
+        result = self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?", (tid,)).fetchone())
+        claim = {"epoch": result["epoch"]}
+        if continuous:
+            result["inherited_pages"] = claim["inherited_pages"] = len(result["completed"])
+        self.event(rid, session, "claim", tid, claim)
+        return result
+
+    def _continuous_session(self, rid, session):
+        return self.db.execute("""SELECT 1 FROM events WHERE round_id=? AND entity=?
+                                  AND action='continuous_session_started' LIMIT 1""", (rid, session)).fetchone()
+
+    def _replay_slot_or_require_archive(self, session, slot, previous):
+        t = self.db.execute("SELECT * FROM tasks WHERE id=?", (previous["task_id"],)).fetchone()
+        require(t["owner"] == session and t["epoch"] == previous["epoch"], "previous worker session fenced")
+        if t["status"] in ("claimed", "running"):
+            require(t["lease"] > self.clock(), "lease expired")
+        if previous["slot"] == slot:
+            return self.detail(t)
+        require(t["status"] == "submitted" and previous["archive_handled"],
+                "submit and archive previous task before claiming next slot")
 
     def claim(self, rid, session, eligible_ids=None):
         identity(session)
         with self.tx():
             self.active(rid)
+            self.assert_session_open(rid, session)
             require(not self.db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",
                                         (rid, session)).fetchone(), "session already uses batch claims")
             bound = self.db.execute("SELECT task_id FROM worker_bindings WHERE round_id=? AND session=?",
@@ -442,6 +542,8 @@ class Core:
                     "max-new-pages requires a follow-up slot and a value from 0 to 40")
         with self.tx():
             self.active(rid)
+            self.assert_session_open(rid, session)
+            require(not self._continuous_session(rid, session), "session already uses continuous claims")
             require(not self.db.execute("SELECT 1 FROM worker_bindings WHERE round_id=? AND session=?",
                                         (rid, session)).fetchone(), "session already uses single-task claims")
             history = list(self.db.execute(
@@ -455,14 +557,9 @@ class Core:
                 require(previous["slot"] == slot, "batch already closed")
                 return {"status": "batch_complete" if pages else "empty", "reason": previous["stop_reason"], "batch": batch}
             if previous:
-                t = self.db.execute("SELECT * FROM tasks WHERE id=?", (previous["task_id"],)).fetchone()
-                require(t["owner"] == session and t["epoch"] == previous["epoch"], "previous worker session fenced")
-                if t["status"] in ("claimed", "running"):
-                    require(t["lease"] > self.clock(), "lease expired")
-                if previous["slot"] == slot:
-                    return {**self.detail(t), "batch": batch}
-                require(t["status"] == "submitted" and previous["archive_handled"],
-                        "submit and archive previous task before claiming next slot")
+                replay = self._replay_slot_or_require_archive(session, slot, previous)
+                if replay is not None:
+                    return {**replay, "batch": batch}
             require(slot == len(history) + 1, "batch slots must be consecutive")
 
             if history and history[0]["pages"] >= BATCH_STANDALONE:
@@ -487,6 +584,53 @@ class Core:
             self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,pages,stop_reason)
                                VALUES(?,?,?,0,?)""", (rid, session, slot, reason))
             return {"status": "batch_complete" if pages else "empty", "reason": reason, "batch": batch}
+
+    def claim_next(self, rid, session, slot, eligible_ids=None, *, package_live=None):
+        """Claim or replay one slot of a continuous session. Use the existing slot and archive ledger."""
+        identity(session)
+        require(type(slot) is int and slot >= 1, "invalid continuous slot")
+        require(eligible_ids is not None or package_live is not None, "resource eligibility required")
+        with self.tx():
+            self.active(rid)
+            self.assert_session_open(rid, session)
+            require(not self.db.execute("SELECT 1 FROM worker_bindings WHERE round_id=? AND session=?",
+                                        (rid, session)).fetchone(), "session already uses single-task claims")
+            latest = self.db.execute("""SELECT * FROM worker_batch_slots WHERE round_id=? AND session=?
+                                        ORDER BY slot DESC LIMIT 1""", (rid, session)).fetchone()
+            if latest is None:
+                require(slot == 1, "batch slots must be consecutive")
+                self.event(rid, session, "continuous_session_started", session)
+            else:
+                require(self._continuous_session(rid, session), "session already uses bounded batch claims")
+                require(slot <= latest["slot"] + 1, "batch slots must be consecutive")
+                previous = latest
+                if slot < latest["slot"]:
+                    previous = self.db.execute("""SELECT * FROM worker_batch_slots
+                                                  WHERE round_id=? AND session=? AND slot=?""",
+                                               (rid, session, slot)).fetchone()
+                if previous["stop_reason"]:
+                    require(previous["slot"] == slot, "batch already closed")
+                    return {"status": "empty" if slot == 1 else "batch_complete",
+                            "reason": previous["stop_reason"], "slot": slot}
+                replay = self._replay_slot_or_require_archive(session, slot, previous)
+                if replay is not None:
+                    claim = self.db.execute("""SELECT json_extract(detail,'$.inherited_pages') FROM events
+                                               WHERE round_id=? AND entity=? AND action='claim' AND actor=?
+                                               AND json_extract(detail,'$.epoch')=?""",
+                                            (rid, replay["id"], session, replay["epoch"])).fetchone()
+                    require(claim is not None and type(claim[0]) is int, "missing claim baseline")
+                    return {**replay, "slot": slot, "inherited_pages": claim[0]}
+
+            task = self._pick_task(rid, eligible_ids, package_live=package_live)
+            if task is None:
+                self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,pages,stop_reason)
+                                   VALUES(?,?,?,0,'no_claimable_task')""", (rid, session, slot))
+                return {"status": "empty" if slot == 1 else "batch_complete", "reason": "no_claimable_task", "slot": slot}
+            result = self._assign_task(rid, session, task, continuous=True)
+            self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,task_id,epoch,pages)
+                               VALUES(?,?,?,?,?,?)""",
+                            (rid, session, slot, result["id"], result["epoch"], len(result["scope"]["pages"])))
+            return {**result, "slot": slot}
 
     def mark_batch_archived(self, rid, session, tid, epoch):
         """Record either successful archive outcome in the caller's archive transaction."""
@@ -670,6 +814,7 @@ class Core:
         detail = {**result, "reason": reason}
         with self.tx():
             self.active(rid)
+            self.assert_session_open(rid, session)
             row = self.db.execute(
                 """SELECT t.status,t.epoch,t.owner,t.lease,a.owner AS coordinator FROM tasks t
                    JOIN authors a ON a.author_id=t.author_id AND a.round_id=t.round_id
@@ -813,11 +958,17 @@ def main():
     p.add_argument("--db",type=Path,default=DB)
     sub=p.add_subparsers(dest="action",required=True)
     sub.add_parser("bootstrap");sub.add_parser("status")
-    # Mutating commands are intentionally gated until trusted resource/archival integration is verified.
+    retire = sub.add_parser("retire-sessions", help="operator retirement of explicitly named round sessions")
+    retire.add_argument("--round", required=True)
+    retire.add_argument("--worker", action="append", default=[])
+    retire.add_argument("--coordinator", action="append", default=[])
     a=p.parse_args()
     c=Core(a.db)
     try:
-        result=c.bootstrap() if a.action=="bootstrap" else c.status()
+        if a.action == "retire-sessions":
+            result = c.retire_sessions(a.round, a.worker, a.coordinator)
+        else:
+            result=c.bootstrap() if a.action=="bootstrap" else c.status()
         print(obj(result))
     finally:
         c.close()

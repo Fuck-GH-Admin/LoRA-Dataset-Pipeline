@@ -163,7 +163,10 @@ class WorkerLeaseTests(unittest.TestCase):
             result = worker.resume(self.core, *args)
         self.assertEqual(result["completed"], [[101, 0]])
         self.assertEqual([r["refined"]["page"] for r in result["records"]], [0])
-        self.assertEqual(worker.resume(self.core, *args)["remaining"], [])
+        full = worker.resume(self.core, *args)
+        self.assertEqual(full["remaining"], [])
+        self.assertEqual(worker.resume(self.core, *args, keys_only=True),
+                         {name: value for name, value in full.items() if name != "records"})
 
     def test_orphaned_archive_recovers_lost_remote_response_without_acknowledging_worker_slot(self):
         ids = self.publish([1, 2])
