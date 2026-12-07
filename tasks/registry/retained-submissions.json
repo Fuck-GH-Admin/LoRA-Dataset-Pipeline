@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "source_commit": "5c953090b16bb0a31a7d2174df2180b3bbd6860e",
+  "source_commit": "7fe0a46742e2223c46b5f9efd04ee417f34f078a",
   "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
-  "submission_count": 53,
-  "page_count": 200,
+  "submission_count": 54,
+  "page_count": 242,
   "submissions": [
     {
       "task_id": "round-20261205-1821-vg7k7m-a01",
@@ -2976,6 +2976,236 @@
         "checkpoint.json": "62dac6d9599be65b120cb344be055beeb89066f43822a8ecc04bbbe325b933a7",
         "report.md": "9fc9dc3917ad1bdb26e69d58fd807d78538fbe80a00ab07286c957eb0a56ba5d",
         "task.json": "d5b96dcb59072ce3d8a0cef582f45ce57b0c10c1afb452114396dce048a9a63e"
+      },
+      "result_commit": null,
+      "result_commit_lookup": "Git history at output_path/task.json"
+    },
+    {
+      "task_id": "round-v2-20261207-01-author-2188232",
+      "author_id": 2188232,
+      "original_round_id": "round-v2-20261207-01",
+      "status": "submitted",
+      "scope": {
+        "author_ids": [
+          2188232
+        ],
+        "work_ids": [
+          54604325,
+          58466607,
+          58717135,
+          68698297,
+          68794244,
+          71377287,
+          86044539,
+          86248394,
+          86261514,
+          86979680,
+          87180953,
+          87492458,
+          87833631,
+          88174531,
+          88359765,
+          89245565,
+          90117467,
+          90137533,
+          90581803,
+          91731338,
+          92462131,
+          95981713,
+          96755248
+        ],
+        "package_ids": [
+          "2188232-f5f739bb013a-0001"
+        ],
+        "pages": [
+          {
+            "work_id": 54604325,
+            "page": 0
+          },
+          {
+            "work_id": 58466607,
+            "page": 0
+          },
+          {
+            "work_id": 58466607,
+            "page": 1
+          },
+          {
+            "work_id": 58466607,
+            "page": 2
+          },
+          {
+            "work_id": 58717135,
+            "page": 0
+          },
+          {
+            "work_id": 68698297,
+            "page": 0
+          },
+          {
+            "work_id": 68794244,
+            "page": 0
+          },
+          {
+            "work_id": 71377287,
+            "page": 0
+          },
+          {
+            "work_id": 71377287,
+            "page": 1
+          },
+          {
+            "work_id": 71377287,
+            "page": 2
+          },
+          {
+            "work_id": 71377287,
+            "page": 3
+          },
+          {
+            "work_id": 71377287,
+            "page": 4
+          },
+          {
+            "work_id": 86044539,
+            "page": 0
+          },
+          {
+            "work_id": 86248394,
+            "page": 0
+          },
+          {
+            "work_id": 86261514,
+            "page": 0
+          },
+          {
+            "work_id": 86979680,
+            "page": 0
+          },
+          {
+            "work_id": 86979680,
+            "page": 1
+          },
+          {
+            "work_id": 87180953,
+            "page": 0
+          },
+          {
+            "work_id": 87492458,
+            "page": 0
+          },
+          {
+            "work_id": 87833631,
+            "page": 0
+          },
+          {
+            "work_id": 87833631,
+            "page": 1
+          },
+          {
+            "work_id": 87833631,
+            "page": 2
+          },
+          {
+            "work_id": 87833631,
+            "page": 3
+          },
+          {
+            "work_id": 88174531,
+            "page": 0
+          },
+          {
+            "work_id": 88359765,
+            "page": 0
+          },
+          {
+            "work_id": 89245565,
+            "page": 0
+          },
+          {
+            "work_id": 89245565,
+            "page": 1
+          },
+          {
+            "work_id": 89245565,
+            "page": 2
+          },
+          {
+            "work_id": 90117467,
+            "page": 0
+          },
+          {
+            "work_id": 90137533,
+            "page": 0
+          },
+          {
+            "work_id": 90137533,
+            "page": 1
+          },
+          {
+            "work_id": 90581803,
+            "page": 0
+          },
+          {
+            "work_id": 91731338,
+            "page": 0
+          },
+          {
+            "work_id": 91731338,
+            "page": 1
+          },
+          {
+            "work_id": 91731338,
+            "page": 2
+          },
+          {
+            "work_id": 91731338,
+            "page": 3
+          },
+          {
+            "work_id": 92462131,
+            "page": 0
+          },
+          {
+            "work_id": 95981713,
+            "page": 0
+          },
+          {
+            "work_id": 96755248,
+            "page": 0
+          },
+          {
+            "work_id": 96755248,
+            "page": 1
+          },
+          {
+            "work_id": 96755248,
+            "page": 2
+          },
+          {
+            "work_id": 96755248,
+            "page": 3
+          }
+        ],
+        "complete_author": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "output_path": "tasks/results/round-v2-20261207-01-author-2188232/",
+      "output_sha256": {
+        "refined.jsonl": "5a9664360e3d206ebb6dc8f0e0b27cccd125130617fd57bd7b2811d77ba46512",
+        "normalized.jsonl": "c09a88bf68e2ec6c80160610e40184dd1b1df62d8a202625c5ad5d1fef9e4078",
+        "search_zh.jsonl": "936269b2370cc8678d63bb6586633b05f9f326bce71a275f2e085f2c935bcd0c",
+        "checkpoint.json": "eadd449baa1fa9ade148159a2284bec2aa36794e6a974f871d5983cab3cca4fd",
+        "report.md": "cd3cfd0cd8aa9e226560f9fc9b6893e1010c063920efb2a806a925320c545dbf",
+        "task.json": "4ab362104356c3c4edefa2b3b3f7a5374905ad924f4b378e31311ef12c76f0d0"
       },
       "result_commit": null,
       "result_commit_lookup": "Git history at output_path/task.json"
