@@ -7,9 +7,9 @@
 - **默认信任 Coordinator 已完成的任务筛选、范围分配、预检和发布决策。** Worker 的职责是执行已认领任务，而不是重新审查 Coordinator 的全部工作。除非存在具体、可核实的异常，不得自行否定任务的合理性、增加任意筛选条件或重复开展 Coordinator 职责。
 - **认领即承担执行责任。禁止因主观猜测、单一候选标签、模型分数、个人偏好或未经核实的疑虑，随意停止、释放或放弃整个任务。** 应持续推进资源验证、逐页观察、精标、词表核验、检查点和提交；不得把解释、建议或风险推测代替实际工作。
 - 局部问题按最小受影响范围处理。某页存在不确定性时，不编造标签或身份；在适用安全要求允许的范围内核实并继续处理其他可处理页，不将局部异常直接扩大为整个任务或作者的异常。真实存在的内容处理边界必须遵守，不得强行处理不允许的内容，也不得将未完成页报告为已完成。
-- 只有确实阻止后续合法执行的客观阻塞才进入异常退出流程。先完成仍可执行的步骤、保存已验证的真实成果，再按第 3 节处理；记录具体受影响范围、实际证据、已尝试的操作、已完成与剩余页数。不得把主观疑虑描述成已确认事实，不得把客户端能力或内容处理限制伪装为资源损坏。不能完整提交时如实报告，交由 Coordinator 处理剩余范围，不自行修改任务范围或绕过服务端校验。
-- 在认领前确认客户端支持 GitHub Artifact 字节交接、本地验证器执行与图片观察。连接器文件引用不等于本地文件；确实缺少支持能力时，在认领前报告。
-- release 会撤销当前任务的所有权。释放、租约过期或所有权被接管后，停止当前批次，旧 session/epoch 不得继续写入。用户明确启动新的独立 Worker 执行时，可以在同一聊天中使用新的唯一 session。不得换 session 或跳过任务序号抽取指定任务。
+- 只有确实阻止后续合法执行的客观阻塞才进入异常退出流程。先完成仍可执行的步骤、保存已验证的真实成果，再按第 3 节处理；记录具体受影响范围、实际证据、已尝试的操作、已完成与剩余页数。不得把主观疑虑描述成已确认事实，不得把客户端能力或内容处理限制伪装为资源损坏。需内容复核的页走第 3 节的复核流程。保留服务端原始范围和完整提交条件。
+- 认领前检查本会话能否调用 GitHub Artifact 下载工具、能否运行本地 Python 与 Pillow、能否查看图片。只有工具确实缺失且无法恢复时才在认领前退出。字节交接在认领后用本任务 `plan` 中的 Artifact 实测。不要拿旧报告、示例或其他任务的 Artifact 试下载来决定是否认领。
+- 确认 release 成功后，当前任务的所有权已撤销。释放、租约过期或所有权被接管后，停止当前批次，旧 session/epoch 不得继续写入。用户明确启动新的独立 Worker 执行时，可以在同一聊天中使用新的唯一 session。不得换 session 或跳过任务序号抽取指定任务。
 
 ## 1. 固定执行入口
 
@@ -28,7 +28,8 @@
 每个 slot 是这个会话中的一个任务序号。记录 claim-batch 返回的 id、author_id、scope、epoch、completed、remaining 以及 batch.slot、batch.pages、batch.authors。后两项按已领取任务的完整范围累计页数和不同作者数。以 claim-batch 的实际返回为准。服务端每次原子领取一项，其他 Worker 可以并行领取其余任务。
 
 - 首项达到 30 页就独立完成，占一个会话。小任务按完整范围累计，目标 36 页，上限 40 页、24 位不同作者。候选不足或没有合适的下一项时可以少于 30 页。保留作品、任务与作者各自的边界。
-- 首项返回 status=empty 时结束。后续返回 status=batch_complete 时记录 reason 并结束。拿到任务就执行第 3 至 5 节；归档步骤成功返回后再领取下一项。禁止提前领取或并行占用多个任务。
+- 首项返回 status=empty 时结束。后续返回 status=batch_complete 时记录 reason 并结束。拿到任务就执行第 3 至 5 节。只有上项提交且归档步骤返回成功结果后，才请求下一项；同时只持有一项租约。
+- 从第二项起，可在 `claim-batch` 加 `--max-new-pages N`（0 至 40）。结合本会话实际用时和可用时间估计还能完整处理多少新页，为检查点与收尾留时间。服务器只在满足剩余处理量和原批次上限的候选中分配下一项。确知无法继续时，对**尚未领取的下一 slot** 传 0，读回 `batch_complete` 和 reason。已认领 slot 重试只重放原结果。
 - 遇到超时或结果丢失，先核对原请求，再用相同 ROUND、SESSION、SLOT 重试。若该项已是 submitted，直接用其 TASK、EPOCH 重试第 5 节的 archive，随后续领。仍在执行的任务先 resume，从已保存进度继续。
 
 以下任务操作始终使用当前项的 TASK（id）和 EPOCH，ROUND、SESSION 在本批次内固定：
@@ -42,7 +43,7 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
 ## 3. 真实资源验证与阶段
 
-- 通过 GitHub 连接器对当前 plan 中缺少的 Artifact ID 调用 download_workflow_artifact，将实际文件存入本会话工作区的 downloads/<artifact_id>.zip。同一 Artifact 可以复用已下载的文件，验证器每次按当前 plan 核对字节。不让服务器中转 ZIP、图片或签名 URL，不自行重新触发 Action/夸克，不把服务器小包缓存当成已发布资源。
+- 通过 GitHub 连接器对当前 plan 中缺少的 Artifact ID 调用 download_workflow_artifact，若返回已挂载文件，将其复制到本会话的 downloads/<artifact_id>.zip。若返回 `file_uri.download_url`，在客户端用该临时链接下载到同一路径，交给本地验证器。临时链接仅在本地下载步骤内使用，避免写入命令日志、报告或发送给私服。直接使用连接器返回值，不猜测或拼接下载 URL。同一 Artifact 可以复用已下载的文件，验证器每次按当前 plan 核对字节。不让服务器中转 ZIP、图片或签名 URL，不自行重新触发 Action/夸克，不把服务器小包缓存当成已发布资源。
 - 在本地工作区按 TASK 和 EPOCH 建独立目录，保存当前任务的 plan.json、inputs、evidence、已验证图片和待提交记录。从固定提交取得一次 scripts/verify_v2_artifact.py。用实际目录替换 TASK_DIR，从会话工作区运行 Python 3.11+ 与 Pillow：
 
     python3 verify_v2_artifact.py --plan TASK_DIR/plan.json --artifacts ./downloads --out TASK_DIR/evidence.json --images-out TASK_DIR/verified-images
@@ -54,7 +55,12 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
   使用经过审阅的单引号 heredoc，或 begin_upload / put_chunk / finish_upload 后使用 input_id；不上传图片。确认返回 status=resource_verified。随后用 heartbeat --stage visual_refinement 记录真正开始看图，进入词表规范化时用 --stage normalization。每 30 分钟以内刷新阶段或保存检查点；租约为最后有效活动 +3 小时。过期或 epoch 被替换后停止写入。
 - 已下载的真实图片必须逐页观察，不以图像哈希、解码、粗标、Pixiv Tags 或其他图片的内容代替视觉判断。仅处理本任务 scope。
-- 遇到资源问题先核实原因。若本地缓存字节有误，重新下载该 Artifact 并验证。确认 Artifact 失效、源文件缺失或损坏时，记录证据，先保存当前项已验证的真实成果，然后用当前 ROUND、TASK、SESSION、EPOCH 执行 release --reason '确切原因' --resource-unavailable。其他客观执行阻塞按第 0 节记录原因，使用 release --reason '确切原因'。释放后结束本批次，已提交的其他项保留各自的结果。
+- 下载暂时失败时，在当前租约内核对仓库、当前 plan 的 ID 和有效期，有界重试。本地缓存损坏时重新下载并验证。仅凭一次 404 不能区分资源失效和权限问题。有确切证据表明本任务的资源已过期、缺失或损坏时，记录受影响的 Artifact、错误和尝试，用当前项的 `release --reason '确切资源原因' --resource-unavailable` 挂起资源。只有本会话的下载、文件交接或运行工具受阻时，按第 6 节保存成果并用普通 `release --reason '客户端阻塞及已尝试的操作'` 释放。
+- 对需要人工复核的内容，记录实际观察到问题的作品 ID、零基页码和简短原因。先处理同一任务内其余可处理页并确认检查点已保存，然后使用下列命令。每个受影响页传一次 `--review-page`。服务端保留检查点和原任务范围，待复核任务退出自动分配。未完成页不产生标签、Caption 或替代记录。
+
+    python3 scripts/worker_v2_cli.py release --round ROUND --task TASK --session SESSION --epoch EPOCH --reason '简短的复核原因' --review-page WORK_ID PAGE
+
+  普通释放和资源挂起核对 release 回执。内容复核需读回 `status=review_required`，并核对 `review_pages`。确认后结束本批次。
 
 ## 4. 真实视觉精标
 遵守 docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md 的 V1.2 数据契约。
@@ -85,7 +91,7 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
     python3 scripts/worker_v2_cli.py checkpoint --round ROUND --task TASK --session SESSION --epoch EPOCH
 
-  使用安全 heredoc 或 staged stdin；每次只提交本批真实新完成页。返回 completed、remaining；已保存页不得用不同内容覆盖，原样重试是幂等的。禁止 Worker 自行提交 GitHub checkpoint、claim 或租约。
+  使用安全 heredoc 或 staged stdin。逐批执行并读取退出码、completed 和 remaining。若响应丢失，先核对原 job，再用 resume 核对页键。仍未入库的页可用原记录重试。仅创建计划、上传标准输入或拿到 job ID 的页不计入已保存。禁止 Worker 自行提交 GitHub checkpoint、claim 或租约。
 - 全部任务页完成后，向 submit 传入 {"records":[...最后一批真实记录...],"report":"真实执行报告"}；如果所有页已 checkpoint，records 可以为空。必须返回 status=submitted 且 remaining 为空。
 
     python3 scripts/worker_v2_cli.py submit --round ROUND --task TASK --session SESSION --epoch EPOCH
@@ -94,6 +100,14 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
     python3 scripts/worker_v2_cli.py archive --round ROUND --task TASK --session SESSION --epoch EPOCH
 
-  返回 archived，记录作者、commit、path、pages。返回 submitted_waiting_for_full_author，记录当前任务已提交、作者仍待其他任务完成。这两种返回都允许把 SLOT 加一，立即回到第 2 节。本会话最终结束由 claim-batch 返回的状态决定。若 archive 失败或返回丢失，用同一 task/session/epoch 重试 archive；仍然失败就停止续领，报告该项已提交、归档待确认。不要自行更新 main。所有正式提交和归档必须排除模拟、测试和未观察图片的记录。
+  返回 archived，记录作者、commit、path、pages。返回 submitted_waiting_for_full_author，记录当前任务已提交、作者仍待其他任务完成。这两种返回都允许把 SLOT 加一，按第 2 节请求下一项。若 archive 失败或返回丢失，用同一 task/session/epoch 重试 archive；仍然失败就停止续领，报告该项已提交、归档待确认。不要自行更新 main。所有正式提交和归档必须排除模拟、测试和未观察图片的记录。
 
+## 6. 结束前核对本会话
+
+- 仍持有可工作的租约时，继续从已确认的检查点执行。若确知必须提前结束，先执行尚待确认的真实检查点、读回已保存页，因会话必须结束而中断用普通 `release --reason '会话提前结束的具体原因'`。内容复核和资源故障使用第 3 节对应的选项。没有新增页也要妥善释放。只有突发中断或服务器持续不可达才交由租约到期接管。
+- 使用只读命令查询本会话，响应丢失时也先核对原 job，再查此状态：
+
+    python3 scripts/worker_v2_cli.py session-state --round ROUND --session SESSION
+
+  `has_active_lease=true` 时按当前 slot、task_id、epoch 执行 resume，完成或按上述流程释放。已 submitted 且 `archive_handled=false` 时用原身份重试 archive。已过期或被接管则停止写入。任务累计的 saved_pages 包含继承的检查点，须按接手时的基数计算本会话新增。若服务持续不可达，列出未确认操作、最后确认的页键、任务 ID 和 epoch，明确租约状态未知。
 - 最终汇报 round、session、任务数、不同作者数、本会话实际新完成页数和结束原因。逐项列出 slot、task、作者 ID、接手时已完成页数、本次新增页数、剩余页数和提交或归档状态。记录已归档作者的 commit，列明待归档作者或确切阻塞。不要把接管前的检查点或整位作者的归档页数算作本次新增工作。

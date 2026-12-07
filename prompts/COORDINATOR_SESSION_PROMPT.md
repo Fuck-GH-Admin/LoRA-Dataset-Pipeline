@@ -36,7 +36,7 @@ dispatch 将每个预检请求一次性写入 main 的唯一不可变请求文�
 
 plan 返回该作者完整包/卷集合、固定 Manifest 子集、原始页面哈希/尺寸、实际 Artifact ID、SHA/size/expiry。保存完整 JSON 到会话本地 plan.json；若输出分段，按 offset 读完整数据。仅 artifact_set_complete=true 的完整作者才进入验证。
 
-从 GitHub 连接器实际调用 download_workflow_artifact，文件名指定为 <artifact_id>.zip；在本会话执行工作区确认文件真的存在，逐包下载，不依赖服务器中转。普通包和分卷均直接从 GitHub Artifact 获取。不得把 token、签名 URL、图片或 ZIP 写入服务器。不得把 artifact 存在当作图片已校验。若工具不支持下载/本地执行，记录具体阻塞，不伪造 evidence。
+从 GitHub 连接器实际调用 download_workflow_artifact，文件名指定为 <artifact_id>.zip；在本会话执行工作区确认文件真的存在，逐包下载，不依赖服务器中转。如返回已挂载文件，可直接复制。若返回 `file_uri.download_url`，用客户端本地下载工具把该临时链接的响应写入 downloads/<artifact_id>.zip。链接仅供本地下载，不打印、不发给私服，不自行拼接 URL。普通包和分卷均直接从 GitHub Artifact 获取。不得把 token、签名 URL、图片或 ZIP 写入服务器。不得把 artifact 存在当作图片已校验。若工具不支持下载/本地执行，记录具体阻塞，不伪造 evidence。
 
 将同一固定提交的 scripts/verify_v2_artifact.py 保存到本会话本地（可从 GitHub fetch_file 获得实际源码），使用 Pillow 和 Python 3.11+ 执行：
     python3 verify_v2_artifact.py --plan plan.json --artifacts ./downloads --out evidence.json
@@ -52,6 +52,24 @@ downloads 目录内为真实 <artifact_id>.zip 文件。它会核对外层 Artif
 
 - Quark 1007/53000/429/网络错误由原 Action 脚本自动退避。确认确切失败 Job，必要时只重跑该失败 Job 一次；不重复成功的 Job，不重新 dispatch 另一份请求。若已产出有效完整 Artifact，可直接验证发布。
 - coordinator epoch/lease 失效立即停止写入；在需要长时间处理时用 renew --round ROUND --session SESSION --author AUTHOR_ID --epoch EPOCH 续租（不写 GitHub）。本轮首次运行优先完成自己的批次，不主动扫描全局过期作者。需要接手旧作者时使用 recover，继续已有请求；不重复取回。
+- Worker 确认资源故障、或已发布任务因 Artifact 自然过期无法领取时，运行 `python3 scripts/coordinator_v2_cli.py resource-queue --round ROUND`。租约和 Artifact 均已过期的任务也会列出。对于归属本 Coordinator 的任务，使用队列返回的 task_id 和任务 epoch 获取恢复计划：
+
+    python3 scripts/coordinator_v2_cli.py resource-plan --round ROUND --task TASK --session SESSION --epoch EPOCH
+
+  每个包均有完整、有效的 Artifact 时，按第 2 节在客户端重新下载或读取实际文件，用当前版本验证器按这份计划生成新的 evidence.json。将该 JSON 作为标准输入送给：
+
+    python3 scripts/coordinator_v2_cli.py resource-restore --round ROUND --task TASK --session SESSION --epoch EPOCH
+
+  核对 `resource_restored` 回执。原始请求的 run 尚无完整有效资源时，报告具体缺少的包或卷，保持暂停。原有检查点继续保留。报告或处理故障无需重发取回请求。
+- 需要处理 Worker 已完整提交但尚未正式归档的作者时，先查询 `python3 scripts/coordinator_v2_cli.py archive-pending --round ROUND`。用本轮已登记的 Coordinator 会话执行以下命令并核对 `archived` 回执及 commit。该回执用于作者归档，Worker 续领仍需履行自己的 slot 归档步骤。
+
+    python3 scripts/coordinator_v2_cli.py archive-author --round ROUND --author AUTHOR_ID --session SESSION
+
+- 当 Worker 报告需人工复核时，按需使用只读 `python3 scripts/coordinator_v2_cli.py review-queue --round ROUND`，按任务 ID 核对作者、已保存页、尚未完成页和具体复核页。已有成果及任务原范围均保留；记录复核事项，不为这些页触发新取回或再次分派。
+- 人工作出决定后，由该作者登记的 Coordinator 会话执行以下命令，使用队列返回的任务 epoch 以及明确的处理依据。`clear` 仅用于人工确认误报后允许恢复普通处理。`exclude` 封存未完整提交的任务，保留检查点并阻止自动分配，本作者不能据此计为完整归档。尚无决定时保留待复核状态。
+
+    python3 scripts/coordinator_v2_cli.py review-resolve --round ROUND --task TASK --epoch EPOCH --session SESSION --decision DECISION --reason '人工决定及依据'
+
 - 永久预检/资源故障用 block --round ROUND --session SESSION --author AUTHOR_ID --epoch EPOCH --reason "确切原因"；临时下载失败、未完成 Action、当前工具不可用不伪装为永久故障。
 - 本轮每会话只处理一个窗口，不为凑数量继续认领；Action 未结束、Artifact 未生成或工具异常时有界检查并报告实际状态，不无限轮询。
 - 结束报告必须包含 session、op、round，实际预检作者/页数、请求 commit/run、已真实发布作者/任务/页数、仍未就绪的明确原因。禁止只报告 planned/draft，也不要自行启动 Worker。
