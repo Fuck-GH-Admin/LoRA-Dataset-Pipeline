@@ -13,7 +13,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 
 ## 启动入口（V2.1）
 
-- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)（[V2 兼容路径，同一内容](prompts/COORDINATOR_SESSION_PROMPT_V2.md)）
+- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
 - [当前服务器协作规范 V2.1](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
