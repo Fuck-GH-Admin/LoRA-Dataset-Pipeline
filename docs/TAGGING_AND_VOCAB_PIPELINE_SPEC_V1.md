@@ -1,5 +1,7 @@
 # Pixiv 全量粗标、视觉精标与 Danbooru 本地词表方案 V1
 
+> 当前部署说明：本文件 V1.2 视觉标注数据契约和质量要求不变。任务调度、Artifact 交接和词表查询的执行入口以 [V2.1 服务器协调协议](COORDINATION_V2_SERVER_PLAN.md) 为准；Worker 复用服务器固定离线词表，不再每个会话下载 Release。以下原始设计中的部署方式仅作背景。
+
 - 日期：2026-12-03
 - 本文保留整体设计。双模型粗标、SQLite 快照和查询入口见 [本地运行文档](LOCAL_TAGGING_AND_VOCAB.md)。
 - 配套：[存储与取回规范 V1.1](STORAGE_AND_TRANSFER_SPEC_V1.md)

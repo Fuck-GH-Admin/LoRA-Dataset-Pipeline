@@ -1,5 +1,7 @@
 # Pixiv 数据集存储与取回规范
 
+> 当前部署说明：原始数据与存储/传输契约不变；下文历史 GitHub 任务状态与 SHA-CAS 操作已由 [V2.1 服务器协调协议](COORDINATION_V2_SERVER_PLAN.md) 取代。服务器小包缓存是临时预取，不改变原始图片长期保存位置。
+
 - 版本：V1.1（补充超大作品与 Ugoira 例外规则）
 - 状态：**V1.1 存储契约已确定；原始元数据、Catalog、Package Manifest 与作者归档已发布。真实夸克 Package 取回已在测试分支验证；main 已合并共享、无强制加密的取回入口，并完成真实单包 Artifact 恢复。**
 - 适用仓库：`Fuck-GH-Admin/LoRA-Dataset-Pipeline`
