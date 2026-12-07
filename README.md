@@ -2,51 +2,52 @@
 
 Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据、索引、双模型粗标、词表、工具和精标结果；夸克保存原始图片归档。GPT 负责真实视觉精标。
 
-## 当前协作方式：GitHub 原生发布任务池 V1.5
+## 当前协作方式：V2.1 服务器统一调度
 
-- 不需要单一 Coordinator。任意数量的 Coordinator 使用同一提示词，各自从 metadata/author-index.jsonl 随机选择起点和作者窗口。
-- 作者认领通过 GitHub Git Tree + Commit + update_ref(expected_sha) 原子完成。撞车就跳过；分支前进但目标作者仍未认领时，刷新 main 后重试。
-- 一个作者由一个 Coordinator 负责；约 60 页以内完整交给一个 Worker，明显更大的作者按完整作品拆分。
-- 每个 Coordinator 发布同构任务。Worker 只从当前轮次发布队列和已过期的 Worker 租约索引随机认领，绝不扫描全量作者。状态转换由 scripts/coordination_protocol.cjs 原子执行；索引、状态、结果同步提交。
-- Coordinator 批次的 preflight 和 Quark Action 并行运行。不同 Coordinator 可以同时提交不同请求；没有 FIFO、全局资源池、固定 Action 槽位或外部服务器。
-- Quark 调用自动重试临时错误，最多六次、指数退避加随机抖动；永久授权/权限/路径错误快速失败。
-- 当前没有活动轮次。首个 Coordinator 通过 CAS 初始化轮次，其他 Coordinator 加入同一轮次。
+- 多个同构 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。
+- Worker 只向服务器请求一项已发布且资源有效的任务，服务器在短事务内选择和分配租约。Worker 不扫描全量作者/任务，不自行竞争 CAS。每项提交且归档步骤返回成功结果后才请求下一项。
+- 小任务会话目标 36 页、上限 40 页和 24 位不同作者；首项达到 30 页则独立执行。大作者按完整作品约 60 页划分，单件超大作品允许超过 60 页。所有任务保留独立范围、租约、epoch 和检查点；完整作者才可归档。
+- GitHub Actions 继续承担正式已发布资源的取回和 Artifact 交接，失败请求有界重试。服务器本地小包预取是独立服务，尚未接入正式 Worker 资源发布与分发，不能代替验证。
+- 活动轮次、作者/任务状态和检查点以服务器 SQLite 为准。GitHub main 只承担不可变取回请求、原始数据契约、最终完整作者成果和保留清单。旧 GitHub current-round.json 关闭是正常状态。
+- 服务器工作目录：/srv/lora-dataset-pipeline/source；部署代码分支：feat/coordination-v2-server。状态用 python3 scripts/coordinator_v2_cli.py state 或 python3 scripts/worker_v2_cli.py state 实际查询；不手动创建新轮次或直接修改 SQLite。
 
-## 启动入口
+## 启动入口（V2.1）
 
-- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
+- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)（[V2 兼容路径，同一内容](prompts/COORDINATOR_SESSION_PROMPT_V2.md)）
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
-- [Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)（保留原文件路径）
+- [当前服务器协作规范 V2.1](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
+- [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
+
+启动时连接 Bash-MCP-Tunnel 和 GitHub，使用对应完整提示词。新 Worker 使用 claim-batch，从 slot=1 开始，固定同一 session；V2.0 旧单任务入口仅供已运行会话兼容。先记录服务器实际 git rev-parse HEAD，客户端脚本从该固定提交读取。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 
 ## 必读文档
 
-1. [Pixiv 数据集存储与取回规范](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)
-2. [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)
-3. [本地粗标与 Danbooru 词表操作](docs/LOCAL_TAGGING_AND_VOCAB.md)
-4. [Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md)
+1. [当前服务器协作规范 V2.1](docs/COORDINATION_V2_SERVER_PLAN.md)（调度与执行入口的权威说明）
+2. [Pixiv 数据集存储与取回规范](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)（原始数据与传输契约）
+3. [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)（V1.2 标注契约保持不变）
+4. [本地粗标与 Danbooru 词表操作](docs/LOCAL_TAGGING_AND_VOCAB.md)
+
+[Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) 和 [旧任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md) 仅用于历史追溯。旧文档中的 GitHub 状态机、任务认领、词表部署说明不覆盖 V2.1 当前执行协议。
 
 ## 核心输入
 
 - 原始 Pixiv 元数据：metadata/db.sqlite、metadata/pixiv_downloads/、metadata/catalog.sqlite、metadata/package-manifest.jsonl。
 - 作者扫描索引：metadata/author-index.jsonl，由 scripts/build_author_index.py 从 Manifest 确定性生成；metadata/author-index-manifest.json 记录源 Manifest SHA-256。
 - 双模型粗标：tags/raw/pixiv-dual-20261203/run-manifest.json；不重跑成功粗标。
-- 离线 Danbooru：vocab/manifest.json、scripts/vocab/query.py 和固定版本 Release。
+- 离线 Danbooru：vocab/manifest.json、scripts/vocab/query.py 和固定版本 Release。正式 Worker 查询服务器已验证的词表，不重复下载。
 - 视觉数据契约 V1.2；水印只记录影响观感的大水印，小签名不算。
-- 普通 ZIP ≤450,000,000 bytes，原始传输分卷 ≤45,000,000 bytes；聚合 Artifact 超过连接器 100 MB 物化限制时按原始分卷恢复。
-- Actions Artifact 只短期中转，保留 1 天，不作为长期数据源。真实多 Coordinator 并发、真实多 Worker 精标仍需后续实际生产验收；本次不再进行固定25包测试。
+- 普通 ZIP ≤450,000,000 bytes，原始传输分卷 ≤45,000,000 bytes；Coordinator 按 90,000,000 bytes 普通包阈值选择整包或原始分卷 Artifact。
+- Actions Artifact 仅短期中转，普通包保留 1 天；不作为长期数据源。
 
 ## 当前目录约定
 
-- tasks/registry/current-round.json：共享轮次身份，不是调度器。
-- tasks/author-claims/：每轮每作者一个原子认领记录。
-- tasks/claims/：权威 Worker task；tasks/published/<round>/ 与 tasks/leased/<round>/：已发布与过期租约候选索引。通过统一模块 Git ref CAS 转换。
-- tasks/rounds/：Coordinator 随机窗口的 batch plan 和 preflight request。
+- 服务器 state/coordination.sqlite3：唯一活动协调状态，包括 rounds、authors、tasks、worker_bindings（旧入口）、worker_batch_slots、outputs 等。
 - tasks/retrieval-requests/：不可变 Quark request。
-- tasks/results/：Worker 独立结果目录。
-- active-scope-index.json、package-cache.json、retrieval-queue.json、claim-locks/：旧协议遗留，不参与 V1.4。
+- tasks/results/：完整作者的最终归档结果；tasks/registry/retained-submissions.json：保留清单，独立于活动任务状态。
+- tasks/registry/current-round.json、旧 tasks/author-claims、tasks/claims、tasks/published、tasks/leased、active-scope-index.json、retrieval-queue.json 等历史 V1.x 状态路径不得用于 V2.1 新状态写入。
 
-> 凭证永远不进入 Git、日志或 Artifact。只中转获授权的公开普通素材；quark-skill 是已保留的 vendored CLI。
+> 凭证不得进入 Git、日志或明文 Artifact。只中转获授权的普通素材。以下授权配置与 CLI 说明是管理员首次部署/故障排查参考，不是 Coordinator 或 Worker 每轮步骤；已部署服务器授权不必重新设置。
 
 ---
 

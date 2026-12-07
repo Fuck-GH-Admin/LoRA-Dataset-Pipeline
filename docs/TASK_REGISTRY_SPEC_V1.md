@@ -1,6 +1,6 @@
 # GPT 会话任务登记与协调规范 V1.1（历史协议）
 
-> **历史协议，已废弃，不可执行。** 当前唯一有效协调规范为 [Resource-First V1.5](RESOURCE_FIRST_COORDINATION_V1_2.md)（文件路径保留）。新任务只根据 current-round.json 指针，Worker 禁止 FIFO/Quark。下文只用于追溯旧设计。
+> **历史协议，已废弃，不可执行。** 当前唯一有效协调规范为 [V2.1 服务器协作规范](COORDINATION_V2_SERVER_PLAN.md)。[Resource-First V1.5](RESOURCE_FIRST_COORDINATION_V1_2.md) 同样已关闭；不得根据旧 GitHub current-round.json 初始化 V2.1。下文只用于追溯旧设计。
 
 - 状态：Coordinator/Worker 双阶段认领协议已确定
 - 核心模式：**一个或多个 Coordinator + 任意数量的同提示词 Worker**
