@@ -2,33 +2,35 @@
 
 Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据、索引、双模型粗标、词表、工具和精标结果；夸克保存原始图片归档。GPT 负责真实视觉精标。
 
-## 当前协作方式：V2.1 服务器统一调度
+## 服务器统一调度
 
 - 多个同构 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。 新会话默认随机扫描 96 位作者（兼容 16–96）；实际认领数取决于可用作者，300 页是发布工作量参考而非保证值。
-- Worker 只向服务器请求一项已发布且资源有效的任务，服务器在短事务内选择和分配租约。Worker 不扫描全量作者/任务，不自行竞争 CAS。每项提交且归档步骤返回成功结果后才请求下一项。续领时可按会话剩余能力限制下一项的待处理页数。
-- 小任务会话目标 36 页、上限 40 页和 24 位不同作者；首项达到 30 页则独立执行。大作者按完整作品约 60 页划分，单件超大作品允许超过 60 页。所有任务保留独立范围、租约、epoch 和检查点；完整作者才可归档。
+- Worker 每次领取一项任务，独立验证资源、逐页精标并保存检查点。收到任务提交和作者归档步骤的回执后，立即用相同会话领取下一项。服务端按当时可领取的已发布任务分配租约。
+- 持续领取适用于所有任务大小，会话累计的页数和作者数用作统计。大作者按完整作品约 60 页划分，单件超大作品保留完整。每项有独立的范围、租约、epoch 和检查点，作者完整提交后归档。
 - GitHub Actions 继续承担正式已发布资源的取回和 Artifact 交接，失败请求有界重试。服务器本地小包预取是独立服务，尚未接入正式 Worker 资源发布与分发，不能代替验证。
 - 活动轮次、作者/任务状态和检查点以服务器 SQLite 为准。GitHub main 只承担不可变取回请求、原始数据契约、最终完整作者成果和保留清单。旧 GitHub current-round.json 关闭是正常状态。
 - 服务器工作目录：/srv/lora-dataset-pipeline/source；部署代码分支：feat/coordination-v2-server。状态用 python3 scripts/coordinator_v2_cli.py state 或 python3 scripts/worker_v2_cli.py state 实际查询；不手动创建新轮次或直接修改 SQLite。
 
-## 启动入口（V2.1）
+## 启动入口
 
 - [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
-- [当前服务器协作规范 V2.1](docs/COORDINATION_V2_SERVER_PLAN.md)
+- [服务器协作规范](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 - [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
 
-启动时连接 Bash-MCP-Tunnel 和 GitHub，使用对应完整提示词。新 Worker 使用 claim-batch，从 slot=1 开始，固定同一 session；V2.0 旧单任务入口仅供已运行会话兼容。先记录服务器实际 git rev-parse HEAD，客户端脚本从该固定提交读取。认领前核对工具可用性，认领后只用当前任务的 plan 实测 Artifact 交接。收尾时用 `session-state` 核对最后一项的持有及保存状态。Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
+启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.2 Worker 需服务端更新至支持 `claim-next` 的提交，再从 slot 1 开始逐项续领。运行中的 V2.0 和 V2.1 会话分别沿用 `claim` 和 `claim-batch`，终态会话保持关闭。认领前核对工具可用性，认领后用当前任务的 plan 实测 Artifact 交接。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存和归档回执。
+
+Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 
 ## 必读文档
 
-1. [当前服务器协作规范 V2.1](docs/COORDINATION_V2_SERVER_PLAN.md)（调度与执行入口的权威说明）
+1. [服务器协作规范](docs/COORDINATION_V2_SERVER_PLAN.md)（调度与执行入口的权威说明）
 2. [Pixiv 数据集存储与取回规范](docs/STORAGE_AND_TRANSFER_SPEC_V1.md)（原始数据与传输契约）
 3. [粗标、GPT 校订与 Danbooru 词表设计规范](docs/TAGGING_AND_VOCAB_PIPELINE_SPEC_V1.md)（V1.2 标注契约保持不变）
 4. [本地粗标与 Danbooru 词表操作](docs/LOCAL_TAGGING_AND_VOCAB.md)
 
-[Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) 和 [旧任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md) 仅用于历史追溯。旧文档中的 GitHub 状态机、任务认领、词表部署说明不覆盖 V2.1 当前执行协议。
+[Resource-First V1.5 协作规范](docs/RESOURCE_FIRST_COORDINATION_V1_2.md) 和 [旧任务登记规范](docs/TASK_REGISTRY_SPEC_V1.md) 仅用于历史追溯。旧文档中的 GitHub 状态机、任务认领、词表部署说明不覆盖当前执行协议。
 
 ## 核心输入
 
@@ -45,7 +47,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 - 服务器 state/coordination.sqlite3：唯一活动协调状态，包括 rounds、authors、tasks、worker_bindings（旧入口）、worker_batch_slots、outputs 等。
 - tasks/retrieval-requests/：不可变 Quark request。
 - tasks/results/：完整作者的最终归档结果；tasks/registry/retained-submissions.json：保留清单，独立于活动任务状态。
-- tasks/registry/current-round.json、旧 tasks/author-claims、tasks/claims、tasks/published、tasks/leased、active-scope-index.json、retrieval-queue.json 等历史 V1.x 状态路径不得用于 V2.1 新状态写入。
+- tasks/registry/current-round.json、旧 tasks/author-claims、tasks/claims、tasks/published、tasks/leased、active-scope-index.json、retrieval-queue.json 等历史 V1.x 状态路径不得用于当前状态写入。
 
 > 凭证不得进入 Git、日志或明文 Artifact。只中转获授权的普通素材。以下授权配置与 CLI 说明是管理员首次部署/故障排查参考，不是 Coordinator 或 Worker 每轮步骤；已部署服务器授权不必重新设置。
 

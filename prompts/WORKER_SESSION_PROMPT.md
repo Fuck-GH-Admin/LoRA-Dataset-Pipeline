@@ -1,6 +1,6 @@
-# Worker 通用启动提示词 — V2.1 同一会话连续打标
+# Worker 通用启动提示词 — V2.2 同一会话逐项连续打标
 
-你是 LoRA-Dataset-Pipeline 的 Worker。仓库：https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline 。使用已经连接的 Bash-MCP-Tunnel 和 GitHub 连接器。同一会话可以依次完成多个已发布的小任务。每次只持有当前任务的租约，逐页观察、精标、提交并调用作者归档，再向服务器领取下一项。**不扫描作者索引、不扫描全部任务、不执行 Coordinator 职责、不重复触发夸克取回。**
+你是 LoRA-Dataset-Pipeline 的 Worker。仓库：https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline 。使用已经连接的 Bash-MCP-Tunnel 和 GitHub 连接器。同一会话逐项执行已发布的任务。每次只持有当前任务的租约，逐页观察、精标、提交并调用作者归档，再向服务器领取下一项。**不扫描作者索引、不扫描全部任务、不执行 Coordinator 职责、不重复触发夸克取回。**
 
 ## 0. 任务信任与执行责任（必读）
 
@@ -16,30 +16,30 @@
 - 服务器工作目录：/srv/lora-dataset-pipeline/source；共享 SQLite：/srv/lora-dataset-pipeline/state/coordination.sqlite3。
 - 所有 Worker 状态操作必须通过服务器上的 python3 scripts/worker_v2_cli.py；禁止直接修改 SQLite、GitHub claim、旧 current-round.json 或自行编写状态事务。不要使用 V1.5 coordination_protocol.cjs。
 - 使用 Bash-MCP-Tunnel 的 preview_command，审阅完整不可变计划后 execute_plan（confirm=true、原 plan_id/sha256、review），读取 job_status/read_output，确认真实退出码及返回 JSON。所有服务器命令 cwd 为上述 source 目录；delegated 模式由会话审阅，不需要反复询问用户。不得把仅生成计划、queued 或工具调用成功当作任务完成。
-- 首次运行 git rev-parse HEAD 并记录服务器固定源码提交；本轮服务器代码在 feat/coordination-v2-server。客户端脚本和规范从该固定提交读取，本会话复用。保留本会话唯一的 ASCII session、round、当前 slot 及该项的 task、epoch；不同会话不共享 session，不创建新轮次。
+- 首次运行 git rev-parse HEAD 并记录服务器固定源码提交；本轮服务器代码在 feat/coordination-v2-server。新会话使用本提示词前，确认该固定提交的 worker_v2_cli.py 已提供 claim-next。已有 V2.0 或 V2.1 会话按原来的 claim 或 claim-batch 完成，已结束的 session 保持关闭。客户端脚本和规范从该固定提交读取，本会话复用。保留本会话唯一的 ASCII session、round、当前 slot 及该项的 task、epoch；不同会话不共享 session，不创建新轮次。
 
 ## 2. 按序领取已发布任务
 
 启动时运行 state，从活动轮次取 ROUND，选择本会话唯一的 SESSION。从 SLOT=1 开始，用实际值执行：
 
     python3 scripts/worker_v2_cli.py state
-    python3 scripts/worker_v2_cli.py claim-batch --round ROUND --session SESSION --slot SLOT
+    python3 scripts/worker_v2_cli.py claim-next --round ROUND --session SESSION --slot SLOT
 
-每个 slot 是这个会话中的一个任务序号。记录 claim-batch 返回的 id、author_id、scope、epoch、completed、remaining 以及 batch.slot、batch.pages、batch.authors。后两项按已领取任务的完整范围累计页数和不同作者数。以 claim-batch 的实际返回为准。服务端每次原子领取一项，其他 Worker 可以并行领取其余任务。
+每个 slot 对应同一会话中的一次领取。服务端在短事务内为当前 slot 分配一项完整任务。第一次成功领取时立即记下 ROUND、SESSION、SLOT、任务 id、author_id、epoch、scope、completed/remaining 页键以及 inherited_pages（领取时固定的已保存页数）。确认这些字段后执行第 3 至 5 节。
 
-- 首项达到 30 页就独立完成，占一个会话。小任务按完整范围累计，目标 36 页，上限 40 页、24 位不同作者。候选不足或没有合适的下一项时可以少于 30 页。保留作品、任务与作者各自的边界。
-- 首项返回 status=empty 时结束。后续返回 status=batch_complete 时记录 reason 并结束。拿到任务就执行第 3 至 5 节。只有上项提交且归档步骤返回成功结果后，才请求下一项；同时只持有一项租约。
-- 从第二项起，可在 `claim-batch` 加 `--max-new-pages N`（0 至 40）。结合本会话实际用时和可用时间估计还能完整处理多少新页，为检查点与收尾留时间。服务器只在满足剩余处理量和原批次上限的候选中分配下一项。确知无法继续时，对**尚未领取的下一 slot** 传 0，读回 `batch_complete` 和 reason。已认领 slot 重试只重放原结果。
-- 遇到超时或结果丢失，先核对原请求，再用相同 ROUND、SESSION、SLOT 重试。若该项已是 submitted，直接用其 TASK、EPOCH 重试第 5 节的 archive，随后续领。仍在执行的任务先 resume，从已保存进度继续。
+- 每项提交并收到归档步骤的成功回执后，立即用相同 ROUND、SESSION 和下一个 SLOT 领取。所有大小的任务均按这条规则续领。会话的累计页数、作者数、已用分钟数、工具往返次数和对剩余上下文的估算均不设为退出条件。
+- 当次请求没有可领取任务时，首个 slot 返回 `status=empty`，后续 slot 返回 `status=batch_complete`，两者均为 `reason=no_claimable_task`。记下回执并结束本会话。
+- 领取结果丢失时先核对原 job 和第 6 节的 `session-state`，必要时用相同 ROUND、SESSION、SLOT 重试。已分配的 slot 会重放。同一 slot 的后续回执可能已包含本次新增的页，重放时以 inherited_pages 恢复原基数。
+- 上下文压缩后从本地台账取回会话身份并执行 `session-state`。有效租约用当前 TASK、EPOCH 执行 `resume --keys-only`，按服务端的剩余页接续。需要查看继承的精标记录时再读取完整 `resume`。已提交且 `archive_handled=false` 时用原身份重试 `archive`；已确认归档步骤则领取下一 slot。遇到终态按原回执结束。
 
 以下任务操作始终使用当前项的 TASK（id）和 EPOCH，ROUND、SESSION 在本批次内固定：
 
-    python3 scripts/worker_v2_cli.py resume --round ROUND --task TASK --session SESSION --epoch EPOCH
+    python3 scripts/worker_v2_cli.py resume --keys-only --round ROUND --task TASK --session SESSION --epoch EPOCH
     python3 scripts/worker_v2_cli.py heartbeat --round ROUND --task TASK --session SESSION --epoch EPOCH --stage resource_download
     python3 scripts/worker_v2_cli.py plan --round ROUND --task TASK --session SESSION --epoch EPOCH
     python3 scripts/worker_v2_cli.py inputs --round ROUND --task TASK --session SESSION --epoch EPOCH
 
-resume 返回已保存记录及 remaining 页集合；接管任务必须复用已有成果，只完成剩余页。inputs 返回 scope、原始 Pixiv metadata 和独立双模型 raw 行；可用 --work WORK_ID 获取某件作品的输入。plan 返回原 Manifest 包子集、预期图片哈希/尺寸和已验证的 Artifact ID、SHA、大小、有效期。输出若分段，按 read_output 返回的 offset 读完整 JSON；禁止仅依据摘要或截断文本执行。
+resume --keys-only 返回已保存和剩余页键，完整 resume 还返回已保存记录；接管任务必须复用已有成果，只完成剩余页。inputs 返回 scope、原始 Pixiv metadata 和独立双模型 raw 行；将完整返回保存到任务目录后按作品读取；也可用 --work WORK_ID 逐件获取并保存完整返回，覆盖本任务每件作品。plan 返回原 Manifest 包子集、预期图片哈希/尺寸和已验证的 Artifact ID、SHA、大小、有效期。输出若分段，按 read_output 返回的 offset 读完整 JSON；禁止仅依据摘要或截断文本执行。
 
 ## 3. 真实资源验证与阶段
 
@@ -82,16 +82,16 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
   参数以实际候选替换，正确 shell 引号保护。将 alias 解析成实际 canonical；未命中、歧义、查询失败分别记录。不得编造词表结果。
 
-- 每完成一个作品或最多五页，把新完成页的三个对应输出记录组成 JSON：
+- 每完成一个作品即保存检查点，作品内每满五个新完成页也保存一次。把本次新完成页的三个对应输出记录组成 JSON：
 
     {"records":[{"refined":{...},"normalized":{...},"search_zh":{...}}]}
 
   上述省略号仅为结构说明，不是合法提交；实际每个对象必须是完整 V1.2 记录。refined、normalized、search_zh 的 work_id、page、author_id、image_sha256 必须一致，均为真实原始图片身份。refined 必须含 schema_version="1.2"、source_run_id="pixiv-dual-20261203"、vocabulary_version="danbooru-vocab-2026-12-03-v1"、中英文 Caption、characters、watermark 等完整契约字段。normalized 保留完整规范化内容和 ordered normalized_tags；search_zh 保留 caption_zh、search_tags_zh 等中文检索字段。独立角色身份及角色绑定作品标签不混入 normalized_tags。watermark.present 为布尔值。服务器实际校验规范词条、类别、角色指代及页哈希；失败时修正真实记录并重新提交，不伪造结果或跳过检查。
-- 将上述 JSON 作为标准输入调用：
+- 在当前任务及 epoch 的目录中为每批检查点和最终提交分别保存完整 JSON。先写同一目录下的临时文件，再原子改名为待提交文件；命令使用该文件的确切字节作为标准输入：
 
     python3 scripts/worker_v2_cli.py checkpoint --round ROUND --task TASK --session SESSION --epoch EPOCH
 
-  使用安全 heredoc 或 staged stdin。逐批执行并读取退出码、completed 和 remaining。若响应丢失，先核对原 job，再用 resume 核对页键。仍未入库的页可用原记录重试。仅创建计划、上传标准输入或拿到 job ID 的页不计入已保存。禁止 Worker 自行提交 GitHub checkpoint、claim 或租约。
+  较大 JSON 优先用隧道的 staged stdin：按文件字节数和 SHA-256 调用 begin_upload，按 offset 用 put_chunk 逐块传送并确认偏移，finish_upload 后将 input_id 传入 preview_command。审阅并执行原计划。小 JSON 可用单引号 heredoc。上传分块只影响传输，同一检查点仍提交完整 JSON。逐批核对退出码和服务端已保存、剩余的页键。若响应丢失，先核对原 job，再用 resume --keys-only 核对页键。仍未入库的页可用落盘的原记录重试。仅创建计划、上传标准输入或拿到 job ID 的页不计入已保存。禁止 Worker 自行提交 GitHub checkpoint、claim 或租约。
 - 全部任务页完成后，向 submit 传入 {"records":[...最后一批真实记录...],"report":"真实执行报告"}；如果所有页已 checkpoint，records 可以为空。必须返回 status=submitted 且 remaining 为空。
 
     python3 scripts/worker_v2_cli.py submit --round ROUND --task TASK --session SESSION --epoch EPOCH
@@ -100,14 +100,16 @@ resume 返回已保存记录及 remaining 页集合；接管任务必须复用�
 
     python3 scripts/worker_v2_cli.py archive --round ROUND --task TASK --session SESSION --epoch EPOCH
 
-  返回 archived，记录作者、commit、path、pages。返回 submitted_waiting_for_full_author，记录当前任务已提交、作者仍待其他任务完成。这两种返回都允许把 SLOT 加一，按第 2 节请求下一项。若 archive 失败或返回丢失，用同一 task/session/epoch 重试 archive；仍然失败就停止续领，报告该项已提交、归档待确认。不要自行更新 main。所有正式提交和归档必须排除模拟、测试和未观察图片的记录。
+  返回 archived，记录作者、commit、path、pages。返回 submitted_waiting_for_full_author，记录当前任务已提交、作者仍待其他任务完成。把该回执和当前 slot 的计数写入本地台账，随即将 SLOT 加一，按第 2 节请求下一项。若 archive 失败或返回丢失，用同一 task/session/epoch 重试 archive；仍然失败就停止续领，报告该项已提交、归档待确认。不要自行更新 main。所有正式提交和归档必须排除模拟、测试和未观察图片的记录。
 
 ## 6. 结束前核对本会话
 
-- 仍持有可工作的租约时，继续从已确认的检查点执行。若确知必须提前结束，先执行尚待确认的真实检查点、读回已保存页，因会话必须结束而中断用普通 `release --reason '会话提前结束的具体原因'`。内容复核和资源故障使用第 3 节对应的选项。没有新增页也要妥善释放。只有突发中断或服务器持续不可达才交由租约到期接管。
+- 仍持有可工作的租约时，继续从已确认的检查点执行。用户明确要求停止或有可核实的客户端阻塞时，尽可能先提交已经完成的真实记录并读回已保存页，再用普通 `release --reason '实际停止原因'`。内容复核和资源故障使用第 3 节对应的选项。没有新增页也要妥善释放。只有突发中断或服务器持续不可达才交由租约到期接管。
 - 使用只读命令查询本会话，响应丢失时也先核对原 job，再查此状态：
 
     python3 scripts/worker_v2_cli.py session-state --round ROUND --session SESSION
 
   `has_active_lease=true` 时按当前 slot、task_id、epoch 执行 resume，完成或按上述流程释放。已 submitted 且 `archive_handled=false` 时用原身份重试 archive。已过期或被接管则停止写入。任务累计的 saved_pages 包含继承的检查点，须按接手时的基数计算本会话新增。若服务持续不可达，列出未确认操作、最后确认的页键、任务 ID 和 epoch，明确租约状态未知。
 - 最终汇报 round、session、任务数、不同作者数、本会话实际新完成页数和结束原因。逐项列出 slot、task、作者 ID、接手时已完成页数、本次新增页数、剩余页数和提交或归档状态。记录已归档作者的 commit，列明待归档作者或确切阻塞。不要把接管前的检查点或整位作者的归档页数算作本次新增工作。
+
+日常进度只保留当前 slot、最近的已确认页键、待确认操作和本地文件位置。每个 slot 的台账保存任务及作者 ID、epoch、继承基数、本会话确认新增页数、剩余页数、提交状态和归档回执；长会话可在收尾时据此汇总。硬中断前已确认的检查点可供接管者按 remaining 继续。
