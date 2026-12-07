@@ -5,7 +5,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 ## 当前协作方式：V2.1 服务器统一调度
 
 - 多个同构 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。 新会话默认随机扫描 96 位作者（兼容 16–96）；实际认领数取决于可用作者，300 页是发布工作量参考而非保证值。
-- Worker 只向服务器请求一项已发布且资源有效的任务，服务器在短事务内选择和分配租约。Worker 不扫描全量作者/任务，不自行竞争 CAS。每项提交且归档步骤返回成功结果后才请求下一项。
+- Worker 只向服务器请求一项已发布且资源有效的任务，服务器在短事务内选择和分配租约。Worker 不扫描全量作者/任务，不自行竞争 CAS。每项提交且归档步骤返回成功结果后才请求下一项。续领时可按会话剩余能力限制下一项的待处理页数。
 - 小任务会话目标 36 页、上限 40 页和 24 位不同作者；首项达到 30 页则独立执行。大作者按完整作品约 60 页划分，单件超大作品允许超过 60 页。所有任务保留独立范围、租约、epoch 和检查点；完整作者才可归档。
 - GitHub Actions 继续承担正式已发布资源的取回和 Artifact 交接，失败请求有界重试。服务器本地小包预取是独立服务，尚未接入正式 Worker 资源发布与分发，不能代替验证。
 - 活动轮次、作者/任务状态和检查点以服务器 SQLite 为准。GitHub main 只承担不可变取回请求、原始数据契约、最终完整作者成果和保留清单。旧 GitHub current-round.json 关闭是正常状态。
@@ -19,7 +19,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 - [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
 
-启动时连接 Bash-MCP-Tunnel 和 GitHub，使用对应完整提示词。新 Worker 使用 claim-batch，从 slot=1 开始，固定同一 session；V2.0 旧单任务入口仅供已运行会话兼容。先记录服务器实际 git rev-parse HEAD，客户端脚本从该固定提交读取。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
+启动时连接 Bash-MCP-Tunnel 和 GitHub，使用对应完整提示词。新 Worker 使用 claim-batch，从 slot=1 开始，固定同一 session；V2.0 旧单任务入口仅供已运行会话兼容。先记录服务器实际 git rev-parse HEAD，客户端脚本从该固定提交读取。认领前核对工具可用性，认领后只用当前任务的 plan 实测 Artifact 交接。收尾时用 `session-state` 核对最后一项的持有及保存状态。Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 
 ## 必读文档
 

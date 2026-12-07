@@ -126,7 +126,10 @@ def verify(plan,downloads,images_out=None):
     for entry in plan["packages"]:
         with tempfile.TemporaryDirectory(prefix="v2-package-verify-") as d:
             out.append(verify_entry(entry,downloads,Path(d),images_out,scope))
-    return {"round_id":plan["round_id"],"author_id":plan["author_id"],"manifest_sha256":plan["manifest_sha256"],"packages":out}
+    evidence = {"round_id":plan["round_id"],"author_id":plan["author_id"],"manifest_sha256":plan["manifest_sha256"],"packages":out}
+    if "resource_recovery" in plan:
+        evidence["resource_recovery"] = plan["resource_recovery"]
+    return evidence
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plan",type=Path,required=True);p.add_argument("--artifacts",type=Path,required=True);p.add_argument("--out",type=Path,required=True)

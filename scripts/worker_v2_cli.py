@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Production Worker entrypoint for single-task and sequential batch sessions."""
-import argparse, datetime as dt, fcntl, hashlib, json, re, sqlite3, subprocess, sys
+import argparse, datetime as dt, hashlib, json, re, sqlite3, subprocess, sys
 from pathlib import Path
-from coordination_v2 import Core, DB, ROOT, VOCAB, SOURCE, ProtocolError, obj, scope_keys, key
-from coordinator_v2_cli import gh, manifest, REPO, MANIFEST_SHA, need
-sys.path.insert(0,str(SOURCE/"scripts/vocab"))
+from coordination_v2 import Core, DB, ROOT, VOCAB, LEASE, ProtocolError, obj, scope_keys, key
+from coordinator_v2_cli import archive_complete_author, manifest, MANIFEST_SHA, need
+sys.path.insert(0,str(Path(__file__).resolve().parent/"vocab"))
 from query import open_vocab, resolve_one, version
 
 def read_input():
@@ -65,6 +65,21 @@ def inputs(c,rid,tid,session,epoch,work=None):
     return x
 
 def verified(c,rid,tid,session,epoch,e):
+    need(isinstance(e,dict),"resource evidence must be an object")
+    digest = hashlib.sha256(obj(e).encode()).hexdigest()
+    def replay():
+        row = c.db.execute("""SELECT json_extract(detail,'$.evidence_sha256') FROM events
+            WHERE round_id=? AND actor=? AND action='worker_resource_verified' AND entity=?
+              AND json_extract(detail,'$.epoch')=? LIMIT 1""", (rid,session,tid,epoch)).fetchone()
+        if row:
+            need(row[0] == digest, "conflicting resource verification for this lease")
+        return bool(row)
+    result = {"status":"resource_verified","task_id":tid,"epoch":epoch}
+    # A lost success response must not reset a later stage or renew a lease.
+    with c.tx():
+        c.owned_task(rid,tid,session,epoch)
+        if replay():
+            return result
     p=plan(c,rid,tid,session,epoch)
     need(e.get("round_id")==rid and e.get("author_id")==p["author_id"] and e.get("manifest_sha256")==MANIFEST_SHA,"invalid evidence identity")
     need(len(e.get("packages",[]))==len(p["packages"]),"evidence package count")
@@ -81,15 +96,21 @@ def verified(c,rid,tid,session,epoch,e):
         need(seen==want,"page evidence mismatch")
     with c.tx():
         c.owned_task(rid,tid,session,epoch)
-        c.event(rid,session,"worker_resource_verified",tid,{"epoch":epoch,"evidence_sha256":hashlib.sha256(obj(e).encode()).hexdigest()})
-        c.db.execute("UPDATE tasks SET status='running',stage='resource_verified',lease=? WHERE id=?",(c.clock()+10800,tid))
-    return {"status":"resource_verified","task_id":tid,"epoch":epoch}
+        if replay():
+            return result
+        for entry in p["packages"]:
+            current = package_evidence(c,rid,entry["package"]["package_id"])
+            need(artifact_live(current) and current["artifacts"] == entry["artifacts"],
+                 "resource registration changed; retrieve the current task plan")
+        c.event(rid,session,"worker_resource_verified",tid,{"epoch":epoch,"evidence_sha256":digest})
+        c.db.execute("UPDATE tasks SET status='running',stage='resource_verified',lease=? WHERE id=?",(c.clock()+LEASE,tid))
+    return result
 
 def has_verification(c,rid,tid,session,epoch):
     return bool(c.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='worker_resource_verified' AND entity=? AND json_extract(detail,'$.epoch')=? LIMIT 1",(rid,session,tid,epoch)).fetchone())
 
 def checkpoint(c,rid,tid,session,epoch,payload,complete):
-    t=task(c,rid,tid,session,epoch,submitted=complete)
+    t=task(c,rid,tid,session,epoch,submitted=True)
     need(has_verification(c,rid,tid,session,epoch),"independent resource verification required")
     records=payload.get("records");need(isinstance(records,list),"records list required")
     aid=t["author_id"]
@@ -124,67 +145,26 @@ def checkpoint(c,rid,tid,session,epoch,payload,complete):
     finally:vocab.close()
     return c.save(rid,tid,session,epoch,records,complete,payload.get("report"))
 
-def release(c,rid,tid,session,epoch,reason,unavailable):
-    # Same transaction as release, and stop another worker immediately reclaiming known-bad resources.
-    with c.tx():
-        c.owned_task(rid,tid,session,epoch)
-        need(bool(reason.strip()),"reason required")
-        c.db.execute("UPDATE tasks SET status='ready',owner=NULL,lease=0,stage=?,reason=? WHERE id=?",("resource_unavailable" if unavailable else "released",reason,tid))
-        c.event(rid,session,"release",tid,{"reason":reason,"resource_unavailable":unavailable})
-    return {"status":"released","task_id":tid,"resource_unavailable":unavailable}
+def resume(c, rid, tid, session, epoch):
+    # Keep ownership, page keys and records in the same read snapshot during concurrent saves/takeovers.
+    with c.snapshot():
+        receipt = c.detail(task(c, rid, tid, session, epoch, submitted=True))
+        rows = c.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? ORDER BY work_id,page", (tid,))
+        receipt["records"] = [{name: json.loads(row[name]) for name in row.keys()} for row in rows]
+    return receipt
 
-def raw_remote(path,ref):
-    return subprocess.check_output(["gh","api","-H","Accept: application/vnd.github.raw+json",f"repos/{REPO}/contents/{path}?ref={ref}"],timeout=45)
 
-def archive(c,rid,tid,session,epoch):
-    need(c.path.resolve()==DB.resolve(),"production archive disabled for test database")
-    t=task(c,rid,tid,session,epoch,submitted=True)
-    need(t["status"]=="submitted","task not submitted")
-    aid=t["author_id"]
-    a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
-    if a["status"] not in ("complete","archived"):
-        with c.tx():
-            c.active(rid)
-            c.mark_batch_archived(rid,session,tid,epoch)
-        return {"status":"submitted_waiting_for_full_author","author_id":aid}
-    files=c.export_author(rid,aid); author=json.loads(a["scope"])
-    path=f"tasks/results/{rid}-author-{aid}/"
-    pages=[{"work_id":w["work_id"],"page":p} for w in author["works"] for p in w["page_numbers"]]
-    scope={"author_ids":[aid],"work_ids":[w["work_id"] for w in author["works"]],"package_ids":author["package_ids"],"pages":pages,"complete_author":True,"asset_types":["image_zip"]}
-    files["task.json"]=obj({"schema_version":"1.3","round_id":rid,"author_id":aid,"status":"submitted","scope":scope,"source_run_id":"pixiv-dual-20261203","vocabulary_version":VOCAB,"manifest_sha256":MANIFEST_SHA})+"\n"
-    hashes={k:hashlib.sha256(v.encode()).hexdigest() for k,v in files.items()}
-    entry={"task_id":rid+"-author-"+str(aid),"author_id":aid,"original_round_id":rid,"status":"submitted","scope":scope,"inputs":{"manifest_sha256":MANIFEST_SHA,"source_run_id":"pixiv-dual-20261203","vocabulary_version":VOCAB,"schema_version":"1.2"},"output_path":path,"output_sha256":hashes,"result_commit":None,"result_commit_lookup":"Git history at output_path/task.json"}
-    regpath="tasks/registry/retained-submissions.json"
-    with (ROOT/"state/github-dispatch.lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
-        parent=gh("git/ref/heads/main")["object"]["sha"]
-        ledger=json.loads(raw_remote(regpath,parent));old=[v for v in ledger["submissions"] if v["author_id"]==aid]
-        if old:
-            need(len(old)==1 and old[0]["output_path"]==path and old[0].get("output_sha256")==hashes,"retained-author archive conflict")
-        else:
-            ledger["submissions"].append(entry)
-            ledger["submission_count"]=len(ledger["submissions"])
-            ledger["page_count"]=sum(len(scope_keys(v["scope"])) for v in ledger["submissions"])
-            ledger["source_commit"]=parent
-            tree=gh("git/commits/"+parent)["tree"]["sha"]
-            changes=[{"path":path+k,"mode":"100644","type":"blob","content":v} for k,v in files.items()]
-            changes.append({"path":regpath,"mode":"100644","type":"blob","content":json.dumps(ledger,ensure_ascii=False,indent=2)+"\n"})
-            tree=gh("git/trees","POST",{"base_tree":tree,"tree":changes})["sha"]
-            commit=gh("git/commits","POST",{"message":f"V2 archive complete author {aid} ({len(pages)} pages)","tree":tree,"parents":[parent]})["sha"]
-            gh("git/refs/heads/main","PATCH",{"sha":commit,"force":False})
-            parent=commit
-        for k,v in hashes.items():
-            need(hashlib.sha256(raw_remote(path+k,parent)).hexdigest()==v,"archive readback mismatch")
-        hist=gh("commits?sha="+parent+"&path="+path+"task.json&per_page=1")
-        need(bool(hist),"archive history missing")
-        receipt=hist[0]["sha"]
+def archive(c, rid, tid, session, epoch):
+    need(c.path.resolve() == DB.resolve(), "production archive disabled for test database")
     with c.tx():
-        c.active(rid)
-        c.db.execute("UPDATE authors SET status='archived' WHERE round_id=? AND author_id=? AND status IN ('complete','archived')",(rid,aid))
-        c.db.execute("INSERT OR IGNORE INTO retained VALUES(?,?,?)",(aid,len(pages),obj({**entry,"result_commit":receipt})))
-        c.event(rid,session,"archive",aid,{"commit":receipt,"path":path,"pages":len(pages)})
-        c.mark_batch_archived(rid,session,tid,epoch)
-    return {"status":"archived","author_id":aid,"pages":len(pages),"commit":receipt,"path":path}
+        t = task(c, rid, tid, session, epoch, submitted=True)
+        need(t["status"] == "submitted", "task not submitted")
+        aid = t["author_id"]
+        a = c.db.execute("SELECT status FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
+        if a["status"] not in ("complete", "archived"):
+            c.mark_batch_archived(rid, session, tid, epoch)
+            return {"status": "submitted_waiting_for_full_author", "author_id": aid}
+    return archive_complete_author(c, rid, aid, session, (tid, epoch))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",type=Path,default=DB)
@@ -194,33 +174,44 @@ def main():
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
     q.add_argument("--slot",type=int,required=True)
+    q.add_argument("--max-new-pages", type=int, help="remaining page budget for a follow-up slot (0 closes after archive)")
+    q=sub.add_parser("session-state",help="read only this session's latest assignment and lease")
+    q.add_argument("--round",required=True)
+    q.add_argument("--session",required=True)
     for cmd in ("plan","inputs","resume","resource-verified","heartbeat","checkpoint","submit","release","archive"):
         q=sub.add_parser(cmd);q.add_argument("--round",required=True);q.add_argument("--task",required=True);q.add_argument("--session",required=True);q.add_argument("--epoch",type=int,required=True)
         if cmd=="inputs":q.add_argument("--work",type=int)
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
-        if cmd=="release":q.add_argument("--reason",required=True);q.add_argument("--resource-unavailable",action="store_true")
+        if cmd=="release":
+            q.add_argument("--reason",required=True)
+            disposition=q.add_mutually_exclusive_group()
+            disposition.add_argument("--resource-unavailable",action="store_true")
+            disposition.add_argument("--review-page",nargs=2,type=int,action="append",default=[],metavar=("WORK_ID","PAGE"))
     a=p.parse_args();c=Core(a.db)
     try:
         if a.command=="state":
-            r=c.status();rid=c.active_id()
-            if rid:r["claimable_artifact_tasks"]=len(candidates(c,rid))
+            with c.snapshot():
+                r=c.status();rid=c.active_id()
+                if rid:r["claimable_artifact_tasks"]=len(candidates(c,rid))
         elif a.command=="claim":
             r=c.claim(a.round,a.session,candidates(c,a.round)) or {"status":"empty"}
         elif a.command=="claim-batch":
-            r=c.claim_batch(a.round,a.session,a.slot,candidates(c,a.round))
+            eligible=[] if a.max_new_pages == 0 else candidates(c,a.round)
+            r=c.claim_batch(a.round,a.session,a.slot,eligible,a.max_new_pages)
+        elif a.command=="session-state":
+            with c.snapshot():
+                r=c.session_state(a.round,a.session)
         else:
             rid,tid,session,epoch=a.round,a.task,a.session,a.epoch
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
             elif a.command=="inputs":r=inputs(c,rid,tid,session,epoch,a.work)
-            elif a.command=="resume":
-                t=task(c,rid,tid,session,epoch,submitted=True);r=c.detail(t)
-                r["records"]=[{k:json.loads(x[k]) for k in ("refined","normalized","search_zh")} for x in c.db.execute("SELECT * FROM outputs WHERE task_id=? ORDER BY work_id,page",(tid,))]
+            elif a.command=="resume":r=resume(c,rid,tid,session,epoch)
             elif a.command=="resource-verified":r=verified(c,rid,tid,session,epoch,read_input())
             elif a.command=="heartbeat":
                 if a.stage!="resource_download":need(has_verification(c,rid,tid,session,epoch),"verification required")
                 c.heartbeat(rid,tid,session,epoch,a.stage);r={"status":"running","stage":a.stage}
             elif a.command in ("checkpoint","submit"):r=checkpoint(c,rid,tid,session,epoch,read_input(),a.command=="submit")
-            elif a.command=="release":r=release(c,rid,tid,session,epoch,a.reason,a.resource_unavailable)
+            elif a.command=="release":r=c.release(rid,tid,session,epoch,a.reason,a.resource_unavailable,a.review_page)
             elif a.command=="archive":r=archive(c,rid,tid,session,epoch)
         print(obj(r))
     finally:c.close()

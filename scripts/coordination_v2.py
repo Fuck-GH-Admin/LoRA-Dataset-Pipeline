@@ -72,6 +72,15 @@ def scope_keys(scope):
     return {(p["work_id"], p["page"]) for p in scope["pages"]}
 
 
+def page_pairs(values):
+    pairs = set()
+    for pair in values:
+        require(isinstance(pair, (list, tuple)) and len(pair) == 2, "expected work_id and page")
+        item = key({"work_id": pair[0], "page": pair[1]})
+        require(item not in pairs, "duplicate page")
+        pairs.add(item)
+    return [list(pair) for pair in sorted(pairs)]
+
 def read_jsonl(path):
     with Path(path).open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
@@ -126,6 +135,7 @@ CREATE TABLE IF NOT EXISTS outputs(
 CREATE TABLE IF NOT EXISTS events(
  seq INTEGER PRIMARY KEY AUTOINCREMENT, at REAL NOT NULL, round_id TEXT NOT NULL,
  actor TEXT NOT NULL, action TEXT NOT NULL, entity TEXT, detail TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS task_events_by_action ON events(round_id,entity,action,seq);
 """
 
 
@@ -158,6 +168,13 @@ class Core:
         except BaseException:
             self.db.rollback()
             raise
+
+    @contextlib.contextmanager
+    def snapshot(self):
+        """Read a consistent view across queries without acquiring a write lock."""
+        with self.db:
+            self.db.execute("BEGIN")
+            yield
 
     def active_id(self):
         row = self.db.execute("SELECT id FROM rounds WHERE active=1").fetchone()
@@ -290,6 +307,11 @@ class Core:
     def block_author(self, rid, aid, session, epoch, reason, excluded=False):
         require(isinstance(reason, str) and reason.strip(), "reason required")
         with self.tx():
+            self.active(rid)
+            prior = self.db.execute("SELECT status,owner,epoch,reason FROM authors WHERE round_id=? AND author_id=?",
+                                    (rid,aid)).fetchone()
+            if prior and tuple(prior) == ("excluded" if excluded else "blocked", session, epoch, reason):
+                return
             self.owned_author(rid, aid, session, epoch)
             self.db.execute("UPDATE authors SET status=?,reason=?,lease=0 WHERE round_id=? AND author_id=?",
                             ("excluded" if excluded else "blocked", reason, rid, aid))
@@ -300,11 +322,41 @@ class Core:
     def task_rows(self, rid, aid):
         return list(self.db.execute("SELECT * FROM tasks WHERE round_id=? AND author_id=? ORDER BY id", (rid, aid)))
 
-    def publish(self, rid, aid, session, epoch):
-        # Only the trusted resource verifier may insert preflight/package/page evidence.
-        # No CLI endpoint permits client-supplied evidence to be marked verified.
+    def write_verified_packages(self, rid, prepared):
+        """Persist validated evidence inside the caller's publish or recovery transaction."""
+        require(self.db.in_transaction, "verified evidence requires a transaction")
+        for pid, evidence, pages in prepared:
+            prior = self.db.execute(
+                "SELECT evidence FROM verified_packages WHERE round_id=? AND package_id=?", (rid, pid)
+            ).fetchone()
+            if prior:
+                previous = load(prior[0])
+                require(all(previous.get(field) == evidence[field] for field in ("archive_sha256", "archive_bytes")),
+                        "registered package content changed")
+            self.db.execute("""INSERT INTO verified_packages VALUES(?,?,?)
+                               ON CONFLICT(round_id,package_id) DO UPDATE SET evidence=excluded.evidence""",
+                            (rid, pid, obj(evidence)))
+            for page in pages:
+                work_id, number = key(page)
+                path = "github-artifact:" + str(evidence["artifacts"][0]["id"]) + "#" + page["filename"]
+                changed = self.db.execute("""INSERT INTO verified_pages VALUES(?,?,?,?,?,?)
+                    ON CONFLICT(round_id,work_id,page) DO UPDATE SET image_path=excluded.image_path
+                    WHERE verified_pages.sha256=excluded.sha256 AND verified_pages.package_id=excluded.package_id""",
+                    (rid, work_id, number, page["sha256"], pid, path))
+                require(changed.rowcount == 1, "registered page content or package changed")
+
+    def publish(self, rid, aid, session, epoch, prepared=None):
+        # Publish resources and claimable tasks in one transaction, including concurrent retries.
         with self.tx():
-            a = self.owned_author(rid, aid, session, epoch)
+            self.active(rid)
+            prior = self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
+            if prior and prior["status"] in ("ready", "complete", "archived"):
+                require(prior["owner"] == session and prior["epoch"] == epoch, "coordinator fenced")
+                return prior["status"]
+            self.owned_author(rid, aid, session, epoch)
+            if prepared is not None:
+                self.write_verified_packages(rid, prepared)
+                self.event(rid, session, "resource_verified", aid, {"packages": len(prepared)})
             tasks = self.task_rows(rid, aid)
             require(tasks and all(t["status"] == "draft" for t in tasks), "invalid task states")
             for t in tasks:
@@ -323,6 +375,7 @@ class Core:
             self.db.execute("UPDATE authors SET status='ready',lease=0 WHERE round_id=? AND author_id=?", (rid, aid))
             self.db.execute("UPDATE tasks SET status='ready' WHERE round_id=? AND author_id=?", (rid, aid))
             self.event(rid, session, "publish", aid, {"tasks": len(tasks)})
+            return "ready"
 
     def detail(self, task):
         t = dict(task)
@@ -332,12 +385,16 @@ class Core:
         t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
         return t
 
-    def _pick_task(self, rid, eligible_ids, pages=0, authors=()):
+    def _pick_task(self, rid, eligible_ids, pages=0, authors=(), max_new_pages=None):
         query = """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
                    WHERE t.round_id=:rid AND a.status='ready' AND t.stage IS NOT 'resource_unavailable' AND
                    (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=:now))
                    AND (:eligible IS NULL OR t.id IN (SELECT value FROM json_each(:eligible)))"""
         params = {"rid": rid, "now": self.clock(), "eligible": None if eligible_ids is None else obj(eligible_ids)}
+        if max_new_pages is not None:
+            query += """ AND json_array_length(t.scope,'$.pages') -
+                         (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) <= :max_new_pages"""
+            params["max_new_pages"] = max_new_pages
         if pages:
             query += """ AND json_array_length(t.scope,'$.pages') <= :max_task_pages
                          AND (:authors IS NULL OR t.author_id IN (SELECT value FROM json_each(:authors)))
@@ -376,10 +433,13 @@ class Core:
             self.db.execute("INSERT INTO worker_bindings VALUES(?,?,?)", (rid, session, t["id"]))
             return self._assign_task(rid, session, t)
 
-    def claim_batch(self, rid, session, slot, eligible_ids):
+    def claim_batch(self, rid, session, slot, eligible_ids, max_new_pages=None):
         """One lease at a time. (round, session, slot) is the idempotency key."""
         identity(session)
         require(type(slot) is int and 1 <= slot <= BATCH_MAX_PAGES + 1, "invalid batch slot")
+        if max_new_pages is not None:
+            require(slot > 1 and type(max_new_pages) is int and 0 <= max_new_pages <= BATCH_MAX_PAGES,
+                    "max-new-pages requires a follow-up slot and a value from 0 to 40")
         with self.tx():
             self.active(rid)
             require(not self.db.execute("SELECT 1 FROM worker_bindings WHERE round_id=? AND session=?",
@@ -409,8 +469,10 @@ class Core:
                 reason = "standalone"
             elif pages >= BATCH_TARGET:
                 reason = "target_reached"
+            elif max_new_pages == 0:
+                reason = "session_capacity"
             else:
-                task = self._pick_task(rid, eligible_ids, pages, authors)
+                task = self._pick_task(rid, eligible_ids, pages, authors, max_new_pages)
                 if task is not None:
                     result = self._assign_task(rid, session, task)
                     size = len(result["scope"]["pages"])
@@ -418,7 +480,10 @@ class Core:
                                        VALUES(?,?,?,?,?,?)""", (rid, session, slot, result["id"], result["epoch"], size))
                     authors.add(task["author_id"])
                     return {**result, "batch": {"slot": slot, "pages": pages + size, "authors": len(authors)}}
-                reason = "no_fit" if pages else "empty"
+                if max_new_pages is not None:
+                    reason = "no_fit_within_capacity"
+                else:
+                    reason = "no_fit" if pages else "empty"
             self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,pages,stop_reason)
                                VALUES(?,?,?,0,?)""", (rid, session, slot, reason))
             return {"status": "batch_complete" if pages else "empty", "reason": reason, "batch": batch}
@@ -427,6 +492,52 @@ class Core:
         """Record either successful archive outcome in the caller's archive transaction."""
         self.db.execute("""UPDATE worker_batch_slots SET archive_handled=1
                            WHERE round_id=? AND session=? AND task_id=? AND epoch=?""", (rid, session, tid, epoch))
+
+    def session_state(self, rid, session):
+        """Read the latest assignment, progress and ownership in one SQLite snapshot."""
+        identity(session)
+        self.active(rid)
+        row = self.db.execute("""
+            WITH bindings AS (
+                SELECT slot, task_id, epoch, archive_handled, stop_reason FROM worker_batch_slots
+                WHERE round_id=:rid AND session=:session
+                UNION ALL
+                SELECT 1, b.task_id,
+                       (SELECT json_extract(detail,'$.epoch') FROM events
+                        WHERE round_id=b.round_id AND actor=b.session AND entity=b.task_id AND action='claim'
+                        ORDER BY seq DESC LIMIT 1), NULL, NULL
+                FROM worker_bindings b WHERE b.round_id=:rid AND b.session=:session
+            )
+            SELECT b.*, t.epoch AS task_epoch, t.owner, t.status AS task_status, t.stage, t.lease,
+                   json_array_length(t.scope,'$.pages') AS pages,
+                   (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) AS saved_pages
+            FROM bindings b LEFT JOIN tasks t ON t.id=b.task_id ORDER BY b.slot DESC LIMIT 1
+        """, {"rid": rid, "session": session}).fetchone()
+        result = {"round_id": rid, "session": session, "has_active_lease": False}
+        if row is None:
+            return {**result, "status": "not_started"}
+        result["slot"] = row["slot"]
+        if row["stop_reason"]:
+            return {**result, "status": "empty" if row["slot"] == 1 else "batch_complete",
+                    "reason": row["stop_reason"]}
+
+        epoch = row["epoch"]
+        result.update(task_id=row["task_id"], epoch=epoch)
+        if row["task_epoch"] != epoch or row["owner"] not in (None, session):
+            return {**result, "status": "fenced"}
+        result.update(task_status=row["task_status"],
+                      stage=row["stage"], saved_pages=row["saved_pages"],
+                      remaining_pages=row["pages"] - row["saved_pages"],
+                      archive_handled=None if row["archive_handled"] is None else bool(row["archive_handled"]))
+        if row["owner"] is None:
+            status = "released"
+        elif row["task_status"] == "submitted":
+            status = "submitted"
+        else:
+            result["lease_until"] = row["lease"]
+            result["has_active_lease"] = row["task_status"] in ("claimed", "running") and row["lease"] > self.clock()
+            status = "active_lease" if result["has_active_lease"] else "expired"
+        return {**result, "status": status}
 
     def owned_task(self, rid, tid, session, epoch):
         self.active(rid)
@@ -442,16 +553,148 @@ class Core:
                             (self.clock()+LEASE, stage, tid))
             self.event(rid, session, "heartbeat", tid, {"stage": stage})
 
-    def release(self, rid, tid, session, epoch, reason):
+    def release(self, rid, tid, session, epoch, reason, unavailable=False, review_pages=()):
         require(isinstance(reason, str) and reason.strip(), "reason required")
+        page_list = page_pairs(review_pages)
+        require(not (unavailable and page_list), "resource failure and page review are separate dispositions")
+        disposition = "review_required" if page_list else "released"
+        receipt = {"status": disposition, "task_id": tid, "epoch": epoch,
+                   "resource_unavailable": unavailable, "review_pages": page_list}
+        detail = {**receipt, "reason": reason}
         with self.tx():
-            self.owned_task(rid, tid, session, epoch)
-            self.db.execute("UPDATE tasks SET status='ready',owner=NULL,lease=0,reason=?,stage='released' WHERE id=?",
+            self.active(rid)
+            previous = self.db.execute(
+                """SELECT detail FROM events WHERE round_id=? AND entity=? AND actor=? AND action='release'
+                   AND json_extract(detail,'$.epoch')=? ORDER BY seq DESC LIMIT 1""", (rid, tid, session, epoch)
+            ).fetchone()
+            if previous:
+                require(load(previous[0]) == detail, "release replay conflicts with recorded disposition")
+                return receipt
+            t = self.owned_task(rid, tid, session, epoch)
+            if page_list:
+                verified = self.db.execute(
+                    """SELECT 1 FROM events WHERE round_id=? AND entity=? AND actor=?
+                       AND action='worker_resource_verified' AND json_extract(detail,'$.epoch')=? LIMIT 1""",
+                    (rid, tid, session, epoch)
+                ).fetchone()
+                require(verified, "independent resource verification required before page review")
+                pending = self.detail(t)["remaining"]
+                require(all(p in pending for p in page_list), "review pages must be outstanding in this task")
+            status = "review_required" if page_list else "ready"
+            stage = "resource_unavailable" if unavailable else disposition
+            self.db.execute("UPDATE tasks SET status=?,owner=NULL,lease=0,stage=?,reason=? WHERE id=?",
+                            (status, stage, reason, tid))
+            self.event(rid, session, "release", tid, detail)
+            return receipt
+
+    def hold_released_for_review(self, rid, tid, expected_coordinator, epoch, expected_release_seq,
+                                 expected_saved, review_pages, reason):
+        """Operator migration: attach a review to a verified, still-unclaimed historical release."""
+        identity(expected_coordinator)
+        saved = page_pairs(expected_saved)
+        pages = page_pairs(review_pages)
+        require(pages and isinstance(reason, str) and reason.strip(), "review pages and reason required")
+        with self.tx():
+            self.active(rid)
+            t = self.db.execute(
+                """SELECT t.*,a.owner AS coordinator FROM tasks t JOIN authors a
+                   ON a.round_id=t.round_id AND a.author_id=t.author_id WHERE t.round_id=? AND t.id=?""",
+                (rid, tid)
+            ).fetchone()
+            require(t and t["coordinator"] == expected_coordinator, "author coordinator session required")
+            require(t["epoch"] == epoch and t["owner"] is None and t["lease"] == 0,
+                    "release epoch changed or task is owned")
+            old = self.db.execute(
+                """SELECT seq,actor,detail FROM events WHERE round_id=? AND entity=? AND action='release'
+                   ORDER BY seq DESC LIMIT 1""", (rid, tid)
+            ).fetchone()
+            require(old and old["seq"] == expected_release_seq, "latest release receipt changed")
+            source = load(old["detail"])
+            require(source.get("epoch", epoch) == epoch and not source.get("resource_unavailable")
+                    and not source.get("review_pages"), "source is not an ordinary release")
+            verified = self.db.execute(
+                """SELECT 1 FROM events WHERE round_id=? AND entity=? AND actor=?
+                   AND action='worker_resource_verified' AND json_extract(detail,'$.epoch')=? AND seq<? LIMIT 1""",
+                (rid, tid, old["actor"], epoch, expected_release_seq)
+            ).fetchone()
+            require(verified, "source worker did not verify resources in this epoch before release")
+            task = self.detail(t)
+            require(task["completed"] == saved, "saved page set changed")
+            require(all(p in task["remaining"] for p in pages), "review pages must be outstanding in this task")
+            receipt = {"status": "review_required", "task_id": tid, "epoch": epoch, "review_pages": pages,
+                       "reason": reason, "source_release_seq": expected_release_seq, "source_worker": old["actor"],
+                       "expected_saved": saved, "coordinator": expected_coordinator}
+            if t["status"] == "review_required":
+                prior = self.db.execute(
+                    """SELECT detail FROM events WHERE round_id=? AND entity=? AND action='review_import'
+                       AND json_extract(detail,'$.source_release_seq')=?""", (rid, tid, expected_release_seq)
+                ).fetchone()
+                require(prior and load(prior[0]) == receipt, "existing review differs from requested import")
+                return receipt
+            require(t["status"] == "ready" and t["stage"] == "released" and t["reason"] == source.get("reason"),
+                    "task is no longer at the recorded ordinary release")
+            self.db.execute("UPDATE tasks SET status='review_required',stage='review_required',reason=? WHERE id=?",
                             (reason, tid))
-            self.event(rid, session, "release", tid, {"reason": reason})
+            self.event(rid, "operator", "review_import", tid, receipt)
+            return receipt
+
+    def review_queue(self, rid):
+        self.active(rid)
+        tasks = []
+        for row in self.db.execute(
+            """SELECT t.*, json_extract(e.detail,'$.review_pages') AS review_pages,
+                      json_extract(e.detail,'$.reason') AS review_reason
+               FROM tasks t LEFT JOIN events e ON e.entity=t.id AND e.round_id=t.round_id
+                    AND e.action IN ('release','review_import') AND json_extract(e.detail,'$.epoch')=t.epoch
+                    AND json_array_length(e.detail,'$.review_pages')>0
+               WHERE t.round_id=? AND t.status IN ('review_required','review_excluded')
+               ORDER BY t.author_id,t.id""", (rid,)
+        ):
+            require(row["review_pages"], "review page evidence missing")
+            review = load(row["review_pages"])
+            pending = {tuple(p) for p in self.detail(row)["remaining"]}
+            other = sorted(pending - {tuple(p) for p in review})
+            tasks.append({"task_id": row["id"], "author_id": row["author_id"], "epoch": row["epoch"],
+                          "status": row["status"], "reason": row["review_reason"], "review_pages": review,
+                          "resolution_reason": row["reason"] if row["status"] == "review_excluded" else None,
+                          "remaining_pages": len(pending), "saved_pages": len(load(row["scope"])["pages"]) - len(pending),
+                          "other_pending_pages": [list(p) for p in other]})
+        return {"round_id": rid, "tasks": tasks}
+
+    def resolve_review(self, rid, tid, session, epoch, decision, reason):
+        identity(session)
+        require(decision in ("clear", "exclude"), "invalid review decision")
+        require(isinstance(reason, str) and reason.strip(), "review decision reason required")
+        result = {"task_id": tid, "epoch": epoch, "decision": decision,
+                  "status": "ready" if decision == "clear" else "review_excluded"}
+        detail = {**result, "reason": reason}
+        with self.tx():
+            self.active(rid)
+            row = self.db.execute(
+                """SELECT t.status,t.epoch,t.owner,t.lease,a.owner AS coordinator FROM tasks t
+                   JOIN authors a ON a.author_id=t.author_id AND a.round_id=t.round_id
+                   WHERE t.id=? AND t.round_id=?""", (tid, rid)
+            ).fetchone()
+            require(row and row["coordinator"] == session, "author coordinator session required")
+            require(row["epoch"] == epoch and row["owner"] is None and row["lease"] == 0,
+                    "review epoch changed or task is owned")
+            previous = self.db.execute(
+                """SELECT detail FROM events WHERE round_id=? AND entity=? AND action='review_resolved'
+                   AND json_extract(detail,'$.epoch')=? ORDER BY seq DESC LIMIT 1""", (rid, tid, epoch)
+            ).fetchone()
+            if previous:
+                require(load(previous[0]) == detail, "review decision conflicts with recorded disposition")
+                return result
+            require(row["status"] == "review_required", "task is not awaiting review")
+            stage = "review_cleared" if decision == "clear" else "review_excluded"
+            self.db.execute("UPDATE tasks SET status=?,stage=?,reason=? WHERE id=?",
+                            (result["status"], stage, reason, tid))
+            self.event(rid, session, "review_resolved", tid, detail)
+            return result
 
     def save(self, rid, tid, session, epoch, records, complete=False, report=None):
         require(isinstance(records, list), "rows must be a list")
+        require(complete or records, "empty checkpoint; use heartbeat to renew a lease")
         if complete:
             require(isinstance(report, str) and report.strip(), "complete submission requires report")
         # Serialize and validate input before obtaining the SQLite write lock.
@@ -483,8 +726,9 @@ class Core:
             t = self.db.execute("SELECT * FROM tasks WHERE id=? AND round_id=?", (tid, rid)).fetchone()
             require(t is not None, "unknown task")
             # Exact retries of a completed transaction remain idempotent.
-            if t["status"] == "submitted" and t["owner"] == session and t["epoch"] == epoch and complete:
-                require(t["report"] == report, "submitted report conflict")
+            if t["status"] == "submitted" and t["owner"] == session and t["epoch"] == epoch:
+                if complete:
+                    require(t["report"] == report, "submitted report conflict")
                 for k, r, values in prepared:
                     old = self.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? AND work_id=? AND page=?",
                                           (tid,*k)).fetchone()
@@ -492,6 +736,7 @@ class Core:
                 return self.detail(t)
             t = self.owned_task(rid, tid, session, epoch)
             scope = load(t["scope"]); expected = scope_keys(scope)
+            added_pages = 0
             for k,r,values in prepared:
                 require(k in expected and r.get("author_id") == t["author_id"], "outside task scope")
                 v = self.db.execute("SELECT sha256 FROM verified_pages WHERE round_id=? AND work_id=? AND page=?",
@@ -503,6 +748,9 @@ class Core:
                     require(tuple(old) == values, "checkpoint conflict; no silent overwrite")
                 else:
                     self.db.execute("INSERT INTO outputs VALUES(?,?,?,?,?,?)", (tid,*k,*values))
+                    added_pages += 1
+            if not complete and added_pages == 0:
+                return self.detail(t)
             actual = {(x[0],x[1]) for x in self.db.execute("SELECT work_id,page FROM outputs WHERE task_id=?", (tid,))}
             require(actual <= expected, "output scope corruption")
             if complete:
@@ -547,6 +795,8 @@ class Core:
         a=self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
         require(a is not None and a["status"] in ("complete","archived"),"author not complete")
         tasks=self.task_rows(rid,aid)
+        require(tasks and all(t["status"] == "submitted" and t["report"] for t in tasks),
+                "author contains unsubmitted tasks or missing reports")
         records=list(self.db.execute(
             """SELECT o.* FROM outputs o JOIN tasks t ON o.task_id=t.id
                WHERE t.round_id=? AND t.author_id=? ORDER BY o.work_id,o.page""",(rid,aid)))

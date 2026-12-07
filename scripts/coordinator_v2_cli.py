@@ -13,6 +13,7 @@ import fcntl
 import hashlib
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 from collections import defaultdict
@@ -101,10 +102,24 @@ def init(c,rid):
 def batch_plan(c,rid,session,op,window):
     identity(session);identity(op)
     c.active(rid)
-    prior=c.db.execute("SELECT result FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",
-                       (rid,session,op)).fetchone()
-    if prior:
-        return json.loads(prior[0])
+    def existing_plan():
+        row = c.db.execute("SELECT result FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",
+                           (rid,session,op)).fetchone()
+        return json.loads(row[0]) if row else None
+    prior = existing_plan()
+    if prior is not None:
+        return prior
+    try:
+        return prepare_plan(c,rid,session,op,window,existing_plan)
+    except ProtocolError:
+        # Another copy can publish the plan while this copy still checks author ownership.
+        prior = existing_plan()
+        if prior is None:
+            raise
+        return prior
+
+
+def prepare_plan(c,rid,session,op,window,existing_plan):
     rows=manifest(c.source); pkgs={p["package_id"]:p for p in rows}
     catalog=jsonl(c.source/"metadata/author-index.jsonl")
     reservations=c.reserve(rid,session,op,catalog,window)
@@ -123,12 +138,13 @@ def batch_plan(c,rid,session,op,window):
         for sh in run["shards"]:
             f=rawroot/sh["path"]
             need(sha(f)==sh["sha256"],"raw shard digest mismatch")
-            for line in f.open(encoding="utf-8"):
-                r=json.loads(line)
-                k=(r["work_id"],r["page"])
-                if k in wanted:
-                    need(k not in found,"duplicate raw page")
-                    found[k]=r
+            with f.open(encoding="utf-8") as raw_file:
+                for line in raw_file:
+                    r=json.loads(line)
+                    k=(r["work_id"],r["page"])
+                    if k in wanted:
+                        need(k not in found,"duplicate raw page")
+                        found[k]=r
     good=[]; skipped=[]
     for e in reservations:
         aid=e["author_id"]
@@ -209,6 +225,9 @@ def batch_plan(c,rid,session,op,window):
             "requests":[{"request_id":b["request_id"],"mode":b["delivery_mode"],"packages":len(b["package_ids"])} for b in requests]}
     with c.tx():
         c.active(rid)
+        prior = existing_plan()
+        if prior is not None:
+            return prior
         for e in good:c.owned_author(rid,e["author_id"],session,e["epoch"])
         for b in requests:
             c.db.execute("INSERT INTO coordinator_requests VALUES(?,?,?,?,?,NULL)",(b["request_id"],rid,session,op,obj(b)))
@@ -277,6 +296,10 @@ def status(c,rid,session=None):
 
 def verification_plan(c,rid,aid,session,epoch):
     c.owned_author(rid,aid,session,epoch)
+    return build_verification_plan(c, rid, aid, session, epoch)
+
+
+def build_verification_plan(c, rid, aid, session, epoch, only_packages=None):
     ts=c.task_rows(rid,aid)
     package_ids=set(); expected={}
     for t in ts:
@@ -288,6 +311,9 @@ def verification_plan(c,rid,aid,session,epoch):
             need(k not in expected,"duplicate expected page")
             expected[k]={"work_id":k[0],"page":k[1],"filename":r["filename"],"sha256":m["sha256"],
                          "bytes":m["size_bytes"],"width":m["width"],"height":m["height"]}
+    if only_packages is not None:
+        need(only_packages and only_packages <= package_ids, "recovery packages outside author scope")
+        package_ids = only_packages
     pkgs={p["package_id"]:p for p in manifest(c.source) if p["package_id"] in package_ids}
     out=[];cache={}
     for pid in sorted(package_ids):
@@ -310,12 +336,8 @@ def verification_plan(c,rid,aid,session,epoch):
                     "artifact_set_complete":len(artifacts)==len(names),"artifacts":artifacts})
     return {"round_id":rid,"author_id":aid,"session":session,"epoch":epoch,"manifest_sha256":MANIFEST_SHA,"packages":out}
 
-def publish(c,rid,aid,session,epoch,evidence):
-    a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
-    if a and a["status"]=="ready":
-        need(a["owner"]==session and a["epoch"]==epoch,"owner mismatch")
-        return {"author_id":aid,"status":"ready","idempotent":True}
-    plan=verification_plan(c,rid,aid,session,epoch)
+def validate_evidence(plan, evidence):
+    rid, aid = plan["round_id"], plan["author_id"]
     need(isinstance(evidence,dict) and evidence.get("manifest_sha256")==MANIFEST_SHA
          and evidence.get("author_id")==aid and evidence.get("round_id")==rid,"wrong verification envelope")
     evs=evidence.get("packages")
@@ -346,16 +368,223 @@ def publish(c,rid,aid,session,epoch,evidence):
             seen.add(k)
         ev={**e,"artifacts":entry["artifacts"],"verification":"client_byte_validation_and_server_live_metadata_check"}
         prepared.append((pid,ev,pages))
+    return prepared
+
+
+def publish(c,rid,aid,session,epoch,evidence):
+    a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
+    c.active(rid)
+    if a and a["status"] in ("ready","complete","archived"):
+        need(a["owner"]==session and a["epoch"]==epoch,"owner mismatch")
+        return {"author_id":aid,"status":a["status"],"idempotent":True}
+    need(a and a["status"]=="preparing" and a["owner"]==session and a["epoch"]==epoch and a["lease"]>c.clock(),
+         "coordinator fenced or author not preparing")
+    plan=build_verification_plan(c,rid,aid,session,epoch)
+    prepared = validate_evidence(plan, evidence)
+    state=c.publish(rid,aid,session,epoch,prepared)
+    return {"author_id":aid,"status":state,"task_ids":[t["id"] for t in c.task_rows(rid,aid)],"pages":sum(len(x[2]) for x in prepared)}
+
+def raw_remote(path,ref):
+    return subprocess.check_output(["gh","api","-H","Accept: application/vnd.github.raw+json",f"repos/{REPO}/contents/{path}?ref={ref}"],timeout=45)
+
+def pending_archives(c, rid):
+    c.active(rid)
+    rows = c.db.execute("""SELECT author_id FROM authors WHERE round_id=? AND status='complete'
+                           ORDER BY author_id""", (rid,))
+    return {"round_id": rid, "authors": [r["author_id"] for r in rows]}
+
+
+def archive_complete_author(c, rid, aid, actor, worker_slot=None):
+    """Archive immutable complete-author output; a Worker acknowledges only its own slot."""
+    need(c.path.resolve() == DB.resolve(), "production archive disabled for test database")
+    c.active(rid)
+    identity(actor)
+    a = c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
+    need(a is not None and a["status"] in ("complete", "archived"), "author not complete")
+    if worker_slot is None:
+        registered = c.db.execute(
+            """SELECT 1 FROM reservations WHERE round_id=? AND session=?
+               UNION ALL SELECT 1 FROM authors WHERE round_id=? AND owner=? LIMIT 1""",
+            (rid, actor, rid, actor)).fetchone()
+        need(registered is not None, "registered round coordinator required")
+    else:
+        tid, epoch = worker_slot
+        submitted = c.db.execute(
+            """SELECT 1 FROM tasks WHERE id=? AND round_id=? AND author_id=? AND status='submitted'
+               AND owner=? AND epoch=?""", (tid, rid, aid, actor, epoch)).fetchone()
+        need(submitted is not None, "submitted worker task required")
+    files=c.export_author(rid,aid); author=json.loads(a["scope"])
+    path=f"tasks/results/{rid}-author-{aid}/"
+    pages=[{"work_id":w["work_id"],"page":p} for w in author["works"] for p in w["page_numbers"]]
+    scope={"author_ids":[aid],"work_ids":[w["work_id"] for w in author["works"]],"package_ids":author["package_ids"],"pages":pages,"complete_author":True,"asset_types":["image_zip"]}
+    files["task.json"]=obj({"schema_version":"1.3","round_id":rid,"author_id":aid,"status":"submitted","scope":scope,"source_run_id":"pixiv-dual-20261203","vocabulary_version":VOCAB,"manifest_sha256":MANIFEST_SHA})+"\n"
+    hashes={k:hashlib.sha256(v.encode()).hexdigest() for k,v in files.items()}
+    entry={"task_id":rid+"-author-"+str(aid),"author_id":aid,"original_round_id":rid,"status":"submitted","scope":scope,"inputs":{"manifest_sha256":MANIFEST_SHA,"source_run_id":"pixiv-dual-20261203","vocabulary_version":VOCAB,"schema_version":"1.2"},"output_path":path,"output_sha256":hashes,"result_commit":None,"result_commit_lookup":"Git history at output_path/task.json"}
+    regpath="tasks/registry/retained-submissions.json"
+    with (ROOT/"state/github-dispatch.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        parent=gh("git/ref/heads/main")["object"]["sha"]
+        ledger=json.loads(raw_remote(regpath,parent));old=[v for v in ledger["submissions"] if v["author_id"]==aid]
+        if old:
+            identity_fields = ("task_id", "author_id", "original_round_id", "status", "scope", "inputs", "output_path", "output_sha256")
+            need(len(old) == 1 and all(old[0].get(k) == entry[k] for k in identity_fields),
+                 "retained-author archive conflict")
+        else:
+            need(a["status"] != "archived", "archived author missing from remote registry")
+            need(gh("contents/" + path.rstrip("/") + "?ref=" + parent, missing=True) is None,
+                 "unregistered archive output already exists")
+            ledger["submissions"].append(entry)
+            ledger["submission_count"]=len(ledger["submissions"])
+            ledger["page_count"]=sum(len(scope_keys(v["scope"])) for v in ledger["submissions"])
+            ledger["source_commit"]=parent
+            tree=gh("git/commits/"+parent)["tree"]["sha"]
+            changes=[{"path":path+k,"mode":"100644","type":"blob","content":v} for k,v in files.items()]
+            changes.append({"path":regpath,"mode":"100644","type":"blob","content":json.dumps(ledger,ensure_ascii=False,indent=2)+"\n"})
+            tree=gh("git/trees","POST",{"base_tree":tree,"tree":changes})["sha"]
+            commit=gh("git/commits","POST",{"message":f"V2 archive complete author {aid} ({len(pages)} pages)","tree":tree,"parents":[parent]})["sha"]
+            gh("git/refs/heads/main","PATCH",{"sha":commit,"force":False})
+            parent=commit
+            readback = json.loads(raw_remote(regpath, parent))
+            need([x for x in readback["submissions"] if x["author_id"] == aid] == [entry],
+                 "archive registry readback mismatch")
+        for k,v in hashes.items():
+            need(hashlib.sha256(raw_remote(path+k,parent)).hexdigest()==v,"archive readback mismatch")
+        hist=gh("commits?sha="+parent+"&path="+path+"task.json&per_page=1")
+        need(bool(hist),"archive history missing")
+        receipt=hist[0]["sha"]
+    result = {"status": "archived", "author_id": aid, "pages": len(pages), "commit": receipt, "path": path}
     with c.tx():
-        c.owned_author(rid,aid,session,epoch)
-        for pid,e,pages in prepared:
-            c.db.execute("INSERT OR REPLACE INTO verified_packages VALUES(?,?,?)",(rid,pid,obj(e)))
-            for v in pages:
-                c.db.execute("INSERT OR REPLACE INTO verified_pages VALUES(?,?,?,?,?,?)",
-                             (rid,v["work_id"],v["page"],v["sha256"],pid,"github-artifact:"+str(e["artifacts"][0]["id"])+"#"+v["filename"]))
-        c.event(rid,session,"resource_verified",aid,{"packages":len(prepared)})
-    c.publish(rid,aid,session,epoch)
-    return {"author_id":aid,"status":"ready","task_ids":[t["id"] for t in c.task_rows(rid,aid)],"pages":sum(len(x[2]) for x in prepared)}
+        c.active(rid)
+        retained = c.db.execute("SELECT pages,source FROM retained WHERE author_id=?", (aid,)).fetchone()
+        source = {**entry, "result_commit": receipt}
+        if retained is not None:
+            need(retained["pages"] == len(pages) and json.loads(retained["source"]) == source,
+                 "local retained-author receipt conflict")
+        else:
+            c.db.execute("INSERT INTO retained VALUES(?,?,?)", (aid, len(pages), obj(source)))
+        changed = c.db.execute("""UPDATE authors SET status='archived'
+                                  WHERE round_id=? AND author_id=? AND status='complete'""", (rid, aid))
+        if changed.rowcount:
+            c.event(rid, actor, "archive", aid, {"commit": receipt, "path": path, "pages": len(pages)})
+        if worker_slot is not None:
+            c.mark_batch_archived(rid, actor, tid, epoch)
+    return result
+
+def expired_resources(c, rid, pids=None):
+    rows = c.db.execute("""
+        SELECT DISTINCT p.package_id
+        FROM verified_packages p, json_each(p.evidence,'$.artifacts') art
+        WHERE p.round_id=:rid AND (:pids IS NULL OR p.package_id IN (SELECT value FROM json_each(:pids)))
+          AND (json_extract(art.value,'$.expired')=1
+               OR julianday(json_extract(art.value,'$.expires_at')) <= julianday(:now))
+        """, {"rid": rid, "pids": None if pids is None else obj(sorted(pids)), "now": now().isoformat()})
+    return {row[0] for row in rows}
+
+
+def resource_queue(c, rid):
+    c.active(rid)
+    expired = expired_resources(c, rid)
+    rows = c.db.execute("""
+        SELECT t.id AS task_id, t.author_id, t.epoch, t.reason, t.scope, t.stage, t.status, a.owner AS coordinator
+        FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+        WHERE t.round_id=? AND a.status='ready' AND
+          ((t.status='ready' AND t.owner IS NULL AND t.lease=0) OR
+           (t.status IN ('claimed','running') AND t.lease<=?))
+        ORDER BY t.author_id,t.id""", (rid, c.clock()))
+    tasks = []
+    for row in rows:
+        entry = dict(row)
+        entry["package_ids"] = json.loads(entry.pop("scope"))["package_ids"]
+        entry["expired_package_ids"] = sorted(expired.intersection(entry["package_ids"]))
+        if entry["stage"] == "resource_unavailable" or entry["expired_package_ids"]:
+            entry["cause"] = "resource_unavailable" if entry["stage"] == "resource_unavailable" else "artifact_expired"
+            tasks.append(entry)
+    return {"round_id": rid, "tasks": tasks}
+
+
+def resource_hold(c, rid, tid, session, epoch):
+    identity(session)
+    c.active(rid)
+    row = c.db.execute("""
+        SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+        WHERE t.round_id=? AND t.id=? AND t.epoch=? AND a.status='ready' AND a.owner=? AND
+          ((t.status='ready' AND t.owner IS NULL AND t.lease=0) OR
+           (t.status IN ('claimed','running') AND t.lease<=?))
+        """, (rid, tid, epoch, session, c.clock())).fetchone()
+    need(row is not None, "resource hold, original coordinator and task epoch required")
+    if row["stage"] != "resource_unavailable":
+        pids = json.loads(row["scope"])["package_ids"]
+        need(expired_resources(c, rid, pids), "task has neither a reported resource problem nor an expired artifact")
+    return row
+
+
+def resource_registry_digest(c, rid, pids):
+    # Tasks may share a package. Fence any registry change during client verification.
+    versions = []
+    for pid in sorted(pids):
+        row = c.db.execute("SELECT evidence FROM verified_packages WHERE round_id=? AND package_id=?",
+                           (rid, pid)).fetchone()
+        need(row is not None, "published package evidence missing")
+        versions.append([pid, hashlib.sha256(row[0].encode()).hexdigest()])
+    return hashlib.sha256(obj(versions).encode()).hexdigest()
+
+
+def resource_plan(c, rid, tid, session, epoch):
+    task = resource_hold(c, rid, tid, session, epoch)
+    pids = set(json.loads(task["scope"])["package_ids"])
+    registry = resource_registry_digest(c, rid, pids)
+    plan = build_verification_plan(c, rid, task["author_id"], session, epoch, pids)
+    plan["resource_recovery"] = {"task_id": tid, "epoch": epoch, "registry_digest": registry}
+    return plan
+
+
+def restore_resource(c, rid, tid, session, epoch, evidence):
+    identity(session)
+    c.active(rid)
+    digest = hashlib.sha256(obj(evidence).encode()).hexdigest()
+
+    def replay():
+        row = c.db.execute("""
+            SELECT detail FROM events WHERE round_id=? AND actor=? AND entity=? AND action='resource_restored'
+              AND json_extract(detail,'$.epoch')=? AND json_extract(detail,'$.evidence_sha256')=?
+            ORDER BY seq DESC LIMIT 1""", (rid, session, tid, epoch, digest)).fetchone()
+        if row:
+            return json.loads(row[0])
+
+    receipt = replay()
+    if receipt:
+        return receipt
+    try:
+        plan = resource_plan(c, rid, tid, session, epoch)
+        need(isinstance(evidence, dict) and evidence.get("resource_recovery") == plan["resource_recovery"],
+             "wrong resource recovery plan or changed registry; obtain a fresh plan")
+        prepared = validate_evidence(plan, evidence)
+    except ProtocolError:
+        # The same request may finish while this process reads the plan.
+        receipt = replay()
+        if receipt:
+            return receipt
+        raise
+    pids = sorted(pid for pid, _, _ in prepared)
+    with c.tx():
+        c.active(rid)
+        receipt = replay()
+        if receipt:
+            return receipt
+        resource_hold(c, rid, tid, session, epoch)
+        need(resource_registry_digest(c, rid, pids) == plan["resource_recovery"]["registry_digest"],
+             "package registry changed during validation; obtain a fresh plan")
+        need(all(dt.datetime.fromisoformat(art["expires_at"].replace("Z", "+00:00")) > now()
+                 for _, package, _ in prepared for art in package["artifacts"]),
+             "artifact expired during validation")
+        c.write_verified_packages(rid, prepared)
+        c.db.execute("""UPDATE tasks SET status='ready',owner=NULL,lease=0,stage='resource_restored',reason=NULL
+                        WHERE round_id=? AND id=?""", (rid, tid))
+        receipt = {"status": "resource_restored", "task_id": tid, "epoch": epoch,
+                   "package_ids": pids, "evidence_sha256": digest}
+        c.event(rid, session, "resource_restored", tid, receipt)
+        return receipt
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -363,6 +592,29 @@ def main():
     sub=parser.add_subparsers(dest="command",required=True)
     p=sub.add_parser("init");p.add_argument("--round",required=True)
     sub.add_parser("state")
+    p=sub.add_parser("archive-pending",help="list complete authors awaiting GitHub archival")
+    p.add_argument("--round",required=True)
+    p=sub.add_parser("archive-author",help="retry a complete author's verified archive as a registered coordinator")
+    p.add_argument("--round",required=True)
+    p.add_argument("--author",type=int,required=True)
+    p.add_argument("--session",required=True)
+    p=sub.add_parser("resource-queue",help="list idle tasks with a reported resource fault or expired registered Artifact")
+    p.add_argument("--round",required=True)
+    for cmd in ("resource-plan", "resource-restore"):
+        p=sub.add_parser(cmd,help="verify or restore resources for one held task")
+        p.add_argument("--round",required=True)
+        p.add_argument("--task",required=True)
+        p.add_argument("--session",required=True)
+        p.add_argument("--epoch",type=int,required=True)
+    p=sub.add_parser("review-queue",help="show held tasks, reviewed exclusions and exact pending pages")
+    p.add_argument("--round",required=True)
+    p=sub.add_parser("review-resolve",help="record the author coordinator's explicit human review decision")
+    p.add_argument("--round",required=True)
+    p.add_argument("--task",required=True)
+    p.add_argument("--session",required=True)
+    p.add_argument("--epoch",type=int,required=True)
+    p.add_argument("--decision",choices=("clear","exclude"),required=True)
+    p.add_argument("--reason",required=True)
     for name in ("prepare","dispatch","status","plan","publish","recover","renew","block"):
         p=sub.add_parser(name);p.add_argument("--round",required=True);p.add_argument("--session",required=name!="status")
         if name in ("prepare","dispatch"):p.add_argument("--op",required=True)
@@ -375,6 +627,13 @@ def main():
         setup(c)
         if a.command=="init":r=init(c,a.round)
         elif a.command=="state":r=c.status()
+        elif a.command=="archive-pending":r=pending_archives(c,a.round)
+        elif a.command=="archive-author":r=archive_complete_author(c,a.round,a.author,a.session)
+        elif a.command=="resource-queue":r=resource_queue(c,a.round)
+        elif a.command=="resource-plan":r=resource_plan(c,a.round,a.task,a.session,a.epoch)
+        elif a.command=="resource-restore":r=restore_resource(c,a.round,a.task,a.session,a.epoch,json.load(sys.stdin))
+        elif a.command=="review-queue":r=c.review_queue(a.round)
+        elif a.command=="review-resolve":r=c.resolve_review(a.round,a.task,a.session,a.epoch,a.decision,a.reason)
         elif a.command=="prepare":r=batch_plan(c,a.round,a.session,a.op,a.window)
         elif a.command=="dispatch":r=dispatch(c,a.round,a.session,a.op)
         elif a.command=="status":r=status(c,a.round,a.session)
@@ -388,5 +647,5 @@ def main():
 
 if __name__=="__main__":
     try:main()
-    except (ProtocolError,ValueError,KeyError,AssertionError,subprocess.TimeoutExpired) as e:
+    except (ProtocolError,ValueError,KeyError,AssertionError,sqlite3.Error,subprocess.SubprocessError) as e:
         print(obj({"status":"error","error":str(e)}),file=sys.stderr);sys.exit(1)
