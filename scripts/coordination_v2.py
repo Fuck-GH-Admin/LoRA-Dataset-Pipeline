@@ -15,7 +15,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "2.0"
+VERSION = "2.1"
 ROOT = Path("/srv/lora-dataset-pipeline")
 SOURCE = ROOT / "source"
 DB = ROOT / "state/coordination.sqlite3"
@@ -26,6 +26,10 @@ SOURCE_COMMIT = "cb511a371cf71afa5362a1fbc3b5a77663b7e515"
 IDENTITY = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}\Z")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 OUTPUT_NAMES = ("refined", "normalized", "search_zh")
+BATCH_STANDALONE = 30
+BATCH_TARGET = 36
+BATCH_MAX_PAGES = 40
+BATCH_MAX_AUTHORS = 24
 
 
 class ProtocolError(RuntimeError):
@@ -95,6 +99,13 @@ CREATE INDEX IF NOT EXISTS ready_tasks ON tasks(round_id,status,lease);
 CREATE TABLE IF NOT EXISTS worker_bindings(
  round_id TEXT NOT NULL, session TEXT NOT NULL, task_id TEXT NOT NULL REFERENCES tasks(id),
  PRIMARY KEY(round_id,session));
+CREATE TABLE IF NOT EXISTS worker_batch_slots(
+ round_id TEXT NOT NULL REFERENCES rounds(id), session TEXT NOT NULL, slot INTEGER NOT NULL CHECK(slot>=1),
+ task_id TEXT REFERENCES tasks(id), epoch INTEGER, pages INTEGER NOT NULL,
+ archive_handled INTEGER NOT NULL DEFAULT 0 CHECK(archive_handled IN (0,1)), stop_reason TEXT,
+ PRIMARY KEY(round_id,session,slot),
+ CHECK((task_id IS NULL AND epoch IS NULL AND pages=0 AND stop_reason IS NOT NULL)
+    OR (task_id IS NOT NULL AND epoch IS NOT NULL AND pages>0 AND stop_reason IS NULL)));
 CREATE TABLE IF NOT EXISTS preflight(
  task_id TEXT PRIMARY KEY REFERENCES tasks(id), evidence TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS verified_packages(
@@ -317,10 +328,36 @@ class Core:
         t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
         return t
 
+    def _pick_task(self, rid, eligible_ids, pages=0, authors=()):
+        query = """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+                   WHERE t.round_id=:rid AND a.status='ready' AND t.stage IS NOT 'resource_unavailable' AND
+                   (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=:now))
+                   AND (:eligible IS NULL OR t.id IN (SELECT value FROM json_each(:eligible)))"""
+        params = {"rid": rid, "now": self.clock(), "eligible": None if eligible_ids is None else obj(eligible_ids)}
+        if pages:
+            query += """ AND json_array_length(t.scope,'$.pages') <= :max_task_pages
+                         AND (:authors IS NULL OR t.author_id IN (SELECT value FROM json_each(:authors)))
+                         ORDER BY abs(json_array_length(t.scope,'$.pages') - :wanted), random() LIMIT 1"""
+            params.update(max_task_pages=min(BATCH_STANDALONE - 1, BATCH_MAX_PAGES - pages),
+                          authors=obj(sorted(authors)) if len(authors) >= BATCH_MAX_AUTHORS else None,
+                          wanted=BATCH_TARGET - pages)
+        else:
+            query += " ORDER BY random() LIMIT 1"
+        return self.db.execute(query, params).fetchone()
+
+    def _assign_task(self, rid, session, task):
+        tid = task["id"]
+        self.db.execute("UPDATE tasks SET status='claimed',owner=?,epoch=epoch+1,lease=?,stage='claimed',reason=NULL WHERE id=?",
+                        (session, self.clock()+LEASE, tid))
+        self.event(rid, session, "claim", tid, {"epoch": task["epoch"]+1})
+        return self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?", (tid,)).fetchone())
+
     def claim(self, rid, session, eligible_ids=None):
         identity(session)
         with self.tx():
             self.active(rid)
+            require(not self.db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",
+                                        (rid, session)).fetchone(), "session already uses batch claims")
             bound = self.db.execute("SELECT task_id FROM worker_bindings WHERE round_id=? AND session=?",
                                     (rid, session)).fetchone()
             if bound:
@@ -329,19 +366,63 @@ class Core:
                 if t["status"] in ("claimed", "running"):
                     require(t["lease"] > self.clock(), "lease expired")
                 return self.detail(t)
-            t = self.db.execute(
-                """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
-                   WHERE t.round_id=? AND a.status='ready' AND
-                   (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))
-                   AND (? IS NULL OR t.id IN (SELECT value FROM json_each(?)))
-                   ORDER BY random() LIMIT 1""", (rid, self.clock(), None if eligible_ids is None else obj(eligible_ids), None if eligible_ids is None else obj(eligible_ids))).fetchone()
+            t = self._pick_task(rid, eligible_ids)
             if t is None:
                 return None
-            self.db.execute("UPDATE tasks SET status='claimed',owner=?,epoch=epoch+1,lease=?,stage='claimed',reason=NULL WHERE id=?",
-                            (session, self.clock()+LEASE, t["id"]))
             self.db.execute("INSERT INTO worker_bindings VALUES(?,?,?)", (rid, session, t["id"]))
-            self.event(rid, session, "claim", t["id"], {"epoch": t["epoch"]+1})
-            return self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?", (t["id"],)).fetchone())
+            return self._assign_task(rid, session, t)
+
+    def claim_batch(self, rid, session, slot, eligible_ids):
+        """One lease at a time. (round, session, slot) is the idempotency key."""
+        identity(session)
+        require(type(slot) is int and 1 <= slot <= BATCH_MAX_PAGES + 1, "invalid batch slot")
+        with self.tx():
+            self.active(rid)
+            require(not self.db.execute("SELECT 1 FROM worker_bindings WHERE round_id=? AND session=?",
+                                        (rid, session)).fetchone(), "session already uses single-task claims")
+            history = list(self.db.execute(
+                """SELECT s.*, t.author_id FROM worker_batch_slots s LEFT JOIN tasks t ON t.id=s.task_id
+                   WHERE s.round_id=? AND s.session=? AND s.slot<=? ORDER BY s.slot""", (rid, session, slot)))
+            pages = sum(row["pages"] for row in history)
+            authors = {row["author_id"] for row in history if row["task_id"] is not None}
+            batch = {"slot": slot, "pages": pages, "authors": len(authors)}
+            previous = history[-1] if history else None
+            if previous and previous["stop_reason"]:
+                require(previous["slot"] == slot, "batch already closed")
+                return {"status": "batch_complete" if pages else "empty", "reason": previous["stop_reason"], "batch": batch}
+            if previous:
+                t = self.db.execute("SELECT * FROM tasks WHERE id=?", (previous["task_id"],)).fetchone()
+                require(t["owner"] == session and t["epoch"] == previous["epoch"], "previous worker session fenced")
+                if t["status"] in ("claimed", "running"):
+                    require(t["lease"] > self.clock(), "lease expired")
+                if previous["slot"] == slot:
+                    return {**self.detail(t), "batch": batch}
+                require(t["status"] == "submitted" and previous["archive_handled"],
+                        "submit and archive previous task before claiming next slot")
+            require(slot == len(history) + 1, "batch slots must be consecutive")
+
+            if history and history[0]["pages"] >= BATCH_STANDALONE:
+                reason = "standalone"
+            elif pages >= BATCH_TARGET:
+                reason = "target_reached"
+            else:
+                task = self._pick_task(rid, eligible_ids, pages, authors)
+                if task is not None:
+                    result = self._assign_task(rid, session, task)
+                    size = len(result["scope"]["pages"])
+                    self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,task_id,epoch,pages)
+                                       VALUES(?,?,?,?,?,?)""", (rid, session, slot, result["id"], result["epoch"], size))
+                    authors.add(task["author_id"])
+                    return {**result, "batch": {"slot": slot, "pages": pages + size, "authors": len(authors)}}
+                reason = "no_fit" if pages else "empty"
+            self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,pages,stop_reason)
+                               VALUES(?,?,?,0,?)""", (rid, session, slot, reason))
+            return {"status": "batch_complete" if pages else "empty", "reason": reason, "batch": batch}
+
+    def mark_batch_archived(self, rid, session, tid, epoch):
+        """Record either successful archive outcome in the caller's archive transaction."""
+        self.db.execute("""UPDATE worker_batch_slots SET archive_handled=1
+                           WHERE round_id=? AND session=? AND task_id=? AND epoch=?""", (rid, session, tid, epoch))
 
     def owned_task(self, rid, tid, session, epoch):
         self.active(rid)

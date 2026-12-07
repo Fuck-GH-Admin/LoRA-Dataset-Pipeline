@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Production Worker entrypoint: one task/session, server transactions, Artifact bytes on client."""
+"""Production Worker entrypoint for single-task and sequential batch sessions."""
 import argparse, datetime as dt, fcntl, hashlib, json, re, sqlite3, subprocess, sys
 from pathlib import Path
 from coordination_v2 import Core, DB, ROOT, VOCAB, SOURCE, ProtocolError, obj, scope_keys, key
@@ -142,7 +142,11 @@ def archive(c,rid,tid,session,epoch):
     need(t["status"]=="submitted","task not submitted")
     aid=t["author_id"]
     a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
-    if a["status"] not in ("complete","archived"):return {"status":"submitted_waiting_for_full_author","author_id":aid}
+    if a["status"] not in ("complete","archived"):
+        with c.tx():
+            c.active(rid)
+            c.mark_batch_archived(rid,session,tid,epoch)
+        return {"status":"submitted_waiting_for_full_author","author_id":aid}
     files=c.export_author(rid,aid); author=json.loads(a["scope"])
     path=f"tasks/results/{rid}-author-{aid}/"
     pages=[{"work_id":w["work_id"],"page":p} for w in author["works"] for p in w["page_numbers"]]
@@ -179,12 +183,17 @@ def archive(c,rid,tid,session,epoch):
         c.db.execute("UPDATE authors SET status='archived' WHERE round_id=? AND author_id=? AND status IN ('complete','archived')",(rid,aid))
         c.db.execute("INSERT OR IGNORE INTO retained VALUES(?,?,?)",(aid,len(pages),obj({**entry,"result_commit":receipt})))
         c.event(rid,session,"archive",aid,{"commit":receipt,"path":path,"pages":len(pages)})
+        c.mark_batch_archived(rid,session,tid,epoch)
     return {"status":"archived","author_id":aid,"pages":len(pages),"commit":receipt,"path":path}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",type=Path,default=DB)
     sub=p.add_subparsers(dest="command",required=True);sub.add_parser("state")
     q=sub.add_parser("claim");q.add_argument("--round",required=True);q.add_argument("--session",required=True)
+    q=sub.add_parser("claim-batch",help="claim or replay one numbered task in a bounded session")
+    q.add_argument("--round",required=True)
+    q.add_argument("--session",required=True)
+    q.add_argument("--slot",type=int,required=True)
     for cmd in ("plan","inputs","resume","resource-verified","heartbeat","checkpoint","submit","release","archive"):
         q=sub.add_parser(cmd);q.add_argument("--round",required=True);q.add_argument("--task",required=True);q.add_argument("--session",required=True);q.add_argument("--epoch",type=int,required=True)
         if cmd=="inputs":q.add_argument("--work",type=int)
@@ -197,6 +206,8 @@ def main():
             if rid:r["claimable_artifact_tasks"]=len(candidates(c,rid))
         elif a.command=="claim":
             r=c.claim(a.round,a.session,candidates(c,a.round)) or {"status":"empty"}
+        elif a.command=="claim-batch":
+            r=c.claim_batch(a.round,a.session,a.slot,candidates(c,a.round))
         else:
             rid,tid,session,epoch=a.round,a.task,a.session,a.epoch
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
