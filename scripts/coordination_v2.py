@@ -27,6 +27,9 @@ IDENTITY = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}\Z")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 OUTPUT_NAMES = ("refined", "normalized", "search_zh")
 BATCH_STANDALONE = 30
+COORDINATOR_WINDOW_DEFAULT = 96
+COORDINATOR_WINDOW_MIN = 16
+COORDINATOR_WINDOW_MAX = 96
 BATCH_TARGET = 36
 BATCH_MAX_PAGES = 40
 BATCH_MAX_AUTHORS = 24
@@ -217,9 +220,10 @@ class Core:
         require(set(a["package_ids"]) == {p for s in scopes for p in s["package_ids"]}, "package scope mismatch")
         return scopes
 
-    def reserve(self, rid, session, op_id, catalog, window=24):
+    def reserve(self, rid, session, op_id, catalog, window=COORDINATOR_WINDOW_DEFAULT):
         identity(session); identity(op_id)
-        require(16 <= window <= 32, "window must be 16-32 authors")
+        require(type(window) is int and COORDINATOR_WINDOW_MIN <= window <= COORDINATOR_WINDOW_MAX,
+                f"window must be {COORDINATOR_WINDOW_MIN}-{COORDINATOR_WINDOW_MAX} authors")
         require(len(catalog) > 0, "empty catalog")
         # No remote I/O in transaction. Reusing op_id is idempotent.
         with self.tx():

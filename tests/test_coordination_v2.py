@@ -53,6 +53,26 @@ def fake_verify(c, entries):
         c.publish(RID,aid,"coordinator",e["epoch"])
 
 class Tests(unittest.TestCase):
+    def test_coordinator_window_96_and_legacy_bounds(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"window.sqlite3"
+            c=Core(path);c.bootstrap();c.open_round(RID,SHA,"b"*40,[])
+            catalog=[author(i) for i in range(1,193)]
+            try:
+                first=c.reserve(RID,"coord-a","window-a",catalog)
+                self.assertEqual(len(first),96)
+                self.assertEqual(first,c.reserve(RID,"coord-a","window-a",catalog,96))
+                # A second independent coordinator cannot re-reserve the first window.
+                second=c.reserve(RID,"coord-b","window-b",catalog,96)
+                self.assertGreater(len(second),0)
+                self.assertLessEqual(len(second),96)
+                self.assertFalse({x["author_id"] for x in first}&{x["author_id"] for x in second})
+                for n in (15,97):
+                    with self.assertRaises(ProtocolError):
+                        c.reserve(RID,"coord-c",f"bad-{n}",catalog,n)
+                self.assertEqual(c.db.execute("PRAGMA integrity_check").fetchone()[0],"ok")
+            finally:
+                c.close()
     def test_25_parallel_claims_and_saves(self):
         with tempfile.TemporaryDirectory() as td:
             path=Path(td)/"test.sqlite3"

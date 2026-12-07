@@ -17,10 +17,10 @@ V2.1 保持 Coordinator 与 Worker 解耦：Coordinator 只生产资源已验证
 
 实际执行：
     python3 scripts/coordinator_v2_cli.py state
-    python3 scripts/coordinator_v2_cli.py prepare --round ROUND --session SESSION --op OP --window 16
+    python3 scripts/coordinator_v2_cli.py prepare --round ROUND --session SESSION --op OP --window 96
     python3 scripts/coordinator_v2_cli.py dispatch --round ROUND --session SESSION --op OP
 
-可在同一个经过审阅的 Shell 计划中用 && 串联 prepare 和 dispatch，避免多次调用。ROUND、SESSION、OP 替换成真实值。第一批窗口为 16，16–32 均为合法值。prepare 是真实 SQLite 原子认领，自动随机选连续作者窗口、排除保留作者、预检完整静态页与原始 metadata、双模型粗标，自动规划普通/分卷请求和 matrix 上限。无需扫描作者索引、手动挑选作者或反复核对已取回资源。预检排除整位作者，不混入 R18/R18G/Ugoira。不因图片总量硬凑任务数。
+可在同一个经过审阅的 Shell 计划中用 && 串联 prepare 和 dispatch，避免多次调用。ROUND、SESSION、OP 替换成真实值。每个新 Coordinator 会话默认扫描一个 96 位作者的连续随机窗口（服务端允许 16–96，以兼容旧会话）。96 是候选扫描上限而非保证认领人数：已保留、已认领、无静态图或含 Ugoira 的作者会被跳过，其他不符合预检的作者仍须排除。参考真实索引与历史发布率，96 位窗口的实际发布量模拟中位数约 301 页；300 页是工作量参考而非保证值。只处理这一窗口，不因未达 300 页自行追加认领。prepare 是真实 SQLite 原子认领，自动随机选连续作者窗口、排除保留作者、预检完整静态页与原始 metadata、双模型粗标，自动规划普通/分卷请求和 matrix 上限。无需扫描作者索引、手动挑选作者或反复核对已取回资源。预检排除整位作者，不混入 R18/R18G/Ugoira。不因图片总量硬凑任务数。
 
 dispatch 将每个预检请求一次性写入 main 的唯一不可变请求文件，沿用真实 GitHub Actions（普通包/原始卷）。本 Coordinator 路径的服务器只提交小 JSON，不取回 ZIP；独立小包预取服务不属于 Coordinator 调度流程。重试相同 op 时复用原请求路径和提交；若请求已存在，不覆盖或另造同一批次。记录返回 request_id、commit 和 package 数量。
 

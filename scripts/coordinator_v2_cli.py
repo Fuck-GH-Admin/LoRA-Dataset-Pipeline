@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlencode
 
-from coordination_v2 import Core, DB, SOURCE, SOURCE_COMMIT, RAW_RUN, VOCAB, ROOT, ProtocolError, obj, sha, identity, scope_keys
+from coordination_v2 import Core, DB, SOURCE, SOURCE_COMMIT, RAW_RUN, VOCAB, ROOT, ProtocolError, obj, sha, identity, scope_keys, COORDINATOR_WINDOW_DEFAULT, COORDINATOR_WINDOW_MIN, COORDINATOR_WINDOW_MAX
 from prepare_round_inputs import validate_visual_scope, rated
 
 REPO = "Fuck-GH-Admin/LoRA-Dataset-Pipeline"
@@ -366,7 +366,7 @@ def main():
     for name in ("prepare","dispatch","status","plan","publish","recover","renew","block"):
         p=sub.add_parser(name);p.add_argument("--round",required=True);p.add_argument("--session",required=name!="status")
         if name in ("prepare","dispatch"):p.add_argument("--op",required=True)
-        if name=="prepare":p.add_argument("--window",type=int,default=24)
+        if name=="prepare":p.add_argument("--window",type=int,choices=range(COORDINATOR_WINDOW_MIN,COORDINATOR_WINDOW_MAX+1),default=COORDINATOR_WINDOW_DEFAULT,metavar="16..96",help="author scan window (default: 96)")
         if name in ("plan","publish","recover","renew","block"):p.add_argument("--author",type=int,required=True)
         if name in ("plan","publish","renew","block"):p.add_argument("--epoch",type=int,required=True)
         if name=="block":p.add_argument("--reason",required=True);p.add_argument("--excluded",action="store_true")
