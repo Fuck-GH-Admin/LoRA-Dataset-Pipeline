@@ -1,4 +1,4 @@
-# V2.0 — server-local transactional coordination (development, not dispatchable yet)
+# V2.0 — server-local transactional coordination (Coordinator pilot; Worker production gated)
 
 ## Scope and migration
 
@@ -22,7 +22,7 @@ GitHub main is no longer the live state machine. The server writes final complet
 
 ## Readiness boundary
 
-The current branch contains the transactional core, not yet a production V2 release. Only bootstrap and status are exposed by its general CLI. The pilot below uses an isolated, author-specific driver calling the real transactional Core methods; its successful end-to-end transport and archive test is not evidence of production-ready general commands. Generalized resource evidence validation, idempotent dispatch/archival integration, fixed-vocab validation and client entrypoints must be wired before starting the next 25-worker production round. There is no active production V2 round. Neither the synthetic concurrency tests nor the pilot demonstrate real visual annotation quality.
+The current branch contains the transactional core and a general Coordinator pilot CLI, not yet a complete production V2 release. The worker-facing core CLI still exposes only bootstrap and status. The pilot below uses an isolated, author-specific driver calling the real transactional Core methods; its successful end-to-end transport and archive test is not evidence of production-ready general commands. Generalized resource evidence validation, idempotent dispatch/archival integration, fixed-vocab validation and client entrypoints must be wired before starting the next 25-worker production round. There is no active production V2 round. Neither the synthetic concurrency tests nor the pilot demonstrate real visual annotation quality.
 
 Run tests: python3 tests/test_coordination_v2.py
 
@@ -32,3 +32,11 @@ Run tests: python3 tests/test_coordination_v2.py
 - Action run [47796324615](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/actions/runs/47796324615), attempt 1 exhausted six Quark 1007 retries; failed job was retried once and attempt 2 succeeded. Artifact 16049460780 (866450 bytes), exact SHA/CRC and both full image decodes verified independently in both client roles without inspecting visual content.
 - One-page checkpoint, rejection of incomplete submission and incomplete author export, two-page full submission, actual test-only GitHub archive and seven-file remote hash verification all passed. Test database closed with integrity_check=ok. Production main and production database untouched; retained baseline remains 17 authors / 97 pages. All semantic annotations were mock test-only records, excluded from production and training.
 - Evidence: [isolated test archive](https://github.com/Fuck-GH-Admin/LoRA-Dataset-Pipeline/tree/173f19f3f1e36951058176f947dce16e60527405/tests/e2e/20261207-31273015). No claim of actual visual refinement or production-scale transport validation.
+
+## General Coordinator pilot entrypoint
+
+The general Coordinator entrypoint is scripts/coordinator_v2_cli.py. It uses the same SQLite transaction core exercised by the single-author pilot. See prompts/COORDINATOR_SESSION_PROMPT_V2.md for the complete session instructions. The server performs whole-author preflight using its pinned local index, metadata, raw shards and manifest. Each operation ID is idempotent; requests are durably recorded before dispatch. Dispatch commits a unique immutable retrieval request to main under a short Git-only lock, then the existing Actions run independently. The server never downloads images. Client-side scripts/verify_v2_artifact.py verifies actual downloaded Artifact bytes and outputs compact evidence; server publish rechecks live Artifact metadata and exact page hashes.
+
+Two concurrent Coordinator preparation operations using real pinned source inputs, but isolated temporary database and no live dispatch, completed in 7.03 seconds: 28 eligible authors, one excluded/blocked author, 32 draft tasks, 33 unique packages and three request plans. No author or package duplicated. Same-operation replay returned the same plans. Actual historical Action correlation through the general run lookup was verified (run 47631937169). Existing synthetic 25-worker transaction tests also passed again.
+
+A general multi-Coordinator production trial is permitted before workers launch. The general dispatch path has not yet been exercised with a new production batch; the existing Actions request workflow and single-author transport pilot are real prior evidence, not a substitute for that trial. Production Worker entrypoints and generalized archive integration remain gated. Do not start Workers solely on the basis of this Coordinator preparation test.
