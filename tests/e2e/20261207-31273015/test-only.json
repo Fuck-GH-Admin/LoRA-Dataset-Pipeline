@@ -1,0 +1,129 @@
+{
+  "test_only": true,
+  "annotation_status": "SIMULATED_NOT_FOR_TRAINING",
+  "author_id": 31273015,
+  "round_id": "round-v2-e2e-20261207-31273015",
+  "task_id": "round-v2-e2e-20261207-31273015-a31273015-1",
+  "pages": 2,
+  "real_action_run": 47796324615,
+  "real_artifact_id": 16049460780,
+  "artifact_sha256": "75d28c16736eda71e91820d3614d99d2eecb53eec28fcdf002b63c97e549bc03",
+  "action_attempts": 2,
+  "first_attempt": "Quark 1007 after six retries",
+  "second_attempt": "success",
+  "coordinator_and_worker_independent_download_and_decode": "passed",
+  "server_image_bytes_received": 0,
+  "preflight": "passed",
+  "claim": "passed; duplicate rejected",
+  "partial_submit": "rejected",
+  "partial_export": "rejected",
+  "full_author_submission": "passed with mock semantic data",
+  "output_hashes": {
+    "refined.jsonl": "b117afd222ea71baf6698271b96a9efcc157ddfa4aeecf543091c3b61ace1ae4",
+    "normalized.jsonl": "b9241b028b15871f13174a5a155ba0912783fb95b5d4669f40f4a4e74c5fc15b",
+    "search_zh.jsonl": "f0c51f72350c2505d621047f19953657cf0ce5cb1aa3a57f61e470e34e2304fc",
+    "checkpoint.json": "23a34f9f4d0724d66ac780db5ca63e2b04ea0dd7e0ade2fae716883457334e1e",
+    "report.md": "98fc81f7aad0985e837571e81e06bbc36c5678afaf45be03a4917ea6232dcfd1"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": 1796637831.5326002,
+      "actor": "operator",
+      "action": "open",
+      "entity": null,
+      "detail": "{}"
+    },
+    {
+      "seq": 2,
+      "at": 1796637831.5336788,
+      "actor": "pilot-coordinator-31273015",
+      "action": "reserve",
+      "entity": "pilot-reserve-01",
+      "detail": "{\"authors\":1}"
+    },
+    {
+      "seq": 3,
+      "at": 1796637834.3752453,
+      "actor": "pilot-coordinator-31273015",
+      "action": "preflight",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"manifest_sha256\":\"1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5\",\"metadata_works\":2,\"raw_rows\":2,\"raw_run\":\"pixiv-dual-20261203\",\"raw_shards_verified\":11,\"static_pages\":2,\"status\":\"pass\",\"task_id\":\"round-v2-e2e-20261207-31273015-a31273015-1\",\"vocabulary_version\":\"danbooru-vocab-2026-12-03-v1\"}"
+    },
+    {
+      "seq": 4,
+      "at": 1796638148.9155772,
+      "actor": "pilot-coordinator-31273015",
+      "action": "resource_verified",
+      "entity": "31273015",
+      "detail": "{\"artifact_id\":16049460780,\"pages\":2,\"run_id\":47796324615}"
+    },
+    {
+      "seq": 5,
+      "at": 1796638148.9174807,
+      "actor": "pilot-coordinator-31273015",
+      "action": "publish",
+      "entity": "31273015",
+      "detail": "{\"tasks\":1}"
+    },
+    {
+      "seq": 6,
+      "at": 1796638171.7521436,
+      "actor": "pilot-worker-31273015",
+      "action": "claim",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"epoch\":1}"
+    },
+    {
+      "seq": 7,
+      "at": 1796638171.754192,
+      "actor": "pilot-worker-31273015",
+      "action": "heartbeat",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"stage\":\"resource_download\"}"
+    },
+    {
+      "seq": 8,
+      "at": 1796638210.367534,
+      "actor": "pilot-worker-31273015",
+      "action": "heartbeat",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"stage\":\"resource_verified\"}"
+    },
+    {
+      "seq": 9,
+      "at": 1796638210.368961,
+      "actor": "pilot-worker-31273015",
+      "action": "heartbeat",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"stage\":\"simulation_only\"}"
+    },
+    {
+      "seq": 10,
+      "at": 1796638210.3703,
+      "actor": "pilot-worker-31273015",
+      "action": "checkpoint",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"pages\":1}"
+    },
+    {
+      "seq": 11,
+      "at": 1796638210.4239688,
+      "actor": "pilot-worker-31273015",
+      "action": "author_complete",
+      "entity": "31273015",
+      "detail": "{\"pages\":2}"
+    },
+    {
+      "seq": 12,
+      "at": 1796638210.4240112,
+      "actor": "pilot-worker-31273015",
+      "action": "submit",
+      "entity": "round-v2-e2e-20261207-31273015-a31273015-1",
+      "detail": "{\"pages\":2}"
+    }
+  ],
+  "source_commit": "56c9b718e59976bc6f7806ec3fa74a9581c2844d",
+  "production_main": "cb511a371cf71afa5362a1fbc3b5a77663b7e515",
+  "note": "Single-author pilot only. No visual inspection. No mock data may be imported into retained submissions or training."
+}
