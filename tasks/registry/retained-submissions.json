@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "source_commit": "1a7029f502f9f32d2e8e422dbce153008a2c3135",
+  "source_commit": "5c953090b16bb0a31a7d2174df2180b3bbd6860e",
   "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
-  "submission_count": 52,
-  "page_count": 182,
+  "submission_count": 53,
+  "page_count": 200,
   "submissions": [
     {
       "task_id": "round-20261205-1821-vg7k7m-a01",
@@ -2862,6 +2862,120 @@
         "checkpoint.json": "897da33ef527599a24d5eecec5e75e1777e3da9783f9e2b3443f3d1c1b1f9cfa",
         "report.md": "ba2b880f4dd67bb539544544d603a5e90202929f327c6bbc1a5bb5dbe8e058ac",
         "task.json": "6a0a7f6eb990dfb345c88bdb862555b3412735d49945ae93319fe6f6c113ccca"
+      },
+      "result_commit": null,
+      "result_commit_lookup": "Git history at output_path/task.json"
+    },
+    {
+      "task_id": "round-v2-20261207-01-author-50629",
+      "author_id": 50629,
+      "original_round_id": "round-v2-20261207-01",
+      "status": "submitted",
+      "scope": {
+        "author_ids": [
+          50629
+        ],
+        "work_ids": [
+          87427689,
+          100396624,
+          104283408
+        ],
+        "package_ids": [
+          "50629-5ae05c4d79c4-0001"
+        ],
+        "pages": [
+          {
+            "work_id": 87427689,
+            "page": 0
+          },
+          {
+            "work_id": 100396624,
+            "page": 0
+          },
+          {
+            "work_id": 104283408,
+            "page": 0
+          },
+          {
+            "work_id": 104283408,
+            "page": 1
+          },
+          {
+            "work_id": 104283408,
+            "page": 2
+          },
+          {
+            "work_id": 104283408,
+            "page": 3
+          },
+          {
+            "work_id": 104283408,
+            "page": 4
+          },
+          {
+            "work_id": 104283408,
+            "page": 5
+          },
+          {
+            "work_id": 104283408,
+            "page": 6
+          },
+          {
+            "work_id": 104283408,
+            "page": 7
+          },
+          {
+            "work_id": 104283408,
+            "page": 8
+          },
+          {
+            "work_id": 104283408,
+            "page": 9
+          },
+          {
+            "work_id": 104283408,
+            "page": 10
+          },
+          {
+            "work_id": 104283408,
+            "page": 11
+          },
+          {
+            "work_id": 104283408,
+            "page": 12
+          },
+          {
+            "work_id": 104283408,
+            "page": 13
+          },
+          {
+            "work_id": 104283408,
+            "page": 14
+          },
+          {
+            "work_id": 104283408,
+            "page": 15
+          }
+        ],
+        "complete_author": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "output_path": "tasks/results/round-v2-20261207-01-author-50629/",
+      "output_sha256": {
+        "refined.jsonl": "95557d63d01f55ff30fe229dbea8ee95cacbaded241ea4268cdd62a71619ff6e",
+        "normalized.jsonl": "d79423581f5e1d9628eba14dc9101f6856a92feb559cdcae5f4bc6f5c9401883",
+        "search_zh.jsonl": "31160ed5e1b9a33656aee2ce1cdab8684fef8058dd34bb341d2f35235f5cef4e",
+        "checkpoint.json": "62dac6d9599be65b120cb344be055beeb89066f43822a8ecc04bbbe325b933a7",
+        "report.md": "9fc9dc3917ad1bdb26e69d58fd807d78538fbe80a00ab07286c957eb0a56ba5d",
+        "task.json": "d5b96dcb59072ce3d8a0cef582f45ce57b0c10c1afb452114396dce048a9a63e"
       },
       "result_commit": null,
       "result_commit_lookup": "Git history at output_path/task.json"
