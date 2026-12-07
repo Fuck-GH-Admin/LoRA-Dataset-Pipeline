@@ -38,7 +38,7 @@ def checkzip(z):
     return members
 def read_json(z,name):
     return json.loads(z.read(name))
-def verify_entry(entry,downloads,root):
+def verify_entry(entry,downloads,root,images_out=None,scope=None):
     p=entry["package"];pid=p["package_id"];mode=entry["mode"];prefix="packages/"+pid
     need(entry["artifact_set_complete"],"incomplete artifact set")
     arts=entry["artifacts"]
@@ -111,20 +111,27 @@ def verify_entry(entry,downloads,root):
             with Image.open(io.BytesIO(data)) as im:
                 im.load();width,height=im.size
                 need((width,height)==(e["width"],e["height"]),"image dimension mismatch")
+            if images_out is not None and (scope is None or k in scope):
+                output=images_out/f"{k[0]}_p{k[1]}{PurePosixPath(name).suffix.lower()}"
+                need(not output.exists() or hashlib.sha256(output.read_bytes()).hexdigest()==e["sha256"],"existing image conflict")
+                if not output.exists():output.write_bytes(data)
             pages.append({**e,"decode_ok":True})
         need(seen==image_names,"unexpected image member")
     return {"package_id":pid,"mode":mode,"run_id":entry["run_id"],"archive_sha256":p["archive_sha256"],"archive_bytes":p["archive_size"],
             "outer_crc":True,"archive_crc":True,"verified_volumes":p["volumes"],"artifacts":arts,"pages":pages}
-def verify(plan,downloads):
+def verify(plan,downloads,images_out=None):
     out=[]
+    if images_out is not None:images_out.mkdir(parents=True,exist_ok=True)
+    scope={ (v["work_id"],v["page"]) for v in plan["scope"]["pages"] } if "scope" in plan else None
     for entry in plan["packages"]:
         with tempfile.TemporaryDirectory(prefix="v2-package-verify-") as d:
-            out.append(verify_entry(entry,downloads,Path(d)))
+            out.append(verify_entry(entry,downloads,Path(d),images_out,scope))
     return {"round_id":plan["round_id"],"author_id":plan["author_id"],"manifest_sha256":plan["manifest_sha256"],"packages":out}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plan",type=Path,required=True);p.add_argument("--artifacts",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
-    a=p.parse_args();plan=json.loads(a.plan.read_text());e=verify(plan,a.artifacts)
+    p.add_argument("--images-out",type=Path,help="Save verified task-scope originals in the client workspace")
+    a=p.parse_args();plan=json.loads(a.plan.read_text());e=verify(plan,a.artifacts,a.images_out)
     a.out.write_text(json.dumps(e,ensure_ascii=False,separators=(",",":"))+"\n")
     print(json.dumps({"author_id":e["author_id"],"packages":len(e["packages"]),"pages":sum(len(p["pages"]) for p in e["packages"]),"evidence_file":str(a.out)},ensure_ascii=False))
 if __name__=="__main__":main()

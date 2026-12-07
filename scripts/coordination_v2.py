@@ -317,7 +317,7 @@ class Core:
         t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
         return t
 
-    def claim(self, rid, session):
+    def claim(self, rid, session, eligible_ids=None):
         identity(session)
         with self.tx():
             self.active(rid)
@@ -333,7 +333,8 @@ class Core:
                 """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
                    WHERE t.round_id=? AND a.status='ready' AND
                    (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))
-                   ORDER BY random() LIMIT 1""", (rid, self.clock())).fetchone()
+                   AND (? IS NULL OR t.id IN (SELECT value FROM json_each(?)))
+                   ORDER BY random() LIMIT 1""", (rid, self.clock(), None if eligible_ids is None else obj(eligible_ids), None if eligible_ids is None else obj(eligible_ids))).fetchone()
             if t is None:
                 return None
             self.db.execute("UPDATE tasks SET status='claimed',owner=?,epoch=epoch+1,lease=?,stage='claimed',reason=NULL WHERE id=?",
