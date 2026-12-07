@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Server-local V2 transactional core. No network or image processing inside write transactions."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import json
+import random
+import re
+import sqlite3
+import sys
+import time
+import uuid
+from collections import defaultdict
+from pathlib import Path
+
+VERSION = "2.0"
+ROOT = Path("/srv/lora-dataset-pipeline")
+SOURCE = ROOT / "source"
+DB = ROOT / "state/coordination.sqlite3"
+LEASE = 3 * 3600
+RAW_RUN = "pixiv-dual-20261203"
+VOCAB = "danbooru-vocab-2026-12-03-v1"
+SOURCE_COMMIT = "cb511a371cf71afa5362a1fbc3b5a77663b7e515"
+IDENTITY = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}\Z")
+HEX = re.compile(r"[0-9a-f]{64}\Z")
+OUTPUT_NAMES = ("refined", "normalized", "search_zh")
+
+
+class ProtocolError(RuntimeError):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise ProtocolError(message)
+
+
+def obj(v):
+    return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def load(v):
+    return json.loads(v)
+
+
+def sha(path):
+    with Path(path).open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def identity(value):
+    require(isinstance(value, str) and IDENTITY.fullmatch(value), "invalid identity")
+    return value
+
+
+def key(row):
+    require(type(row.get("work_id")) is int and type(row.get("page")) is int
+            and row["work_id"] > 0 and row["page"] >= 0, "invalid work/page identity")
+    return (row["work_id"], row["page"])
+
+
+def scope_keys(scope):
+    return {(p["work_id"], p["page"]) for p in scope["pages"]}
+
+
+def read_jsonl(path):
+    with Path(path).open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS rounds(
+ id TEXT PRIMARY KEY, active INTEGER NOT NULL CHECK(active IN (0,1)),
+ manifest_sha TEXT NOT NULL, base_commit TEXT NOT NULL,
+ raw_run TEXT NOT NULL, vocab TEXT NOT NULL, created REAL NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_round ON rounds(active) WHERE active=1;
+CREATE TABLE IF NOT EXISTS retained(
+ author_id INTEGER PRIMARY KEY, pages INTEGER NOT NULL, source TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS reservations(
+ round_id TEXT NOT NULL REFERENCES rounds(id), op_id TEXT NOT NULL,
+ session TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(round_id,op_id));
+CREATE TABLE IF NOT EXISTS authors(
+ round_id TEXT NOT NULL REFERENCES rounds(id), author_id INTEGER NOT NULL,
+ scope TEXT NOT NULL, status TEXT NOT NULL, owner TEXT NOT NULL,
+ epoch INTEGER NOT NULL, lease REAL NOT NULL, reason TEXT,
+ PRIMARY KEY(round_id,author_id));
+CREATE TABLE IF NOT EXISTS tasks(
+ id TEXT PRIMARY KEY, round_id TEXT NOT NULL, author_id INTEGER NOT NULL,
+ scope TEXT NOT NULL, status TEXT NOT NULL, owner TEXT, epoch INTEGER NOT NULL DEFAULT 0,
+ lease REAL NOT NULL DEFAULT 0, stage TEXT, report TEXT, reason TEXT,
+ FOREIGN KEY(round_id,author_id) REFERENCES authors(round_id,author_id));
+CREATE INDEX IF NOT EXISTS ready_tasks ON tasks(round_id,status,lease);
+CREATE TABLE IF NOT EXISTS worker_bindings(
+ round_id TEXT NOT NULL, session TEXT NOT NULL, task_id TEXT NOT NULL REFERENCES tasks(id),
+ PRIMARY KEY(round_id,session));
+CREATE TABLE IF NOT EXISTS preflight(
+ task_id TEXT PRIMARY KEY REFERENCES tasks(id), evidence TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS verified_packages(
+ round_id TEXT NOT NULL, package_id TEXT NOT NULL, evidence TEXT NOT NULL,
+ PRIMARY KEY(round_id,package_id));
+CREATE TABLE IF NOT EXISTS verified_pages(
+ round_id TEXT NOT NULL, work_id INTEGER NOT NULL, page INTEGER NOT NULL,
+ sha256 TEXT NOT NULL, package_id TEXT NOT NULL, image_path TEXT NOT NULL,
+ PRIMARY KEY(round_id,work_id,page),
+ FOREIGN KEY(round_id,package_id) REFERENCES verified_packages(round_id,package_id));
+CREATE TABLE IF NOT EXISTS outputs(
+ task_id TEXT NOT NULL REFERENCES tasks(id), work_id INTEGER NOT NULL, page INTEGER NOT NULL,
+ refined TEXT NOT NULL, normalized TEXT NOT NULL, search_zh TEXT NOT NULL,
+ PRIMARY KEY(task_id,work_id,page));
+CREATE TABLE IF NOT EXISTS events(
+ seq INTEGER PRIMARY KEY AUTOINCREMENT, at REAL NOT NULL, round_id TEXT NOT NULL,
+ actor TEXT NOT NULL, action TEXT NOT NULL, entity TEXT, detail TEXT NOT NULL);
+"""
+
+
+class Core:
+    def __init__(self, path=DB, source=SOURCE, clock=time.time):
+        self.path = Path(path)
+        self.source = Path(source)
+        self.clock = clock
+        self.db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.execute("PRAGMA busy_timeout=30000")
+
+    def close(self):
+        self.db.close()
+
+    def bootstrap(self):
+        require(self.db.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal", "WAL unavailable")
+        self.db.execute("PRAGMA synchronous=FULL")
+        self.db.executescript(SCHEMA)
+        require(self.db.execute("PRAGMA quick_check").fetchone()[0] == "ok", "DB integrity error")
+        return {"version": VERSION, "journal_mode": "wal", "active_round": self.active_id()}
+
+    @contextlib.contextmanager
+    def tx(self):
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            yield
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
+
+    def active_id(self):
+        row = self.db.execute("SELECT id FROM rounds WHERE active=1").fetchone()
+        return row[0] if row else None
+
+    def active(self, round_id):
+        identity(round_id)
+        row = self.db.execute("SELECT * FROM rounds WHERE id=? AND active=1", (round_id,)).fetchone()
+        require(row is not None, "inactive or wrong round")
+        return row
+
+    def event(self, rid, actor, action, entity=None, detail=None):
+        self.db.execute("INSERT INTO events(at,round_id,actor,action,entity,detail) VALUES(?,?,?,?,?,?)",
+                        (self.clock(), rid, actor, action, str(entity) if entity is not None else None,
+                         obj(detail or {})))
+
+    def open_round(self, rid, manifest_sha, base_commit, retained):
+        identity(rid)
+        require(HEX.fullmatch(manifest_sha), "invalid manifest digest")
+        require(re.fullmatch(r"[0-9a-f]{40}", base_commit), "invalid base commit")
+        with self.tx():
+            require(self.active_id() is None, "another active round exists")
+            for e in retained:
+                aid = int(e["author_id"])
+                pages = len(scope_keys(e["scope"]))
+                require(pages > 0 and e["status"] == "submitted", "invalid retained author")
+                row = self.db.execute("SELECT pages FROM retained WHERE author_id=?", (aid,)).fetchone()
+                if row:
+                    require(row[0] == pages, "retained author coverage changed")
+                else:
+                    self.db.execute("INSERT INTO retained VALUES(?,?,?)", (aid, pages, obj(e)))
+            self.db.execute("INSERT INTO rounds VALUES(?,?,?,?,?,?,?)",
+                            (rid, 1, manifest_sha, base_commit, RAW_RUN, VOCAB, self.clock()))
+            self.event(rid, "operator", "open")
+        return rid
+
+    @staticmethod
+    def groups(a, target=60):
+        groups, current, count = [], [], 0
+        for w in sorted(a["works"], key=lambda x: x["work_id"]):
+            n = len(w["page_numbers"])
+            require(n > 0, "empty work")
+            if current and count + n > target:
+                groups.append(current)
+                current, count = [], 0
+            current.append(w)
+            count += n
+        if current:
+            groups.append(current)
+        scopes = []
+        for group in groups:
+            pages = [{"work_id": int(w["work_id"]), "page": int(p)}
+                     for w in group for p in w["page_numbers"]]
+            packages = sorted({p for w in group for p in w["package_ids"]})
+            scopes.append({"author_ids": [int(a["author_id"])], "work_ids": [int(w["work_id"]) for w in group],
+                           "pages": pages, "package_ids": packages, "complete_author": len(groups) == 1,
+                           "asset_types": ["image_zip"], "needs_retrieval": True})
+        full = [key(p) for s in scopes for p in s["pages"]]
+        require(len(full) == len(set(full)) == a["static_page_count"], "author scope mismatch")
+        require(set(a["package_ids"]) == {p for s in scopes for p in s["package_ids"]}, "package scope mismatch")
+        return scopes
+
+    def reserve(self, rid, session, op_id, catalog, window=24):
+        identity(session); identity(op_id)
+        require(16 <= window <= 32, "window must be 16-32 authors")
+        require(len(catalog) > 0, "empty catalog")
+        # No remote I/O in transaction. Reusing op_id is idempotent.
+        with self.tx():
+            self.active(rid)
+            old = self.db.execute("SELECT session,result FROM reservations WHERE round_id=? AND op_id=?",
+                                  (rid, op_id)).fetchone()
+            if old:
+                require(old["session"] == session, "reservation identity collision")
+                return load(old["result"])
+            unavailable = {x[0] for x in self.db.execute("SELECT author_id FROM retained")}
+            unavailable.update(x[0] for x in self.db.execute("SELECT author_id FROM authors WHERE round_id=?", (rid,)))
+            start = random.randrange(len(catalog))
+            selected = []
+            # Search a random circular window; try another window only if entirely unavailable.
+            for offset in range(0, len(catalog), window):
+                current = [catalog[(start + i) % len(catalog)] for i in range(offset, min(offset + window, len(catalog)))]
+                selected = [a for a in current if a["static_page_count"] > 0 and not a["ugoira_package_ids"]
+                            and a["author_id"] not in unavailable]
+                if selected:
+                    break
+            result = []
+            for a in selected:
+                aid = int(a["author_id"])
+                scopes = self.groups(a)
+                self.db.execute("INSERT INTO authors VALUES(?,?,?,?,?,?,?,NULL)",
+                                (rid, aid, obj(a), "preparing", session, 1, self.clock() + LEASE))
+                tids = []
+                for i, scope in enumerate(scopes, 1):
+                    tid = f"{rid}-a{aid}-{i}"
+                    self.db.execute("INSERT INTO tasks(id,round_id,author_id,scope,status) VALUES(?,?,?,?,?)",
+                                    (tid, rid, aid, obj(scope), "draft"))
+                    tids.append(tid)
+                result.append({"author_id": aid, "epoch": 1, "task_ids": tids,
+                               "pages": a["static_page_count"], "package_ids": a["package_ids"]})
+            self.db.execute("INSERT INTO reservations VALUES(?,?,?,?)", (rid, op_id, session, obj(result)))
+            self.event(rid, session, "reserve", op_id, {"authors": len(result)})
+            return result
+
+    def owned_author(self, rid, aid, session, epoch):
+        self.active(rid)
+        a = self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
+        require(a is not None and a["owner"] == session and a["epoch"] == epoch
+                and a["status"] == "preparing" and a["lease"] > self.clock(), "coordinator fenced or author not preparing")
+        return a
+
+    def recover_author(self, rid, aid, session):
+        identity(session)
+        with self.tx():
+            self.active(rid)
+            a = self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
+            require(a is not None and a["status"] == "preparing" and a["lease"] <= self.clock(), "author not recoverable")
+            epoch = a["epoch"] + 1
+            self.db.execute("UPDATE authors SET owner=?,epoch=?,lease=? WHERE round_id=? AND author_id=?",
+                            (session, epoch, self.clock()+LEASE, rid, aid))
+            self.event(rid, session, "recover_author", aid, {"epoch": epoch})
+            return epoch
+
+    def renew_author(self, rid, aid, session, epoch):
+        with self.tx():
+            self.owned_author(rid, aid, session, epoch)
+            self.db.execute("UPDATE authors SET lease=? WHERE round_id=? AND author_id=?",
+                            (self.clock()+LEASE, rid, aid))
+
+    def block_author(self, rid, aid, session, epoch, reason, excluded=False):
+        require(isinstance(reason, str) and reason.strip(), "reason required")
+        with self.tx():
+            self.owned_author(rid, aid, session, epoch)
+            self.db.execute("UPDATE authors SET status=?,reason=?,lease=0 WHERE round_id=? AND author_id=?",
+                            ("excluded" if excluded else "blocked", reason, rid, aid))
+            self.db.execute("UPDATE tasks SET status='blocked',reason=? WHERE round_id=? AND author_id=?",
+                            (reason, rid, aid))
+            self.event(rid, session, "exclude" if excluded else "block", aid, {"reason": reason})
+
+    def task_rows(self, rid, aid):
+        return list(self.db.execute("SELECT * FROM tasks WHERE round_id=? AND author_id=? ORDER BY id", (rid, aid)))
+
+    def publish(self, rid, aid, session, epoch):
+        # Only the trusted resource verifier may insert preflight/package/page evidence.
+        # No CLI endpoint permits client-supplied evidence to be marked verified.
+        with self.tx():
+            a = self.owned_author(rid, aid, session, epoch)
+            tasks = self.task_rows(rid, aid)
+            require(tasks and all(t["status"] == "draft" for t in tasks), "invalid task states")
+            for t in tasks:
+                s = load(t["scope"])
+                expected = scope_keys(s)
+                p = self.db.execute("SELECT evidence FROM preflight WHERE task_id=?", (t["id"],)).fetchone()
+                require(p is not None, "preflight not verified")
+                ev = load(p[0])
+                require(ev["status"] == "pass" and ev["static_pages"] == len(expected), "invalid preflight evidence")
+                require(all(self.db.execute("SELECT 1 FROM verified_packages WHERE round_id=? AND package_id=?",
+                                            (rid, pid)).fetchone() for pid in s["package_ids"]), "package not verified")
+                for w, page in expected:
+                    v = self.db.execute("SELECT package_id FROM verified_pages WHERE round_id=? AND work_id=? AND page=?",
+                                        (rid, w, page)).fetchone()
+                    require(v is not None and v[0] in s["package_ids"], "page not verified")
+            self.db.execute("UPDATE authors SET status='ready',lease=0 WHERE round_id=? AND author_id=?", (rid, aid))
+            self.db.execute("UPDATE tasks SET status='ready' WHERE round_id=? AND author_id=?", (rid, aid))
+            self.event(rid, session, "publish", aid, {"tasks": len(tasks)})
+
+    def detail(self, task):
+        t = dict(task)
+        t["scope"] = load(t["scope"])
+        t["completed"] = [[x[0], x[1]] for x in self.db.execute(
+            "SELECT work_id,page FROM outputs WHERE task_id=? ORDER BY work_id,page", (t["id"],))]
+        t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
+        return t
+
+    def claim(self, rid, session):
+        identity(session)
+        with self.tx():
+            self.active(rid)
+            bound = self.db.execute("SELECT task_id FROM worker_bindings WHERE round_id=? AND session=?",
+                                    (rid, session)).fetchone()
+            if bound:
+                t = self.db.execute("SELECT * FROM tasks WHERE id=?", (bound[0],)).fetchone()
+                require(t["owner"] == session, "previous worker session fenced")
+                if t["status"] in ("claimed", "running"):
+                    require(t["lease"] > self.clock(), "lease expired")
+                return self.detail(t)
+            t = self.db.execute(
+                """SELECT t.* FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+                   WHERE t.round_id=? AND a.status='ready' AND
+                   (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))
+                   ORDER BY random() LIMIT 1""", (rid, self.clock())).fetchone()
+            if t is None:
+                return None
+            self.db.execute("UPDATE tasks SET status='claimed',owner=?,epoch=epoch+1,lease=?,stage='claimed',reason=NULL WHERE id=?",
+                            (session, self.clock()+LEASE, t["id"]))
+            self.db.execute("INSERT INTO worker_bindings VALUES(?,?,?)", (rid, session, t["id"]))
+            self.event(rid, session, "claim", t["id"], {"epoch": t["epoch"]+1})
+            return self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?", (t["id"],)).fetchone())
+
+    def owned_task(self, rid, tid, session, epoch):
+        self.active(rid)
+        t = self.db.execute("SELECT * FROM tasks WHERE id=? AND round_id=?", (tid, rid)).fetchone()
+        require(t is not None and t["owner"] == session and t["epoch"] == epoch
+                and t["status"] in ("claimed","running") and t["lease"] > self.clock(), "worker fenced")
+        return t
+
+    def heartbeat(self, rid, tid, session, epoch, stage="working"):
+        with self.tx():
+            self.owned_task(rid, tid, session, epoch)
+            self.db.execute("UPDATE tasks SET status='running',lease=?,stage=? WHERE id=?",
+                            (self.clock()+LEASE, stage, tid))
+            self.event(rid, session, "heartbeat", tid, {"stage": stage})
+
+    def release(self, rid, tid, session, epoch, reason):
+        require(isinstance(reason, str) and reason.strip(), "reason required")
+        with self.tx():
+            self.owned_task(rid, tid, session, epoch)
+            self.db.execute("UPDATE tasks SET status='ready',owner=NULL,lease=0,reason=?,stage='released' WHERE id=?",
+                            (reason, tid))
+            self.event(rid, session, "release", tid, {"reason": reason})
+
+    def save(self, rid, tid, session, epoch, records, complete=False, report=None):
+        require(isinstance(records, list), "rows must be a list")
+        if complete:
+            require(isinstance(report, str) and report.strip(), "complete submission requires report")
+        # Serialize and validate input before obtaining the SQLite write lock.
+        prepared = []
+        seen = set()
+        for bundle in records:
+            require(isinstance(bundle, dict) and set(bundle) == set(OUTPUT_NAMES), "three output records required")
+            r,n,z = (bundle[name] for name in OUTPUT_NAMES)
+            k = key(r)
+            require(k == key(n) == key(z) and k not in seen, "duplicate or mismatched output keys")
+            seen.add(k)
+            require(r.get("schema_version") == "1.2" and r.get("vocabulary_version") == VOCAB,
+                    "annotation contract or vocab mismatch")
+            require(isinstance(r.get("caption"), str) and r["caption"].strip()
+                    and isinstance(r.get("caption_zh"), str) and r["caption_zh"].strip()
+                    and isinstance(r.get("characters"), dict) and isinstance(r.get("watermark"), dict),
+                    "missing V1.2 required fields")
+            require(isinstance(n.get("normalized_tags"), list) and all(isinstance(x, str) for x in n["normalized_tags"]),
+                    "invalid normalized tags")
+            require(isinstance(z.get("search_tags_zh"), list), "missing Chinese tags")
+            require(isinstance(r.get("image_sha256"), str) and HEX.fullmatch(r["image_sha256"]), "invalid image hash")
+            for caption in (r["caption"], r["caption_zh"]):
+                for ref in re.findall(r"\[([a-zA-Z0-9_]+)\|[^\]]+\]", caption):
+                    require(ref in r["characters"] and r["characters"][ref].get("canonical_tag"),
+                            "dangling character reference")
+            prepared.append((k, r, tuple(obj(bundle[name]) for name in OUTPUT_NAMES)))
+        with self.tx():
+            self.active(rid)
+            t = self.db.execute("SELECT * FROM tasks WHERE id=? AND round_id=?", (tid, rid)).fetchone()
+            require(t is not None, "unknown task")
+            # Exact retries of a completed transaction remain idempotent.
+            if t["status"] == "submitted" and t["owner"] == session and t["epoch"] == epoch and complete:
+                require(t["report"] == report, "submitted report conflict")
+                for k, r, values in prepared:
+                    old = self.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? AND work_id=? AND page=?",
+                                          (tid,*k)).fetchone()
+                    require(old is not None and tuple(old) == values, "submitted output conflict")
+                return self.detail(t)
+            t = self.owned_task(rid, tid, session, epoch)
+            scope = load(t["scope"]); expected = scope_keys(scope)
+            for k,r,values in prepared:
+                require(k in expected and r.get("author_id") == t["author_id"], "outside task scope")
+                v = self.db.execute("SELECT sha256 FROM verified_pages WHERE round_id=? AND work_id=? AND page=?",
+                                    (rid,*k)).fetchone()
+                require(v is not None and v[0] == r["image_sha256"], "verified image identity mismatch")
+                old = self.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? AND work_id=? AND page=?",
+                                      (tid,*k)).fetchone()
+                if old:
+                    require(tuple(old) == values, "checkpoint conflict; no silent overwrite")
+                else:
+                    self.db.execute("INSERT INTO outputs VALUES(?,?,?,?,?,?)", (tid,*k,*values))
+            actual = {(x[0],x[1]) for x in self.db.execute("SELECT work_id,page FROM outputs WHERE task_id=?", (tid,))}
+            require(actual <= expected, "output scope corruption")
+            if complete:
+                require(actual == expected, "incomplete task cannot submit")
+                self.db.execute("UPDATE tasks SET status='submitted',lease=0,stage='submitted',report=? WHERE id=?",
+                                (report,tid))
+                tasks = self.task_rows(rid,t["author_id"])
+                if all(x["status"]=="submitted" for x in tasks):
+                    full = scope_keys({"pages":[{"work_id":w["work_id"],"page":p}
+                             for w in load(self.db.execute("SELECT scope FROM authors WHERE round_id=? AND author_id=?",
+                                                           (rid,t["author_id"])).fetchone()[0])["works"]
+                             for p in w["page_numbers"]]})
+                    got = {(x[0],x[1]) for x in self.db.execute(
+                        "SELECT o.work_id,o.page FROM outputs o JOIN tasks t ON o.task_id=t.id WHERE t.round_id=? AND t.author_id=?",
+                        (rid,t["author_id"]))}
+                    require(full == got, "whole-author coverage mismatch")
+                    self.db.execute("UPDATE authors SET status='complete' WHERE round_id=? AND author_id=?",(rid,t["author_id"]))
+                    self.event(rid,session,"author_complete",t["author_id"],{"pages":len(full)})
+            else:
+                self.db.execute("UPDATE tasks SET status='running',lease=?,stage='checkpoint' WHERE id=?",
+                                (self.clock()+LEASE,tid))
+            self.event(rid,session,"submit" if complete else "checkpoint",tid,{"pages":len(actual)})
+            return self.detail(self.db.execute("SELECT * FROM tasks WHERE id=?",(tid,)).fetchone())
+
+    def status(self):
+        rid = self.active_id()
+        if rid is None:
+            return {"version":VERSION,"status":"idle","retained_authors":self.db.execute("SELECT count(*) FROM retained").fetchone()[0]}
+        counts = {}
+        for table in ("authors","tasks"):
+            counts[table] = {r[0]:r[1] for r in self.db.execute(
+                f"SELECT status,count(*) FROM {table} WHERE round_id=? GROUP BY status",(rid,))}
+        counts["saved_pages"] = self.db.execute(
+            "SELECT count(*) FROM outputs o JOIN tasks t ON o.task_id=t.id WHERE t.round_id=?",(rid,)).fetchone()[0]
+        counts["complete_author_pages"] = self.db.execute(
+            """SELECT count(*) FROM outputs o JOIN tasks t ON o.task_id=t.id
+               JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+               WHERE t.round_id=? AND a.status IN ('complete','archived')""",(rid,)).fetchone()[0]
+        return {"version":VERSION,"round_id":rid,**counts}
+
+    def export_author(self, rid, aid):
+        a=self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
+        require(a is not None and a["status"] in ("complete","archived"),"author not complete")
+        tasks=self.task_rows(rid,aid)
+        records=list(self.db.execute(
+            """SELECT o.* FROM outputs o JOIN tasks t ON o.task_id=t.id
+               WHERE t.round_id=? AND t.author_id=? ORDER BY o.work_id,o.page""",(rid,aid)))
+        expected={(w["work_id"],p) for w in load(a["scope"])["works"] for p in w["page_numbers"]}
+        require(len(records)==len(expected) and {(r["work_id"],r["page"]) for r in records}==expected,
+                "author export coverage mismatch")
+        return {name+".jsonl":"".join(row[name]+"\n" for row in records) for name in OUTPUT_NAMES} | {
+            "checkpoint.json":obj({"completed_pages":len(records),"remaining_pages":0,"complete_author":True})+"\n",
+            "report.md":"\n\n".join(t["report"] for t in tasks)+"\n"}
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--db",type=Path,default=DB)
+    sub=p.add_subparsers(dest="action",required=True)
+    sub.add_parser("bootstrap");sub.add_parser("status")
+    # Mutating commands are intentionally gated until trusted resource/archival integration is verified.
+    a=p.parse_args()
+    c=Core(a.db)
+    try:
+        result=c.bootstrap() if a.action=="bootstrap" else c.status()
+        print(obj(result))
+    finally:
+        c.close()
+
+if __name__=="__main__":
+    try:
+        main()
+    except (ProtocolError,sqlite3.Error,ValueError) as e:
+        print(obj({"status":"error","error":str(e)}),file=sys.stderr)
+        sys.exit(1)
