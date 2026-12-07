@@ -1,0 +1,1 @@
+V2.2 slot 3: 1/1 verified image visually inspected; complete metadata and independent predictions saved byte-exactly. Castorice identity confirmed by source, visual evidence and fixed vocab; incorrect Camie character candidates rejected. Bilingual mapped captions and separate character/copyright records saved; checkpoint confirmed, no inherited pages.
