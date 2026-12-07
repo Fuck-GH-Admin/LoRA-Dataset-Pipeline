@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "round_id": "round-20261206-0906-k8m2qv",
+  "source_commit": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55",
+  "closed_at": "2026-12-07T09:47:00.623522Z",
+  "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+  "completed_authors": 11,
+  "completed_pages": 79,
+  "retained_authors_total": 17,
+  "retained_pages_total": 97,
+  "unfinished_tasks_retired": 97,
+  "retired_registry_file_counts": {
+    "author-claims": 107,
+    "claims": 108,
+    "coordinator-leases": 62,
+    "leased": 2,
+    "published": 30,
+    "retrieval-requests": 8,
+    "rounds": 16
+  },
+  "retained_task_ids": [
+    "b-20261206-f62c9a-pkg-6414412-1",
+    "b-20261206-k8m2qv-pkg-2-27306609-1",
+    "b-20261206-k8m2qv-pkg-2-27350443-1",
+    "b-20261206-r4n8x-p-2-26502313-1",
+    "b-20261206-w2326-6c91e-p-1-17972488-1",
+    "b-20261206-w2326-6c91e-p-1-18030901-1",
+    "b-20261206-w2326-6c91e-p-1-18125932-1",
+    "c1206-q7h4nc-pkg-40104144-1",
+    "c1206-q7h4nc-pkg-40125022-1",
+    "c1206-q7h4nc-pkg-40151389-1",
+    "c1206-q7h4nc-pkg-40497746-1"
+  ],
+  "history_policy": "All removed live registry files remain recoverable from the pinned parent commit. No result directories, raw data, manifest, or vocab were removed. No visual quality acceptance asserted."
+}

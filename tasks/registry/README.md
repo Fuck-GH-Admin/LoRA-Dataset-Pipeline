@@ -1,2 +1,2 @@
-# Shared Registry — V1.5
-当前唯一有效协议：docs/RESOURCE_FIRST_COORDINATION_V1_2.md。所有状态转换使用 scripts/coordination_protocol.cjs，禁止手写状态文件或单独更新索引。current-round.json 是唯一共享轮次身份；retained-submissions.json 是旧轮次保留的真实提交范围。已发布索引和租约索引随 claim 在同一 Git ref CAS 提交；旧 active-scope-index、package-cache、claim-locks 不用于新轮次。
+# Shared Registry — retired V1.5
+The V1.5 round is closed. Do not initialize a new V1.5 round. Retained complete-author results are listed in retained-submissions.json (submitted, pending independent visual quality acceptance). Old live registry and task queues are retired; round-retirements/ records exact pinned Git history. The next server-backed protocol requires separate implementation and validation before dispatch.

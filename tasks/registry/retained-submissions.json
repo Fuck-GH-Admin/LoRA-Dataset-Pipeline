@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "source_commit": "4bcffb2fedcf36b08dedbde0688c20f5e502746a",
-  "policy": "Retain actual submitted Worker outputs pending acceptance; exclude these complete authors from automatic reassignment. Coordinator plans and active claims are retired.",
-  "submission_count": 6,
-  "page_count": 18,
+  "source_commit": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55",
+  "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
+  "submission_count": 17,
+  "page_count": 97,
   "submissions": [
     {
       "task_id": "round-20261205-1821-vg7k7m-a01",
@@ -309,6 +309,790 @@
       "output_tree_sha": "5af37cf6ff586ed6fad32351633e82a0de1143d0",
       "original_claim_blob_sha": "67da8bddaf62b2bff7a5ad0ab0c0a04551b62529",
       "original_claim_ref": "4bcffb2fedcf36b08dedbde0688c20f5e502746a"
+    },
+    {
+      "task_id": "b-20261206-f62c9a-pkg-6414412-1",
+      "author_id": 6414412,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-v15-c471e83a-93f2-4b50-b782-1bfaa3718ee7",
+      "scope": {
+        "author_ids": [
+          6414412
+        ],
+        "package_ids": [
+          "6414412-2bf62426dc2e-0001"
+        ],
+        "work_ids": [
+          74542351,
+          75846596,
+          78361380,
+          83564584,
+          86742093,
+          88797782,
+          96196596,
+          99213500,
+          100166245,
+          101391817,
+          105421612,
+          105447304,
+          129487065,
+          131903675,
+          133670637,
+          134825297,
+          138183066,
+          139179287,
+          141170280,
+          141371150
+        ],
+        "pages": [
+          {
+            "work_id": 74542351,
+            "page": 0
+          },
+          {
+            "work_id": 75846596,
+            "page": 0
+          },
+          {
+            "work_id": 78361380,
+            "page": 0
+          },
+          {
+            "work_id": 83564584,
+            "page": 0
+          },
+          {
+            "work_id": 86742093,
+            "page": 0
+          },
+          {
+            "work_id": 88797782,
+            "page": 0
+          },
+          {
+            "work_id": 96196596,
+            "page": 0
+          },
+          {
+            "work_id": 99213500,
+            "page": 0
+          },
+          {
+            "work_id": 100166245,
+            "page": 0
+          },
+          {
+            "work_id": 101391817,
+            "page": 0
+          },
+          {
+            "work_id": 105421612,
+            "page": 0
+          },
+          {
+            "work_id": 105447304,
+            "page": 0
+          },
+          {
+            "work_id": 129487065,
+            "page": 0
+          },
+          {
+            "work_id": 131903675,
+            "page": 0
+          },
+          {
+            "work_id": 133670637,
+            "page": 0
+          },
+          {
+            "work_id": 134825297,
+            "page": 0
+          },
+          {
+            "work_id": 138183066,
+            "page": 0
+          },
+          {
+            "work_id": 139179287,
+            "page": 0
+          },
+          {
+            "work_id": 141170280,
+            "page": 0
+          },
+          {
+            "work_id": 141371150,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "82d21cf20bc22337092f32ad8bfc3eb7368c175f",
+      "output_path": "tasks/results/b-20261206-f62c9a-pkg-6414412-1/",
+      "output_tree_sha": "67076f31b31201e12268fc8fab7cb8db383c0dbe",
+      "original_claim_blob_sha": "8a156ec2d25860358f4f7ff36f8529fec5fda43b",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-k8m2qv-pkg-2-27306609-1",
+      "author_id": 27306609,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-mxc0064d-o48juks994m",
+      "scope": {
+        "author_ids": [
+          27306609
+        ],
+        "package_ids": [
+          "27306609-93b311917928-0001"
+        ],
+        "work_ids": [
+          94577417,
+          96365847,
+          97186422,
+          97663247,
+          99320006,
+          100602524,
+          103492917,
+          106333463,
+          107880584,
+          108092991,
+          108898054,
+          124806789,
+          127037828,
+          135037481
+        ],
+        "pages": [
+          {
+            "work_id": 94577417,
+            "page": 0
+          },
+          {
+            "work_id": 96365847,
+            "page": 0
+          },
+          {
+            "work_id": 97186422,
+            "page": 0
+          },
+          {
+            "work_id": 97663247,
+            "page": 0
+          },
+          {
+            "work_id": 99320006,
+            "page": 0
+          },
+          {
+            "work_id": 99320006,
+            "page": 1
+          },
+          {
+            "work_id": 100602524,
+            "page": 0
+          },
+          {
+            "work_id": 103492917,
+            "page": 0
+          },
+          {
+            "work_id": 106333463,
+            "page": 0
+          },
+          {
+            "work_id": 107880584,
+            "page": 0
+          },
+          {
+            "work_id": 108092991,
+            "page": 0
+          },
+          {
+            "work_id": 108898054,
+            "page": 0
+          },
+          {
+            "work_id": 124806789,
+            "page": 0
+          },
+          {
+            "work_id": 127037828,
+            "page": 0
+          },
+          {
+            "work_id": 135037481,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "52dfc7d0b7d2e614f24bb425aa129fb1e2542e25",
+      "output_path": "tasks/results/b-20261206-k8m2qv-pkg-2-27306609-1/",
+      "output_tree_sha": "b3a2999f378722198debd9997b73151e0582b0a0",
+      "original_claim_blob_sha": "05976027b64baf8f5d3aad9123ffbcf1badb3354",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-k8m2qv-pkg-2-27350443-1",
+      "author_id": 27350443,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-v15-k4abi9eiv6-mxbzzzjw",
+      "scope": {
+        "author_ids": [
+          27350443
+        ],
+        "package_ids": [
+          "27350443-e9699880d881-0001"
+        ],
+        "work_ids": [
+          123799611
+        ],
+        "pages": [
+          {
+            "work_id": 123799611,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "9988b9262b64cf79c97b348535af085c85b7b24c",
+      "output_path": "tasks/results/b-20261206-k8m2qv-pkg-2-27350443-1/",
+      "output_tree_sha": "17e731161d3cbcf192b784a9f9da5918280546d6",
+      "original_claim_blob_sha": "71b294dd2d6b0fec1b072f8da71eca393d063c00",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-r4n8x-p-2-26502313-1",
+      "author_id": 26502313,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-4qgwjx1t9r-rzc9t9cij4",
+      "scope": {
+        "author_ids": [
+          26502313
+        ],
+        "package_ids": [
+          "26502313-db40730ca9d2-0001"
+        ],
+        "work_ids": [
+          117191450,
+          131464175,
+          138085573
+        ],
+        "pages": [
+          {
+            "work_id": 117191450,
+            "page": 0
+          },
+          {
+            "work_id": 131464175,
+            "page": 0
+          },
+          {
+            "work_id": 138085573,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "ee3c066ad1f7bde3fd169a150fd9adc77764d636",
+      "output_path": "tasks/results/b-20261206-r4n8x-p-2-26502313-1/",
+      "output_tree_sha": "24609351995f13eb7510ea578549bdb67e96746c",
+      "original_claim_blob_sha": "0bd605f9efb9a1cf35e43e33d18a3405cb7f0474",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-17972488-1",
+      "author_id": 17972488,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-v15-3d8ed76c-87b9-4d55-a71d-a64eced50a9c",
+      "scope": {
+        "author_ids": [
+          17972488
+        ],
+        "package_ids": [
+          "17972488-b55b3f1d6b1f-0001"
+        ],
+        "work_ids": [
+          83200090,
+          83880422,
+          84719613,
+          87313288,
+          89378417,
+          97808200,
+          100589898,
+          105936542,
+          110983184,
+          117101832,
+          125759866,
+          127596131
+        ],
+        "pages": [
+          {
+            "work_id": 83200090,
+            "page": 0
+          },
+          {
+            "work_id": 83880422,
+            "page": 0
+          },
+          {
+            "work_id": 84719613,
+            "page": 0
+          },
+          {
+            "work_id": 87313288,
+            "page": 0
+          },
+          {
+            "work_id": 89378417,
+            "page": 0
+          },
+          {
+            "work_id": 97808200,
+            "page": 0
+          },
+          {
+            "work_id": 100589898,
+            "page": 0
+          },
+          {
+            "work_id": 105936542,
+            "page": 0
+          },
+          {
+            "work_id": 110983184,
+            "page": 0
+          },
+          {
+            "work_id": 117101832,
+            "page": 0
+          },
+          {
+            "work_id": 117101832,
+            "page": 1
+          },
+          {
+            "work_id": 117101832,
+            "page": 2
+          },
+          {
+            "work_id": 117101832,
+            "page": 3
+          },
+          {
+            "work_id": 117101832,
+            "page": 4
+          },
+          {
+            "work_id": 125759866,
+            "page": 0
+          },
+          {
+            "work_id": 127596131,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55",
+      "output_path": "tasks/results/b-20261206-w2326-6c91e-p-1-17972488-1/",
+      "output_tree_sha": "75367acfc9b8afe25c06bd3c0174eac789f7e17a",
+      "original_claim_blob_sha": "d9f94d8d3b426c642621e09ed638be9a90e38dd3",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18030901-1",
+      "author_id": 18030901,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-2330-74c9e1b25f8d46ab",
+      "scope": {
+        "author_ids": [
+          18030901
+        ],
+        "package_ids": [
+          "18030901-ddff3d84c744-0001"
+        ],
+        "work_ids": [
+          85774811
+        ],
+        "pages": [
+          {
+            "work_id": 85774811,
+            "page": 0
+          },
+          {
+            "work_id": 85774811,
+            "page": 1
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "2ac6e0b097fbb59584489fe93650c6e9eb627f8a",
+      "output_path": "tasks/results/b-20261206-w2326-6c91e-p-1-18030901-1/",
+      "output_tree_sha": "a4ec5047167d82657ea386193f3dfa9224a2ba25",
+      "original_claim_blob_sha": "82302ec9c54b5fb94de33de43c28a3260e377021",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "b-20261206-w2326-6c91e-p-1-18125932-1",
+      "author_id": 18125932,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-mxc009l4-j4hxyv3ygl",
+      "scope": {
+        "author_ids": [
+          18125932
+        ],
+        "package_ids": [
+          "18125932-65c8f6d8ec29-0001"
+        ],
+        "work_ids": [
+          83985286
+        ],
+        "pages": [
+          {
+            "work_id": 83985286,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "9e2c5dfc3e2606d3f56e9a38ea790c576e1a04da",
+      "output_path": "tasks/results/b-20261206-w2326-6c91e-p-1-18125932-1/",
+      "output_tree_sha": "8a9bf5fd54f037f1e8af7e215133c501e345ef48",
+      "original_claim_blob_sha": "e6fc9f73a2de5e8cae298b646d5cac7e541679ae",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "c1206-q7h4nc-pkg-40104144-1",
+      "author_id": 40104144,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-1529-v9j4k2",
+      "scope": {
+        "author_ids": [
+          40104144
+        ],
+        "package_ids": [
+          "40104144-22b6379363ab-0001"
+        ],
+        "work_ids": [
+          127451950
+        ],
+        "pages": [
+          {
+            "work_id": 127451950,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "7ac1b67c98dc6a34196273e24f2ab2620961ec7b",
+      "output_path": "tasks/results/c1206-q7h4nc-pkg-40104144-1/",
+      "output_tree_sha": "4b7ec41c19b1f60bfabe71c3f58ff06d7b446d8b",
+      "original_claim_blob_sha": "28fa0a0ab6a66105a6e893b7c85d620471fa971e",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "c1206-q7h4nc-pkg-40125022-1",
+      "author_id": 40125022,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-mxc002lg-zbqtl3njbqq",
+      "scope": {
+        "author_ids": [
+          40125022
+        ],
+        "package_ids": [
+          "40125022-78f7ea80c333-0001"
+        ],
+        "work_ids": [
+          142799752
+        ],
+        "pages": [
+          {
+            "work_id": 142799752,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "81e745961d9cfb19baf12df3bc3e2bf5de08b001",
+      "output_path": "tasks/results/c1206-q7h4nc-pkg-40125022-1/",
+      "output_tree_sha": "0be8415827ecaa60c5d120dbdc5f0d609f4920a0",
+      "original_claim_blob_sha": "c66acbba935c872d861ff31aa5b98d39a206b3fe",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "c1206-q7h4nc-pkg-40151389-1",
+      "author_id": 40151389,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-mxbzzjnk-qwaha75bwt",
+      "scope": {
+        "author_ids": [
+          40151389
+        ],
+        "package_ids": [
+          "40151389-8069043b1701-0001"
+        ],
+        "work_ids": [
+          76857479,
+          81359076
+        ],
+        "pages": [
+          {
+            "work_id": 76857479,
+            "page": 0
+          },
+          {
+            "work_id": 81359076,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "53498e738dc08b848773729bf0af2489f93e1ba4",
+      "output_path": "tasks/results/c1206-q7h4nc-pkg-40151389-1/",
+      "output_tree_sha": "7ad4e53e19d249b27ce1abb9dc686a788d7fc887",
+      "original_claim_blob_sha": "2f0bcf9d2e0781a1848be1ec9616a44239f7a649",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
+    },
+    {
+      "task_id": "c1206-q7h4nc-pkg-40497746-1",
+      "author_id": 40497746,
+      "original_round_id": "round-20261206-0906-k8m2qv",
+      "status": "submitted",
+      "worker_session_id": "worker-20261206-2329-71ac93ef",
+      "scope": {
+        "author_ids": [
+          40497746
+        ],
+        "package_ids": [
+          "40497746-e4b5af09ac6a-0001"
+        ],
+        "work_ids": [
+          77414471,
+          78145926,
+          78411108,
+          78653286,
+          83636320,
+          85248116,
+          95226137,
+          95394439,
+          105247731,
+          106740232,
+          118016131,
+          127290593,
+          130411537,
+          133811617,
+          135499085,
+          138124887
+        ],
+        "pages": [
+          {
+            "work_id": 77414471,
+            "page": 0
+          },
+          {
+            "work_id": 78145926,
+            "page": 0
+          },
+          {
+            "work_id": 78411108,
+            "page": 0
+          },
+          {
+            "work_id": 78653286,
+            "page": 0
+          },
+          {
+            "work_id": 78653286,
+            "page": 1
+          },
+          {
+            "work_id": 83636320,
+            "page": 0
+          },
+          {
+            "work_id": 85248116,
+            "page": 0
+          },
+          {
+            "work_id": 95226137,
+            "page": 0
+          },
+          {
+            "work_id": 95394439,
+            "page": 0
+          },
+          {
+            "work_id": 105247731,
+            "page": 0
+          },
+          {
+            "work_id": 106740232,
+            "page": 0
+          },
+          {
+            "work_id": 118016131,
+            "page": 0
+          },
+          {
+            "work_id": 127290593,
+            "page": 0
+          },
+          {
+            "work_id": 130411537,
+            "page": 0
+          },
+          {
+            "work_id": 133811617,
+            "page": 0
+          },
+          {
+            "work_id": 135499085,
+            "page": 0
+          },
+          {
+            "work_id": 138124887,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "needs_retrieval": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "result_commit": "5edc351a71ab913f530b10f81b8484368a761f92",
+      "output_path": "tasks/results/c1206-q7h4nc-pkg-40497746-1/",
+      "output_tree_sha": "f889ef045bdd12fc764b99874500a697b4a6bbc2",
+      "original_claim_blob_sha": "32063d06b0203a508b3f24f3e8bbfc96303ba2d5",
+      "original_claim_ref": "11b1f9ab5e6cb5e0a75c438bc70e3790e3709f55"
     }
   ]
 }

@@ -1,12 +1,15 @@
 {
   "schema_version": "2.0",
   "coordination_version": "1.5",
-  "status": "active",
-  "round_id": "round-20261206-0906-k8m2qv",
+  "status": "closed",
+  "round_id": null,
   "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
   "base_commit": "abb266fc6acb230b25084e1cf3dc233939f2fd3b",
   "source_run_id": "pixiv-dual-20261203",
   "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
   "annotation_contract": "V1.2",
-  "opened_at": "2026-12-06T09:07:26.485Z"
+  "opened_at": "2026-12-06T09:07:26.485Z",
+  "closed_at": "2026-12-07T09:47:00.623522Z",
+  "last_cancelled_round_id": "round-20261206-0906-k8m2qv",
+  "last_cancel_reason": "Round retired after whole-author coverage audit; 11 complete authors (79 pages) retained; incomplete tasks retired. Next round moves coordination to server."
 }
