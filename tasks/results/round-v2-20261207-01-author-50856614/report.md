@@ -1,0 +1,1 @@
+Two independently verified original pages of work 135756651 visually inspected after reading Pixiv metadata and both raw model outputs. Character identity and all retained tags checked against fixed vocabulary; high_key unresolved and described in captions. No large watermark. Two page-level V1.2 triples saved by checkpoint.
