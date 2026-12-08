@@ -1,0 +1,13 @@
+{
+  "note": "Harmless actual Bash-MCP-Tunnel run: synthetic stdout and stderr only. Captured on 2026-12-09; no production task or secret data.",
+  "job": {"id":"f300ac902dc841a88aca516664aa20ba","state":"finished","exit_code":0,"error":null,"stdout_bytes":28,"stderr_bytes":15,"stdout_dropped":0,"stderr_dropped":0,"stdout_available":28,"stderr_available":15},
+  "chunks": [
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stdout","offset":0,"next_offset":7,"available_bytes":28,"sha256":"c1d6d3e66f9965d8ae5c65115196cb856ad7f19a854307c9a055df8f7bec089f","encoding":"base64","data":"d29ya2VyLQ==","eof":false,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stdout","offset":7,"next_offset":14,"available_bytes":28,"sha256":"f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d","encoding":"base64","data":"Zml4dHVyZQ==","eof":false,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stdout","offset":14,"next_offset":21,"available_bytes":28,"sha256":"407339d853ca346fda7674c85400a5b97b8b263aa783f905a14234fed6fe4cd7","encoding":"base64","data":"CuS4reaWhw==","eof":false,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stdout","offset":21,"next_offset":28,"available_bytes":28,"sha256":"f10ea03b3bb9271b8ffc9180b0ddd69b05fb12c3c4ec48e49651919404633027","encoding":"base64","data":"5YiG5q61Cg==","eof":true,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stderr","offset":0,"next_offset":7,"available_bytes":15,"sha256":"f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d","encoding":"base64","data":"Zml4dHVyZQ==","eof":false,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stderr","offset":7,"next_offset":14,"available_bytes":15,"sha256":"a2a04287924fc1c24413dcf178428517209b6dc42ca04042482449f384d5a362","encoding":"base64","data":"IHN0ZGVycg==","eof":false,"dropped_bytes":0},
+    {"job_id":"f300ac902dc841a88aca516664aa20ba","state":"finished","stream":"stderr","offset":14,"next_offset":15,"available_bytes":15,"sha256":"01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b","encoding":"base64","data":"Cg==","eof":true,"dropped_bytes":0}
+  ]
+}
