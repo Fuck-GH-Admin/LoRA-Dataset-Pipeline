@@ -119,6 +119,57 @@ def batch_plan(c,rid,session,op,window):
         return prior
 
 
+def preflight_author(c, rid, session, e, rows, pkgs, found, shards):
+    aid = e["author_id"]
+    ts=c.task_rows(rid,aid); items=[]; reason=None; exclude=False
+    for t in ts:
+        s=json.loads(t["scope"]); keys=scope_keys(s)
+        declared, required=validate_visual_scope(rows,s,t["id"])
+        need(declared==keys and required==set(s["package_ids"]),"scope mismatch")
+        if not keys<=found.keys():
+            reason="missing raw pages"; break
+        rr=[found[k] for k in sorted(keys)]
+        if any(rated(r.get("source_age_rating")) for r in rr):
+            reason="R18/R18G raw rating; entire author excluded";exclude=True;break
+        if any(r["author_id"]!=aid or r["image_meta"].get("decode_status")!="ok"
+               or not re.fullmatch(r"[0-9a-f]{64}",r["image_meta"].get("sha256",""))
+               or any(r["predictions"].get(m,{}).get("status")!="ok" for m in ("pixai_v1","camie_v2")) for r in rr):
+            reason="missing or failed image/dual-model input";break
+        metadata={}
+        for pid in s["package_ids"]:
+            p=pkgs[pid]
+            if p["asset_type"]!="image_zip" or p["archive_size"]>450_000_000 or any(v["size"]>45_000_000 for v in p["volumes"]):
+                reason="unsupported package or volume size";break
+            directory=c.source/"metadata/pixiv_downloads"/p["author_dir"]
+            for w in p["works"]:
+                wid=w["work_id"]
+                fs=[f for f in directory.glob(str(wid)+"*.json") if re.fullmatch(str(wid)+r"(?:_p)?\.json",f.name)]
+                if len(fs)!=1:
+                    reason="missing or ambiguous original metadata "+str(wid);break
+                m=json.loads(fs[0].read_text())
+                if any(rated(v) for v in m.get("Tags",[])):
+                    reason="R18/R18G metadata; entire author excluded";exclude=True;break
+                if wid in s["work_ids"]:metadata[str(wid)]=m
+            if reason:break
+        if reason:break
+        if set(metadata)!=set(map(str,s["work_ids"])):
+            reason="metadata coverage mismatch";break
+        pre={"status":"pass","task_id":t["id"],"static_pages":len(keys),"metadata_works":len(metadata),
+             "raw_rows":len(rr),"raw_shards_verified":shards,"manifest_sha256":MANIFEST_SHA,
+             "raw_run":RAW_RUN,"vocabulary_version":VOCAB}
+        items.append((t["id"],pre,{"scope":s,"raw":rr,"metadata":metadata}))
+    if reason:
+        c.block_author(rid,aid,session,e["epoch"],reason,exclude)
+        return {"author_id":aid,"status":"excluded" if exclude else "blocked","reason":reason}
+    with c.tx():
+        c.owned_author(rid,aid,session,e["epoch"])
+        for tid,pre,payload in items:
+            c.db.execute("INSERT OR REPLACE INTO preflight VALUES(?,?)",(tid,obj(pre)))
+            c.db.execute("INSERT OR REPLACE INTO task_inputs VALUES(?,?)",(tid,obj(payload)))
+        c.event(rid,session,"preflight",aid,{"tasks":len(items),"pages":e["pages"]})
+    return None
+
+
 def prepare_plan(c,rid,session,op,window,existing_plan):
     rows=manifest(c.source); pkgs={p["package_id"]:p for p in rows}
     catalog=jsonl(c.source/"metadata/author-index.jsonl")
@@ -152,54 +203,11 @@ def prepare_plan(c,rid,session,op,window,existing_plan):
         if a["status"] in ("blocked","excluded"):
             skipped.append({"author_id":aid,"status":a["status"],"reason":a["reason"]})
             continue
-        ts=c.task_rows(rid,aid); items=[]; reason=None; exclude=False
-        for t in ts:
-            s=json.loads(t["scope"]); keys=scope_keys(s)
-            declared, required=validate_visual_scope(rows,s,t["id"])
-            need(declared==keys and required==set(s["package_ids"]),"scope mismatch")
-            if not keys<=found.keys():
-                reason="missing raw pages"; break
-            rr=[found[k] for k in sorted(keys)]
-            if any(rated(r.get("source_age_rating")) for r in rr):
-                reason="R18/R18G raw rating; entire author excluded";exclude=True;break
-            if any(r["author_id"]!=aid or r["image_meta"].get("decode_status")!="ok"
-                   or not re.fullmatch(r"[0-9a-f]{64}",r["image_meta"].get("sha256",""))
-                   or any(r["predictions"].get(m,{}).get("status")!="ok" for m in ("pixai_v1","camie_v2")) for r in rr):
-                reason="missing or failed image/dual-model input";break
-            metadata={}
-            for pid in s["package_ids"]:
-                p=pkgs[pid]
-                if p["asset_type"]!="image_zip" or p["archive_size"]>450_000_000 or any(v["size"]>45_000_000 for v in p["volumes"]):
-                    reason="unsupported package or volume size";break
-                directory=c.source/"metadata/pixiv_downloads"/p["author_dir"]
-                for w in p["works"]:
-                    wid=w["work_id"]
-                    fs=[f for f in directory.glob(str(wid)+"*.json") if re.fullmatch(str(wid)+r"(?:_p)?\.json",f.name)]
-                    if len(fs)!=1:
-                        reason="missing or ambiguous original metadata "+str(wid);break
-                    m=json.loads(fs[0].read_text())
-                    if any(rated(v) for v in m.get("Tags",[])):
-                        reason="R18/R18G metadata; entire author excluded";exclude=True;break
-                    if wid in s["work_ids"]:metadata[str(wid)]=m
-                if reason:break
-            if reason:break
-            if set(metadata)!=set(map(str,s["work_ids"])):
-                reason="metadata coverage mismatch";break
-            pre={"status":"pass","task_id":t["id"],"static_pages":len(keys),"metadata_works":len(metadata),
-                 "raw_rows":len(rr),"raw_shards_verified":len(run["shards"]),"manifest_sha256":MANIFEST_SHA,
-                 "raw_run":RAW_RUN,"vocabulary_version":VOCAB}
-            items.append((t["id"],pre,{"scope":s,"raw":rr,"metadata":metadata}))
-        if reason:
-            c.block_author(rid,aid,session,e["epoch"],reason,exclude)
-            skipped.append({"author_id":aid,"status":"excluded" if exclude else "blocked","reason":reason})
-            continue
-        with c.tx():
-            c.owned_author(rid,aid,session,e["epoch"])
-            for tid,pre,payload in items:
-                c.db.execute("INSERT OR REPLACE INTO preflight VALUES(?,?)",(tid,obj(pre)))
-                c.db.execute("INSERT OR REPLACE INTO task_inputs VALUES(?,?)",(tid,obj(payload)))
-            c.event(rid,session,"preflight",aid,{"tasks":len(items),"pages":e["pages"]})
-        good.append(e)
+        rejection = preflight_author(c, rid, session, e, rows, pkgs, found, len(run["shards"]))
+        if rejection is not None:
+            skipped.append(rejection)
+        else:
+            good.append(e)
     # Group by transfer size, not by fixed execution slots. The volume matrix limit is 256.
     batches=[]
     for mode in ("package_artifact","volume_artifacts"):

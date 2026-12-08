@@ -1,6 +1,6 @@
 # 共享 Package 取回操作 — V2.1 GitHub Actions 数据面
 
-图片长期保存在夸克。GitHub Actions 负责正式按 Package 取回、校验并生成短期 Artifact。当前状态与任务分配由 [服务器协作规范](COORDINATION_V2_SERVER_PLAN.md) 管理；[服务器小包缓存](SMALL_PACKAGE_SERVER_CACHE.md) 独立预取，尚未接入本发布路径。缓存或 Artifact 存在不等于任务发布。
+图片长期保存在夸克。GitHub Actions 负责正式按 Package 取回、校验并生成短期 Artifact。当前状态与任务分配由 [服务器协作规范](COORDINATION_V2_SERVER_PLAN.md) 管理；[服务器小包缓存](SMALL_PACKAGE_SERVER_CACHE.md) 独立预取，固定 Manifest 下完全由缓存覆盖的作者可通过缓存 Coordinator 验证发布。缓存或 Artifact 存在不等于任务发布。
 
 ## Coordinator batch 请求
 

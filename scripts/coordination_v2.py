@@ -15,7 +15,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "2.3"
+VERSION = "2.4"
 ROOT = Path("/srv/lora-dataset-pipeline")
 SOURCE = ROOT / "source"
 DB = ROOT / "state/coordination.sqlite3"
@@ -293,7 +293,7 @@ class Core:
         require(set(a["package_ids"]) == {p for s in scopes for p in s["package_ids"]}, "package scope mismatch")
         return scopes
 
-    def reserve(self, rid, session, op_id, catalog, window=COORDINATOR_WINDOW_DEFAULT):
+    def reserve(self, rid, session, op_id, catalog, window=COORDINATOR_WINDOW_DEFAULT, *, recover_preparing=False):
         identity(session); identity(op_id)
         require(type(window) is int and COORDINATOR_WINDOW_MIN <= window <= COORDINATOR_WINDOW_MAX,
                 f"window must be {COORDINATOR_WINDOW_MIN}-{COORDINATOR_WINDOW_MAX} authors")
@@ -309,18 +309,37 @@ class Core:
                 return load(old["result"])
             unavailable = {x[0] for x in self.db.execute("SELECT author_id FROM retained")}
             unavailable.update(x[0] for x in self.db.execute("SELECT author_id FROM authors WHERE round_id=?", (rid,)))
-            start = random.randrange(len(catalog))
-            selected = []
-            # Search a random circular window; try another window only if entirely unavailable.
-            for offset in range(0, len(catalog), window):
-                current = [catalog[(start + i) % len(catalog)] for i in range(offset, min(offset + window, len(catalog)))]
-                selected = [a for a in current if a["static_page_count"] > 0 and not a["ugoira_package_ids"]
-                            and a["author_id"] not in unavailable]
-                if selected:
-                    break
+            recoverable = {}
+            if recover_preparing:
+                # Retry cache-local failures only in a different session. Each session attempts each failing author once.
+                rows = self.db.execute("""SELECT author_id,epoch FROM authors a WHERE round_id=? AND status='preparing'
+                    AND lease<=? AND NOT EXISTS(SELECT 1 FROM retained r WHERE r.author_id=a.author_id)
+                    AND NOT EXISTS(SELECT 1 FROM events e WHERE e.round_id=a.round_id AND e.actor=?
+                        AND e.entity=CAST(a.author_id AS TEXT) AND e.action='cache_deferred')""", (rid, self.clock(), session))
+                recoverable = {r["author_id"]: r["epoch"] for r in rows}
+            selected = [a for a in catalog if a["author_id"] in recoverable and a["static_page_count"] > 0
+                        and not a["ugoira_package_ids"]][:window] if recoverable else []
+            if not selected:
+                start = random.randrange(len(catalog))
+                # Search a random circular window; try another window only if entirely unavailable.
+                for offset in range(0, len(catalog), window):
+                    current = [catalog[(start + i) % len(catalog)] for i in range(offset, min(offset + window, len(catalog)))]
+                    selected = [a for a in current if a["static_page_count"] > 0 and not a["ugoira_package_ids"]
+                                and a["author_id"] not in unavailable]
+                    if selected:
+                        break
             result = []
             for a in selected:
                 aid = int(a["author_id"])
+                if aid in recoverable:
+                    epoch = recoverable[aid] + 1
+                    self.db.execute("UPDATE authors SET owner=?,epoch=?,lease=?,reason=NULL WHERE round_id=? AND author_id=?",
+                                    (session, epoch, self.clock() + LEASE, rid, aid))
+                    tids = [t["id"] for t in self.task_rows(rid, aid)]
+                    result.append({"author_id": aid, "epoch": epoch, "task_ids": tids, "pages": a["static_page_count"],
+                                   "package_ids": a["package_ids"], "recovered": True})
+                    self.event(rid, session, "recover_author", aid, {"epoch": epoch})
+                    continue
                 scopes = self.groups(a)
                 self.db.execute("INSERT INTO authors VALUES(?,?,?,?,?,?,?,NULL)",
                                 (rid, aid, obj(a), "preparing", session, 1, self.clock() + LEASE))
@@ -413,7 +432,10 @@ class Core:
                             (rid, pid, obj(evidence)))
             for page in pages:
                 work_id, number = key(page)
-                path = "github-artifact:" + str(evidence["artifacts"][0]["id"]) + "#" + page["filename"]
+                if evidence.get("mode") == "server_cache":
+                    path = "server-cache:" + pid + "#" + page["filename"]
+                else:
+                    path = "github-artifact:" + str(evidence["artifacts"][0]["id"]) + "#" + page["filename"]
                 changed = self.db.execute("""INSERT INTO verified_pages VALUES(?,?,?,?,?,?)
                     ON CONFLICT(round_id,work_id,page) DO UPDATE SET image_path=excluded.image_path
                     WHERE verified_pages.sha256=excluded.sha256 AND verified_pages.package_id=excluded.package_id""",

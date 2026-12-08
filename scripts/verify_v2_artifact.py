@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Client-side verifier. Read a server verification plan and actual downloaded
-GitHub Artifact ZIPs, verify bytes/volume identity/CRC and decode every image.
+"""Read a verification plan and downloaded GitHub Artifacts or original server
+cache ZIPs, verify bytes/volume identity/CRC and decode every image.
 Outputs small evidence JSON only; never transfers images to the server.
 Usage: python verify_v2_artifact.py --plan plan.json --artifacts ./downloads --out evidence.json
-Save each downloaded Artifact as <artifact_id>.zip in downloads.
+Save Artifacts as <artifact_id>.zip and cache archives as <archive_sha256>.zip in downloads.
 """
 import argparse, hashlib, io, json, re, shutil, stat, tempfile, zipfile
 from pathlib import Path, PurePosixPath
@@ -40,6 +40,10 @@ def read_json(z,name):
     return json.loads(z.read(name))
 def verify_entry(entry,downloads,root,images_out=None,scope=None):
     p=entry["package"];pid=p["package_id"];mode=entry["mode"];prefix="packages/"+pid
+    if mode == "server_cache":
+        digest = p["archive_sha256"]
+        need(re.fullmatch(r"[a-f0-9]{64}", digest), "invalid cache archive digest")
+        return verify_archive(entry, downloads / (digest + ".zip"), images_out, scope)
     need(entry["artifact_set_complete"],"incomplete artifact set")
     arts=entry["artifacts"]
     paths=[]
@@ -48,8 +52,6 @@ def verify_entry(entry,downloads,root,images_out=None,scope=None):
         need(f.is_file() and f.stat().st_size==a["size_bytes"] and sha(f)==a["sha256"],"outer Artifact SHA or size mismatch: "+str(a["id"]))
         paths.append(f)
     archive=root/"archive.zip"
-    volumes=sorted(p["volumes"],key=lambda v:v["number"])
-    need([v["number"] for v in volumes]==list(range(1,len(volumes)+1)) and sum(v["size"] for v in volumes)==p["archive_size"],"Manifest volume sequence mismatch")
     if mode=="package_artifact":
         need(len(paths)==1,"ordinary Artifact count mismatch")
         with zipfile.ZipFile(paths[0]) as z:
@@ -60,6 +62,7 @@ def verify_entry(entry,downloads,root,images_out=None,scope=None):
                 digest,n=hash_stream(f,out)
             need(digest==p["archive_sha256"] and n==p["archive_size"],"archive SHA/size mismatch")
     elif mode=="volume_artifacts":
+        volumes=sorted(p["volumes"],key=lambda v:v["number"])
         got={}
         for f in paths:
             with zipfile.ZipFile(f) as z:
@@ -80,6 +83,19 @@ def verify_entry(entry,downloads,root,images_out=None,scope=None):
                 with got[num].open("rb") as src:shutil.copyfileobj(src,dst)
                 got[num].unlink()
     else:raise ValueError("unknown delivery mode")
+    return verify_archive(entry, archive, images_out, scope)
+
+
+def verify_archive(entry, archive, images_out=None, scope=None):
+    """Verify the original archive and every page, regardless of transfer mode."""
+    p = entry["package"]
+    mode = entry["mode"]
+    if mode == "server_cache":
+        need(entry["run_id"] is None and entry["artifacts"] == [], "unexpected cache transport metadata")
+    volumes = sorted(p["volumes"], key=lambda v: v["number"])
+    need(volumes and [v["number"] for v in volumes] == list(range(1, len(volumes) + 1))
+         and all(type(v["size"]) is int and v["size"] > 0 for v in volumes)
+         and sum(v["size"] for v in volumes) == p["archive_size"], "Manifest volume sequence mismatch")
     need(archive.stat().st_size==p["archive_size"] and sha(archive)==p["archive_sha256"],"reconstructed archive hash mismatch")
     # Independently verify each original volume slice even for ordinary archives.
     with archive.open("rb") as f:
@@ -117,8 +133,18 @@ def verify_entry(entry,downloads,root,images_out=None,scope=None):
                 if not output.exists():output.write_bytes(data)
             pages.append({**e,"decode_ok":True})
         need(seen==image_names,"unexpected image member")
-    return {"package_id":pid,"mode":mode,"run_id":entry["run_id"],"archive_sha256":p["archive_sha256"],"archive_bytes":p["archive_size"],
-            "outer_crc":True,"archive_crc":True,"verified_volumes":p["volumes"],"artifacts":arts,"pages":pages}
+    result = {"package_id":p["package_id"],"mode":mode,"run_id":entry["run_id"],"archive_sha256":p["archive_sha256"],"archive_bytes":p["archive_size"],
+              "outer_crc": None if mode == "server_cache" else True, "archive_crc":True,
+              "verified_volumes":p["volumes"],"artifacts":entry["artifacts"],"pages":pages}
+    if mode == "server_cache" and "cache_challenge" in entry:
+        challenge = entry["cache_challenge"]
+        need(re.fullmatch("[a-f0-9]{64}", challenge), "invalid worker cache challenge")
+        digest = hashlib.sha256(bytes.fromhex(challenge))
+        with archive.open("rb") as src:
+            for block in iter(lambda: src.read(1024 * 1024), b""):
+                digest.update(block)
+        result["cache_proof"] = digest.hexdigest()
+    return result
 def verify(plan,downloads,images_out=None):
     out=[]
     if images_out is not None:images_out.mkdir(parents=True,exist_ok=True)

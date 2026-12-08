@@ -11,7 +11,7 @@ Coordinator 独立完成资源验证，按作者完整范围及时向共享池�
 - 本轮使用 state 返回的 active round_id（实际字段 round_id）；无活动轮次时报告，不自行初始化。不要读取或初始化旧 GitHub current-round.json。main 中 V1.5 已关闭是正确状态。
 - 每会话生成唯一 session 和 op（仅 ASCII 字母数字、连字符），此后一项批次重试始终复用同一个 op。不要再自编 SQLite 操作、claim JSON、CAS 或 Shell 调度逻辑。
 - 通过 Bash-MCP-Tunnel preview_command → 审阅完整计划 → execute_plan(confirm=true, exact plan_id/sha256, review) → job_status/read_output 执行服务器命令。所有命令 cwd 使用上述 source 路径。明确区分 shell 计划确认与实际退出码。读取必要输出，保留 session、op、round、author_id、epoch。无需用户逐次审批（delegated mode）；发现计划超出本任务范围则不执行。
-- 从服务器的 feat/coordination-v2-server 分支运行，记录 git rev-parse HEAD，并使用该提交的客户端验证器。本提示词对应的服务端 state 应返回 version=2.2。
+- 从服务器的 feat/coordination-v2-server 分支运行，记录 git rev-parse HEAD，并使用该提交的客户端验证器。核对该固定提交提供本提示词所用的 prepare、dispatch、plan、publish 入口。
 
 ## 1. 认领并一次性准备一个窗口
 
@@ -46,7 +46,7 @@ downloads 目录内为真实 <artifact_id>.zip 文件。它会核对外层 Artif
 把 evidence.json 的小型 JSON 文本通过 Bash-MCP-Tunnel 作为标准输入交给服务器（安全的带单引号 heredoc delimiter，或使用 begin_upload/put_chunk/finish_upload 后指定 input_id；不要上传图片、ZIP）。实际执行：
     python3 scripts/coordinator_v2_cli.py publish --round ROUND --session SESSION --author AUTHOR_ID --epoch EPOCH
 
-服务器独立核验真实 run/Artifact 身份、过期时间、Manifest 和粗标页哈希，再调用实际 Core.publish 原子发布。必须读取返回值确认 status=ready，才能计为 Worker 可执行任务。仅取得 Artifact 或保存证据不算发布。及时发布成功作者，不要求所有包同时完成，也不预先组合 Worker 批次。独立服务器小包缓存尚未接入此发布协议，不能把缓存存在视为 ready，不重复触发已存在的请求。
+服务器独立核验真实 run/Artifact 身份、过期时间、Manifest 和粗标页哈希，再调用实际 Core.publish 原子发布。必须读取返回值确认 status=ready，才能计为 Worker 可执行任务。仅取得 Artifact 或保存证据不算发布。及时发布成功作者，不要求所有包同时完成，也不预先组合 Worker 批次。已缓存完整作者的发布由独立的[缓存 Coordinator](CACHE_COORDINATOR_SESSION_PROMPT.md)负责。通用 Coordinator 继续按自己的原请求验证 Artifact，复用已登记的请求。
 
 ## 3. 错误与停止
 
@@ -54,7 +54,7 @@ downloads 目录内为真实 <artifact_id>.zip 文件。它会核对外层 Artif
 
 - Quark 1007/53000/429/网络错误由原 Action 脚本自动退避。确认确切失败 Job，必要时只重跑该失败 Job 一次；不重复成功的 Job，不重新 dispatch 另一份请求。若已产出有效完整 Artifact，可直接验证发布。
 - coordinator epoch/lease 失效立即停止写入；在需要长时间处理时用 renew --round ROUND --session SESSION --author AUTHOR_ID --epoch EPOCH 续租（不写 GitHub）。本轮首次运行优先完成自己的批次，不主动扫描全局过期作者。需要接手旧作者时使用 recover，继续已有请求；不重复取回。
-- Worker 确认资源故障、或已发布任务因 Artifact 自然过期无法领取时，运行 `python3 scripts/coordinator_v2_cli.py resource-queue --round ROUND`。租约和 Artifact 均已过期的任务也会列出。对于归属本 Coordinator 的任务，使用队列返回的 task_id 和任务 epoch 获取恢复计划：
+- Worker 确认资源故障、或已发布任务因 Artifact 自然过期无法领取时，运行 `python3 scripts/coordinator_v2_cli.py resource-queue --round ROUND`。租约和 Artifact 均已过期的任务也会列出。对于归属本 Coordinator、通过 Artifact 发布的任务，使用队列返回的 task_id 和任务 epoch 获取恢复计划：
 
     python3 scripts/coordinator_v2_cli.py resource-plan --round ROUND --task TASK --session SESSION --epoch EPOCH
 

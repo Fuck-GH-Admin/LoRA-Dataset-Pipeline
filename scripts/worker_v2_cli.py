@@ -5,6 +5,7 @@ from functools import cache
 from pathlib import Path
 from coordination_v2 import Core, DB, ROOT, VOCAB, LEASE, ProtocolError, obj, scope_keys, key
 from coordinator_v2_cli import archive_complete_author, manifest, MANIFEST_SHA, need
+from server_cache import SMALL_LIMIT as CACHE_LIMIT, cache_archive
 sys.path.insert(0,str(Path(__file__).resolve().parent/"vocab"))
 from query import open_vocab, resolve_one, version
 
@@ -21,7 +22,22 @@ def artifact_live(e):
                 all(not a.get("expired") and a.get("sha256") and dt.datetime.fromisoformat(a["expires_at"].replace("Z","+00:00"))>dt.datetime.now(dt.timezone.utc) for a in e["artifacts"]))
     except (KeyError,TypeError,ValueError):return False
 
-def candidates(c,rid):
+def resource_live(pid, evidence, include_server_cache):
+    if not evidence or evidence.get("mode") != "server_cache":
+        return artifact_live(evidence)
+    if not include_server_cache:
+        return False
+    try:
+        size = evidence["archive_bytes"]
+        return (evidence["package_id"] == pid and evidence["artifacts"] == [] and evidence["run_id"] is None
+                and type(size) is int and 0 < size < CACHE_LIMIT
+                and re.fullmatch("[0-9a-f]{64}", evidence["archive_sha256"]) is not None
+                and cache_archive(evidence).stat().st_size == size)
+    except (KeyError, TypeError, ValueError, OSError):
+        return False
+
+
+def candidates(c,rid,include_server_cache=False):
     c.active(rid)
     resources={p:json.loads(e) for p,e in c.db.execute("SELECT package_id,evidence FROM verified_packages WHERE round_id=?",(rid,))}
     out=[]
@@ -29,17 +45,22 @@ def candidates(c,rid):
                             WHERE t.round_id=? AND a.status='ready' AND
                             (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))""",(rid,c.clock())):
         if r["stage"]=="resource_unavailable":continue
-        if all(artifact_live(resources.get(pid)) for pid in json.loads(r["scope"])["package_ids"]):out.append(r["id"])
+        if all(resource_live(pid,resources.get(pid),include_server_cache) for pid in json.loads(r["scope"])["package_ids"]):out.append(r["id"])
     return out
 
-def claim_next(c, rid, session, slot):
+def claim_next(c, rid, session, slot, include_server_cache=False):
     @cache
     def package_live(pid):
         row = c.db.execute("""SELECT json_object('mode',json_extract(evidence,'$.mode'),
+                                                 'package_id',json_extract(evidence,'$.package_id'),
+                                                 'archive_name',json_extract(evidence,'$.archive_name'),
+                                                 'archive_sha256',json_extract(evidence,'$.archive_sha256'),
+                                                 'archive_bytes',json_extract(evidence,'$.archive_bytes'),
+                                                 'run_id',json_extract(evidence,'$.run_id'),
                                                  'artifacts',json_extract(evidence,'$.artifacts'))
                               FROM verified_packages WHERE round_id=? AND package_id=?""",
                            (rid, pid)).fetchone()
-        return artifact_live(json.loads(row[0]) if row else None)
+        return resource_live(pid, json.loads(row[0]) if row else None, include_server_cache)
 
     return c.claim_next(rid, session, slot, package_live=package_live)
 
@@ -57,13 +78,51 @@ def plan(c,rid,tid,session,epoch):
     out=[]
     for pid in sorted(pids):
         e=package_evidence(c,rid,pid)
-        need(artifact_live(e),"resource unavailable/expired; release with --resource-unavailable")
+        need(resource_live(pid,e,True),"resource unavailable/expired; release with --resource-unavailable")
         p=packages[pid]
         need(e["archive_sha256"]==p["archive_sha256"] and e["archive_bytes"]==p["archive_size"],"registered archive identity mismatch")
         pages=[{k:v[k] for k in ("work_id","page","filename","sha256","bytes","width","height")} for v in e["pages"]]
-        out.append({"package":p,"expected_pages":pages,"mode":e["mode"],"run_id":e["run_id"],"artifact_set_complete":True,"artifacts":e["artifacts"]})
+        entry = {"package":p,"expected_pages":pages,"mode":e["mode"],"run_id":e["run_id"],"artifacts":e["artifacts"]}
+        if e["mode"] == "server_cache":
+            need(p["archive_name"] == e["archive_name"], "registered archive name mismatch")
+            identity = ["worker-cache-v1", rid, tid, session, epoch, pid, p["archive_sha256"]]
+            entry["cache_challenge"] = hashlib.sha256(obj(identity).encode()).hexdigest()
+        else:
+            entry["artifact_set_complete"] = True
+        out.append(entry)
     need(set(scope_keys(scope))<={(v["work_id"],v["page"]) for e in out for v in e["expected_pages"]},"resource page coverage mismatch")
     return {"round_id":rid,"author_id":t["author_id"],"task_id":tid,"scope":scope,"manifest_sha256":MANIFEST_SHA,"packages":out}
+
+
+def _cache_bytes(package, size):
+    need(type(size) is int and 0 < size < CACHE_LIMIT, "invalid cache archive size")
+    with cache_archive(package).open("rb") as archive:
+        data = archive.read(size + 1)
+    need(len(data) == size and hashlib.sha256(data).hexdigest() == package["archive_sha256"],
+         "cache archive size or SHA-256 changed")
+    return data
+
+
+def cache_read(c, rid, tid, session, epoch, pid, offset=0, limit=CACHE_LIMIT):
+    """Read only a registered small original assigned to a live production lease."""
+    need(c.path.resolve() == DB.resolve(), "production cache transfer requires the production registry")
+    need(type(offset) is int and offset >= 0 and type(limit) is int and 0 < limit <= CACHE_LIMIT,
+         "invalid cache read range")
+    c.assert_session_open(rid, session)
+    t = task(c, rid, tid, session, epoch)
+    need(pid in json.loads(t["scope"])["package_ids"], "package outside task scope")
+    evidence = package_evidence(c, rid, pid)
+    need(evidence and evidence.get("mode") == "server_cache" and resource_live(pid, evidence, True),
+         "cache resource unavailable")
+    size = evidence["archive_bytes"]
+    need(offset < size, "cache read starts beyond archive")
+    data = _cache_bytes(evidence, size)
+    # A takeover or registry replacement during I/O must invalidate this read.
+    with c.snapshot():
+        c.assert_session_open(rid, session)
+        task(c, rid, tid, session, epoch)
+        need(package_evidence(c, rid, pid) == evidence, "cache registration changed")
+    return data[offset:offset + limit]
 
 def inputs(c,rid,tid,session,epoch,work=None):
     t=task(c,rid,tid,session,epoch)
@@ -98,7 +157,12 @@ def verified(c,rid,tid,session,epoch,e):
     for x in p["packages"]:
         pkg=x["package"];pid=pkg["package_id"]
         ms=[v for v in e["packages"] if v["package_id"]==pid];need(len(ms)==1,"missing/duplicate package evidence");v=ms[0]
-        need(v["mode"]==x["mode"] and v["run_id"]==x["run_id"] and v["archive_sha256"]==pkg["archive_sha256"] and v["archive_bytes"]==pkg["archive_size"] and v["outer_crc"] is True and v["archive_crc"] is True and v["verified_volumes"]==pkg["volumes"],"archive evidence mismatch")
+        outer_crc = None if x["mode"] == "server_cache" else True
+        need(v["mode"]==x["mode"] and v["run_id"]==x["run_id"] and v["archive_sha256"]==pkg["archive_sha256"] and v["archive_bytes"]==pkg["archive_size"] and v["outer_crc"] is outer_crc and v["archive_crc"] is True and v["verified_volumes"]==pkg["volumes"],"archive evidence mismatch")
+        if x["mode"] == "server_cache":
+            data = _cache_bytes(pkg, pkg["archive_size"])
+            proof = hashlib.sha256(bytes.fromhex(x["cache_challenge"]) + data).hexdigest()
+            need(v.get("cache_proof") == proof, "missing or incorrect cache byte proof for this lease")
         need(sorted(v["artifacts"],key=lambda a:a["id"])==sorted(x["artifacts"],key=lambda a:a["id"]),"artifact identity mismatch")
         want={key(a):a for a in x["expected_pages"]}
         seen={}
@@ -111,8 +175,11 @@ def verified(c,rid,tid,session,epoch,e):
         if replay():
             return result
         for entry in p["packages"]:
-            current = package_evidence(c,rid,entry["package"]["package_id"])
-            need(artifact_live(current) and current["artifacts"] == entry["artifacts"],
+            pkg = entry["package"]
+            current = package_evidence(c,rid,pkg["package_id"])
+            need(resource_live(pkg["package_id"], current, True) and current["mode"] == entry["mode"]
+                 and current["archive_sha256"] == pkg["archive_sha256"] and current["archive_bytes"] == pkg["archive_size"]
+                 and current["run_id"] == entry["run_id"] and current["artifacts"] == entry["artifacts"],
                  "resource registration changed; retrieve the current task plan")
         c.event(rid,session,"worker_resource_verified",tid,{"epoch":epoch,"evidence_sha256":digest})
         c.db.execute("UPDATE tasks SET status='running',stage='resource_verified',lease=? WHERE id=?",(c.clock()+LEASE,tid))
@@ -182,7 +249,9 @@ def archive(c, rid, tid, session, epoch):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",type=Path,default=DB)
-    sub=p.add_subparsers(dest="command",required=True);sub.add_parser("state")
+    sub=p.add_subparsers(dest="command",required=True)
+    state = sub.add_parser("state")
+    state.add_argument("--include-server-cache", action="store_true", help="also count tasks using verified server cache")
     q=sub.add_parser("claim");q.add_argument("--round",required=True);q.add_argument("--session",required=True)
     q=sub.add_parser("claim-batch",help="claim or replay one numbered task in a bounded session")
     q.add_argument("--round",required=True)
@@ -190,15 +259,20 @@ def main():
     q.add_argument("--slot",type=int,required=True)
     q.add_argument("--max-new-pages", type=int, help="remaining page budget for a follow-up slot (0 closes after archive)")
     q=sub.add_parser("claim-next",help="claim or replay one numbered task in a continuous session")
+    q.add_argument("--include-server-cache", action="store_true", help="accept server cache and GitHub Artifact sources")
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
     q.add_argument("--slot",type=int,required=True)
     q=sub.add_parser("session-state",help="read only this session's latest assignment and lease")
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
-    for cmd in ("plan","inputs","resume","resource-verified","heartbeat","checkpoint","submit","release","archive"):
+    for cmd in ("plan","inputs","resume","cache-read","resource-verified","heartbeat","checkpoint","submit","release","archive"):
         q=sub.add_parser(cmd);q.add_argument("--round",required=True);q.add_argument("--task",required=True);q.add_argument("--session",required=True);q.add_argument("--epoch",type=int,required=True)
         if cmd=="inputs":q.add_argument("--work",type=int)
+        if cmd=="cache-read":
+            q.add_argument("--package", required=True)
+            q.add_argument("--offset", type=int, default=0)
+            q.add_argument("--limit", type=int, default=CACHE_LIMIT, help="maximum original archive bytes to stdout")
         if cmd=="resume":
             q.add_argument("--keys-only", action="store_true", help="return task progress without the saved annotation bodies")
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
@@ -216,20 +290,26 @@ def main():
         if a.command=="state":
             with c.snapshot():
                 r=c.status();rid=c.active_id()
-                if rid:r["claimable_artifact_tasks"]=len(candidates(c,rid))
+                if rid:
+                    r["claimable_artifact_tasks"]=len(candidates(c,rid))
+                    if a.include_server_cache:
+                        r["claimable_tasks"]=len(candidates(c,rid,True))
         elif a.command=="claim":
             r=c.claim(a.round,a.session,candidates(c,a.round)) or {"status":"empty"}
         elif a.command=="claim-batch":
             eligible=[] if a.max_new_pages == 0 else candidates(c,a.round)
             r=c.claim_batch(a.round,a.session,a.slot,eligible,a.max_new_pages)
         elif a.command=="claim-next":
-            r=claim_next(c,a.round,a.session,a.slot)
+            r=claim_next(c,a.round,a.session,a.slot,a.include_server_cache)
         elif a.command=="session-state":
             with c.snapshot():
                 r=c.session_state(a.round,a.session)
         else:
             rid,tid,session,epoch=a.round,a.task,a.session,a.epoch
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
+            elif a.command=="cache-read":
+                sys.stdout.buffer.write(cache_read(c,rid,tid,session,epoch,a.package,a.offset,a.limit))
+                return
             elif a.command=="inputs":r=inputs(c,rid,tid,session,epoch,a.work)
             elif a.command=="resume":r=resume(c,rid,tid,session,epoch,keys_only=a.keys_only)
             elif a.command=="resource-verified":r=verified(c,rid,tid,session,epoch,read_input())
@@ -245,5 +325,5 @@ def main():
     finally:c.close()
 if __name__=="__main__":
     try:main()
-    except (ProtocolError,ValueError,KeyError,TypeError,AssertionError,sqlite3.Error,subprocess.SubprocessError) as e:
+    except (ProtocolError,ValueError,KeyError,TypeError,OSError,AssertionError,sqlite3.Error,subprocess.SubprocessError) as e:
         print(obj({"status":"error","error":str(e)}),file=sys.stderr);sys.exit(1)
