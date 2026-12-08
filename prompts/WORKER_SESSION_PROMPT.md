@@ -15,7 +15,7 @@
 - CLI：`python3 scripts/worker_v2_cli.py`
 - 使用已连接的 Bash-MCP-Tunnel。ROUND、SESSION、SLOT、TASK、EPOCH 和原始 job_id 必须在同一会话内连续沿用；断线或上下文压缩时先查 `session-state` 和原 job，再决定恢复方式。
 - GitHub Artifact 与服务器缓存均是合法资源来源。根据本会话实际可用能力，自主选择可行来源；不得因为偏好某一种来源而拒绝已发布任务。
-- 工具使用说明见 [会话工具交接说明](../docs/SESSION_TOOL_HANDOFF.md) 和 [聊天工具工作流](../docs/CHAT_TOOL_WORKFLOW.md)。
+- 工具使用说明见 [会话工具交接说明](../docs/SESSION_TOOL_HANDOFF.md) 和 [聊天工具工作流](../docs/CHAT_TOOL_WORKFLOW.md)；[Worker 组合操作与恢复](../docs/WORKER_OPERATIONS.md) 提供可选的 prepare-next、prepare-task、save-page、finish-next 及性能审计入口。按真实资源来源和当前状态优先使用能减少往返的组合接口，原单项命令仍可用于恢复。
 
 ## 自主执行原则
 

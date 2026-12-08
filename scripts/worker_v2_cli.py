@@ -316,8 +316,16 @@ def main():
             disposition=q.add_mutually_exclusive_group()
             disposition.add_argument("--resource-unavailable",action="store_true")
             disposition.add_argument("--review-page",nargs=2,type=int,action="append",default=[],metavar=("WORK_ID","PAGE"))
+    import worker_ops
+    worker_ops.add_parsers(sub)
     a=p.parse_args();c=Core(a.db)
     try:
+        if a.command in worker_ops.COMMANDS:
+            result=worker_ops.dispatch(c,a)
+            print(obj(result))
+            if result["status"] != "ok":
+                sys.exit(1)
+            return
         if a.command not in ("state", "session-state", "cache-ack"):
             c.assert_session_open(a.round, a.session)
         if a.command=="state":

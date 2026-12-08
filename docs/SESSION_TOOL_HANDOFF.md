@@ -9,6 +9,10 @@
 3. 记录 `job_id`，用 `job_status` 检查退出码。`queued` 或 `running` 时保留原 job，稍后继续查询。`read_output` 从原 job 读取结果，检查 `dropped_bytes` 并沿 `next_offset` 读取到 `eof`。读取可能分段的 UTF-8 JSON 时可用 Base64 分段，逐段解码成字节并拼接，再一次性解码 UTF-8。标准错误只用于诊断。
 4. 认领、提交、发布或释放的响应丢失时，先查原 job 和该角色的持久状态。重试沿用原 op/slot/epoch。工具明确拦截某项操作时，遵从该结果并处理其余获准的工作。
 
+## 可选文本 Job 收集器
+
+支持受信任 ES module 和 MCP 调用编排的客户端，可使用 scripts/worker_job_collector.mjs 的 collectJob，将原 job_status 和 read_output 组合为有界收集操作；使用说明见 [Worker 组合操作与恢复](WORKER_OPERATIONS.md#统一文本-job-收集器)。不支持加载库的客户端沿用上面的逐项调用。本工具不执行命令、不收集图片、不替代审批。
+
 ## GitHub Artifact 进入本地验证器
 
 从当前 plan 取真实 Artifact ID、字节数和 SHA-256。调用 GitHub 的 `download_workflow_artifact`，文件名用 `ID.zip`。客户端验证脚本随服务端部署分支提供。按实际下载结果使用其中一种入口。

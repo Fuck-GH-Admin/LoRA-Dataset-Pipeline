@@ -9,13 +9,14 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 - 持续领取适用于所有任务大小，会话累计的页数和作者数用作统计。大作者按完整作品约 60 页划分，单件超大作品保留完整。每项有独立的范围、租约、epoch 和检查点，作者完整提交后归档。
 - 通用 Coordinator 通过 GitHub Actions 取回并验证 Artifact。缓存 Coordinator 从服务器已缓存的原始 ZIP 验证完整作者并发布。两者共用作者租约和任务池，Worker 按任务计划逐包选择来源并独立验证。
 - 活动轮次、作者/任务状态和检查点以服务器 SQLite 为准。GitHub main 只承担不可变取回请求、原始数据契约、最终完整作者成果和保留清单。旧 GitHub current-round.json 关闭是正常状态。
-- 服务器工作目录：/srv/lora-dataset-pipeline/source；部署代码分支：feat/coordination-v2-server。状态用 python3 scripts/coordinator_v2_cli.py state 或 python3 scripts/worker_v2_cli.py state 实际查询；不手动创建新轮次或直接修改 SQLite。
+- 服务器工作目录：/srv/lora-dataset-pipeline/source；部署代码分支：main。状态用 python3 scripts/coordinator_v2_cli.py state 或 python3 scripts/worker_v2_cli.py state 实际查询；不手动创建新轮次或直接修改 SQLite。
 
 ## 启动入口
 
 - [通用 Coordinator 提示词（GitHub Actions）](prompts/COORDINATOR_SESSION_PROMPT.md)
 - [缓存 Coordinator 提示词（服务器小包）](prompts/CACHE_COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
+- [Worker 组合操作与恢复](docs/WORKER_OPERATIONS.md)
 - [隧道执行与文件交接](docs/SESSION_TOOL_HANDOFF.md) · [普通 Chat 缓存看图](docs/CHAT_TOOL_WORKFLOW.md)
 - [服务器协作规范](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
