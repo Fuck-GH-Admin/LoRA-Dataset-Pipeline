@@ -19,7 +19,7 @@
 
 - 保持最初的 ROUND 和 SESSION，让 CLI 使用其持久化的批次记录。长任务在原 job 内执行，定时读取状态和新增输出。默认窗口为 96，可用 `--window 16` 将每批候选上限调小。若隧道单次作业时限较短，可用 `run --round ROUND --session SESSION --max-batches 1` 分批执行，确认原 job 已结束再用同一 SESSION 处理下一批。`status=batch_limit` 仅表示已达本次批次上限，用同一 SESSION 续跑。`exhausted` 表示该会话已查无可认领候选，`no_complete_cached_authors` 表示当前缓存未覆盖任何完整候选作者。
 - 回执不完整或丢失时先核对原 job，随后用同一 SESSION 的 `status` 核对已发布、未完成和剩余候选。确需恢复时重用原标识。遇到被接管或失效的租约，停止以旧身份写入。尚有其他会话工作的情况要与自己的完成情况分别记录。
-- 由预取服务维护缓存。缺包或校验不通过时记录作者、package ID、错误和已确认状态。`cache_deferred` 保留具体错误及原有任务，供修复或交接。使用此角色时只运行缓存发布流程，保留原始 ZIP、检查点和其他会话的任务。
+- 由预取服务维护缓存。缺包或校验不通过时记录作者、package ID、错误和已确认状态。`cache_deferred` 记录本次校验失败的原因并保留原任务，修复后可由其他会话接手。使用此角色时只运行缓存发布流程，保留原始 ZIP、检查点和其他会话的任务。
 - 已发布的缓存任务受资源影响而挂起时，可用 `python3 scripts/coordinator_v2_cli.py resource-queue --round ROUND` 确认归属、任务 ID 和任务 epoch。缓存已修复且任务归本会话维护时，用下列命令重新验证并核对 `resource_restored` 回执：
 
     /opt/ppt-slide-extract/venv/bin/python3 scripts/restore_cached_task.py --round ROUND --task TASK --session SESSION --epoch EPOCH

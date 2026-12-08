@@ -6,6 +6,7 @@ from pathlib import Path
 from coordination_v2 import Core, DB, ROOT, VOCAB, LEASE, ProtocolError, obj, scope_keys, key
 from coordinator_v2_cli import archive_complete_author, manifest, MANIFEST_SHA, need
 from server_cache import SMALL_LIMIT as CACHE_LIMIT, cache_archive
+import cache_transfer
 sys.path.insert(0,str(Path(__file__).resolve().parent/"vocab"))
 from query import open_vocab, resolve_one, version
 
@@ -103,11 +104,9 @@ def _cache_bytes(package, size):
     return data
 
 
-def cache_read(c, rid, tid, session, epoch, pid, offset=0, limit=CACHE_LIMIT):
+def cache_read(c, rid, tid, session, epoch, pid):
     """Read only a registered small original assigned to a live production lease."""
     need(c.path.resolve() == DB.resolve(), "production cache transfer requires the production registry")
-    need(type(offset) is int and offset >= 0 and type(limit) is int and 0 < limit <= CACHE_LIMIT,
-         "invalid cache read range")
     c.assert_session_open(rid, session)
     t = task(c, rid, tid, session, epoch)
     need(pid in json.loads(t["scope"])["package_ids"], "package outside task scope")
@@ -115,14 +114,13 @@ def cache_read(c, rid, tid, session, epoch, pid, offset=0, limit=CACHE_LIMIT):
     need(evidence and evidence.get("mode") == "server_cache" and resource_live(pid, evidence, True),
          "cache resource unavailable")
     size = evidence["archive_bytes"]
-    need(offset < size, "cache read starts beyond archive")
     data = _cache_bytes(evidence, size)
     # A takeover or registry replacement during I/O must invalidate this read.
     with c.snapshot():
         c.assert_session_open(rid, session)
         task(c, rid, tid, session, epoch)
         need(package_evidence(c, rid, pid) == evidence, "cache registration changed")
-    return data[offset:offset + limit]
+    return data
 
 def inputs(c,rid,tid,session,epoch,work=None):
     t=task(c,rid,tid,session,epoch)
@@ -181,7 +179,13 @@ def verified(c,rid,tid,session,epoch,e):
                  and current["archive_sha256"] == pkg["archive_sha256"] and current["archive_bytes"] == pkg["archive_size"]
                  and current["run_id"] == entry["run_id"] and current["artifacts"] == entry["artifacts"],
                  "resource registration changed; retrieve the current task plan")
-        c.event(rid,session,"worker_resource_verified",tid,{"epoch":epoch,"evidence_sha256":digest})
+        receipt = {"epoch":epoch,"evidence_sha256":digest}
+        cache_packages = {entry["package"]["package_id"]: {"sha256": entry["package"]["archive_sha256"],
+                          "bytes": entry["package"]["archive_size"]} for entry in p["packages"]
+                          if entry["mode"] == "server_cache"}
+        if cache_packages:
+            receipt["cache_packages"] = cache_packages
+        c.event(rid,session,"worker_resource_verified",tid,receipt)
         c.db.execute("UPDATE tasks SET status='running',stage='resource_verified',lease=? WHERE id=?",(c.clock()+LEASE,tid))
     return result
 
@@ -266,13 +270,16 @@ def main():
     q=sub.add_parser("session-state",help="read only this session's latest assignment and lease")
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
-    for cmd in ("plan","inputs","resume","cache-read","resource-verified","heartbeat","checkpoint","submit","release","archive"):
+    for cmd in ("plan","inputs","resume","cache-read","cache-ack","resource-verified","heartbeat","checkpoint","submit","release","archive"):
         q=sub.add_parser(cmd);q.add_argument("--round",required=True);q.add_argument("--task",required=True);q.add_argument("--session",required=True);q.add_argument("--epoch",type=int,required=True)
         if cmd=="inputs":q.add_argument("--work",type=int)
-        if cmd=="cache-read":
+        if cmd in ("cache-read", "cache-ack"):
             q.add_argument("--package", required=True)
-            q.add_argument("--offset", type=int, default=0)
-            q.add_argument("--limit", type=int, default=CACHE_LIMIT, help="maximum original archive bytes to stdout")
+        if cmd == "cache-read":
+            q.add_argument("--temporary-output", required=True, action="store_true",
+                           help="allow cache-ack to discard this full original's temporary tunnel stdout after verification")
+        if cmd == "cache-ack":
+            q.add_argument("--job", required=True, help="exact completed cache-read job ID")
         if cmd=="resume":
             q.add_argument("--keys-only", action="store_true", help="return task progress without the saved annotation bodies")
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
@@ -285,7 +292,7 @@ def main():
             disposition.add_argument("--review-page",nargs=2,type=int,action="append",default=[],metavar=("WORK_ID","PAGE"))
     a=p.parse_args();c=Core(a.db)
     try:
-        if a.command not in ("state", "session-state"):
+        if a.command not in ("state", "session-state", "cache-ack"):
             c.assert_session_open(a.round, a.session)
         if a.command=="state":
             with c.snapshot():
@@ -308,8 +315,11 @@ def main():
             rid,tid,session,epoch=a.round,a.task,a.session,a.epoch
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
             elif a.command=="cache-read":
-                sys.stdout.buffer.write(cache_read(c,rid,tid,session,epoch,a.package,a.offset,a.limit))
+                cache_transfer.send_temporary(lambda: cache_read(c,rid,tid,session,epoch,a.package),
+                                              sys.stdout.buffer, c.path.parent)
                 return
+            elif a.command=="cache-ack":
+                r = cache_transfer.ack(c,rid,tid,session,epoch,a.package,a.job)
             elif a.command=="inputs":r=inputs(c,rid,tid,session,epoch,a.work)
             elif a.command=="resume":r=resume(c,rid,tid,session,epoch,keys_only=a.keys_only)
             elif a.command=="resource-verified":r=verified(c,rid,tid,session,epoch,read_input())

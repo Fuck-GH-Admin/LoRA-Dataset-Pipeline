@@ -20,7 +20,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 - [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
 
-启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.4 Worker 在 `state` 和每次 `claim-next` 中使用 `--include-server-cache`，从 slot 1 按序领取。运行中的旧会话沿用各自固定的提示词，已结束的 session 保持关闭。认领前核对工具可用性，认领后按当前任务的 plan 从 GitHub 下载 Artifact 或用带租约的 `cache-read` 读取原始 ZIP。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存、释放和归档回执。
+启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.4 Worker 在 `state` 和每次 `claim-next` 中使用 `--include-server-cache`，从 slot 1 按序领取。运行中的旧会话沿用各自固定的提示词，已结束的 session 保持关闭。认领前核对工具可用性，认领后按当前任务的 plan 从 GitHub 下载 Artifact 或用带租约的 `cache-read … --temporary-output` 读取原始 ZIP。收到资源验证回执后用 `cache-ack` 释放该次传输占用的临时空间。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存、释放和归档回执。
 
 Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 

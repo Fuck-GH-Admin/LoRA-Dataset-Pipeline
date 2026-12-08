@@ -2,6 +2,8 @@
 import base64
 import copy
 import io
+import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +13,7 @@ from PIL import Image
 from test_coordination_v2 import Core, ProtocolError, RID, SHA, author, fake_verify, obj, reserve_all
 from test_worker_resource_recovery import zipped, sha
 import worker_v2_cli as worker
+import cache_transfer
 from receive_v2_cache import receive
 from verify_v2_artifact import verify, verify_archive
 
@@ -75,9 +78,7 @@ class WorkerCacheTests(unittest.TestCase):
             worker.cache_read(*args, "../another-package")
         with self.assertRaisesRegex(ProtocolError, "fenced"):
             worker.cache_read(self.core, RID, self.tid, "other-session", args[-1], self.pid)
-        with self.assertRaisesRegex(ProtocolError, "range"):
-            worker.cache_read(*args, self.pid, limit=worker.CACHE_LIMIT + 1)
-        data = worker.cache_read(*args, self.pid, limit=7) + worker.cache_read(*args, self.pid, offset=7)
+        data = worker.cache_read(*args, self.pid)
         self.assertEqual(data, self.archive)
         (self.root / (sha(data) + ".zip")).write_bytes(data)
         proof = verify(plan, self.root, self.root / "images")
@@ -163,3 +164,66 @@ class WorkerCacheTests(unittest.TestCase):
             with self.subTest(chunks=len(chunks)), self.assertRaises(ValueError):
                 run(*chunks)
             self.assertEqual(target.read_bytes(), self.archive)
+
+    def test_temporary_stdout_ack_requires_exact_job_and_survives_release(self):
+        args = self.claim()
+        tunnel = self.root / "tunnel"
+        source = self.root / "source"
+        source.mkdir()
+        job = "4" * 32
+        directory = tunnel / "jobs" / job
+        directory.mkdir(parents=True)
+        stdout = directory / "stdout"
+        stdout.write_bytes(self.archive)
+        (directory / "stderr").write_bytes(b"separate")
+        db = sqlite3.connect(tunnel / "state.sqlite3")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE plans(id, payload, digest, state, exit_code, stdout_bytes, stdout_dropped)")
+        cmd = (f"python3 scripts/worker_v2_cli.py cache-read --round {RID} --task {self.tid} "
+               f"--session dual-source --epoch {args[-1]} --package {self.pid} --temporary-output")
+        def plan(command):
+            s = source.stat()
+            payload = json.dumps({"id":job, "command":command, "cwd":str(source), "cwd_device":s.st_dev,
+                                  "cwd_inode":s.st_ino, "effective_uid":0, "input":None})
+            with db:
+                db.execute("DELETE FROM plans")
+                db.execute("INSERT INTO plans VALUES(?,?,?,'finished',0,?,0)",
+                           (job, payload, sha(payload.encode()), len(self.archive)))
+
+        with patch.object(cache_transfer, "DB", self.core.path), patch.object(cache_transfer, "SOURCE", source), \
+                patch.object(cache_transfer, "TUNNEL_STATE", tunnel):
+            def acknowledge():
+                return cache_transfer.ack(*args, self.pid, job)
+            plan(cmd)
+            with self.assertRaisesRegex(ProtocolError, "independently verify"):
+                acknowledge()
+            (self.root / (sha(self.archive) + ".zip")).write_bytes(self.archive)
+            worker.verified(*args, verify(worker.plan(*args), self.root))
+            self.core.release(*args[1:], "fixture stop")
+            for wrong in (cmd.replace("--temporary-output", ""), cmd + " && true",
+                          cmd.replace(self.tid, "unrelated-task")):
+                plan(wrong)
+                with self.assertRaisesRegex(ProtocolError, "exact temporary transfer"):
+                    acknowledge()
+                self.assertTrue(stdout.is_file())
+            plan(cmd)
+            stdout.write_bytes(b"x" * len(self.archive))
+            with self.assertRaisesRegex(ProtocolError, "identity changed"):
+                acknowledge()
+            stdout.write_bytes(self.archive)
+            self.assertEqual(acknowledge(), acknowledge())
+            self.assertFalse(stdout.exists())
+            self.assertEqual((directory / "stderr").read_bytes(), b"separate")
+            self.assertEqual(self.source.read_bytes(), self.archive)
+            self.assertEqual(db.execute("SELECT state FROM plans").fetchone()[0], "finished")
+
+    def test_disk_reserve_stops_temporary_output_before_writing(self):
+        stream = io.BytesIO()
+        with patch.object(cache_transfer.shutil, "disk_usage") as usage:
+            usage.return_value.free = cache_transfer.FREE_RESERVE
+            with self.assertRaisesRegex(ProtocolError, "temporary transfer space"):
+                cache_transfer.send_temporary(lambda: self.archive, stream, self.root)
+            self.assertEqual(stream.getvalue(), b"")
+            usage.return_value.free += cache_transfer.PIPE_RESERVE + len(self.archive)
+            cache_transfer.send_temporary(lambda: self.archive, stream, self.root)
+            self.assertEqual(stream.getvalue(), self.archive)
