@@ -4,7 +4,7 @@
 
 ## 启动
 
-1. 在已连接的 Bash-MCP-Tunnel 中使用 `/srv/lora-dataset-pipeline/source` 作为 cwd。对每个命令先 `preview_command`，审阅后用原 plan_id、sha256 执行，记录 job ID。查询 `job_status` 取得实际退出码，以 `read_output` 读全结果。使用服务器已配置 Python 3.11 和 Pillow 的解释器。
+1. 在已连接的 Bash-MCP-Tunnel 中使用 `/srv/lora-dataset-pipeline/source` 作为 cwd。对每个命令先 `preview_command`，审阅后用原 plan_id、sha256 执行，记录 job ID。委托执行且计划范围正确时，在同一会话完成预演后的执行；`queued` 或 `running` 时继续查询原 job。`job_status` 给出实际退出码，以 `read_output` 读全结果。[通用工具交接](../docs/SESSION_TOOL_HANDOFF.md)给出了回执丢失时的恢复步骤。使用服务器已配置 Python 3.11 和 Pillow 的解释器。
 2. 记录 `git rev-parse HEAD`，用 `python3 scripts/coordinator_v2_cli.py state` 取得活动轮次的 `round_id`。如无活动轮次，报告状态。每个独立会话生成一个唯一 ASCII 字母数字、连字符组成的 SESSION，记录 ROUND、SESSION 和所用提交。并行运行三个会话时分别使用三个 SESSION，重试及恢复只使用自己原来的标识。
 3. 把 ROUND、SESSION 换成实际值，先查询状态再启动发布。
 
