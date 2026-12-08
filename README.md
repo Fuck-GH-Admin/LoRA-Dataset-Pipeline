@@ -4,22 +4,23 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 
 ## 服务器统一调度
 
-- 多个同构 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。 新会话默认随机扫描 96 位作者（兼容 16–96）；实际认领数取决于可用作者，300 页是发布工作量参考而非保证值。
+- 通用 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。 新会话默认随机扫描 96 位作者（兼容 16–96）；实际认领数取决于可用作者，300 页是发布工作量参考而非保证值。
 - Worker 每次领取一项任务，独立验证资源、逐页精标并保存检查点。完整提交并确认归档步骤，或确认释放局部受阻的未完成任务后，立即用相同会话领取下一项。未完成项保留已保存的页和剩余范围。服务端按当时可领取的已发布任务分配租约。
 - 持续领取适用于所有任务大小，会话累计的页数和作者数用作统计。大作者按完整作品约 60 页划分，单件超大作品保留完整。每项有独立的范围、租约、epoch 和检查点，作者完整提交后归档。
-- GitHub Actions 继续承担正式已发布资源的取回和 Artifact 交接，失败请求有界重试。服务器本地小包预取是独立服务，尚未接入正式 Worker 资源发布与分发，不能代替验证。
+- 通用 Coordinator 通过 GitHub Actions 取回并验证 Artifact。缓存 Coordinator 从服务器已缓存的原始 ZIP 验证完整作者并发布。两者共用作者租约和任务池，Worker 按任务计划逐包选择来源并独立验证。
 - 活动轮次、作者/任务状态和检查点以服务器 SQLite 为准。GitHub main 只承担不可变取回请求、原始数据契约、最终完整作者成果和保留清单。旧 GitHub current-round.json 关闭是正常状态。
 - 服务器工作目录：/srv/lora-dataset-pipeline/source；部署代码分支：feat/coordination-v2-server。状态用 python3 scripts/coordinator_v2_cli.py state 或 python3 scripts/worker_v2_cli.py state 实际查询；不手动创建新轮次或直接修改 SQLite。
 
 ## 启动入口
 
-- [Coordinator 通用提示词](prompts/COORDINATOR_SESSION_PROMPT.md)
+- [通用 Coordinator 提示词（GitHub Actions）](prompts/COORDINATOR_SESSION_PROMPT.md)
+- [缓存 Coordinator 提示词（服务器小包）](prompts/CACHE_COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
 - [服务器协作规范](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 - [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
 
-启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.3 Worker 需先确认服务端的 `worker_v2_cli.py release --help` 提供 `--continue-session`，再从 slot 1 按序领取。运行中的旧会话沿用各自固定的提示词，已结束的 session 保持关闭。认领前核对工具可用性，认领后用当前任务的 plan 实测 Artifact 交接。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存、释放和归档回执。
+启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.4 Worker 在 `state` 和每次 `claim-next` 中使用 `--include-server-cache`，从 slot 1 按序领取。运行中的旧会话沿用各自固定的提示词，已结束的 session 保持关闭。认领前核对工具可用性，认领后按当前任务的 plan 从 GitHub 下载 Artifact 或用带租约的 `cache-read … --temporary-output` 读取原始 ZIP。收到资源验证回执后用 `cache-ack` 释放该次传输占用的临时空间。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存、释放和归档回执。
 
 Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 
