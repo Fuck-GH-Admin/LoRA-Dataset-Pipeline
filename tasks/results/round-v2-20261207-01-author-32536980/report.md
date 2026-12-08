@@ -1,0 +1,1 @@
+Observed the single original page via verified server cache; refined and normalized labels, bilingual captions, character identity mapping and Chinese search record saved in checkpoint. All required pages completed; no intrusive watermark.

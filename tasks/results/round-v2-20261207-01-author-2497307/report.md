@@ -1,0 +1,1 @@
+Verified server-cache package and independently observed both original pages; completed per-work checkpoints with bilingual captions, canonical vocabulary, independent confirmed character mappings and Chinese retrieval tags. Two new pages saved; no remaining pages. Unverified background identities left unnamed.

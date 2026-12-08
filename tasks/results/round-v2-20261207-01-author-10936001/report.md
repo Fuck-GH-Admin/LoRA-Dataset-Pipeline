@@ -1,0 +1,1 @@
+Independently verified server-cache original and visually observed the single page. Confirmed fictional character Zhezhi from metadata, both models and image; normalized visual tags and bilingual captions, character mapping and Chinese search output were checkpointed. No large watermark; all pages complete.

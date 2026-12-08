@@ -1,0 +1,1 @@
+Worker V2.5 原生 server-cache 路径。独立验证原包及页哈希，实际观察作品 86022285 p0；对照 Pixiv 资料和两模型候选，完成英文/中文 Caption、34个规范描述标签、独立角色映射及中文检索标签；词表版本 danbooru-vocab-2026-12-03-v1。checkpoint 回执 completed=[[86022285,0]], remaining=[]。已回收临时视图。继承0页，本会话新增1页。

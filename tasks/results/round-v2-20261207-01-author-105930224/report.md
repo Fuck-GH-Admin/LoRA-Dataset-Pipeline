@@ -1,0 +1,1 @@
+Verified server cache and original page identity; read original Pixiv metadata and both rough predictions, observed 128636393 p0 via native image output, acknowledged preview, verified local vocabulary, and saved a V1.2 checkpoint with bilingual captions, normalized tags and explicit character mappings. One new page, zero inherited, no remaining pages.

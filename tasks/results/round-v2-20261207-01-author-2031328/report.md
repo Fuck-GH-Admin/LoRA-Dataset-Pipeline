@@ -1,0 +1,1 @@
+Inherited 85805850_p0 without modification. Independently verified both package pages and visually inspected remaining 87988630_p0 after reading original metadata and both raw models. Added one original balanced indoor-scene V1.2 record, with character misidentification corrected and vocabulary ambiguity documented. No large watermark.
