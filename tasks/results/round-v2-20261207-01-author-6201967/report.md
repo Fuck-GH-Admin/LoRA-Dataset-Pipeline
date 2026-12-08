@@ -1,0 +1,3 @@
+# Worker visual refinement
+
+Author TK (6201967), slot 12, epoch 1. Verified original cached 137122516_p0 and observed native view job 170171d3272f4d03936dd19c9702a46a. Read source metadata and both coarse-model records. Confirmed Amiya, Kal'tsit and Theresa with separate mappings, documented tea-party setting and observed attire. Fixed vocabulary verified. RIGHTS REVIEW: original image visibly includes 'DO NOT REUPLOAD / NO AI TRAINING' at bottom; original retained unchanged. This annotation is not evidence of training permission; exclude from training pending permission review. The footer is not an obstructive large-area watermark under the current visual contract. Inherited 0, new 1, remaining 0.
