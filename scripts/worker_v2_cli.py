@@ -204,6 +204,8 @@ def main():
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
         if cmd=="release":
             q.add_argument("--reason",required=True)
+            q.add_argument("--continue-session", action="store_true",
+                           help="release a blocked task and allow the next slot in this claim-next session")
             disposition=q.add_mutually_exclusive_group()
             disposition.add_argument("--resource-unavailable",action="store_true")
             disposition.add_argument("--review-page",nargs=2,type=int,action="append",default=[],metavar=("WORK_ID","PAGE"))
@@ -235,7 +237,9 @@ def main():
                 if a.stage!="resource_download":need(has_verification(c,rid,tid,session,epoch),"verification required")
                 c.heartbeat(rid,tid,session,epoch,a.stage);r={"status":"running","stage":a.stage}
             elif a.command in ("checkpoint","submit"):r=checkpoint(c,rid,tid,session,epoch,read_input(),a.command=="submit")
-            elif a.command=="release":r=c.release(rid,tid,session,epoch,a.reason,a.resource_unavailable,a.review_page)
+            elif a.command=="release":
+                r=c.release(rid,tid,session,epoch,a.reason,a.resource_unavailable,a.review_page,
+                            continue_session=a.continue_session)
             elif a.command=="archive":r=archive(c,rid,tid,session,epoch)
         print(obj(r))
     finally:c.close()

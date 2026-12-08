@@ -15,7 +15,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "2.2"
+VERSION = "2.3"
 ROOT = Path("/srv/lora-dataset-pipeline")
 SOURCE = ROOT / "source"
 DB = ROOT / "state/coordination.sqlite3"
@@ -460,13 +460,18 @@ class Core:
         t["remaining"] = sorted([list(x) for x in scope_keys(t["scope"]) - {tuple(x) for x in t["completed"]}])
         return t
 
-    def _pick_task(self, rid, eligible_ids, pages=0, authors=(), max_new_pages=None, *, package_live=None):
+    def _pick_task(self, rid, eligible_ids, pages=0, authors=(), max_new_pages=None, *,
+                   package_live=None, exclude_session=None):
         query = """SELECT t.id, t.author_id, json_extract(t.scope,'$.package_ids') AS package_ids
                    FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
                    WHERE t.round_id=:rid AND a.status='ready' AND t.stage IS NOT 'resource_unavailable' AND
                    (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=:now))
                    AND (:eligible IS NULL OR t.id IN (SELECT value FROM json_each(:eligible)))"""
         params = {"rid": rid, "now": self.clock(), "eligible": None if eligible_ids is None else obj(eligible_ids)}
+        if exclude_session is not None:
+            query += """ AND t.id NOT IN (SELECT task_id FROM worker_batch_slots
+                         WHERE round_id=:rid AND session=:session AND task_id IS NOT NULL)"""
+            params["session"] = exclude_session
         if max_new_pages is not None:
             query += """ AND json_array_length(t.scope,'$.pages') -
                          (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) <= :max_new_pages"""
@@ -501,6 +506,29 @@ class Core:
     def _continuous_session(self, rid, session):
         return self.db.execute("""SELECT 1 FROM events WHERE round_id=? AND entity=?
                                   AND action='continuous_session_started' LIMIT 1""", (rid, session)).fetchone()
+
+    def _claim_baseline(self, rid, tid, session, epoch):
+        claim = self.db.execute("""SELECT json_extract(detail,'$.inherited_pages') FROM events
+                                   WHERE round_id=? AND entity=? AND actor=? AND action='claim'
+                                   AND json_extract(detail,'$.epoch')=?""", (rid, tid, session, epoch)).fetchone()
+        require(claim is not None and type(claim[0]) is int, "missing claim baseline")
+        return claim[0]
+
+    def _recorded_release(self, rid, tid, session, epoch):
+        row = self.db.execute("""SELECT detail FROM events WHERE round_id=? AND entity=? AND actor=?
+                                 AND action='release' AND json_extract(detail,'$.epoch')=?
+                                 ORDER BY seq DESC LIMIT 1""", (rid, tid, session, epoch)).fetchone()
+        return load(row[0]) if row else None
+
+    def _continued_slot_state(self, rid, session, slot):
+        release = self._recorded_release(rid, slot["task_id"], session, slot["epoch"])
+        if release and release.get("continue_session") is True:
+            # Use the saved receipt even if the next owner has since changed this task.
+            return {**release["progress"], "round_id": rid, "session": session, "slot": slot["slot"],
+                    "task_id": slot["task_id"], "epoch": slot["epoch"], "status": "released",
+                    "has_active_lease": False, "archive_handled": False, "continue_session": True,
+                    "resource_unavailable": release["resource_unavailable"], "review_pages": release["review_pages"],
+                    "reason": release["reason"]}
 
     def _replay_slot_or_require_archive(self, session, slot, previous):
         t = self.db.execute("SELECT * FROM tasks WHERE id=?", (previous["task_id"],)).fetchone()
@@ -612,16 +640,16 @@ class Core:
                     require(previous["slot"] == slot, "batch already closed")
                     return {"status": "empty" if slot == 1 else "batch_complete",
                             "reason": previous["stop_reason"], "slot": slot}
-                replay = self._replay_slot_or_require_archive(session, slot, previous)
-                if replay is not None:
-                    claim = self.db.execute("""SELECT json_extract(detail,'$.inherited_pages') FROM events
-                                               WHERE round_id=? AND entity=? AND action='claim' AND actor=?
-                                               AND json_extract(detail,'$.epoch')=?""",
-                                            (rid, replay["id"], session, replay["epoch"])).fetchone()
-                    require(claim is not None and type(claim[0]) is int, "missing claim baseline")
-                    return {**replay, "slot": slot, "inherited_pages": claim[0]}
+                released = self._continued_slot_state(rid, session, previous)
+                if released is None:
+                    replay = self._replay_slot_or_require_archive(session, slot, previous)
+                    if replay is not None:
+                        baseline = self._claim_baseline(rid, replay["id"], session, replay["epoch"])
+                        return {**replay, "slot": slot, "inherited_pages": baseline}
+                elif previous["slot"] == slot:
+                    return released
 
-            task = self._pick_task(rid, eligible_ids, package_live=package_live)
+            task = self._pick_task(rid, eligible_ids, package_live=package_live, exclude_session=session)
             if task is None:
                 self.db.execute("""INSERT INTO worker_batch_slots(round_id,session,slot,pages,stop_reason)
                                    VALUES(?,?,?,0,'no_claimable_task')""", (rid, session, slot))
@@ -667,6 +695,11 @@ class Core:
 
         epoch = row["epoch"]
         result.update(task_id=row["task_id"], epoch=epoch)
+        released = self._continued_slot_state(rid, session, row)
+        if released is not None:
+            if self._retirement(rid, session):
+                return {**released, "status": "retired", "continue_session": False}
+            return released
         if row["task_epoch"] != epoch or row["owner"] not in (None, session):
             return {**result, "status": "fenced"}
         result.update(task_status=row["task_status"],
@@ -697,24 +730,27 @@ class Core:
                             (self.clock()+LEASE, stage, tid))
             self.event(rid, session, "heartbeat", tid, {"stage": stage})
 
-    def release(self, rid, tid, session, epoch, reason, unavailable=False, review_pages=()):
+    def release(self, rid, tid, session, epoch, reason, unavailable=False, review_pages=(), *, continue_session=False):
         require(isinstance(reason, str) and reason.strip(), "reason required")
         page_list = page_pairs(review_pages)
         require(not (unavailable and page_list), "resource failure and page review are separate dispositions")
         disposition = "review_required" if page_list else "released"
         receipt = {"status": disposition, "task_id": tid, "epoch": epoch,
                    "resource_unavailable": unavailable, "review_pages": page_list}
+        if continue_session:
+            receipt["continue_session"] = True
         detail = {**receipt, "reason": reason}
         with self.tx():
             self.active(rid)
-            previous = self.db.execute(
-                """SELECT detail FROM events WHERE round_id=? AND entity=? AND actor=? AND action='release'
-                   AND json_extract(detail,'$.epoch')=? ORDER BY seq DESC LIMIT 1""", (rid, tid, session, epoch)
-            ).fetchone()
+            self.assert_session_open(rid, session)
+            previous = self._recorded_release(rid, tid, session, epoch)
             if previous:
-                require(load(previous[0]) == detail, "release replay conflicts with recorded disposition")
+                previous.pop("progress", None)
+                require(previous == detail, "release replay conflicts with recorded disposition")
                 return receipt
             t = self.owned_task(rid, tid, session, epoch)
+            if continue_session:
+                require(self._continuous_session(rid, session), "continued release requires a claim-next session")
             if page_list:
                 verified = self.db.execute(
                     """SELECT 1 FROM events WHERE round_id=? AND entity=? AND actor=?
@@ -726,6 +762,11 @@ class Core:
                 require(all(p in pending for p in page_list), "review pages must be outstanding in this task")
             status = "review_required" if page_list else "ready"
             stage = "resource_unavailable" if unavailable else disposition
+            if continue_session:
+                saved = self.db.execute("SELECT count(*) FROM outputs WHERE task_id=?", (tid,)).fetchone()[0]
+                detail["progress"] = {"task_status": status, "stage": stage, "saved_pages": saved,
+                                      "remaining_pages": len(load(t["scope"])["pages"]) - saved,
+                                      "inherited_pages": self._claim_baseline(rid, tid, session, epoch)}
             self.db.execute("UPDATE tasks SET status=?,owner=NULL,lease=0,stage=?,reason=? WHERE id=?",
                             (status, stage, reason, tid))
             self.event(rid, session, "release", tid, detail)

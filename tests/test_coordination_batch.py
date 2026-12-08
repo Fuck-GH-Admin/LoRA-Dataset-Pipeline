@@ -1,7 +1,11 @@
 """Worker session batching against an isolated SQLite database and synthetic resources."""
 import concurrent.futures
+import json
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -206,6 +210,112 @@ class WorkerBatchTests(unittest.TestCase):
         self.assertEqual(second["id"], ids[2][0])
         self.assertEqual(self.core.claim_next(RID, "continuous", 1, [])["epoch"], first["epoch"])
         self.assertEqual(self.core.session_state(RID, "continuous")["task_id"], second["id"])
+
+    def test_continuous_release_receipt_survives_reassignment_and_excludes_earlier_tasks(self):
+        ids = self.publish([author(1, (4,)), author(2)])
+        tid = ids[1][0]
+        seed = self.core.claim(RID, "seed", [tid])
+        self.core.save(RID, tid, "seed", seed["epoch"], [bundle(1, 101, 0)])
+        self.core.release(RID, tid, "seed", seed["epoch"], "handoff")
+
+        task = self.core.claim_next(RID, "continuous", 1, [tid])
+        args = (RID, tid, "continuous", task["epoch"])
+        self.core.save(*args, [bundle(1, 101, 1)])
+        released = self.core.release(*args, "page blocked", continue_session=True)
+        self.assertTrue(released["continue_session"])
+        with self.assertRaises(ProtocolError):
+            self.core.claim_next(RID, "continuous", 3, ids[2])
+        with self.assertRaises(ProtocolError):
+            self.core.save(*args, [bundle(1, 101, 2)])
+
+        replacement = self.core.claim_next(RID, "replacement", 1, [tid])
+        self.assertEqual(replacement["inherited_pages"], 2)
+        self.assertGreater(replacement["epoch"], task["epoch"])
+        self.core.save(RID, tid, "replacement", replacement["epoch"], [bundle(1, 101, 2)])
+        self.assertEqual(self.core.release(*args, "page blocked", continue_session=True), released)
+        with self.assertRaises(ProtocolError):
+            self.core.release(*args, "page blocked")
+        fields = ("status", "stage", "task_id", "epoch", "slot", "has_active_lease", "continue_session",
+                  "inherited_pages", "saved_pages", "remaining_pages")
+        expected = ("released", "released", tid, task["epoch"], 1, False, True, 1, 2, 2)
+        state = self.core.session_state(RID, "continuous")
+        replay = self.core.claim_next(RID, "continuous", 1, [])
+        for receipt in (state, replay):
+            self.assertEqual(tuple(receipt[k] for k in fields), expected)
+
+        # Advance while the old task has a different owner. Later it is ready again.
+        second = self.core.claim_next(RID, "continuous", 2, ids[2])
+        self.assertEqual(self.core.claim_next(RID, "continuous", 2, []), second)
+        self.assertEqual(self.core.claim_next(RID, "continuous", 1, []), replay)
+        self.finish(second)
+        self.core.release(RID, tid, "replacement", replacement["epoch"], "handoff")
+        end = {"status": "batch_complete", "slot": 3, "reason": "no_claimable_task"}
+        self.assertEqual(self.core.claim_next(RID, "continuous", 3, [tid]), end)
+        self.assertEqual(self.core.claim_next(RID, "continuous", 3, []), end)
+        self.assertEqual(self.core.claim(RID, "third", [tid])["completed"], [[101, 0], [101, 1], [101, 2]])
+
+    def test_continuous_release_keeps_resource_and_review_dispositions(self):
+        self.now = time.time()  # The CLI opens its own connection with the real clock.
+        ids = self.publish([author(1), author(2), author(3)])
+        first = self.core.claim_next(RID, "continuous", 1, ids[1])
+        output = subprocess.check_output([
+            sys.executable, worker.__file__, "--db", str(self.path), "release", "--round", RID,
+            "--session", "continuous", "--task", first["id"], "--epoch", str(first["epoch"]),
+            "--reason", "artifact expired", "--resource-unavailable", "--continue-session",
+        ], text=True)
+        released = json.loads(output)
+        self.assertTrue(released["resource_unavailable"])
+        self.assertTrue(released["continue_session"])
+        self.assertEqual(self.core.session_state(RID, "continuous")["stage"], "resource_unavailable")
+        self.assertIsNone(self.core.claim(RID, "other", ids[1]))
+
+        second = self.core.claim_next(RID, "continuous", 2, ids[2])
+        args = (RID, second["id"], "continuous", second["epoch"])
+        with self.assertRaises(ProtocolError):
+            self.core.release(*args, "unverified page", review_pages=[(201, 0)], continue_session=True)
+        self.assertTrue(self.core.session_state(RID, "continuous")["has_active_lease"])
+        with self.core.tx():
+            self.core.event(RID, "continuous", "worker_resource_verified", second["id"], {"epoch": second["epoch"]})
+        held = self.core.release(*args, "review", review_pages=[(201, 0)], continue_session=True)
+        self.assertEqual((held["status"], held["review_pages"]), ("review_required", [[201, 0]]))
+        self.assertEqual(self.core.session_state(RID, "continuous")["stage"], "review_required")
+        self.assertIsNone(self.core.claim(RID, "other", ids[2]))
+        self.assertEqual(self.core.claim_next(RID, "continuous", 3, ids[1] + ids[2] + ids[3])["id"], ids[3][0])
+
+    def test_continuation_requires_opt_in_by_a_live_continuous_session(self):
+        ids = self.publish([author(i) for i in range(1, 5)])
+        stopped = self.core.claim_next(RID, "stopped", 1, ids[1])
+        args = (RID, stopped["id"], "stopped", stopped["epoch"])
+        old_receipt = self.core.release(*args, "user stopped")
+        self.assertEqual(self.core.release(*args, "user stopped"), old_receipt)
+        with self.assertRaises(ProtocolError):
+            self.core.release(*args, "user stopped", continue_session=True)
+        with self.assertRaises(ProtocolError):
+            self.core.claim_next(RID, "stopped", 2, ids[4])
+
+        for legacy in (self.core.claim(RID, "single", ids[1]), self.claim(1, ids[2])):
+            args = (RID, legacy["id"], legacy["owner"], legacy["epoch"])
+            with self.assertRaises(ProtocolError):
+                self.core.release(*args, "local block", continue_session=True)
+            self.assertEqual(self.core.owned_task(*args)["owner"], legacy["owner"])
+
+        expired = self.core.claim_next(RID, "expired", 1, ids[3])
+        args = (RID, expired["id"], "expired", expired["epoch"])
+        self.now += 10801
+        with self.assertRaises(ProtocolError):
+            self.core.release(*args, "late", continue_session=True)
+        with self.assertRaises(ProtocolError):
+            self.core.claim_next(RID, "expired", 2, ids[4])
+        fresh = self.core.claim_next(RID, "fresh", 1, ids[3])
+        with self.assertRaises(ProtocolError):
+            self.core.release(*args, "late", continue_session=True)
+        self.core.release(RID, fresh["id"], "fresh", fresh["epoch"], "local block", continue_session=True)
+        self.core.retire_sessions(RID, ["fresh"], [])
+        retired = self.core.session_state(RID, "fresh")
+        self.assertEqual((retired["status"], retired["continue_session"], retired["has_active_lease"]),
+                         ("retired", False, False))
+        with self.assertRaises(ProtocolError):
+            self.core.claim_next(RID, "fresh", 2, ids[4])
 
     def test_claim_modes_cannot_switch_or_reopen_a_closed_legacy_session(self):
         ids = self.publish([author(i) for i in range(1, 5)])
