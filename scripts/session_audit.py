@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Read-only audit of persisted Coordinator and Worker session progress."""
+from __future__ import annotations
+import argparse
+import json
+import sqlite3
+import time
+from pathlib import Path
+from coordination_v2 import DB
+
+
+def _latest_event(db, round_id, session):
+    row = db.execute("SELECT action,entity,at,detail FROM events WHERE round_id=? AND actor=? ORDER BY seq DESC LIMIT 1", (round_id, session)).fetchone()
+    return dict(row) if row else None
+
+
+def audit_worker(db, round_id, session, now=None):
+    now = time.time() if now is None else now
+    row = db.execute("""SELECT s.*,t.author_id,t.status task_status,t.stage task_stage,t.owner,t.lease,
+        json_array_length(t.scope,'$.pages') total_pages,
+        (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) saved_pages
+        FROM worker_batch_slots s LEFT JOIN tasks t ON t.id=s.task_id
+        WHERE s.round_id=? AND s.session=? ORDER BY s.slot DESC LIMIT 1""", (round_id, session)).fetchone()
+    last = _latest_event(db, round_id, session)
+    if row is None:
+        return {"role":"worker","session":session,"classification":"not_started","last_event":last}
+    r = dict(row)
+    if r["stop_reason"]:
+        classification = "normal_terminal" if r["stop_reason"] == "no_claimable_task" else "explicit_batch_stop"
+    elif r["task_id"] is None:
+        classification = "incomplete_slot"
+    elif r["task_status"] == "submitted" and r["archive_handled"]:
+        classification = "archived_no_next_slot"
+    elif r["task_status"] in ("claimed", "running") and (r["lease"] or 0) <= now:
+        classification = "expired_mid_task"
+    elif r["task_status"] in ("claimed", "running") and r["task_stage"] == "claimed":
+        classification = "claimed_no_resume"
+    elif r["task_status"] == "running" and r["task_stage"] == "visual_refinement" and not r["saved_pages"]:
+        verified = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_resource_verified' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
+        viewed = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_cache_view' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
+        classification = "resource_verified_no_view" if verified and not viewed else "active_task"
+    else:
+        classification = "active_task"
+    return {"role":"worker","session":session,"slot":r["slot"],"task_id":r["task_id"],"author_id":r["author_id"],
+            "task_status":r["task_status"],"stage":r["task_stage"],"saved_pages":r["saved_pages"],"total_pages":r["total_pages"],
+            "archive_handled":bool(r["archive_handled"]),"stop_reason":r["stop_reason"],"classification":classification,"last_event":last}
+
+
+def audit_coordinator(db, round_id, session, now=None):
+    now = time.time() if now is None else now
+    ops = list(db.execute("SELECT op_id,result,rowid FROM coordinator_plans WHERE round_id=? AND session=? ORDER BY rowid", (round_id,session)))
+    reservations = list(db.execute("SELECT op_id,result,rowid FROM reservations WHERE round_id=? AND session=? ORDER BY rowid", (round_id,session)))
+    authors = list(db.execute("SELECT author_id,status,lease,reason FROM authors WHERE round_id=? AND owner=? AND status='preparing'", (round_id,session)))
+    reqs = list(db.execute("SELECT request_id,commit_sha FROM coordinator_requests WHERE round_id=? AND session=?", (round_id,session)))
+    latest = _latest_event(db,round_id,session)
+    pending = [dict(a) for a in authors if a["lease"] > now]
+    expired = [dict(a) for a in authors if a["lease"] <= now]
+    unpublished = []
+    for op in ops:
+        result = json.loads(op["result"])
+        if result.get("authors") and not any(e["action"] == "publish" for e in db.execute("SELECT action FROM events WHERE round_id=? AND actor=? AND entity IN (SELECT CAST(value AS TEXT) FROM json_each(?))", (round_id,session,json.dumps([a["author_id"] for a in result["authors"]])))):
+            unpublished.append(op["op_id"])
+    if pending:
+        classification = "active_preparing"
+    elif expired:
+        classification = "expired_preparing"
+    elif latest and latest["action"] == "coordinator_deferred":
+        classification = "deferred_no_next_window"
+    elif ops and latest and latest["action"] in ("publish","dispatch","coordinator_deferred") and now - latest["at"] < 6 * 3600:
+        classification = "published_no_next_window"
+    elif not ops:
+        classification = "not_started"
+    else:
+        classification = "needs_review"
+    return {"role":"coordinator","session":session,"classification":classification,"windows":len(reservations),
+            "plans":len(ops),"active_preparing":len(pending),"expired_preparing":len(expired),
+            "uncommitted_requests":sum(not r["commit_sha"] for r in reqs),"unpublished_ops":unpublished,
+            "latest_event":latest}
+
+
+def audit_all(db, round_id, now=None):
+    sessions = set(r[0] for r in db.execute("SELECT DISTINCT session FROM worker_batch_slots WHERE round_id=?",(round_id,)))
+    sessions.update(r[0] for r in db.execute("SELECT DISTINCT session FROM reservations WHERE round_id=?",(round_id,)))
+    sessions.update(r[0] for r in db.execute("SELECT DISTINCT session FROM coordinator_plans WHERE round_id=?",(round_id,)))
+    results=[]
+    for session in sorted(sessions):
+        worker = db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",(round_id,session)).fetchone()
+        results.append(audit_worker(db,round_id,session,now) if worker else audit_coordinator(db,round_id,session,now))
+    return results
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--db',type=Path,default=DB)
+    p.add_argument('--round',required=True)
+    p.add_argument('--session')
+    a=p.parse_args()
+    uri='file:'+str(a.db.resolve())+'?mode=ro'
+    with sqlite3.connect(uri,uri=True) as db:
+        db.row_factory=sqlite3.Row
+        if a.session:
+            worker=db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",(a.round,a.session)).fetchone()
+            result=audit_worker(db,a.round,a.session) if worker else audit_coordinator(db,a.round,a.session)
+            print(json.dumps(result,ensure_ascii=False,sort_keys=True))
+        else:
+            for result in audit_all(db,a.round): print(json.dumps(result,ensure_ascii=False,sort_keys=True))
+
+if __name__ == '__main__':
+    main()

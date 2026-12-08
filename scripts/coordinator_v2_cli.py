@@ -16,6 +16,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlencode
@@ -52,17 +53,33 @@ def jsonl(p):
 def now():
     return dt.datetime.now(dt.timezone.utc)
 
-def gh(path, method="GET", body=None, missing=False):
+RETRYABLE_HTTP = (b"HTTP 429", b"HTTP 500", b"HTTP 502", b"HTTP 503", b"HTTP 504")
+
+
+def gh(path, method="GET", body=None, missing=False, *, attempts=4, sleep=time.sleep):
+    """Call GitHub. Retry only idempotent reads; never blindly replay writes."""
     args = ["gh", "api", "--method", method]
     if body is not None:
         args += ["--input", "-"]
-    p = subprocess.run(args + [f"repos/{REPO}/{path}"], input=obj(body).encode() if body is not None else None,
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
-    if p.returncode:
-        if missing and b"HTTP 404" in p.stderr:
-            return None
-        raise ProtocolError("GitHub API " + method + " " + path.split("?")[0] + ": " + p.stderr.decode(errors="replace")[:300])
-    return json.loads(p.stdout) if p.stdout.strip() else None
+    for attempt in range(attempts):
+        try:
+            p = subprocess.run(args + [f"repos/{REPO}/{path}"], input=obj(body).encode() if body is not None else None,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
+        except subprocess.TimeoutExpired as exc:
+            if method == "GET" and attempt + 1 < attempts:
+                sleep(min(2 ** attempt, 8))
+                continue
+            raise ProtocolError("GitHub API " + method + " " + path.split("?")[0] + ": request timed out") from exc
+        if p.returncode:
+            if missing and b"HTTP 404" in p.stderr:
+                return None
+            transient = any(code in p.stderr for code in RETRYABLE_HTTP)
+            if method == "GET" and transient and attempt + 1 < attempts:
+                sleep(min(2 ** attempt, 8))
+                continue
+            raise ProtocolError("GitHub API " + method + " " + path.split("?")[0] + ": " + p.stderr.decode(errors="replace")[:300])
+        return json.loads(p.stdout) if p.stdout.strip() else None
+    raise ProtocolError("GitHub API retry budget exhausted")
 
 def paged(path, field=None):
     result=[]
