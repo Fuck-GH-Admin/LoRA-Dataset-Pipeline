@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 
-def receive(plan, pid, job, downloads, lines):
+def receive(plan, pid, job, downloads, lines, *, with_proof=False):
     entries = [e for e in plan["packages"] if e["package"]["package_id"] == pid and e["mode"] == "server_cache"]
     if len(entries) != 1:
         raise ValueError("expected exactly one cache package in the current plan")
@@ -21,6 +21,11 @@ def receive(plan, pid, job, downloads, lines):
         raise ValueError("invalid cached archive identity")
     downloads.mkdir(parents=True, exist_ok=True)
     target = downloads / (digest + ".zip")
+    if with_proof:
+        challenge = entries[0]["cache_challenge"]
+        if not re.fullmatch("[a-f0-9]{64}", challenge):
+            raise ValueError("invalid worker cache challenge")
+        proof = hashlib.sha256(bytes.fromhex(challenge))
     offset = 0
     with tempfile.TemporaryDirectory(dir=downloads, prefix=".cache-receive-") as scratch:
         partial = Path(scratch) / "archive.part"
@@ -38,6 +43,8 @@ def receive(plan, pid, job, downloads, lines):
                     raise ValueError("invalid cache chunk offsets or end marker")
                 if start == offset:
                     out.write(data)
+                    if with_proof:
+                        proof.update(data)
                     offset = end
                 else:
                     out.seek(start)
@@ -48,6 +55,8 @@ def receive(plan, pid, job, downloads, lines):
             if offset != size or hashlib.file_digest(out, "sha256").hexdigest() != digest:
                 raise ValueError("cache transfer is incomplete or has the wrong SHA-256")
         os.replace(partial, target)
+    if with_proof:
+        return {"package_id": pid, "archive": str(target), "bytes": size, "cache_proof": proof.hexdigest()}
     return target
 
 
@@ -59,8 +68,7 @@ def main():
     parser.add_argument("--downloads", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
-    target = receive(plan, args.package, args.job, args.downloads, sys.stdin)
-    print(json.dumps({"package_id": args.package, "archive": str(target), "bytes": target.stat().st_size}))
+    print(json.dumps(receive(plan, args.package, args.job, args.downloads, sys.stdin, with_proof=True)))
 
 
 if __name__ == "__main__":

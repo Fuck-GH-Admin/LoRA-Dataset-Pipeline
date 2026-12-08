@@ -147,7 +147,7 @@ class WorkerCacheTests(unittest.TestCase):
 
     def test_receive_replays_raw_tunnel_output_and_rejects_incomplete_or_corrupt_streams(self):
         size = len(self.archive)
-        plan = {"packages": [self.entry]}
+        plan = {"packages": [{**self.entry, "cache_challenge": SHA}]}
         def chunk(start, end):
             return {"job_id": "job", "state": "finished", "stream": "stdout", "encoding": "base64",
                     "dropped_bytes": 0, "available_bytes": size, "offset": start, "next_offset": end,
@@ -155,9 +155,11 @@ class WorkerCacheTests(unittest.TestCase):
 
         a, b = chunk(0, 7), chunk(7, size)
         def run(*chunks):
-            return receive(plan, self.pid, "job", self.root / "downloads", map(obj, chunks))
+            return receive(plan, self.pid, "job", self.root / "downloads", map(obj, chunks), with_proof=True)
 
-        target = run(a, a, b)
+        received = run(a, a, b)
+        target = Path(received["archive"])
+        self.assertEqual(received["cache_proof"], sha(bytes.fromhex(SHA) + self.archive))
         self.assertEqual(target.read_bytes(), self.archive)
         for chunks in ([b], [a], [a, {**b, "job_id": "other"}],
                        [a, {**b, "dropped_bytes": 1}], [{**a, "data": "QUFBQUFBQQ=="}, b]):
@@ -165,65 +167,120 @@ class WorkerCacheTests(unittest.TestCase):
                 run(*chunks)
             self.assertEqual(target.read_bytes(), self.archive)
 
-    def test_temporary_stdout_ack_requires_exact_job_and_survives_release(self):
-        args = self.claim()
+    def tunnel(self):
         tunnel = self.root / "tunnel"
+        tunnel.mkdir()
         source = self.root / "source"
         source.mkdir()
-        job = "4" * 32
-        directory = tunnel / "jobs" / job
-        directory.mkdir(parents=True)
-        stdout = directory / "stdout"
-        stdout.write_bytes(self.archive)
-        (directory / "stderr").write_bytes(b"separate")
+        for k, v in {"DB": self.core.path, "SOURCE": source, "TUNNEL_STATE": tunnel}.items():
+            handle = patch.object(cache_transfer, k, v)
+            handle.start()
+            self.addCleanup(handle.stop)
+        handle = patch.object(cache_transfer, "cache_archive", return_value=self.source)
+        handle.start()
+        self.addCleanup(handle.stop)
         db = sqlite3.connect(tunnel / "state.sqlite3")
         self.addCleanup(db.close)
-        db.execute("CREATE TABLE plans(id, payload, digest, state, exit_code, stdout_bytes, stdout_dropped)")
-        cmd = (f"python3 scripts/worker_v2_cli.py cache-read --round {RID} --task {self.tid} "
-               f"--session dual-source --epoch {args[-1]} --package {self.pid} --temporary-output")
-        def plan(command):
-            s = source.stat()
-            payload = json.dumps({"id":job, "command":command, "cwd":str(source), "cwd_device":s.st_dev,
-                                  "cwd_inode":s.st_ino, "effective_uid":0, "input":None})
-            with db:
-                db.execute("DELETE FROM plans")
-                db.execute("INSERT INTO plans VALUES(?,?,?,'finished',0,?,0)",
-                           (job, payload, sha(payload.encode()), len(self.archive)))
+        db.execute("CREATE TABLE plans(id PRIMARY KEY, payload, digest, state, exit_code, stdout_bytes, stdout_dropped, expires)")
+        return db
 
-        with patch.object(cache_transfer, "DB", self.core.path), patch.object(cache_transfer, "SOURCE", source), \
-                patch.object(cache_transfer, "TUNNEL_STATE", tunnel):
-            def acknowledge():
-                return cache_transfer.ack(*args, self.pid, job)
-            plan(cmd)
-            with self.assertRaisesRegex(ProtocolError, "independently verify"):
+    def transfer_job(self, db, job, args, suffix="", state="finished", data=None, command=None):
+        _, rid, tid, session, epoch = args
+        cmd = command or (f"python3 scripts/worker_v2_cli.py cache-read --round {rid} --task {tid} "
+                          f"--session {session} --epoch {epoch} --package {self.pid} --temporary-output" + suffix)
+        directory = cache_transfer.TUNNEL_STATE / "jobs" / job
+        directory.mkdir(parents=True, exist_ok=True)
+        source = cache_transfer.SOURCE
+        s = source.stat()
+        payload = json.dumps({"id": job, "command": cmd, "cwd": str(source), "cwd_device": s.st_dev,
+                              "cwd_inode": s.st_ino, "effective_uid": 0, "input": None})
+        data = self.archive if data is None else data
+        with db:
+            db.execute("INSERT OR REPLACE INTO plans VALUES(?,?,?,?,0,?,0,0)",
+                       (job, payload, sha(payload.encode()), state, len(data)))
+        stdout = directory / "stdout"
+        stdout.write_bytes(data)
+        (directory / "stderr").write_bytes(b"separate")
+        return stdout
+
+    def test_temporary_stdout_ack_requires_exact_job_and_survives_release(self):
+        args = self.claim()
+        db = self.tunnel()
+        job = "4" * 32
+        stdout = self.transfer_job(db, job, args)
+        def acknowledge():
+            return cache_transfer.ack(*args, self.pid, job)
+        with self.assertRaisesRegex(ProtocolError, "independently verify"):
+            acknowledge()
+        (self.root / (sha(self.archive) + ".zip")).write_bytes(self.archive)
+        worker.verified(*args, verify(worker.plan(*args), self.root))
+        self.core.release(*args[1:], "fixture stop")
+        for other in ({"command": "pwd"}, {"suffix": " && true"}):
+            self.transfer_job(db, job, args, **other)
+            with self.assertRaisesRegex(ProtocolError, "exact temporary transfer"):
                 acknowledge()
-            (self.root / (sha(self.archive) + ".zip")).write_bytes(self.archive)
-            worker.verified(*args, verify(worker.plan(*args), self.root))
-            self.core.release(*args[1:], "fixture stop")
-            for wrong in (cmd.replace("--temporary-output", ""), cmd + " && true",
-                          cmd.replace(self.tid, "unrelated-task")):
-                plan(wrong)
-                with self.assertRaisesRegex(ProtocolError, "exact temporary transfer"):
-                    acknowledge()
-                self.assertTrue(stdout.is_file())
-            plan(cmd)
-            stdout.write_bytes(b"x" * len(self.archive))
-            with self.assertRaisesRegex(ProtocolError, "identity changed"):
-                acknowledge()
-            stdout.write_bytes(self.archive)
-            self.assertEqual(acknowledge(), acknowledge())
-            self.assertFalse(stdout.exists())
-            self.assertEqual((directory / "stderr").read_bytes(), b"separate")
-            self.assertEqual(self.source.read_bytes(), self.archive)
-            self.assertEqual(db.execute("SELECT state FROM plans").fetchone()[0], "finished")
+            self.assertTrue(stdout.is_file())
+        self.transfer_job(db, job, args)
+        stdout.write_bytes(b"x" * len(self.archive))
+        with self.assertRaisesRegex(ProtocolError, "identity changed"):
+            acknowledge()
+        stdout.write_bytes(self.archive)
+        self.assertEqual(acknowledge(), acknowledge())
+        self.assertFalse(stdout.exists())
+        self.assertEqual((stdout.parent / "stderr").read_bytes(), b"separate")
+        self.assertEqual(self.source.read_bytes(), self.archive)
+        self.assertEqual(db.execute("SELECT state FROM plans").fetchone()[0], "finished")
+
+    def test_early_ack_releases_one_validated_copy_before_task_verification(self):
+        args = self.claim()
+        job = "c" * 32
+        stdout = self.transfer_job(self.tunnel(), job, args)
+        with self.assertRaisesRegex(ProtocolError, "incorrect cache byte proof"):
+            cache_transfer.ack(*args, self.pid, job, "0"*64)
+        self.assertTrue(stdout.exists())
+        seed = worker.plan(*args)["packages"][0]["cache_challenge"]
+        proof = sha(bytes.fromhex(seed) + self.archive)
+        first = cache_transfer.ack(*args, self.pid, job, proof)
+        self.assertEqual(first, cache_transfer.ack(*args, self.pid, job, proof))
+        self.assertFalse(stdout.exists())
+        self.assertFalse(worker.has_verification(*args))
+        self.assertEqual(self.core.owned_task(*args[1:])["owner"], args[3])
+
+    def test_pressure_reaps_only_abandoned_proven_stdout_and_resumes_index(self):
+        args = self.claim()
+        db = self.tunnel()
+        stale = self.transfer_job(db, "1"*32, args)
+        self.core.release(*args[1:], "client interrupted")
+        new = worker.claim_next(self.core, RID, "replacement", 1, True)
+        active_args = (self.core, RID, self.tid, "replacement", new["epoch"])
+        active = self.transfer_job(db, "2"*32, active_args)
+        unrelated = self.transfer_job(db, "3"*32, args, suffix=" && true")
+        bad = self.transfer_job(db, "4"*32, args, data=b"0"*len(self.archive))
+        partial = self.transfer_job(db, "5"*32, args, state="cancelled", data=self.archive[:18])
+        with patch.object(cache_transfer, "SCAN_LIMIT", 2), patch.object(cache_transfer.shutil, "disk_usage") as usage:
+            usage.return_value.free = 0
+            for _ in range(3):
+                with self.assertRaisesRegex(ProtocolError, "temporary transfer space"):
+                    cache_transfer.reclaim_if_needed(self.core, 1)
+            self.assertFalse(stale.exists())
+            self.assertFalse(partial.exists())
+            self.assertTrue(active.exists())
+            self.assertTrue(unrelated.exists())
+            self.assertTrue(bad.exists())
+            self.assertEqual(db.execute("SELECT count(*) FROM plans").fetchone()[0], 5)
+            self.core.release(*active_args[1:], "done")
+            with self.assertRaisesRegex(ProtocolError, "temporary transfer space"):
+                cache_transfer.reclaim_if_needed(self.core, 1)
+            self.assertFalse(active.exists())
 
     def test_disk_reserve_stops_temporary_output_before_writing(self):
         stream = io.BytesIO()
+        self.tunnel()
         with patch.object(cache_transfer.shutil, "disk_usage") as usage:
             usage.return_value.free = cache_transfer.FREE_RESERVE
             with self.assertRaisesRegex(ProtocolError, "temporary transfer space"):
-                cache_transfer.send_temporary(lambda: self.archive, stream, self.root)
+                cache_transfer.send_temporary(lambda: self.archive, stream, self.core)
             self.assertEqual(stream.getvalue(), b"")
             usage.return_value.free += cache_transfer.PIPE_RESERVE + len(self.archive)
-            cache_transfer.send_temporary(lambda: self.archive, stream, self.root)
+            cache_transfer.send_temporary(lambda: self.archive, stream, self.core)
             self.assertEqual(stream.getvalue(), self.archive)

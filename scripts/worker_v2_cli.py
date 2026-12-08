@@ -86,8 +86,7 @@ def plan(c,rid,tid,session,epoch):
         entry = {"package":p,"expected_pages":pages,"mode":e["mode"],"run_id":e["run_id"],"artifacts":e["artifacts"]}
         if e["mode"] == "server_cache":
             need(p["archive_name"] == e["archive_name"], "registered archive name mismatch")
-            identity = ["worker-cache-v1", rid, tid, session, epoch, pid, p["archive_sha256"]]
-            entry["cache_challenge"] = hashlib.sha256(obj(identity).encode()).hexdigest()
+            entry["cache_challenge"] = cache_transfer.challenge(rid, tid, session, epoch, pid, p["archive_sha256"])
         else:
             entry["artifact_set_complete"] = True
         out.append(entry)
@@ -280,6 +279,7 @@ def main():
                            help="allow cache-ack to discard this full original's temporary tunnel stdout after verification")
         if cmd == "cache-ack":
             q.add_argument("--job", required=True, help="exact completed cache-read job ID")
+            q.add_argument("--byte-proof", help="proof from receive_v2_cache.py for early acknowledgement")
         if cmd=="resume":
             q.add_argument("--keys-only", action="store_true", help="return task progress without the saved annotation bodies")
         if cmd=="heartbeat":q.add_argument("--stage",choices=["resource_download","visual_refinement","normalization"],required=True)
@@ -316,10 +316,10 @@ def main():
             if a.command=="plan":r=plan(c,rid,tid,session,epoch)
             elif a.command=="cache-read":
                 cache_transfer.send_temporary(lambda: cache_read(c,rid,tid,session,epoch,a.package),
-                                              sys.stdout.buffer, c.path.parent)
+                                              sys.stdout.buffer, c)
                 return
             elif a.command=="cache-ack":
-                r = cache_transfer.ack(c,rid,tid,session,epoch,a.package,a.job)
+                r = cache_transfer.ack(c,rid,tid,session,epoch,a.package,a.job,a.byte_proof)
             elif a.command=="inputs":r=inputs(c,rid,tid,session,epoch,a.work)
             elif a.command=="resume":r=resume(c,rid,tid,session,epoch,keys_only=a.keys_only)
             elif a.command=="resource-verified":r=verified(c,rid,tid,session,epoch,read_input())
