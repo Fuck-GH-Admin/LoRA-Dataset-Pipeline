@@ -1,0 +1,3 @@
+# Worker visual refinement
+
+Author NEUR (27499660), task round-v2-20261207-01-a27499660-1, epoch 1, slot 1. Independently verified both cached original pages. Actually observed 131925634 p0 (view job 8c050cb92b6d4280952d2d1656b8c8f9) and 138411018 p0 (view job 3c820ee024e04f21976d1a441c798b70) through native image delivery. Read original Pixiv metadata and both raw models, corrected scenery focus and unsupported franchise hypotheses, resolved candidate tags against danbooru-vocab-2026-12-03-v1, produced bilingual captions/tags and per-page character evidence. No large overlay watermark, no observed R18/R18G. Inherited 0; new observed 2; remaining 0 on acceptance.
