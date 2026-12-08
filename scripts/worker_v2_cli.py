@@ -23,9 +23,9 @@ def artifact_live(e):
                 all(not a.get("expired") and a.get("sha256") and dt.datetime.fromisoformat(a["expires_at"].replace("Z","+00:00"))>dt.datetime.now(dt.timezone.utc) for a in e["artifacts"]))
     except (KeyError,TypeError,ValueError):return False
 
-def resource_live(pid, evidence, include_server_cache):
+def resource_live(pid, evidence, include_server_cache, *, include_artifacts=True):
     if not evidence or evidence.get("mode") != "server_cache":
-        return artifact_live(evidence)
+        return include_artifacts and artifact_live(evidence)
     if not include_server_cache:
         return False
     try:
@@ -38,32 +38,58 @@ def resource_live(pid, evidence, include_server_cache):
         return False
 
 
-def candidates(c,rid,include_server_cache=False):
-    c.active(rid)
-    resources={p:json.loads(e) for p,e in c.db.execute("SELECT package_id,evidence FROM verified_packages WHERE round_id=?",(rid,))}
-    out=[]
-    for r in c.db.execute("""SELECT t.id,t.scope,t.stage FROM tasks t JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
-                            WHERE t.round_id=? AND a.status='ready' AND
-                            (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))""",(rid,c.clock())):
-        if r["stage"]=="resource_unavailable":continue
-        if all(resource_live(pid,resources.get(pid),include_server_cache) for pid in json.loads(r["scope"])["package_ids"]):out.append(r["id"])
-    return out
+# Eligibility uses only package identity and delivery records, without loading page evidence.
+PACKAGE_SUMMARY = """json_object('mode',json_extract(evidence,'$.mode'),
+                                 'package_id',json_extract(evidence,'$.package_id'),
+                                 'archive_name',json_extract(evidence,'$.archive_name'),
+                                 'archive_sha256',json_extract(evidence,'$.archive_sha256'),
+                                 'archive_bytes',json_extract(evidence,'$.archive_bytes'),
+                                 'run_id',json_extract(evidence,'$.run_id'),
+                                 'artifacts',json_extract(evidence,'$.artifacts'))"""
 
-def claim_next(c, rid, session, slot, include_server_cache=False):
+
+def available_tasks(c, rid, include_server_cache):
+    """Yield a task and its required delivery sources when every package is available."""
+    c.active(rid)
+    resources = {}
+    for pid, summary in c.db.execute(
+            f"SELECT package_id,{PACKAGE_SUMMARY} FROM verified_packages WHERE round_id=?", (rid,)):
+        evidence = json.loads(summary)
+        if resource_live(pid, evidence, include_server_cache):
+            resources[pid] = "server-cache" if evidence["mode"] == "server_cache" else "artifact"
+    tasks = c.db.execute("""SELECT t.id,json_extract(t.scope,'$.package_ids') FROM tasks t
+                            JOIN authors a ON a.round_id=t.round_id AND a.author_id=t.author_id
+                            WHERE t.round_id=? AND a.status='ready' AND t.stage IS NOT 'resource_unavailable'
+                            AND (t.status='ready' OR (t.status IN ('claimed','running') AND t.lease<=?))""",
+                         (rid, c.clock()))
+    for tid, packages in tasks:
+        modes = {resources.get(pid) for pid in json.loads(packages)}
+        if modes and None not in modes:
+            yield tid, modes
+
+
+def candidates(c, rid, include_server_cache=False):
+    return [tid for tid, _ in available_tasks(c, rid, include_server_cache)]
+
+
+def claim_next(c, rid, session, slot, include_server_cache=False, *, include_artifacts=True):
     @cache
     def package_live(pid):
-        row = c.db.execute("""SELECT json_object('mode',json_extract(evidence,'$.mode'),
-                                                 'package_id',json_extract(evidence,'$.package_id'),
-                                                 'archive_name',json_extract(evidence,'$.archive_name'),
-                                                 'archive_sha256',json_extract(evidence,'$.archive_sha256'),
-                                                 'archive_bytes',json_extract(evidence,'$.archive_bytes'),
-                                                 'run_id',json_extract(evidence,'$.run_id'),
-                                                 'artifacts',json_extract(evidence,'$.artifacts'))
-                              FROM verified_packages WHERE round_id=? AND package_id=?""",
-                           (rid, pid)).fetchone()
-        return resource_live(pid, json.loads(row[0]) if row else None, include_server_cache)
+        row = c.db.execute(f"""SELECT {PACKAGE_SUMMARY} FROM verified_packages
+                              WHERE round_id=? AND package_id=?""", (rid, pid)).fetchone()
+        return resource_live(pid, json.loads(row[0]) if row else None, include_server_cache,
+                             include_artifacts=include_artifacts)
 
     return c.claim_next(rid, session, slot, package_live=package_live)
+
+
+def source_option(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--source", choices=("any", "server-cache", "artifact"), default="artifact",
+                       help="accept tasks whose complete package set is accessible with this source")
+    group.add_argument("--include-server-cache", dest="source", action="store_const", const="any",
+                       help="accept both sources (alias for --source any)")
+
 
 def task(c,rid,tid,session,epoch,submitted=False):
     if submitted:
@@ -254,7 +280,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",type=Path,default=DB)
     sub=p.add_subparsers(dest="command",required=True)
     state = sub.add_parser("state")
-    state.add_argument("--include-server-cache", action="store_true", help="also count tasks using verified server cache")
+    source_option(state)
     q=sub.add_parser("claim");q.add_argument("--round",required=True);q.add_argument("--session",required=True)
     q=sub.add_parser("claim-batch",help="claim or replay one numbered task in a bounded session")
     q.add_argument("--round",required=True)
@@ -262,7 +288,7 @@ def main():
     q.add_argument("--slot",type=int,required=True)
     q.add_argument("--max-new-pages", type=int, help="remaining page budget for a follow-up slot (0 closes after archive)")
     q=sub.add_parser("claim-next",help="claim or replay one numbered task in a continuous session")
-    q.add_argument("--include-server-cache", action="store_true", help="accept server cache and GitHub Artifact sources")
+    source_option(q)
     q.add_argument("--round",required=True)
     q.add_argument("--session",required=True)
     q.add_argument("--slot",type=int,required=True)
@@ -298,16 +324,20 @@ def main():
             with c.snapshot():
                 r=c.status();rid=c.active_id()
                 if rid:
-                    r["claimable_artifact_tasks"]=len(candidates(c,rid))
-                    if a.include_server_cache:
-                        r["claimable_tasks"]=len(candidates(c,rid,True))
+                    chosen = {a.source} if a.source != "any" else {"artifact", "server-cache"}
+                    sources = [modes for _, modes in available_tasks(c, rid, a.source != "artifact")]
+                    r["source"] = a.source
+                    r["claimable_tasks"] = sum(modes <= chosen for modes in sources)
+                    r["claimable_artifact_tasks"] = sum(modes == {"artifact"} for modes in sources)
+                    if a.source != "artifact":
+                        r["claimable_server_cache_tasks"] = sum(modes == {"server-cache"} for modes in sources)
         elif a.command=="claim":
             r=c.claim(a.round,a.session,candidates(c,a.round)) or {"status":"empty"}
         elif a.command=="claim-batch":
             eligible=[] if a.max_new_pages == 0 else candidates(c,a.round)
             r=c.claim_batch(a.round,a.session,a.slot,eligible,a.max_new_pages)
         elif a.command=="claim-next":
-            r=claim_next(c,a.round,a.session,a.slot,a.include_server_cache)
+            r=claim_next(c,a.round,a.session,a.slot,a.source != "artifact", include_artifacts=a.source != "server-cache")
         elif a.command=="session-state":
             with c.snapshot():
                 r=c.session_state(a.round,a.session)

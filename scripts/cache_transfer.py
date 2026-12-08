@@ -20,6 +20,7 @@ FREE_RESERVE = 3 * 1024**3
 # The tunnel keeps at most 32 jobs. Allow for pipe data still draining after flush.
 PIPE_RESERVE = 32 * 1024**2
 PREFIX = "python3 scripts/worker_v2_cli.py cache-read"
+VIEW_PREFIX = "/opt/ppt-slide-extract/venv/bin/python3 scripts/worker_cache_chat.py view"
 IDENT = r"([A-Za-z0-9][A-Za-z0-9_.-]*)"
 COMMAND = re.compile(re.escape(PREFIX) + r" --round " + IDENT + r" --task " + IDENT
                      + r" --session " + IDENT + r" --epoch ([0-9]+) --package " + IDENT + r" --temporary-output")
@@ -40,16 +41,22 @@ def tunnel_reader():
         yield db
 
 
-def job_identity(job, row):
+def verified_command(job, row):
     if not re.fullmatch(r"[a-f0-9]{32}", job) or row is None:
         raise ProtocolError("invalid cache transfer job")
     payload = json.loads(row["payload"])
-    match = COMMAND.fullmatch(payload["command"])
     source = SOURCE.stat()
-    if (not match or hashlib.sha256(row["payload"].encode()).hexdigest() != row["digest"]
+    if (hashlib.sha256(row["payload"].encode()).hexdigest() != row["digest"]
             or payload["id"] != job or payload["input"] is not None or payload["cwd"] != str(SOURCE)
             or (payload["cwd_device"], payload["cwd_inode"]) != (source.st_dev, source.st_ino)
             or payload["effective_uid"] != 0):
+        raise ProtocolError("job is not the exact temporary transfer for this verified lease")
+    return payload["command"]
+
+
+def job_identity(job, row):
+    match = COMMAND.fullmatch(verified_command(job, row))
+    if not match:
         raise ProtocolError("job is not the exact temporary transfer for this verified lease")
     rid, tid, session, epoch, pid = match.groups()
     return rid, tid, session, int(epoch), pid
@@ -120,8 +127,10 @@ def reclaim_if_needed(c, required):
             high = min(db.execute("SELECT coalesce(max(rowid),0) FROM plans").fetchone()[0], cursor + SCAN_LIMIT)
             if high > cursor:
                 hits = db.execute("""SELECT id FROM plans WHERE rowid>? AND rowid<=?
-                    AND json_extract(payload,'$.cwd')=? AND json_extract(payload,'$.command') GLOB ?""",
-                    (cursor, high, str(SOURCE), PREFIX + " --round * --temporary-output"))
+                    AND json_extract(payload,'$.cwd')=? AND (json_extract(payload,'$.command') GLOB ?
+                    OR json_extract(payload,'$.command') GLOB ?)""",
+                    (cursor, high, str(SOURCE), PREFIX + " --round * --temporary-output",
+                     VIEW_PREFIX + " --round * --temporary-output"))
                 index.executemany("INSERT OR IGNORE INTO pending(job) VALUES(?)", hits)
                 index.execute("UPDATE progress SET cursor=? WHERE id=1", (high,))
         now = c.clock()
@@ -134,8 +143,12 @@ def reclaim_if_needed(c, required):
                     if row["state"] != "previewed" or row["expires"] > now:
                         continue
                 try:
-                    identity = job_identity(job, row)
-                    if row["state"] in TERMINAL:
+                    if row["state"] in TERMINAL and verified_command(job, row).startswith(VIEW_PREFIX + " "):
+                        from worker_cache_chat import discard_view
+                        if not discard_view(c, job, row, abandoned_only=True):
+                            continue
+                    elif row["state"] in TERMINAL:
+                        identity = job_identity(job, row)
                         package, live = package_for_lease(c, *identity)
                         if live:
                             continue

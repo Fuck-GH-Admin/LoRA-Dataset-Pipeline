@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlencode
 
-from coordination_v2 import Core, DB, SOURCE, SOURCE_COMMIT, RAW_RUN, VOCAB, ROOT, ProtocolError, obj, sha, identity, scope_keys, COORDINATOR_WINDOW_DEFAULT, COORDINATOR_WINDOW_MIN, COORDINATOR_WINDOW_MAX
+from coordination_v2 import Core, DB, SOURCE, SOURCE_COMMIT, RAW_RUN, VOCAB, ROOT, LEASE, ProtocolError, obj, sha, identity, scope_keys, COORDINATOR_WINDOW_DEFAULT, COORDINATOR_WINDOW_MIN, COORDINATOR_WINDOW_MAX
 from prepare_round_inputs import validate_visual_scope, rated
 
 REPO = "Fuck-GH-Admin/LoRA-Dataset-Pipeline"
@@ -99,7 +99,7 @@ def init(c,rid):
     c.open_round(rid,MANIFEST_SHA,SOURCE_COMMIT,entries)
     return {"round_id":rid,"retained_authors":len(entries),"status":"active"}
 
-def batch_plan(c,rid,session,op,window):
+def batch_plan(c,rid,session,op,window,*,recover_preparing=False):
     identity(session);identity(op)
     c.active(rid)
     def existing_plan():
@@ -110,7 +110,7 @@ def batch_plan(c,rid,session,op,window):
     if prior is not None:
         return prior
     try:
-        return prepare_plan(c,rid,session,op,window,existing_plan)
+        return prepare_plan(c,rid,session,op,window,existing_plan,recover_preparing)
     except ProtocolError:
         # Another copy can publish the plan while this copy still checks author ownership.
         prior = existing_plan()
@@ -170,22 +170,27 @@ def preflight_author(c, rid, session, e, rows, pkgs, found, shards):
     return None
 
 
-def prepare_plan(c,rid,session,op,window,existing_plan):
+def prepare_plan(c,rid,session,op,window,existing_plan,recover_preparing=False):
     rows=manifest(c.source); pkgs={p["package_id"]:p for p in rows}
     catalog=jsonl(c.source/"metadata/author-index.jsonl")
-    reservations=c.reserve(rid,session,op,catalog,window)
-    pending=[]
+    reservations=c.reserve(rid,session,op,catalog,window,recover_preparing=recover_preparing)
+    good=[]; pending=[]; skipped=[]
     for e in reservations:
-        a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,e["author_id"])).fetchone()
-        if a["status"] in ("excluded","blocked"):
+        aid=e["author_id"]
+        a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
+        if a["status"] != "preparing" or a["owner"] != session or a["epoch"] != e["epoch"] or a["lease"] <= c.clock():
+            skipped.append({"author_id":aid,"status":a["status"],"reason":a["reason"] or "reservation no longer active"})
             continue
-        c.owned_author(rid,e["author_id"],session,e["epoch"])
-        pending.append(e)
+        # A takeover retains the immutable tasks and their previously committed input evidence.
+        missing=c.db.execute("""SELECT 1 FROM tasks t LEFT JOIN task_inputs i ON i.task_id=t.id
+            LEFT JOIN preflight p ON p.task_id=t.id WHERE t.round_id=? AND t.author_id=?
+            AND (i.task_id IS NULL OR p.task_id IS NULL) LIMIT 1""",(rid,aid)).fetchone()
+        (pending if missing else good).append(e)
     wanted={k for e in pending for t in c.task_rows(rid,e["author_id"]) for k in scope_keys(json.loads(t["scope"]))}
     found={}
     rawroot=c.source/"tags/raw"/RAW_RUN
-    run=json.loads((rawroot/"run-manifest.json").read_text())
     if wanted:
+        run=json.loads((rawroot/"run-manifest.json").read_text())
         for sh in run["shards"]:
             f=rawroot/sh["path"]
             need(sha(f)==sh["sha256"],"raw shard digest mismatch")
@@ -196,23 +201,23 @@ def prepare_plan(c,rid,session,op,window,existing_plan):
                     if k in wanted:
                         need(k not in found,"duplicate raw page")
                         found[k]=r
-    good=[]; skipped=[]
-    for e in reservations:
-        aid=e["author_id"]
-        a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
-        if a["status"] in ("blocked","excluded"):
-            skipped.append({"author_id":aid,"status":a["status"],"reason":a["reason"]})
-            continue
+    for e in pending:
         rejection = preflight_author(c, rid, session, e, rows, pkgs, found, len(run["shards"]))
         if rejection is not None:
             skipped.append(rejection)
         else:
             good.append(e)
     # Group by transfer size, not by fixed execution slots. The volume matrix limit is 256.
+    all_ids=sorted({p for e in good for p in e["package_ids"]})
+    registered=list(c.db.execute("""SELECT p.package_id,q.request_id,q.body FROM coordinator_package_requests p
+        JOIN coordinator_requests q USING(request_id) WHERE p.round_id=? AND p.package_id IN
+        (SELECT value FROM json_each(?))""",(rid,obj(all_ids))))
+    existing_ids={r["package_id"] for r in registered}
+    reused={r["request_id"]:json.loads(r["body"])["delivery_mode"] for r in registered}
     batches=[]
     for mode in ("package_artifact","volume_artifacts"):
-        ids=sorted({p for e in good for p in e["package_ids"]
-                    if ("package_artifact" if pkgs[p]["archive_size"]<=ORDINARY_LIMIT else "volume_artifacts")==mode})
+        ids=[p for p in all_ids if p not in existing_ids and
+             ("package_artifact" if pkgs[p]["archive_size"]<=ORDINARY_LIMIT else "volume_artifacts")==mode]
         chunk=[];weight=0
         for p in ids:
             n=1 if mode=="package_artifact" else len(pkgs[p]["volumes"])
@@ -231,6 +236,9 @@ def prepare_plan(c,rid,session,op,window,existing_plan):
         requests.append(b)
     result={"round_id":rid,"session":session,"op_id":op,"authors":good,"excluded_or_blocked":skipped,
             "requests":[{"request_id":b["request_id"],"mode":b["delivery_mode"],"packages":len(b["package_ids"])} for b in requests]}
+    for qid,mode in sorted(reused.items()):
+        result["requests"].append({"request_id":qid,"mode":mode,"reused":True,
+                                   "packages":sum(1 for r in registered if r["request_id"]==qid)})
     with c.tx():
         c.active(rid)
         prior = existing_plan()
@@ -246,11 +254,17 @@ def prepare_plan(c,rid,session,op,window,existing_plan):
 
 def dispatch(c,rid,session,op):
     c.active(rid);identity(session);identity(op)
-    need(c.db.execute("SELECT 1 FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",(rid,session,op)).fetchone(),"prepare this op first")
-    rows=list(c.db.execute("SELECT * FROM coordinator_requests WHERE round_id=? AND session=? AND op_id=? ORDER BY request_id",(rid,session,op)))
+    plan=c.db.execute("SELECT result FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",
+                      (rid,session,op)).fetchone()
+    need(plan,"prepare this op first")
+    requests=[q["request_id"] for q in json.loads(plan[0])["requests"]]
+    rows=list(c.db.execute("""SELECT * FROM coordinator_requests WHERE round_id=? AND request_id IN
+              (SELECT value FROM json_each(?)) ORDER BY request_id""",(rid,obj(requests))))
+    need(len(rows)==len(requests),"recorded request missing")
     result=[]
     for row in rows:
         qid=row["request_id"];b=json.loads(row["body"]); data=(obj(b)+"\n").encode()
+        receipt={"request_id":qid,"packages":len(b["package_ids"]),"delivery_mode":b["delivery_mode"]}
         path="tasks/retrieval-requests/"+qid+".json"
         # Serialize only short Git writes. The Actions themselves run independently.
         with (ROOT/"state/github-dispatch.lock").open("a") as lock:
@@ -276,7 +290,7 @@ def dispatch(c,rid,session,op):
             c.active(rid)
             c.db.execute("UPDATE coordinator_requests SET commit_sha=? WHERE request_id=?",(commit,qid))
             c.event(rid,session,"dispatch",qid,{"commit":commit})
-        result.append({"request_id":qid,"commit":commit,"packages":len(b["package_ids"]),"delivery_mode":b["delivery_mode"]})
+        result.append({**receipt,"commit":commit})
     return result
 
 def runs_for(row):
@@ -299,9 +313,224 @@ def status(c,rid,session=None):
     where="round_id=?";args=[rid]
     if session:where+=" AND owner=?";args.append(session)
     arows=list(c.db.execute("SELECT author_id,status,owner,epoch,lease,reason FROM authors WHERE "+where+" ORDER BY author_id",args))
-    qrows=list(c.db.execute("SELECT * FROM coordinator_requests WHERE round_id=?"+(" AND session=?" if session else ""),args))
+    query="SELECT * FROM coordinator_requests WHERE round_id=?"
+    params=[rid]
+    if session:
+        query+=""" AND (session=? OR request_id IN (
+            SELECT p.request_id FROM authors a JOIN json_each(a.scope,'$.package_ids') j
+            JOIN coordinator_package_requests p ON p.round_id=a.round_id AND p.package_id=j.value
+            WHERE a.round_id=? AND a.owner=? AND a.status='preparing'))"""
+        params.extend([session,rid,session])
+    qrows=list(c.db.execute(query,params))
     return {"state":c.status(),"authors":[dict(a) for a in arows],"requests":[
         {"request_id":q["request_id"],"commit":q["commit_sha"],"delivery_mode":json.loads(q["body"])["delivery_mode"],**runs_for(q)} for q in qrows]}
+
+def package_artifacts(package, mode, run):
+    pid=package["package_id"]
+    run_id=run["run_id"]
+    names=([f"quark-package-{pid}-{run_id}"] if mode=="package_artifact" else
+           [f"quark-volume-{pid}-{v['number']}-{run_id}" for v in package["volumes"]])
+    artifacts=[]
+    for name in names:
+        hits=[a for a in run["artifacts"] if a["name"]==name and not a["expired"] and a["sha256"]
+              and dt.datetime.fromisoformat(a["expires_at"].replace("Z","+00:00"))>now()]
+        if len(hits)==1:
+            artifacts.append(hits[0])
+    return artifacts, bool(names) and len(artifacts)==len(names)
+
+
+def window_id(rid, session, slot):
+    need(type(slot) is int and slot >= 1, "slot must be a positive integer")
+    return "coord-" + hashlib.sha256(obj([rid,session,slot]).encode()).hexdigest()[:32]
+
+
+def next_window(c, rid, session, slot, window):
+    op=window_id(rid,session,slot)
+    if slot>1:
+        previous=window_id(rid,session,slot-1)
+        need(c.db.execute("SELECT 1 FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",
+                          (rid,session,previous)).fetchone(),"finish preparing the previous slot first")
+    with c.snapshot():
+        c.active(rid)
+        c.assert_session_open(rid,session)
+        replay=c.db.execute("SELECT 1 FROM reservations WHERE round_id=? AND op_id=?",(rid,op)).fetchone()
+        held=c.db.execute("""SELECT count(*) FROM authors WHERE round_id=? AND owner=?
+            AND status='preparing' AND lease>?""",(rid,session,c.clock())).fetchone()[0]
+    if not replay and held:
+        return {"status":"pending","round_id":rid,"session":session,"slot":slot,"active_authors":held}
+    plan=batch_plan(c,rid,session,op,window,recover_preparing=True)
+    empty=not (plan["authors"] or plan["excluded_or_blocked"])
+    return {**plan,"slot":slot,"status":"no_claimable_author" if empty else "prepared"}
+
+
+def progress(c, rid, session, local_only=False, recoverable=False):
+    """One live check per distinct original request. A failed sibling never hides a completed package."""
+    c.active(rid)
+    identity(session)
+    with c.snapshot():
+        ops=list(c.db.execute("""SELECT r.op_id,p.result FROM reservations r LEFT JOIN coordinator_plans p
+            USING(round_id,session,op_id) WHERE r.round_id=? AND r.session=? ORDER BY r.rowid""",(rid,session)))
+        rows=list(c.db.execute("""SELECT author_id,epoch,lease,scope,reason FROM authors
+            WHERE round_id=? AND owner=? AND status='preparing' ORDER BY author_id""",(rid,session)))
+        current=[a for a in rows if a["lease"]>c.clock()]
+        backlog=[]
+        if recoverable:
+            backlog=list(c.db.execute("""SELECT a.author_id,a.epoch,a.lease,a.scope,a.reason FROM authors a
+                WHERE a.round_id=? AND a.status='preparing' AND a.lease<=?
+                AND NOT EXISTS(SELECT 1 FROM events e WHERE e.round_id=a.round_id AND e.actor=?
+                    AND e.entity=CAST(a.author_id AS TEXT) AND e.action IN ('coordinator_deferred','cache_deferred'))
+                AND NOT EXISTS(SELECT 1 FROM json_each(a.scope,'$.package_ids') p WHERE NOT EXISTS
+                    (SELECT 1 FROM coordinator_package_requests q WHERE q.round_id=a.round_id AND q.package_id=p.value))
+                ORDER BY a.author_id""",(rid,c.clock(),session)))
+        own_pids={pid for a in current for pid in json.loads(a["scope"])["package_ids"]}
+        pids=own_pids | {pid for a in backlog for pid in json.loads(a["scope"])["package_ids"]}
+        refs=list(c.db.execute("""SELECT p.package_id,q.* FROM coordinator_package_requests p
+            JOIN coordinator_requests q USING(request_id) WHERE p.round_id=? AND p.package_id IN
+            (SELECT value FROM json_each(?))""",(rid,obj(sorted(pids)))))
+        unsent={q["request_id"] for q in refs if q["package_id"] in own_pids and not q["commit_sha"]}
+        send_ops=[op["op_id"] for op in ops if op["result"] and
+                  any(q["request_id"] in unsent for q in json.loads(op["result"])["requests"])]
+    owned_ops={op["op_id"] for op in ops}
+    next_slot=1
+    while window_id(rid,session,next_slot) in owned_ops:
+        next_slot+=1
+    request_for={q["package_id"]:q["request_id"] for q in refs}
+    requests={q["request_id"]:q for q in refs}
+    runs={}
+    summaries=[]
+    for qid,q in sorted(requests.items()):
+        mode=json.loads(q["body"])["delivery_mode"]
+        run={"status":"not_checked","run_id":None,"artifacts":[]}
+        if not local_only:
+            try:
+                run=runs_for(q)
+            except (ProtocolError, subprocess.SubprocessError, OSError) as exc:
+                run={"status":"lookup_error","error":str(exc)[:300],"run_id":None,"artifacts":[]}
+        runs[qid]=(mode,run)
+        summaries.append({"request_id":qid,"commit":q["commit_sha"],"mode":mode,
+                          **{k:v for k,v in run.items() if k!="artifacts"}})
+    pkgs={p["package_id"]:p for p in manifest(c.source) if p["package_id"] in request_for} if refs and not local_only else {}
+    authors=[]
+    adopt=[]
+    own_ids={a["author_id"] for a in current}
+    for a in [*current,*backlog]:
+        scope=json.loads(a["scope"])
+        ids=scope["package_ids"]
+        missing=[]
+        if not local_only:
+            for pid in ids:
+                qid=request_for.get(pid)
+                if not qid or not package_artifacts(pkgs[pid],*runs[qid])[1]:
+                    missing.append(pid)
+        state="not_checked" if local_only else ("waiting" if missing else "verify_now")
+        if a["author_id"] not in own_ids:
+            if state=="verify_now":
+                adopt.append({"author_id":a["author_id"],"pages":scope["static_page_count"]})
+            continue
+        authors.append({"author_id":a["author_id"],"epoch":a["epoch"],"lease":a["lease"],"pages":scope["static_page_count"],
+                        "status":state,"request_ids":sorted({request_for[p] for p in ids if p in request_for}),
+                        **({"missing_packages":missing} if missing else {})})
+    return {"round_id":rid,"session":session,"next_slot":next_slot,
+            "needs_prepare":[op["op_id"] for op in ops if op["result"] is None],
+            "needs_dispatch":send_ops,"authors":authors,"requests":summaries,
+            "inactive_preparing":len(rows)-len(current),"recoverable_verify_now":adopt}
+
+
+def renew_session(c, rid, session):
+    with c.tx():
+        c.active(rid)
+        c.assert_session_open(rid,session)
+        at=c.clock()
+        count=c.db.execute("""UPDATE authors SET lease=? WHERE round_id=? AND owner=? AND status='preparing'
+                              AND lease>?""",(at+LEASE,rid,session,at)).rowcount
+        return {"round_id":rid,"session":session,"renewed":count,"lease_until":at+LEASE if count else None}
+
+
+def defer_author(c, rid, session, aid, epoch, reason):
+    need(isinstance(reason,str) and reason.strip(),"concrete handoff reason required")
+    with c.tx():
+        c.active(rid)
+        c.assert_session_open(rid,session)
+        old=c.db.execute("""SELECT detail FROM events WHERE round_id=? AND actor=? AND entity=?
+            AND action='coordinator_deferred' AND json_extract(detail,'$.epoch')=? LIMIT 1""",
+            (rid,session,str(aid),epoch)).fetchone()
+        if old:
+            receipt=json.loads(old[0])
+            need(receipt["reason"]==reason,"conflicting handoff replay")
+            return receipt
+        c.owned_author(rid,aid,session,epoch)
+        receipt={"status":"deferred","author_id":aid,"epoch":epoch,"reason":reason}
+        c.db.execute("UPDATE authors SET lease=0,reason=? WHERE round_id=? AND author_id=?",
+                     (reason,rid,aid))
+        c.event(rid,session,"coordinator_deferred",aid,receipt)
+        return receipt
+
+
+def defer_window(c, rid, session, op, reason):
+    row=c.db.execute("SELECT result FROM reservations WHERE round_id=? AND session=? AND op_id=?",
+                     (rid,session,op)).fetchone()
+    need(row,"unknown window")
+    receipts=[]
+    for e in json.loads(row[0]):
+        aid=e["author_id"]
+        try:
+            receipts.append(defer_author(c,rid,session,aid,e["epoch"],reason))
+        except ProtocolError:
+            # Completed, expired and transferred authors already need no release from this epoch.
+            a=c.db.execute("SELECT status,owner,epoch,lease FROM authors WHERE round_id=? AND author_id=?",
+                           (rid,aid)).fetchone()
+            if a["status"]=="preparing" and a["owner"]==session and a["epoch"]==e["epoch"] and a["lease"]>c.clock():
+                raise
+            receipts.append({"author_id":aid,"status":"no_active_reservation"})
+    return {"round_id":rid,"session":session,"op_id":op,"authors":receipts}
+
+
+def retry_job(c, rid, session, aid, epoch, pid, job_id):
+    """Record intent before POST so a timeout, takeover or ambiguous response cannot duplicate a retry."""
+    author=c.owned_author(rid,aid,session,epoch)
+    need(pid in json.loads(author["scope"])["package_ids"],"package outside author scope")
+    q=c.db.execute("""SELECT q.* FROM coordinator_package_requests p JOIN coordinator_requests q USING(request_id)
+        WHERE p.round_id=? AND p.package_id=?""",(rid,pid)).fetchone()
+    need(q and q["commit_sha"],"original request is not dispatched")
+    job=gh("actions/jobs/"+str(job_id))
+    mode=json.loads(q["body"])["delivery_mode"]
+    if mode=="package_artifact":
+        need(job["name"]==f"export ({pid})","wrong export job")
+        artifact_name=f"quark-package-{pid}-{job['run_id']}"
+    else:
+        match=re.match(r"^export-volume-parts \("+re.escape(pid)+r", (\d+),",job["name"])
+        need(match,"wrong volume job")
+        artifact_name=f"quark-volume-{pid}-{int(match[1])}-{job['run_id']}"
+    name=f"{q['request_id']}/{artifact_name}"
+    def prior():
+        row=c.db.execute("""SELECT action,detail FROM events WHERE round_id=? AND entity=?
+            AND action IN ('retry_intent','retry_accepted') ORDER BY seq DESC LIMIT 1""",(rid,name)).fetchone()
+        return {"status":row["action"],**json.loads(row["detail"])} if row else None
+    previous=prior()
+    if previous:
+        return previous
+    run=runs_for(q)
+    need(job["run_id"]==run["run_id"] and run["status"]=="completed","wait for the exact original run to finish")
+    need(job["status"]=="completed" and job["conclusion"] in ("failure","timed_out")
+         and job["run_attempt"]==1,"first-attempt failed export job required")
+    need(not any(a["name"]==artifact_name and not a["expired"] and a["sha256"] and
+                 dt.datetime.fromisoformat(a["expires_at"].replace("Z","+00:00"))>now()
+                 for a in run["artifacts"]),"a usable artifact already exists")
+    current=paged("actions/runs/"+str(run["run_id"])+"/jobs?filter=latest","jobs")
+    need(any(j["id"]==job_id for j in current),"job no longer current")
+    receipt={"run_id":run["run_id"],"job_id":job_id,"request_id":q["request_id"],"package_id":pid}
+    with c.tx():
+        c.assert_session_open(rid,session)
+        c.owned_author(rid,aid,session,epoch)
+        previous=prior()
+        if previous:
+            return previous
+        c.event(rid,session,"retry_intent",name,receipt)
+    gh(f"actions/jobs/{job_id}/rerun","POST")
+    with c.tx():
+        c.event(rid,session,"retry_accepted",name,receipt)
+    return {"status":"retry_accepted",**receipt}
+
 
 def verification_plan(c,rid,aid,session,epoch):
     c.owned_author(rid,aid,session,epoch)
@@ -331,18 +560,12 @@ def build_verification_plan(c, rid, aid, session, epoch, only_packages=None):
         need(q is not None,"missing resource request")
         if q["request_id"] not in cache:cache[q["request_id"]]=runs_for(q)
         r=cache[q["request_id"]];mode=json.loads(q["body"])["delivery_mode"];p=pkgs[pid]
-        names=([f"quark-package-{pid}-{r['run_id']}"] if mode=="package_artifact" else
-               [f"quark-volume-{pid}-{v['number']}-{r['run_id']}" for v in p["volumes"]])
-        artifacts=[]
-        for n in names:
-            hit=[a for a in r["artifacts"] if a["name"]==n and not a["expired"] and a["sha256"]
-                 and dt.datetime.fromisoformat(a["expires_at"].replace("Z","+00:00"))>now()]
-            if len(hit)==1:artifacts.append(hit[0])
+        artifacts,complete=package_artifacts(p,mode,r)
         keys={(w["work_id"],pg["page"]) for w in p["works"] for pg in w["pages"]}
         need(keys<=expected.keys(),"package contains undeclared author pages")
         out.append({"package":p,"expected_pages":[expected[k] for k in sorted(keys)],"mode":mode,
                     "request_id":q["request_id"],"run_id":r["run_id"],"run_status":r["status"],"run_conclusion":r.get("conclusion"),
-                    "artifact_set_complete":len(artifacts)==len(names),"artifacts":artifacts})
+                    "artifact_set_complete":complete,"artifacts":artifacts})
     return {"round_id":rid,"author_id":aid,"session":session,"epoch":epoch,"manifest_sha256":MANIFEST_SHA,"packages":out}
 
 def validate_evidence(plan, evidence):
@@ -637,13 +860,22 @@ def main():
     p.add_argument("--epoch",type=int,required=True)
     p.add_argument("--decision",choices=("clear","exclude"),required=True)
     p.add_argument("--reason",required=True)
-    for name in ("prepare","dispatch","status","plan","publish","recover","renew","block"):
+    for name in ("prepare","next-window","progress","dispatch","status","plan","publish","recover","renew","renew-session","defer","defer-window","retry-job","block"):
         p=sub.add_parser(name);p.add_argument("--round",required=True);p.add_argument("--session",required=name!="status")
-        if name in ("prepare","dispatch"):p.add_argument("--op",required=True)
-        if name=="prepare":p.add_argument("--window",type=int,choices=range(COORDINATOR_WINDOW_MIN,COORDINATOR_WINDOW_MAX+1),default=COORDINATOR_WINDOW_DEFAULT,metavar="16..96",help="author scan window (default: 96)")
-        if name in ("plan","publish","recover","renew","block"):p.add_argument("--author",type=int,required=True)
-        if name in ("plan","publish","renew","block"):p.add_argument("--epoch",type=int,required=True)
-        if name=="block":p.add_argument("--reason",required=True);p.add_argument("--excluded",action="store_true")
+        if name in ("prepare","dispatch","defer-window"):p.add_argument("--op",required=True)
+        if name=="progress":
+            scope=p.add_mutually_exclusive_group()
+            scope.add_argument("--local-only",action="store_true",help="show leases and unfinished operations without polling GitHub")
+            scope.add_argument("--recoverable",action="store_true",help="also find expired authors with complete existing Actions artifacts")
+        if name=="next-window":p.add_argument("--slot",required=True,type=int)
+        if name in ("prepare","next-window"):p.add_argument("--window",type=int,choices=range(COORDINATOR_WINDOW_MIN,COORDINATOR_WINDOW_MAX+1),default=COORDINATOR_WINDOW_DEFAULT,metavar="16..96",help="author scan window (default: 96)")
+        if name=="retry-job":
+            p.add_argument("--package",required=True)
+            p.add_argument("--job",required=True,type=int)
+        if name in ("plan","publish","recover","renew","defer","retry-job","block"):p.add_argument("--author",type=int,required=True)
+        if name in ("plan","publish","renew","defer","retry-job","block"):p.add_argument("--epoch",type=int,required=True)
+        if name in ("defer","defer-window","block"):p.add_argument("--reason",required=True)
+        if name=="block":p.add_argument("--excluded",action="store_true")
     a=parser.parse_args();c=Core(a.db)
     try:
         setup(c)
@@ -659,6 +891,12 @@ def main():
         elif a.command=="resource-restore":r=restore_resource(c,a.round,a.task,a.session,a.epoch,json.load(sys.stdin))
         elif a.command=="review-queue":r=c.review_queue(a.round)
         elif a.command=="review-resolve":r=c.resolve_review(a.round,a.task,a.session,a.epoch,a.decision,a.reason)
+        elif a.command=="next-window":r=next_window(c,a.round,a.session,a.slot,a.window)
+        elif a.command=="progress":r=progress(c,a.round,a.session,a.local_only,a.recoverable)
+        elif a.command=="renew-session":r=renew_session(c,a.round,a.session)
+        elif a.command=="retry-job":r=retry_job(c,a.round,a.session,a.author,a.epoch,a.package,a.job)
+        elif a.command=="defer-window":r=defer_window(c,a.round,a.session,a.op,a.reason)
+        elif a.command=="defer":r=defer_author(c,a.round,a.session,a.author,a.epoch,a.reason)
         elif a.command=="prepare":r=batch_plan(c,a.round,a.session,a.op,a.window)
         elif a.command=="dispatch":r=dispatch(c,a.round,a.session,a.op)
         elif a.command=="status":r=status(c,a.round,a.session)

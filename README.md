@@ -4,7 +4,7 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 
 ## 服务器统一调度
 
-- 通用 Coordinator 可并行运行。服务器 SQLite 原子认领作者、预检、生成完整作品边界的独立任务；Coordinator 负责取回、实际校验、及时发布，不为 Worker 指定任务或预组批。 新会话默认随机扫描 96 位作者（兼容 16–96）；实际认领数取决于可用作者，300 页是发布工作量参考而非保证值。
+- 通用 Coordinator 可以并行认领、预检和发布完整作者。一次只推进一个作者窗口，同时复用可接管作者已有的取回请求。完整作者的 Artifact 一齐备就可校验发布；同一 Actions 运行中其他包仍可排队或单独失败。
 - Worker 每次领取一项任务，独立验证资源、逐页精标并保存检查点。完整提交并确认归档步骤，或确认释放局部受阻的未完成任务后，立即用相同会话领取下一项。未完成项保留已保存的页和剩余范围。服务端按当时可领取的已发布任务分配租约。
 - 持续领取适用于所有任务大小，会话累计的页数和作者数用作统计。大作者按完整作品约 60 页划分，单件超大作品保留完整。每项有独立的范围、租约、epoch 和检查点，作者完整提交后归档。
 - 通用 Coordinator 通过 GitHub Actions 取回并验证 Artifact。缓存 Coordinator 从服务器已缓存的原始 ZIP 验证完整作者并发布。两者共用作者租约和任务池，Worker 按任务计划逐包选择来源并独立验证。
@@ -16,11 +16,12 @@ Pixiv 数据集归档、检索与标注流水线。GitHub 保存原始元数据�
 - [通用 Coordinator 提示词（GitHub Actions）](prompts/COORDINATOR_SESSION_PROMPT.md)
 - [缓存 Coordinator 提示词（服务器小包）](prompts/CACHE_COORDINATOR_SESSION_PROMPT.md)
 - [Worker 通用提示词](prompts/WORKER_SESSION_PROMPT.md)
+- [隧道执行与文件交接](docs/SESSION_TOOL_HANDOFF.md) · [普通 Chat 缓存看图](docs/CHAT_TOOL_WORKFLOW.md)
 - [服务器协作规范](docs/COORDINATION_V2_SERVER_PLAN.md)
 - [共享 Package 取回操作](docs/SHARED_PACKAGE_RETRIEVAL.md)
 - [独立服务器小包缓存](docs/SMALL_PACKAGE_SERVER_CACHE.md)
 
-启动时连接 Bash-MCP-Tunnel 和 GitHub，记录服务器实际 `git rev-parse HEAD`，从该提交读取客户端脚本和规范。V2.4 Worker 在 `state` 和每次 `claim-next` 中使用 `--include-server-cache`，从 slot 1 按序领取。运行中的旧会话沿用各自固定的提示词，已结束的 session 保持关闭。认领前核对工具可用性，认领后按当前任务的 plan 从 GitHub 下载 Artifact 或用带租约的 `cache-read … --temporary-output` 读取原始 ZIP。每个缓存包接收成功后，立即用 `cache-ack --byte-proof` 释放该次传输占用的临时空间，再对任务全部资源独立验证。上下文压缩或回执丢失时，以本地台账和 `session-state` 恢复当前 slot。收尾核对服务端保存、释放和归档回执。
+启动时先用隧道执行实际状态查询，记录服务器提交。在原会话续跑时，先按原 session 查回租约和进度；首次启动直接进入可用来源。Worker 用 `--source server-cache`、`artifact` 或 `any` 领取整份任务都可访问的范围。缓存任务支持直接接收原生图片逐页观察，也支持下载原 ZIP 后在本地独立验证。Actions 路径按真实 Artifact ID 下载到客户端。Coordinator 用同一 session 恢复等待中的窗口，取得完整作者的验证回执后发布。
 
 Worker 逐页登记需要人工复核的内容，服务端保留检查点并暂停该任务的自动分配。Coordinator 通过 `review-queue` 查询，按人工决定处置。资源故障或 Artifact 自然过期可查 `resource-queue`，由原 Coordinator 验证当前资源后恢复。已完整提交、尚待归档的作者可查 `archive-pending`。历史 V1.5 GitHub CAS 协议已关闭，不作为新会话入口。
 

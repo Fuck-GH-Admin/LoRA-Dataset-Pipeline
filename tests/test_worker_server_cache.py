@@ -1,9 +1,11 @@
 """Dual-source selection, lease-scoped byte transfer and independent client verification."""
 import base64
 import copy
+from contextlib import redirect_stdout
 import io
 import json
 import sqlite3
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -100,6 +102,43 @@ class WorkerCacheTests(unittest.TestCase):
         next_task = worker.claim_next(self.core, RID, "replacement", 1, True)
         with self.assertRaisesRegex(ProtocolError, "cache byte proof"):
             worker.verified(self.core, RID, self.tid, "replacement", next_task["epoch"], proof)
+
+    def test_source_option_claims_only_tasks_whose_whole_scope_is_accessible(self):
+        reserved = self.core.reserve(RID, "coordinator", "source-test", [author(2), author(3)])
+        fake_verify(self.core, reserved)
+        artifact = {"mode": "package_artifact", "artifacts": [
+            {"sha256": SHA, "expires_at": "2099-01-01T00:00:00Z"}]}
+        for entry in reserved:
+            self.core.db.execute("UPDATE verified_packages SET evidence=? WHERE package_id=?",
+                                 (obj(artifact), entry["package_ids"][0]))
+        mixed = next(entry for entry in reserved if entry["author_id"] == 3)
+        mixed_id, = mixed["task_ids"]
+        self.core.db.execute("""UPDATE tasks SET scope=json_insert(scope,'$.package_ids[#]',?) WHERE id=?""",
+                             (self.pid, mixed_id))
+        artifact_id, = next(entry for entry in reserved if entry["author_id"] == 2)["task_ids"]
+
+        def cli(*args):
+            output = io.StringIO()
+            with patch.object(sys, "argv", ["worker_v2_cli.py", "--db", str(self.core.path), *args]), redirect_stdout(output):
+                worker.main()
+            return json.loads(output.getvalue())
+
+        self.assertEqual(cli("state")["claimable_tasks"], 1)
+        stats = cli("state", "--source", "any")
+        self.assertEqual(stats, cli("state", "--include-server-cache"))
+        self.assertEqual((stats["claimable_tasks"], stats["claimable_artifact_tasks"],
+                          stats["claimable_server_cache_tasks"]), (3, 1, 1))
+        self.assertEqual(cli("state", "--source", "server-cache")["claimable_tasks"], 1)
+        def claim(session, *options):
+            return cli("claim-next", "--round", RID, "--session", session, "--slot", "1", *options)
+
+        cached = claim("chat-only", "--source", "server-cache")
+        self.assertEqual(cached["id"], self.tid)
+        self.assertEqual(claim("chat-only", "--source", "any"), cached)
+        self.assertEqual(claim("artifact-only")["id"], artifact_id)
+        for source in ("server-cache", "artifact"):
+            self.assertEqual(claim("empty-" + source, "--source", source)["status"], "empty")
+        self.assertEqual(claim("all", "--include-server-cache")["id"], mixed_id)
 
     def test_missing_corrupt_and_wrong_database(self):
         args = self.claim()

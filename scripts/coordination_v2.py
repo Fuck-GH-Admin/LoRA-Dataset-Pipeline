@@ -15,7 +15,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-VERSION = "2.4"
+VERSION = "2.5"
 ROOT = Path("/srv/lora-dataset-pipeline")
 SOURCE = ROOT / "source"
 DB = ROOT / "state/coordination.sqlite3"
@@ -315,7 +315,7 @@ class Core:
                 rows = self.db.execute("""SELECT author_id,epoch FROM authors a WHERE round_id=? AND status='preparing'
                     AND lease<=? AND NOT EXISTS(SELECT 1 FROM retained r WHERE r.author_id=a.author_id)
                     AND NOT EXISTS(SELECT 1 FROM events e WHERE e.round_id=a.round_id AND e.actor=?
-                        AND e.entity=CAST(a.author_id AS TEXT) AND e.action='cache_deferred')""", (rid, self.clock(), session))
+                        AND e.entity=CAST(a.author_id AS TEXT) AND e.action IN ('cache_deferred','coordinator_deferred'))""", (rid, self.clock(), session))
                 recoverable = {r["author_id"]: r["epoch"] for r in rows}
             selected = [a for a in catalog if a["author_id"] in recoverable and a["static_page_count"] > 0
                         and not a["ugoira_package_ids"]][:window] if recoverable else []
