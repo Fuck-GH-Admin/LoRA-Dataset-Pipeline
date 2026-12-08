@@ -5,6 +5,7 @@ import io
 import json
 import sqlite3
 import tempfile
+from types import SimpleNamespace
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -284,3 +285,20 @@ class WorkerCacheTests(unittest.TestCase):
             usage.return_value.free += cache_transfer.PIPE_RESERVE + len(self.archive)
             cache_transfer.send_temporary(lambda: self.archive, stream, self.core)
             self.assertEqual(stream.getvalue(), self.archive)
+
+    def test_expired_lease_output_makes_room_for_next_delivery(self):
+        old = self.claim()
+        stdout = self.transfer_job(self.tunnel(), "1"*32, old)
+        self.core.db.execute("UPDATE tasks SET lease=0 WHERE id=?", (self.tid,))
+        fresh = worker.claim_next(self.core, RID, "replacement", 1, True)
+        def load_current():
+            return worker.cache_read(self.core, RID, self.tid, "replacement", fresh["epoch"], self.pid)
+        reserve = cache_transfer.FREE_RESERVE + cache_transfer.PIPE_RESERVE
+        def actual(_):
+            return SimpleNamespace(free=reserve if stdout.exists() else reserve + len(self.archive))
+        stream = io.BytesIO()
+        with patch.object(cache_transfer.shutil, "disk_usage", side_effect=actual):
+            cache_transfer.send_temporary(load_current, stream, self.core)
+        self.assertEqual(stream.getvalue(), self.archive)
+        self.assertFalse(stdout.exists())
+        self.assertEqual(self.source.read_bytes(), self.archive)
