@@ -1,0 +1,3 @@
+# Worker slot 15 — 花ヶ田 / hanagata (1813972)
+
+Task round-v2-20261207-01-a1813972-1, epoch 1. Inherited 0; new 1; remaining 0. SHA verified and real view fd2a70571a694ac99ecc2dd2e0a79ed2. Corrected confident but false Higuchi Madoka/Idolmaster coarse identification: source artist explicitly gives first-volume light novel title. Publisher https://www.shogakukan.co.jp/books/09453106 identifies heroine; labeled contemporary illustrations https://akibablog.blog.jp/archives/51630411.html support visual match; first-volume cover identity corroborated by https://whtwnd.com/hyzsui.com/3mbbmpich3y2c. Exact fixed-vocabulary tags kokone_shiya and hoshimi-kun_no_produce. Annotated observed clothing, bag, pose, petals, framing; no watermark. General. Bilingual records validated.
