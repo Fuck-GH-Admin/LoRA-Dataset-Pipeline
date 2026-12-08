@@ -31,14 +31,14 @@ def audit_worker(db, round_id, session, now=None):
         classification = "incomplete_slot"
     elif r["task_status"] == "submitted" and r["archive_handled"]:
         classification = "archived_no_next_slot"
-    elif r["task_status"] in ("claimed", "running") and (r["lease"] or 0) <= now:
-        classification = "expired_mid_task"
-    elif r["task_status"] in ("claimed", "running") and r["task_stage"] == "claimed":
-        classification = "claimed_no_resume"
+    elif r["task_status"] == "claimed":
+        classification = "claimed_no_resume" if (r["lease"] or 0) <= now else "active_task"
     elif r["task_status"] == "running" and r["task_stage"] == "visual_refinement" and not r["saved_pages"]:
         verified = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_resource_verified' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
         viewed = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_cache_view' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
-        classification = "resource_verified_no_view" if verified and not viewed else "active_task"
+        classification = "resource_verified_no_view" if verified and not viewed else ("expired_mid_task" if (r["lease"] or 0) <= now else "active_task")
+    elif r["task_status"] in ("claimed", "running") and (r["lease"] or 0) <= now:
+        classification = "expired_mid_task"
     else:
         classification = "active_task"
     return {"role":"worker","session":session,"slot":r["slot"],"task_id":r["task_id"],"author_id":r["author_id"],
@@ -58,24 +58,32 @@ def audit_coordinator(db, round_id, session, now=None):
     unpublished = []
     for op in ops:
         result = json.loads(op["result"])
-        if result.get("authors") and not any(e["action"] == "publish" for e in db.execute("SELECT action FROM events WHERE round_id=? AND actor=? AND entity IN (SELECT CAST(value AS TEXT) FROM json_each(?))", (round_id,session,json.dumps([a["author_id"] for a in result["authors"]])))):
-            unpublished.append(op["op_id"])
-    if pending:
+        for author in result.get("authors", []):
+            current = db.execute("SELECT status FROM authors WHERE round_id=? AND author_id=?",(round_id,author["author_id"])).fetchone()
+            if current is None or current["status"] not in ("ready", "complete", "archived"):
+                unpublished.append(op["op_id"])
+                break
+    terminal = db.execute("SELECT detail,at FROM events WHERE round_id=? AND actor=? AND action='session_terminal' ORDER BY seq DESC LIMIT 1",(round_id,session)).fetchone()
+    if terminal:
+        classification = "normal_terminal" if json.loads(terminal["detail"]).get("reason") == "no_claimable_author" else "explicit_batch_stop"
+    elif pending:
         classification = "active_preparing"
     elif expired:
         classification = "expired_preparing"
     elif latest and latest["action"] == "coordinator_deferred":
         classification = "deferred_no_next_window"
+    elif unpublished:
+        classification = "prepared_no_dispatch"
     elif ops and latest and latest["action"] in ("publish","dispatch","coordinator_deferred") and now - latest["at"] < 6 * 3600:
         classification = "published_no_next_window"
     elif not ops:
         classification = "not_started"
     else:
-        classification = "needs_review"
+        classification = "historical_or_needs_review"
     return {"role":"coordinator","session":session,"classification":classification,"windows":len(reservations),
             "plans":len(ops),"active_preparing":len(pending),"expired_preparing":len(expired),
-            "uncommitted_requests":sum(not r["commit_sha"] for r in reqs),"unpublished_ops":unpublished,
-            "latest_event":latest}
+            "uncommitted_requests":sum(not r["commit_sha"] for r in reqs),"unpublished_ops":sorted(set(unpublished)),
+            "terminal_receipt":dict(terminal) if terminal else None,"latest_event":latest}
 
 
 def audit_all(db, round_id, now=None):

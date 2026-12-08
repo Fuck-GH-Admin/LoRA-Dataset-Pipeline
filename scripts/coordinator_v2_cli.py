@@ -363,6 +363,8 @@ def window_id(rid, session, slot):
 
 def next_window(c, rid, session, slot, window):
     op=window_id(rid,session,slot)
+    terminal=c.db.execute("SELECT entity FROM events WHERE round_id=? AND actor=? AND action='session_terminal' ORDER BY seq DESC LIMIT 1",(rid,session)).fetchone()
+    need(terminal is None or terminal["entity"] == op, "Coordinator session already has a terminal receipt")
     if slot>1:
         previous=window_id(rid,session,slot-1)
         need(c.db.execute("SELECT 1 FROM coordinator_plans WHERE round_id=? AND session=? AND op_id=?",
@@ -377,7 +379,15 @@ def next_window(c, rid, session, slot, window):
         return {"status":"pending","round_id":rid,"session":session,"slot":slot,"active_authors":held}
     plan=batch_plan(c,rid,session,op,window,recover_preparing=True)
     empty=not (plan["authors"] or plan["excluded_or_blocked"])
-    return {**plan,"slot":slot,"status":"no_claimable_author" if empty else "prepared"}
+    status="no_claimable_author" if empty else "prepared"
+    if empty:
+        with c.tx():
+            c.active(rid)
+            c.assert_session_open(rid,session)
+            prior=c.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='session_terminal' AND entity=?",(rid,session,op)).fetchone()
+            if not prior:
+                c.event(rid,session,"session_terminal",op,{"role":"coordinator","reason":"no_claimable_author","slot":slot})
+    return {**plan,"slot":slot,"status":status}
 
 
 def progress(c, rid, session, local_only=False, recoverable=False):

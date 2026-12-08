@@ -48,3 +48,11 @@
 ## Actions 资源
 
 可取得 GitHub Artifact 并运行客户端校验时，按角色提示词执行原有 Artifact 下载、整包或分卷校验。Coordinator 对照请求的 run 和 Artifact，处理批次内已经齐备的作者，持续跟踪其余请求。Worker 只领取自己具备完整取回、验证和逐页观察能力的资源组合。GitHub 响应中的挂载路径、下载链接或 Artifact 摘要须由能访问实际文件的运行环境处理。缓存原生看图入口只接受与当前 Worker 租约匹配的服务器小包。
+
+## 异步隧道 Job 的完成条件
+
+隧道执行是异步的。`execute_plan` 返回 `queued` 或 `running` 只表示 Job 已提交，不表示命令已经执行完成。必须保留原 `job_id`，对同一个 Job 反复调用 `job_status`，直到 `finished`、`failed` 或 `cancelled` 等终态。不得因收到 `queued`、`running` 或一次空输出而结束角色任务。
+
+到达终态后，核对 `exit_code`、`error`、stdout/stderr 字节数；分别用 `read_output` 从 offset 0 读取 stdout 和 stderr，按各自的 `next_offset` 续读，直到 `eof=true`。`eof=false` 即使当前 `available_bytes=0` 也表示输出可能尚未齐备。不要为同一操作创建新 Job 来替代尚未结束的原 Job；响应丢失时先查询原 Job。
+
+只有命令自身完成且返回内容被完整读取、业务回执满足验收条件，才算该步骤完成。命令失败时保留原错误与 Job ID，由 Agent 判断是否重试、恢复、释放当前任务或改走其他路径。GET 查询可由 Coordinator CLI 对已识别的瞬时 HTTP 错误执行有限重试；GitHub 写操作不做盲目自动重放，必须先核对远端是否已生效。

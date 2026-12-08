@@ -27,13 +27,28 @@ class SessionAuditTests(unittest.TestCase):
     def test_expired_claim(self):
         self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
         self.db.execute("INSERT INTO tasks VALUES('t',7,'claimed','claimed','w',50,'{}')")
+        self.assertEqual(audit_worker(self.db,'r','w',100)['classification'],'claimed_no_resume')
+    def test_running_expired_task(self):
+        self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
+        self.db.execute("INSERT INTO tasks VALUES('t',7,'running','normalization','w',50,'{}')")
         self.assertEqual(audit_worker(self.db,'r','w',100)['classification'],'expired_mid_task')
+    def test_resource_verified_without_view(self):
+        self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
+        self.db.execute("INSERT INTO tasks VALUES('t',7,'running','visual_refinement','w',50,'{}')")
+        self.db.execute("INSERT INTO events VALUES(1,40,'r','w','worker_resource_verified','t','{}')")
+        self.assertEqual(audit_worker(self.db,'r','w',100)['classification'],'resource_verified_no_view')
     def test_valid_terminal_receipt(self):
         self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,NULL,NULL,0,0,'no_claimable_task')")
         self.assertEqual(audit_worker(self.db,'r','w',100)['classification'],'normal_terminal')
     def test_old_coordinator_history_is_not_recent_interruption(self):
         self.db.execute("INSERT INTO coordinator_plans VALUES('r','c','op','{}')")
         self.db.execute("INSERT INTO events VALUES(1,1,'r','c','publish','1','{}')")
-        self.assertEqual(audit_coordinator(self.db,'r','c',100000)['classification'],'needs_review')
+        self.assertEqual(audit_coordinator(self.db,'r','c',100000)['classification'],'historical_or_needs_review')
+    def test_coordinator_terminal_receipt(self):
+        self.db.execute("INSERT INTO events VALUES(1,90,'r','c','session_terminal','op','{\"role\":\"coordinator\",\"reason\":\"no_claimable_author\"}')")
+        self.assertEqual(audit_coordinator(self.db,'r','c',100)['classification'],'normal_terminal')
+    def test_coordinator_prepared_but_not_published(self):
+        self.db.execute("INSERT INTO coordinator_plans VALUES('r','c','op','{\"authors\":[{\"author_id\":7}]}')")
+        self.assertEqual(audit_coordinator(self.db,'r','c',100)['classification'],'prepared_no_dispatch')
 
 if __name__=='__main__': unittest.main()

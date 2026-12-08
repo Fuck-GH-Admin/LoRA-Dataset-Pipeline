@@ -121,6 +121,18 @@ class CoordinatorContinuationTests(unittest.TestCase):
         self.assertEqual(cli.next_window(self.c,RID,"original",1,16)["status"],"no_claimable_author")
         self.assertEqual(self.c.task_rows(RID,1)[0]["id"],e["task_ids"][0])
 
+    def test_coordinator_terminal_receipt_is_idempotent_and_fences_later_windows(self):
+        self.c.db.execute("UPDATE authors SET status='complete',owner='',lease=0 WHERE round_id=?",(RID,))
+        first=cli.next_window(self.c,RID,"terminal-session",1,16)
+        self.assertEqual(first["status"],"no_claimable_author")
+        replay=cli.next_window(self.c,RID,"terminal-session",1,16)
+        self.assertEqual(replay["status"],"no_claimable_author")
+        rows=list(self.c.db.execute("SELECT action,entity,detail FROM events WHERE round_id=? AND actor=? AND action='session_terminal'",(RID,"terminal-session")))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(__import__('json').loads(rows[0]["detail"])["reason"],"no_claimable_author")
+        with self.assertRaisesRegex(ProtocolError,"terminal receipt"):
+            cli.next_window(self.c,RID,"terminal-session",2,16)
+
     def test_lost_retry_response_does_not_post_twice_or_repeat_other_packages(self):
         self.request("alpha",[1,2])
         job={"id":99,"run_id":7,"run_attempt":1,"name":"export (pkg-1)","conclusion":"failure","status":"completed"}
