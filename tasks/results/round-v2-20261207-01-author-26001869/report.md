@@ -1,0 +1,1 @@
+Actually observed verified 133000289/0: original angel in cyan sailor uniform, short blue bob, oval halo, small white wings, floral and star outlines, sparse hand-drawn shading and large pale cyan negative space. Rejected incorrect Arona/Blue Archive and underwater candidates. Fixed vocabulary and source SHA preserved.
