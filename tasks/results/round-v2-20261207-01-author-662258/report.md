@@ -1,0 +1,1 @@
+One original verified and independently observed. Aerith appears three times in alternate costumes plus mirror reflection; Cloud is a separate identity. Both raw models and Pixiv metadata cross-checked, unsupported secondary candidates excluded. Integrated birthday text and signature recorded. Canonical tags verified.
