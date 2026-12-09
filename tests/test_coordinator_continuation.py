@@ -152,3 +152,91 @@ class CoordinatorContinuationTests(unittest.TestCase):
                 retry(1)
             self.assertEqual(retry(1)["status"],"retry_intent")
         self.assertEqual(posts,["actions/jobs/99/rerun"])
+
+
+class SharedResourceWaitTests(CoordinatorContinuationTests):
+    # Inherit the existing disposable setup, but run only new scenarios here.
+    def test_shared_wait_is_not_reclaimed_or_mislabeled_terminal(self):
+        self.request("alpha",[1,2,3,4])
+        for e in self.old:
+            cli.defer_author(self.c,RID,"original",e["author_id"],e["epoch"],"export still waiting",kind="resource_wait")
+        for who in ("coord-A","coord-B","coord-C"):
+            receipt=cli.next_window(self.c,RID,who,1,16)
+            self.assertEqual(receipt["status"],"waiting_resources")
+            self.assertEqual(receipt["shared_resource_wait"],4)
+            self.assertEqual(cli.next_window(self.c,RID,who,1,16),receipt)
+        self.assertEqual(self.c.db.execute("SELECT count(*) FROM events WHERE action='recover_author'").fetchone()[0],0)
+        self.assertEqual(self.c.db.execute("SELECT max(epoch) FROM authors").fetchone()[0],1)
+        queued={"run_id":7,"status":"queued","artifacts":[]}
+        with patch.object(cli,"runs_for",return_value=queued):
+            self.assertRaisesRegex(ProtocolError,"shared resource wait",cli.recover_checked,self.c,RID,1,"coord-A")
+            self.assertEqual(cli.progress(self.c,RID,"coord-A",recoverable=True)["continuation"]["action"],"poll_recoverable")
+        done={"run_id":7,"status":"completed","conclusion":"failure","artifacts":[self.artifact(1)]}
+        with patch.object(cli,"runs_for",return_value=done):
+            pr=cli.progress(self.c,RID,"coord-A",recoverable=True)
+            self.assertEqual(pr["recoverable_verify_now"],[{"author_id":1,"pages":1}])
+            self.assertEqual(cli.recover_checked(self.c,RID,1,"coord-A"),2)
+        self.assertEqual(self.c.db.execute("SELECT count(*) FROM events WHERE action='session_terminal'").fetchone()[0],0)
+        self.assertEqual(self.c.db.execute("SELECT count(*) FROM events WHERE action='recover_author'").fetchone()[0],1)
+
+    def test_successor_after_lost_write_reply_preserves_original_and_siblings(self):
+        self.request("alpha",[1,2])
+        self.request("beta",[3,4])
+        (self.root/"state").mkdir()
+        files={}; writes=[]
+        def remote(path,method="GET",body=None,missing=False):
+            if path.startswith("contents/tasks/registry/"):
+                return {"content":base64.b64encode(b'{"status":"closed"}').decode()}
+            if method=="PUT":
+                files[path]=body["content"]; writes.append(path)
+                raise ProtocolError("fixture remote commit succeeded, response lost")
+            if path.startswith("commits?"):return [{"sha":"a"*40}]
+            return {"content":files[path.split("?")[0]]} if path.split("?")[0] in files else None
+        run={"run_id":7,"status":"completed","conclusion":"failure","attempt":2,"artifacts":[self.artifact(2)]}
+        original=self.c.db.execute("SELECT body FROM coordinator_requests WHERE request_id='alpha'").fetchone()[0]
+        with patch.object(cli,"ROOT",self.root),patch.object(cli,"gh",side_effect=remote),patch.object(cli,"runs_for",return_value=run):
+            with self.assertRaisesRegex(ProtocolError,"response lost"):
+                cli.requeue_package(self.c,RID,"original",1,1,"pkg-1","alpha")
+            qid=self.c.db.execute("SELECT request_id FROM coordinator_package_requests WHERE package_id='pkg-1'").fetchone()[0]
+            self.assertNotEqual(qid,"alpha")
+            self.assertEqual(cli.progress(self.c,RID,"original",local_only=True)["pending_recovery_dispatch"],
+                [{"package_id":"pkg-1","request_id":qid,"author_id":1,"epoch":1}])
+            receipt=cli.requeue_package(self.c,RID,"original",1,1,"pkg-1","alpha")
+            self.assertEqual(receipt["request_id"],qid)
+            self.assertEqual(cli.dispatch_recovery(self.c,RID,"original",1,1,qid),receipt)
+            self.assertRaises(ProtocolError,cli.requeue_package,self.c,RID,"original",2,1,"pkg-2","alpha")
+            self.assertRaises(ProtocolError,cli.requeue_package,self.c,RID,"original",1,1,"pkg-1",qid)
+        self.assertEqual(len(writes),1)
+        self.assertEqual(self.c.db.execute("SELECT body FROM coordinator_requests WHERE request_id='alpha'").fetchone()[0],original)
+        self.assertEqual(self.c.db.execute("SELECT request_id FROM coordinator_package_requests WHERE package_id='pkg-2'").fetchone()[0],"alpha")
+        self.assertEqual(self.c.db.execute("SELECT count(*) FROM events WHERE action='recovery_request'").fetchone()[0],1)
+
+    def test_expired_recovery_does_not_erase_shared_hold(self):
+        self.request("alpha",[1,2,3,4])
+        for e in self.old:
+            cli.defer_author(self.c,RID,"original",e["author_id"],e["epoch"],"resource pending",kind="resource_wait")
+        ready={"run_id":7,"status":"completed","conclusion":"success","artifacts":[self.artifact(1)]}
+        with patch.object(cli,"runs_for",return_value=ready):
+            self.assertEqual(cli.recover_checked(self.c,RID,1,"interrupted"),2)
+        self.now+=20000
+        self.assertTrue(self.c.resource_wait(RID,1))
+        self.assertEqual(cli.next_window(self.c,RID,"next-coordinator",1,16)["status"],"waiting_resources")
+        self.assertEqual(self.c.db.execute("SELECT epoch FROM authors WHERE author_id=1").fetchone()[0],2)
+
+    def test_missing_run_requires_grace_and_no_blind_redispatch(self):
+        self.request("alpha",[1])
+        row=self.c.db.execute("SELECT * FROM coordinator_requests WHERE request_id='alpha'").fetchone()
+        pkg=self.pkgs[0]
+        missing={"run_id":None,"status":"not_observed","artifacts":[]}
+        self.assertIsNone(cli.recovery_reason(self.c,RID,pkg,row,missing))
+        self.c.event(RID,"original","dispatch","alpha",{"commit":row["commit_sha"]})
+        self.assertIsNone(cli.recovery_reason(self.c,RID,pkg,row,missing))
+        self.now+=cli.RECOVERY_GRACE+1
+        self.assertEqual(cli.recovery_reason(self.c,RID,pkg,row,missing),"missing_workflow_run")
+        self.c.event(RID,"original","retry_intent","alpha/quark-package-pkg-1-7",{})
+        self.assertIsNone(cli.recovery_reason(self.c,RID,pkg,row,missing))
+
+# Do not repeat inherited baseline tests in this suite.
+for _name in tuple(vars(CoordinatorContinuationTests)):
+    if _name.startswith("test_"):
+        setattr(SharedResourceWaitTests,_name,None)

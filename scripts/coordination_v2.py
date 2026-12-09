@@ -293,7 +293,29 @@ class Core:
         require(set(a["package_ids"]) == {p for s in scopes for p in s["package_ids"]}, "package scope mismatch")
         return scopes
 
-    def reserve(self, rid, session, op_id, catalog, window=COORDINATOR_WINDOW_DEFAULT, *, recover_preparing=False):
+    def resource_wait(self, rid, aid):
+        """A durable shared resource wait, including pre-v3 deferred rows."""
+        row = self.db.execute("""SELECT a.epoch,a.status,a.lease,e.detail FROM authors a
+            JOIN events e ON e.round_id=a.round_id AND e.entity=CAST(a.author_id AS TEXT)
+                AND e.action='coordinator_deferred'
+            WHERE a.round_id=? AND a.author_id=? AND a.status='preparing' AND a.lease<=?
+            ORDER BY e.seq DESC LIMIT 1""", (rid,aid,self.clock())).fetchone()
+        if not row or load(row["detail"]).get("kind","resource_wait") != "resource_wait":
+            return False
+        # Incomplete preparation must remain recoverable through the normal window.
+        # An undispatched successor is instead recovered through its persisted request.
+        if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='coordinator_package_requests'").fetchone():
+            incomplete=self.db.execute("""SELECT 1 FROM authors a,json_each(a.scope,'$.package_ids') j
+                LEFT JOIN coordinator_package_requests p ON p.round_id=a.round_id AND p.package_id=j.value
+                LEFT JOIN coordinator_requests q ON q.request_id=p.request_id
+                WHERE a.round_id=? AND a.author_id=? AND (q.request_id IS NULL OR
+                    (q.commit_sha IS NULL AND json_extract(q.body,'$.recovery_of') IS NULL)) LIMIT 1""",
+                (rid,aid)).fetchone()
+            if incomplete: return False
+        return True
+
+    def reserve(self, rid, session, op_id, catalog, window=COORDINATOR_WINDOW_DEFAULT, *,
+                recover_preparing=False, recovery_source="actions"):
         identity(session); identity(op_id)
         require(type(window) is int and COORDINATOR_WINDOW_MIN <= window <= COORDINATOR_WINDOW_MAX,
                 f"window must be {COORDINATOR_WINDOW_MIN}-{COORDINATOR_WINDOW_MAX} authors")
@@ -307,6 +329,8 @@ class Core:
             if old:
                 require(old["session"] == session, "reservation identity collision")
                 return load(old["result"])
+            require(not self.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='session_terminal' AND json_extract(detail,'$.role')='coordinator' LIMIT 1",(rid,session)).fetchone(),
+                    "Coordinator session already has a terminal receipt")
             unavailable = {x[0] for x in self.db.execute("SELECT author_id FROM retained")}
             unavailable.update(x[0] for x in self.db.execute("SELECT author_id FROM authors WHERE round_id=?", (rid,)))
             recoverable = {}
@@ -316,7 +340,8 @@ class Core:
                     AND lease<=? AND NOT EXISTS(SELECT 1 FROM retained r WHERE r.author_id=a.author_id)
                     AND NOT EXISTS(SELECT 1 FROM events e WHERE e.round_id=a.round_id AND e.actor=?
                         AND e.entity=CAST(a.author_id AS TEXT) AND e.action IN ('cache_deferred','coordinator_deferred'))""", (rid, self.clock(), session))
-                recoverable = {r["author_id"]: r["epoch"] for r in rows}
+                recoverable = {r["author_id"]: r["epoch"] for r in rows
+                               if recovery_source == "cache" or not self.resource_wait(rid,r["author_id"])}
             selected = [a for a in catalog if a["author_id"] in recoverable and a["static_page_count"] > 0
                         and not a["ugoira_package_ids"]][:window] if recoverable else []
             if not selected:
@@ -362,13 +387,15 @@ class Core:
                 and a["status"] == "preparing" and a["lease"] > self.clock(), "coordinator fenced or author not preparing")
         return a
 
-    def recover_author(self, rid, aid, session):
+    def recover_author(self, rid, aid, session, *, expected_epoch=None):
         identity(session)
         with self.tx():
             self.active(rid)
             self.assert_session_open(rid, session)
             a = self.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?", (rid, aid)).fetchone()
             require(a is not None, "author not recoverable")
+            require(expected_epoch is None or a["epoch"]==expected_epoch,
+                    "author recovery snapshot changed; inspect current state")
             if a["status"] == "ready":
                 # A lost maintenance handoff response can be replayed by its current owner.
                 if a["owner"] == session and self.db.execute("""SELECT 1 FROM events WHERE round_id=?
@@ -381,6 +408,8 @@ class Core:
                         "published author coordinator is still registered")
                 lease = 0
             else:
+                require(not self.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='session_terminal' AND json_extract(detail,'$.role')='coordinator' LIMIT 1",(rid,session)).fetchone(),
+                        "Coordinator session already has a terminal receipt")
                 require(a["status"] == "preparing" and a["lease"] <= self.clock(), "author not recoverable")
                 lease = self.clock() + LEASE
             epoch = a["epoch"] + 1
@@ -900,7 +929,7 @@ class Core:
             self.event(rid, session, "review_resolved", tid, detail)
             return result
 
-    def save(self, rid, tid, session, epoch, records, complete=False, report=None):
+    def save(self, rid, tid, session, epoch, records, complete=False, report=None, *, validate_only=False):
         require(isinstance(records, list), "rows must be a list")
         require(complete or records, "empty checkpoint; use heartbeat to renew a lease")
         if complete:
@@ -941,7 +970,8 @@ class Core:
                     old = self.db.execute("SELECT refined,normalized,search_zh FROM outputs WHERE task_id=? AND work_id=? AND page=?",
                                           (tid,*k)).fetchone()
                     require(old is not None and tuple(old) == values, "submitted output conflict")
-                return self.detail(t)
+                return {"status":"validated","already_submitted":True,"completed":self.detail(t)["completed"],
+                        "remaining":[]} if validate_only else self.detail(t)
             t = self.owned_task(rid, tid, session, epoch)
             scope = load(t["scope"]); expected = scope_keys(scope)
             added_pages = 0
@@ -955,8 +985,16 @@ class Core:
                 if old:
                     require(tuple(old) == values, "checkpoint conflict; no silent overwrite")
                 else:
-                    self.db.execute("INSERT INTO outputs VALUES(?,?,?,?,?,?)", (tid,*k,*values))
+                    if not validate_only:
+                        self.db.execute("INSERT INTO outputs VALUES(?,?,?,?,?,?)", (tid,*k,*values))
                     added_pages += 1
+            if validate_only:
+                actual={(x[0],x[1]) for x in self.db.execute(
+                    "SELECT work_id,page FROM outputs WHERE task_id=?", (tid,))} | seen
+                require(actual <= expected,"output scope corruption")
+                if complete: require(actual == expected,"incomplete task cannot submit")
+                return {"status":"validated","completed":[list(k) for k in sorted(actual)],
+                        "remaining":[list(k) for k in sorted(expected-actual)]}
             if not complete and added_pages == 0:
                 return self.detail(t)
             actual = {(x[0],x[1]) for x in self.db.execute("SELECT work_id,page FROM outputs WHERE task_id=?", (tid,))}

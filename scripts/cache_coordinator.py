@@ -235,7 +235,7 @@ def run(c, rid, session, root, window, max_batches):
             need(existing["session"] == session, "reservation identity collision")
             entries = json.loads(existing["result"])
         else:
-            entries = c.reserve(rid, session, op, catalog, window, recover_preparing=True) if catalog else []
+            entries = c.reserve(rid, session, op, catalog, window, recover_preparing=True, recovery_source="cache") if catalog else []
         if entries and raw is None:
             raw = RawIndex(c.source, [*catalog, *entries])
         for entry in entries:

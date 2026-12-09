@@ -16,12 +16,13 @@ from coordination_v2 import ProtocolError, LEASE, require
 
 class Operation:
     """Persist an attempt start and a compact outcome; never store inputs or captions."""
-    def __init__(self, c, rid, session, name, context):
+    def __init__(self, c, rid, session, name, context, compact=False):
         self.c, self.rid, self.session = c, rid, session
         self.name, self.context = name, context
         self.id = uuid.uuid4().hex
         self.steps = []
         self.warnings = []
+        self.compact = compact
 
     def state(self):
         with self.c.snapshot():
@@ -80,10 +81,15 @@ class Operation:
                     "before": audit_state(before), "after": audit_state(after),
                     "steps": [{**step, **({"receipt": audit_state(step["receipt"])} if "receipt" in step else {})}
                               for step in self.steps]})
-        response = {**outcome, "result": result, "audit_warnings": self.warnings}
+        response = {**outcome, "result": result, "audit_warnings": self.warnings,
+                    "continuation": continuation(after)}
         if error:
             # Diagnostic text is returned only to the caller, not persisted in audit.
             response["error"] = str(error)[:1000]
+        if self.compact:
+            # Keep durable cursor and actual task inputs; omit duplicate diagnostic envelopes.
+            response.pop("before",None)
+            response.pop("steps",None)
         return response
 
 
@@ -109,6 +115,42 @@ def summary(result):
 
 def progress(result):
     return {**summary(result), "completed": len(result["completed"]), "remaining": len(result["remaining"])}
+
+
+def continuation(state):
+    """Derive the next executable step from the durable server cursor."""
+    if state is None:
+        return {"action":"inspect_session"}
+    status=state["status"]
+    identity={k:state[k] for k in ("round_id","session","slot","task_id","epoch") if k in state}
+    if state.get("reason")=="no_claimable_task" and status in ("empty","batch_complete"):
+        return {**identity,"action":"stop","reason":"no_claimable_task"}
+    if status=="not_started":
+        return {**identity,"action":"prepare_next","slot":1}
+    if (status=="submitted" and state.get("archive_handled")) or (
+            status=="released" and state.get("continue_session")):
+        return {**identity,"action":"prepare_next","slot":state["slot"]+1}
+    if status=="submitted":
+        return {**identity,"action":"finish_submitted"}
+    if status=="active_lease":
+        return {**identity,"action":"resume_task"}
+    return {**identity,"action":"interrupted","reason":status}
+
+
+def resume_session(op, source, include_inputs=True):
+    state=op.state()
+    cursor=continuation(state)
+    action=cursor["action"]
+    if action=="prepare_next":
+        return claim_prepare(op,cursor["slot"],source,include_inputs)
+    if action=="resume_task":
+        return prepare(op,cursor["task_id"],cursor["epoch"],include_inputs=include_inputs)
+    if action=="finish_submitted":
+        return finish_current(op,cursor["task_id"],cursor["epoch"],submitted=True)
+    if action=="stop":
+        return {"status":state["status"],"claim":{"status":state["status"],"reason":"no_claimable_task",
+                "slot":state["slot"]},"next_action":"stop"}
+    return {"status":"interrupted","reason":cursor.get("reason","unknown"),"next_action":"inspect_session"}
 
 
 def assert_latest(c, rid, session, slot):
@@ -171,7 +213,8 @@ def prepare(op, tid, epoch, *, include_inputs=True, claim=None):
     resumed = op.step("progress", lambda: worker.resume(*args, keys_only=True), progress)
     return {"status": "prepared" if verification is not None else "needs_client_verification",
             "claim": summary(claim or resumed), "resume": resumed, "plan": plan, "inputs": data,
-            "verification": verification, "next_action": "observe_remaining" if verification is not None else "verify_client"}
+            "verification": verification, "next_action": ("observe_remaining" if resumed["remaining"] else "finish_current")
+                            if verification is not None else "verify_client"}
 
 
 def ack_jobs(op, tid, epoch, jobs):
@@ -263,6 +306,7 @@ def add_parsers(sub):
     def common(q):
         q.add_argument("--round", required=True)
         q.add_argument("--session", required=True)
+        q.add_argument("--compact",action="store_true",help="omit duplicate operation diagnostics, retain result and continuation")
     def assigned(q):
         common(q)
         q.add_argument("--task", required=True)
@@ -270,6 +314,10 @@ def add_parsers(sub):
     def sources(q):
         worker.source_option(q)
         q.add_argument("--no-inputs", action="store_true", help="omit raw inputs; read scoped inputs separately")
+    q = sub.add_parser("resume-session", help="derive the next action from durable server state; no caller slot required")
+    common(q); sources(q)
+    q = sub.add_parser("validate-page", help="validate exact output payload without saving or renewing a lease")
+    assigned(q); q.add_argument("--submit",action="store_true")
     q = sub.add_parser("prepare-next", help="claim/replay one slot, load keys/plan/inputs, verify cache-only assignment")
     common(q); sources(q); q.add_argument("--slot", type=int, required=True)
     q = sub.add_parser("prepare-task", help="resume/prepare a specifically owned task without another claim")
@@ -287,7 +335,7 @@ def add_parsers(sub):
     q.add_argument("--view-job", action="append", default=[])
 
 
-COMMANDS = ("prepare-next", "prepare-task", "save-page", "finish-current", "finish-next")
+COMMANDS = ("resume-session", "validate-page", "prepare-next", "prepare-task", "save-page", "finish-current", "finish-next")
 
 
 def dispatch(c, a):
@@ -295,7 +343,12 @@ def dispatch(c, a):
                if hasattr(a, k)}
     if hasattr(a, "view_job"):
         context["view_jobs"] = a.view_job
-    op = Operation(c, a.round, a.session, a.command, context)
+    op = Operation(c, a.round, a.session, a.command, context,compact=getattr(a,"compact",False))
+    if a.command == "resume-session":
+        return op.run(lambda o: resume_session(o,a.source,not a.no_inputs))
+    if a.command == "validate-page":
+        return op.run(lambda o: worker.checkpoint(c,a.round,a.task,a.session,a.epoch,
+                      worker.read_input(),a.submit,validate_only=True))
     if a.command == "prepare-next":
         return op.run(lambda o: claim_prepare(o, a.slot, a.source, not a.no_inputs))
     if a.command == "prepare-task":

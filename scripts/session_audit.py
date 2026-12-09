@@ -19,7 +19,7 @@ STALE_AFTER_SECONDS = 30 * 60
 
 def audit_worker(db, round_id, session, now=None, stale_after_seconds=STALE_AFTER_SECONDS):
     now = time.time() if now is None else now
-    row = db.execute("""SELECT s.*,t.author_id,t.status task_status,t.stage task_stage,t.owner,t.lease,
+    row = db.execute("""SELECT s.*,t.author_id,t.status task_status,t.stage task_stage,t.owner,t.epoch task_epoch,t.lease,
         json_array_length(t.scope,'$.pages') total_pages,
         (SELECT count(*) FROM outputs o WHERE o.task_id=t.id) saved_pages
         FROM worker_batch_slots s LEFT JOIN tasks t ON t.id=s.task_id
@@ -37,14 +37,22 @@ def audit_worker(db, round_id, session, now=None, stale_after_seconds=STALE_AFTE
         classification = "incomplete_slot"
     elif r["task_status"] == "submitted" and r["archive_handled"]:
         classification = "archived_no_next_slot"
+    elif db.execute("""SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=?
+        AND action='release' AND json_extract(detail,'$.epoch')=? AND json_extract(detail,'$.continue_session')=1 LIMIT 1""",
+        (round_id,session,r["task_id"],r["epoch"])).fetchone():
+        classification = "released_no_next_slot"
+    elif r["owner"] != session or r["task_epoch"] != r["epoch"]:
+        classification = "fenced" if r["owner"] is not None else "released_no_next_slot"
+    elif r["task_status"] == "submitted":
+        classification = "submitted_no_archive"
     elif r["task_status"] == "claimed":
         if (r["lease"] or 0) <= now:
             classification = "claimed_no_resume"
         else:
             classification = "stale_claimed_no_resume" if stale else "active_task"
     elif r["task_status"] == "running" and r["task_stage"] == "visual_refinement" and not r["saved_pages"]:
-        verified = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_resource_verified' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
-        viewed = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_cache_view' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
+        verified = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_resource_verified' AND (json_extract(detail,'$.epoch')=? OR json_extract(detail,'$.epoch') IS NULL) LIMIT 1", (round_id,session,r["task_id"],r["epoch"])).fetchone()
+        viewed = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_cache_view' AND (json_extract(detail,'$.epoch')=? OR json_extract(detail,'$.epoch') IS NULL) LIMIT 1", (round_id,session,r["task_id"],r["epoch"])).fetchone()
         if verified and not viewed:
             classification = "stale_resource_verified_no_view" if stale else "resource_verified_no_view"
         elif (r["lease"] or 0) <= now:
@@ -56,11 +64,13 @@ def audit_worker(db, round_id, session, now=None, stale_after_seconds=STALE_AFTE
     elif r["task_status"] in ("claimed", "running"):
         classification = "stale_mid_task" if stale else "active_task"
     else:
-        classification = "active_task"
+        classification = "needs_review"
+    active_lease=(r["task_status"] in ("claimed","running") and r["owner"]==session
+                  and r["task_epoch"]==r["epoch"] and (r["lease"] or 0)>now)
     return {"role":"worker","session":session,"slot":r["slot"],"task_id":r["task_id"],"author_id":r["author_id"],
             "task_status":r["task_status"],"stage":r["task_stage"],"saved_pages":r["saved_pages"],"total_pages":r["total_pages"],
             "archive_handled":bool(r["archive_handled"]),"stop_reason":r["stop_reason"],
-            "classification":classification,"inactive_seconds":inactive_seconds,
+            "classification":classification,"inactive_seconds":inactive_seconds,"has_active_lease":active_lease,
             "stale_after_seconds":stale_after_seconds,"last_event":last}
 
 def audit_coordinator(db, round_id, session, now=None):
@@ -87,6 +97,8 @@ def audit_coordinator(db, round_id, session, now=None):
         classification = "active_preparing"
     elif expired:
         classification = "expired_preparing"
+    elif latest and latest["action"] == "session_window_waiting":
+        classification = "waiting_resources"
     elif latest and latest["action"] == "coordinator_deferred":
         classification = "deferred_no_next_window"
     elif unpublished:
@@ -100,7 +112,8 @@ def audit_coordinator(db, round_id, session, now=None):
     return {"role":"coordinator","session":session,"classification":classification,"windows":len(reservations),
             "plans":len(ops),"active_preparing":len(pending),"expired_preparing":len(expired),
             "uncommitted_requests":sum(not r["commit_sha"] for r in reqs),"unpublished_ops":sorted(set(unpublished)),
-            "terminal_receipt":dict(terminal) if terminal else None,"latest_event":latest}
+            "terminal_receipt":dict(terminal) if terminal else None,"latest_event":latest,
+            "inactive_seconds":None if latest is None else max(0,int(now-latest["at"]))}
 
 
 def audit_all(db, round_id, now=None, stale_after_seconds=STALE_AFTER_SECONDS):
