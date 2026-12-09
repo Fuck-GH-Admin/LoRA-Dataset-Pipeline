@@ -1,0 +1,1 @@
+Slot 11 ハーブ, one original SHA-verified page independently observed. Unnamed original character; unsupported franchise and gag predictions removed because visible object is a red rose. White hair, red eyes, lace-trimmed dress, crosses, architectural frame and dramatic golden backlight annotated. No visible watermark or explicit content.
