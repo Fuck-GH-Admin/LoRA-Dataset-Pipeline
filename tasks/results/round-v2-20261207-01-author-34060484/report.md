@@ -1,0 +1,1 @@
+Slot 11: single original page visually observed, SHA and canonical vocabulary checked. Shimiko confirmed by metadata, both rough models, and image. Refined resting pose, hair ornaments, desk stationery and cherry-blossom window; removed unsupported tags. Inherited 0, new 1.
