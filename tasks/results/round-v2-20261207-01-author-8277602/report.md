@@ -1,0 +1,1 @@
+Actually observed verified page 94537474/0. Scenery-first panorama with huge cumulonimbus, grassland paths, rustic fence and two small back-facing figures. Confirmed Roxy/Mushoku Tensei; second boy not confidently identifiable and no unsupported identity tag. Fixed vocabulary and original SHA retained. One new page.
