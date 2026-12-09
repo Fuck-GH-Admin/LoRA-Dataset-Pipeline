@@ -1,0 +1,1 @@
+Actually observed native page after metadata and both raw models; SHA-associated view 48181b51ed184aa0a5cfc97331cfd0b8. Original character, ordinary nonsexual classroom pose, no unsupported BanG Dream attribution. Corrected hand pose and background; no large watermark.
