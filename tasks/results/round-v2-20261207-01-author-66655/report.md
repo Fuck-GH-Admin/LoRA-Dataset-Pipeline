@@ -1,0 +1,1 @@
+1/1 observed and refined. Original unnamed cat-eared character with kitten, autumn ginkgo setting; corrected actual kitten coat and wardrobe; no inferred identity. Natural-language caption without unconfirmed identity reference. 0 inherited, 1 new, 0 remaining.
