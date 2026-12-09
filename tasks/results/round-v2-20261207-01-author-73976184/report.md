@@ -1,0 +1,1 @@
+真实观察94500818/0，资源和SHA一致。将人物误报、Touhou版权和Ninetales角色候选去除，判断为原创风景，准确记录多尾狐狸和鸟居纵深、石阶、阳光与暗部框景。词表别名stone_path规范为stone_walkway；未命中red_torii通过Caption保留其红色特征。继承0页，新增1页，剩余0页。
