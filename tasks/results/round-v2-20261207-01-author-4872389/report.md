@@ -1,0 +1,1 @@
+Slot 12: two original images directly observed, confirmed one named character and one original design, recorded copyright and artist logo, bilingual captions and verified tags. Inherited 0, new 2, remaining 0.
