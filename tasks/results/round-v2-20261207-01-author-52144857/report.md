@@ -1,0 +1,1 @@
+Observed original-SHA-linked native image c8ad28279c494d648ea96e252a3b0022. Metadata and both raw models read before observation. Confirmed Evernight variant; umbrella not scythe, Honkai Star Rail not Impact 3rd. Visible costume, flower ornaments and violet luminous spirits described. No large watermark.
