@@ -1,0 +1,1 @@
+Slot 3, author 69315994 (シア); 1/1 page independently verified and observed via native image job f721f920d6ce4964a42c942f3383151a. Corrected second-character false candidate; cat-shaped shadow is a visual motif, not an additional character. Bilingual captions, normalized tags and character mapping completed, no major watermark. Inherited 0, newly annotated 1, remaining 0.
