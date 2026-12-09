@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "source_commit": "372ee94e19608688433229d18939b42196e36f8d",
+  "source_commit": "1c2951b8ddab906aa7ede59efba926dce767022f",
   "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
-  "submission_count": 540,
-  "page_count": 1179,
+  "submission_count": 541,
+  "page_count": 1180,
   "submissions": [
     {
       "task_id": "round-20261205-1821-vg7k7m-a01",
@@ -26730,6 +26730,50 @@
         "checkpoint.json": "7b7a1c4e0ef6d96829e505b6f3e754931474e5e7d7bcc80d49c4734d4bbb92d2",
         "report.md": "f02dff3760e65541c483fb88ab87b8d1fd012cb394879abcd401f1fbccf8eaaf",
         "task.json": "e853b42176e37ad8590d5e1391ce5d052b9a99915fce7c080653b2013b62a53b"
+      },
+      "result_commit": null,
+      "result_commit_lookup": "Git history at output_path/task.json"
+    },
+    {
+      "task_id": "round-v2-20261207-01-author-17115248",
+      "author_id": 17115248,
+      "original_round_id": "round-v2-20261207-01",
+      "status": "submitted",
+      "scope": {
+        "author_ids": [
+          17115248
+        ],
+        "work_ids": [
+          106209228
+        ],
+        "package_ids": [
+          "17115248-61c75b49f824-0001"
+        ],
+        "pages": [
+          {
+            "work_id": 106209228,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "output_path": "tasks/results/round-v2-20261207-01-author-17115248/",
+      "output_sha256": {
+        "refined.jsonl": "0cc49c712a67a7f71359ef01dd82cc01cadf7af3c090a5fb84187dc6d9921618",
+        "normalized.jsonl": "09eb477977c5a8fb0f894c14076245a32f30b614d51c8be40d8d79d1dd995753",
+        "search_zh.jsonl": "e8b0ad889e4ef4975c093d6cd0e25572955c60973a8c1afb8ec624ec9b8169b2",
+        "checkpoint.json": "7b7a1c4e0ef6d96829e505b6f3e754931474e5e7d7bcc80d49c4734d4bbb92d2",
+        "report.md": "29cb108f260ea3a9a3acc9fb6c8c8347aaa2cf0219ce23025024724da89d4425",
+        "task.json": "07395941a9ccbd195db6d1c916df004d4b652ed66560f83f4bdb207f79328a3a"
       },
       "result_commit": null,
       "result_commit_lookup": "Git history at output_path/task.json"
