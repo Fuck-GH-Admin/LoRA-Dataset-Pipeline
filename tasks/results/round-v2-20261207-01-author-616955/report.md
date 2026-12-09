@@ -1,0 +1,1 @@
+1/1 original observed. No humans; ornate gondola in fantasy canal city, Gothic architectural details, bridge, distant castle/spires and cascading water. False human/series candidates removed. Verified fixed vocabulary; no large watermark.
