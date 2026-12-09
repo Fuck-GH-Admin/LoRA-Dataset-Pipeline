@@ -1,0 +1,1 @@
+Slot 1 / author 12532: 1/1 page 95499612_p0 actually observed through native cache image job 02b5dd671e5f4bd4865a378d5a70554a after independent original package and page SHA verification. Inherited 0; new 1; remaining 0. Bilingual captions and search tags, confirmed two character mappings and scenery-first vocabulary-normalized general tags; no large occluding watermark.
