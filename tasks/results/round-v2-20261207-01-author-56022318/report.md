@@ -1,0 +1,1 @@
+Slot 5: original metadata and dual raw results read, native cached image 100301994/0 observed after original SHA verification. Elysia Herrscher of Human: Ego confirmed by source and costume details, visual tags resolved against pinned vocabulary; caption and search tags bilingual. Small corner artist signature only, no large overlay. One new page, zero inherited, zero remaining.
