@@ -1,0 +1,1 @@
+Slot 20: original Pixiv metadata and both raw models read before all 3 native observations; 3 original scenery-focused illustrations. Corrected spurious copyright, gender, weapon, and foreground emphasis; verified genuine umbrellas, cat, birds, crossing and mirror, and only visible details. No inherited pages; new 3.
