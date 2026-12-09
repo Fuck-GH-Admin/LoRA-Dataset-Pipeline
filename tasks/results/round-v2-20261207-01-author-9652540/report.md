@@ -1,0 +1,1 @@
+Author 9652540: inspected the actual original; corrected original-character status, retained visible fallen angel, wing, dress, halo and composition details; did not infer blood substance or named identity. Source rating is not explicit; sensitive classification retained conservatively. Inherited 0, newly annotated 1, remaining 0.
