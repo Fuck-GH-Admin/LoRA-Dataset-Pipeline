@@ -1,0 +1,1 @@
+Slot 18: original metadata and both rough predictions checked before native visual observation. Identity confirmed; books, light, lantern, butterflies and library environment refined. Artist mark and date recorded independently. Inherited 0/new 1.
