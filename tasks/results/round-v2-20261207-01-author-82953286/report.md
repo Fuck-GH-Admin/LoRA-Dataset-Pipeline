@@ -1,0 +1,2 @@
+# Slot 4 — nice寶貝 (82953286)
+Round round-v2-20261207-01; session worker-chat-20261210-0402-8d8eddec; epoch 1. Inherited 0; newly observed and refined 1 (140038025 p0); remaining 0. Verified original resource in prepare job b0c29b14c9d34f8e93828f72398f51b3, SHA256 92bc0f0ea4170caba68a7fbf97c6c05166ec48e80ef4fa967a7817ad357d2148. Native image observed via d3004e00d6c54ab5bba37c015d1855b0. Scene-dominant composition with secondary unnamed original character; unsupported franchise guesses removed. No visible watermark. Vocabulary checked in 89082dbb7cac491f996d7f12a0d0dd03.
