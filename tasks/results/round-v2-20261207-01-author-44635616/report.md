@@ -1,0 +1,1 @@
+One native page observed. Source confirms original; rejected unsupported franchise guesses and utility poles. Set scenery primary; retained starry sky, shooting stars, gradient twilight and grass silhouette. Deprecated night_sky excluded; verified active starry_sky and twilight tags.
