@@ -1,0 +1,1 @@
+Slot 10, author 2972000 (midori): 1/1 verified and visually observed via dc693961503b489583f02136624bf76e. Both characters identified via source and visual corroboration. Initial submit rejected invalid category-0 copyright; corrected using active category-3 shuumatsu_nani_shitemasu_ka? from fixed vocabulary. Inherited 0, new 1, remaining 0.
