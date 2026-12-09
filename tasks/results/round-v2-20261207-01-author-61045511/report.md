@@ -1,0 +1,1 @@
+Slot 7 / author 何七一: verified and visually observed 99109881_p0, inherited 0 newly refined 1. Corrected false human predictions; scenery only. Prominent lower-right creator text and Weibo watermark recorded separately from scene labels. No unsupported franchise or invented location.
