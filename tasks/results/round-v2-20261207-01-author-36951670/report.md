@@ -1,0 +1,1 @@
+Slot 9: three visually observed pages; one confirmed Hatsune Miku and two originals, bilingual captions, fixed vocabulary tags and accurate limited-palette description. Inherited 0, new 3, remaining 0.
