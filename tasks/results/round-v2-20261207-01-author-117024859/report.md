@@ -1,0 +1,1 @@
+13/13 pages individually observed via verified native cache image outputs. All English/Chinese captions and tags, character mappings, scene/subject decisions and visible watermarks recorded; no unobserved pages. First nine saved in two checkpoint operations; four final records included here.
