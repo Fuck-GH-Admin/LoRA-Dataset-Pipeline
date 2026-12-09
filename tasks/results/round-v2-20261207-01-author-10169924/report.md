@@ -1,0 +1,1 @@
+真实观察 142873256_p0，核验原图 SHA-256 与原生视图 job 475aecd1fc4d4ef38ba44f7a8a1c9638，新增 1 页、继承 0 页、剩余 0 页。核对 Pixiv 原始 metadata 和双模型，纠正 Dusk、solo、escalator，庄方宜及背景陈千语，机场行李提取区、龙泡泡玩偶，固定词表核验；小型作者署名非大面积覆盖水印。左下角明确 NO AI / COMMERCIAL USE、ASK BEFORE REPOSTING，未确认训练/商业使用授权，须由数据集运营方在实际使用前核查。
