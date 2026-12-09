@@ -1,0 +1,1 @@
+Slot 2 / author 1651907: 1/1 page 76709730_p0 personally observed via original native image job 22fde68a5d584214841d826d2052adec following independent verified original SHA. Inherited 0; new 1; remaining 0. Confirmed Homura Akemi in magical-girl costume, bilingual captions and search tags, vocabulary-checked ordinary tags, no large watermark.
