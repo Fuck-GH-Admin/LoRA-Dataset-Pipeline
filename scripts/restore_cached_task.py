@@ -29,9 +29,10 @@ def restore(c, rid, tid, session, epoch):
         task = resource_hold(c, rid, tid, session, epoch)
         pids = set(json.loads(task["scope"])["package_ids"])
         registered = c.db.execute("""SELECT package_id FROM verified_packages
-            WHERE round_id=? AND package_id IN (SELECT value FROM json_each(?))
-              AND json_extract(evidence,'$.mode')='server_cache'""", (rid, obj(sorted(pids))))
-        need(pids and {row[0] for row in registered} == pids, "task requires a different resource source")
+            WHERE round_id=? AND package_id IN (SELECT value FROM json_each(?))""", (rid, obj(sorted(pids))))
+        need(pids and {row[0] for row in registered} == pids, "task package registration missing")
+        # A registered Artifact may expire while the identical original ZIP is available in cache.
+        # Actual manifest, archive and every page are independently verified below.
         registry = resource_registry_digest(c, rid, pids)
 
     packages = {p["package_id"]: p for p in manifest(c.source) if p["package_id"] in pids}

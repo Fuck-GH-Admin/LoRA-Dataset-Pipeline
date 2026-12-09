@@ -264,5 +264,72 @@ class WorkerOpsTests(unittest.TestCase):
             self.assertEqual(l.c.db.execute("SELECT count(*) FROM worker_batch_slots WHERE session=?",(SESSION,)).fetchone()[0],1)
 
 
+
+class RecoveryCursorTests(WorkerOpsTests):
+    def test_compact_payload_preflight_and_resume_to_terminal(self):
+        with Lab() as l:
+            first=self.cli(l,"resume-session","--source","server-cache")["result"]
+            cur=first; rounds=0
+            while "id" in cur["claim"]:
+                claim=cur["claim"];args=self.task_args(claim)
+                resumed=self.cli(l,"resume-session","--source","server-cache","--no-inputs")["result"]
+                self.assertEqual(resumed["claim"]["id"],claim["id"])
+                for i,key in enumerate(resumed["resume"]["remaining"]):
+                    view,b=self.fixture_page(l,claim,key)
+                    r=b["refined"]
+                    payload={"pages":[{"work_id":key[0],"page":key[1],"image_sha256":r["image_sha256"],
+                        "refined":{k:v for k,v in r.items() if k not in ("work_id","page","author_id","image_sha256","schema_version","vocabulary_version","source_run_id")},
+                        "normalized_tags":b["normalized"]["normalized_tags"],"search_tags_zh":b["search_zh"]["search_tags_zh"]}]}
+                    if rounds==0 and i==0:
+                        before=l.c.session_state(RID,SESSION)
+                        bad=json.loads(obj(payload));bad["pages"][0]["refined"]["caption"]="[unknown|fixture]"
+                        failed=self.cli(l,"validate-page",*args,payload=bad,code=1)
+                        self.assertIn("unconfirmed caption role reference",failed["error"])
+                        self.assertEqual(l.c.session_state(RID,SESSION),before)
+                        good=self.cli(l,"validate-page",*args,payload=payload)
+                        self.assertEqual(good["result"]["status"],"validated")
+                        self.assertEqual(l.c.session_state(RID,SESSION),before)
+                    last=i==len(resumed["resume"]["remaining"])-1
+                    if last:
+                        payload["report"]=REPORT
+                    result=self.cli(l,"save-page",*args,*((["--submit"]) if last else []),
+                                    "--view-job",view["job_id"],payload=payload)
+                    l.acknowledged.add(view["job_id"])
+                    self.assertEqual(result["continuation"]["action"],"finish_submitted" if last else "resume_task")
+                # A fresh CLI invocation, with only the session id, finishes the archived boundary.
+                finished=self.cli(l,"resume-session","--source","server-cache")
+                self.assertEqual(finished["result"]["archive"]["status"],"archived")
+                self.assertFalse(finished["after"]["has_active_lease"])
+                self.assertEqual(finished["continuation"]["action"],"prepare_next")
+                rounds+=1
+                cur=self.cli(l,"resume-session","--source","server-cache")["result"]
+            self.assertEqual(rounds,2)
+            self.assertEqual(cur["claim"]["reason"],"no_claimable_task")
+            self.assertEqual(l.finish_result()["hashes"],run_case()["hashes"])
+            again=self.cli(l,"resume-session","--source","server-cache","--compact")
+            self.assertEqual(again["continuation"]["action"],"stop")
+            self.assertNotIn("before",again)
+
+    def test_compact_payload_can_finish_without_model_generated_report(self):
+        with Lab() as l:
+            cur=self.cli(l,"resume-session","--source","server-cache")["result"]
+            claim=cur["claim"];args=self.task_args(claim)
+            pages=[]
+            for key in cur["resume"]["remaining"]:
+                view,b=self.fixture_page(l,claim,key)
+                r=b["refined"]
+                pages.append({"work_id":key[0],"page":key[1],"image_sha256":r["image_sha256"],
+                    "refined":{k:v for k,v in r.items() if k not in ("work_id","page","author_id","image_sha256","schema_version","vocabulary_version","source_run_id")},
+                    "normalized_tags":b["normalized"]["normalized_tags"],"search_tags_zh":b["search_zh"]["search_tags_zh"]})
+                l.ack(claim,view)
+            out=self.cli(l,"finish-current",*args,payload={"pages":pages})
+            self.assertEqual(out["result"]["archive"]["status"],"archived")
+            report=l.c.db.execute("SELECT report FROM tasks WHERE id=?",(claim["id"],)).fetchone()[0]
+            self.assertIn("submitted scope:",report)
+
+for _name in tuple(vars(WorkerOpsTests)):
+    if _name.startswith("test_"):
+        setattr(RecoveryCursorTests,_name,None)
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

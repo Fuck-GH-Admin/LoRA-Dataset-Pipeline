@@ -62,3 +62,15 @@ scripts/worker_job_collector.mjs 是经过回归测试的可选客户端库，�
 返回 pending 表示尚未终结；needs_more_output 或 read_error 提供已验证分段 cursor，允许调用者在获准的情况下按相同 job ID、原 offset 继续收集。cursor 含真实输出，只能保存在当前授权会话的私有工作区，不能提交仓库。没有持久私有文件的客户端可在后续调用重新读取原 Job，不重新执行。collected 且 ok=true 仅表示命令成功并完整读取，仍要检查 JSON 业务回执。所有 stdout/stderr 按字节完整重组后才解码 UTF-8。
 
 本库只用于小型文本/JSON 回执；大 ZIP 继续使用原独立接收器，图片继续调用原生图片工具。不能把二进制图像变成文本绕过原生图像交付。
+
+
+## V3 恢复入口与简洁标注
+
+`resume-session --round ROUND --session SESSION --source server-cache --compact`
+根据持久化状态选择首次认领、当前租约恢复、未归档提交补归档、归档/允许续领的释放后的下一项，或者已持久化的空池终态。默认仍返回真实资源计划及输入；`--no-inputs` 仅适用于随后用 inputs 读取所需的真实输入，不得省略观察。已有租约过期或被接管时返回 interrupted，不复用旧 epoch 写入。恢复入口不启动下一项于同一次归档调用。每次操作的 result.next_action 是本次业务动作，continuation 供恢复下一次调用。
+
+`save-page`、`finish-current` 以及 `validate-page` 兼容旧 records 输入；新 pages 输入只要求每页六个字段：
+`work_id`、`page`、`image_sha256`、`refined`、`normalized_tags`、`search_tags_zh`。
+refined 是原有语义字段对象，包括 caption、caption_zh、characters、watermark 和其他真实标注字段；由调用者提供实际观察结果。服务器填入 author_id、schema_version、vocabulary_version、source_run_id 等确定性身份，已提供的冲突值一律拒绝。image_sha256 必须是调用者从实际观察原图得到的匹配 SHA，而非由程序假装观察。最终提交时 report 可提供；仅 pages 格式省略 report 时生成确定性任务覆盖说明，不生成视觉结论。旧 records 保持严格 report 及原契约。
+
+`validate-page --round ROUND --session SESSION --task TASK --epoch EPOCH [--submit]` 使用同一验证器，检查真实契约、角色引用、词表、原图 SHA、重复页、提交覆盖及保存冲突；不写业务输出、不更新租约。正常无需先额外调用一次 validate-page，直接 save-page/finish-current 同样校验。故障后可按返回的具体错误修正再提交。

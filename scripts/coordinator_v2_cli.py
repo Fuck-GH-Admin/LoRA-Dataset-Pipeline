@@ -278,6 +278,10 @@ def dispatch(c,rid,session,op):
     rows=list(c.db.execute("""SELECT * FROM coordinator_requests WHERE round_id=? AND request_id IN
               (SELECT value FROM json_each(?)) ORDER BY request_id""",(rid,obj(requests))))
     need(len(rows)==len(requests),"recorded request missing")
+    return dispatch_rows(c,rid,session,rows)
+
+
+def dispatch_rows(c,rid,session,rows,*,guard=None):
     result=[]
     for row in rows:
         qid=row["request_id"];b=json.loads(row["body"]); data=(obj(b)+"\n").encode()
@@ -287,9 +291,12 @@ def dispatch(c,rid,session,op):
         with (ROOT/"state/github-dispatch.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
             c.assert_session_open(rid, session)
+            if guard: guard()
+            current=c.db.execute("SELECT commit_sha FROM coordinator_requests WHERE round_id=? AND request_id=?",(rid,qid)).fetchone()
+            need(current is not None,"request disappeared")
             r=gh("contents/"+path+"?ref=main",missing=True)
             if r is None:
-                need(row["commit_sha"] is None,"previously dispatched request disappeared; no redispatch")
+                need(current["commit_sha"] is None,"previously dispatched request disappeared; no redispatch")
                 pointer=gh("contents/tasks/registry/current-round.json?ref=main")
                 old=json.loads(base64.b64decode(pointer["content"]))
                 need(old["status"]=="closed","old Git coordination unexpectedly active")
@@ -302,13 +309,156 @@ def dispatch(c,rid,session,op):
                 history=gh("commits?"+urlencode({"sha":"main","path":path,"per_page":1}))
                 need(len(history)==1,"immutable request commit missing")
                 commit=history[0]["sha"]
-            need(row["commit_sha"] in (None,commit),"request commit changed")
+            need(current["commit_sha"] in (None,commit),"request commit changed")
         with c.tx():
             c.active(rid)
+            previous=c.db.execute("SELECT commit_sha FROM coordinator_requests WHERE request_id=?",(qid,)).fetchone()
+            need(previous and previous[0] in (None,commit),"request commit changed")
             c.db.execute("UPDATE coordinator_requests SET commit_sha=? WHERE request_id=?",(commit,qid))
-            c.event(rid,session,"dispatch",qid,{"commit":commit})
+            if not c.db.execute("""SELECT 1 FROM events WHERE round_id=? AND entity=?
+                AND action='dispatch' AND json_extract(detail,'$.commit')=? LIMIT 1""",(rid,qid,commit)).fetchone():
+                c.event(rid,session,"dispatch",qid,{"commit":commit})
         result.append({**receipt,"commit":commit})
     return result
+
+def dispatch_recovery(c,rid,session,aid,epoch,qid,task=None):
+    def guard():
+        if task:
+            a=resource_hold(c,rid,task,session,epoch)
+            need(a["author_id"]==aid,"recovery author mismatch")
+        else:
+            a=c.owned_author(rid,aid,session,epoch)
+        pids=set(json.loads(a["scope"])["package_ids"])
+        row=c.db.execute("SELECT * FROM coordinator_requests WHERE round_id=? AND request_id=?",(rid,qid)).fetchone()
+        need(row is not None,"unknown recovery request")
+        body=json.loads(row["body"])
+        need(body.get("recovery_of") and set(body["package_ids"]) <= pids,"request outside recovery scope")
+        for p in body["package_ids"]:
+            mapping=c.db.execute("SELECT request_id FROM coordinator_package_requests WHERE round_id=? AND package_id=?",(rid,p)).fetchone()
+            need(mapping and mapping[0]==qid,"request superseded")
+        return row
+    return dispatch_rows(c,rid,session,[guard()],guard=guard)[0]
+
+
+RECOVERY_GRACE = 1800
+MAX_SUCCESSOR_REQUESTS = 3
+
+def recovery_reason(c,rid,pkg,row,run):
+    """Return a reason only for an objectively unusable, settled original export."""
+    body=json.loads(row["body"])
+    if package_artifacts(pkg,body["delivery_mode"],run)[1]:
+        return None
+    if int(body.get("recovery_generation",0))>=MAX_SUCCESSOR_REQUESTS:
+        return None
+    recent=c.db.execute("""SELECT max(at) FROM events WHERE round_id=? AND (
+        (entity=? AND action='recovery_request') OR
+        (substr(entity,1,length(?)+1)=?||'/' AND action IN ('retry_intent','retry_accepted')))""",
+        (rid,row["request_id"],row["request_id"],row["request_id"])).fetchone()[0]
+    if recent is not None and c.clock()-recent<RECOVERY_GRACE:
+        return None
+    if run["status"]=="completed":
+        return "incomplete_terminal_export"
+    if run["status"]=="not_observed" and row["commit_sha"]:
+        # A commit may not yet have a run. Require a persisted dispatch receipt
+        # old enough to distinguish propagation delay from a missing run.
+        at=c.db.execute("""SELECT min(at) FROM events WHERE round_id=? AND entity=?
+            AND action='dispatch' AND json_extract(detail,'$.commit')=?""",
+            (rid,row["request_id"],row["commit_sha"])).fetchone()[0]
+        if at is not None and c.clock()-at >= RECOVERY_GRACE:
+            return "missing_workflow_run"
+    return None
+
+
+def recovery_candidates(c,rid,aid):
+    """Inspect one expired author's mapped requests; no lease or network write."""
+    a=c.db.execute("SELECT * FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
+    need(a is not None,"unknown author")
+    pids=set(json.loads(a["scope"])["package_ids"])
+    packages={p["package_id"]:p for p in manifest(c.source) if p["package_id"] in pids}
+    result=[]
+    runs={}
+    for pid in sorted(pids):
+        row=c.db.execute("""SELECT q.* FROM coordinator_requests q JOIN coordinator_package_requests p USING(request_id)
+            WHERE p.round_id=? AND p.package_id=?""",(rid,pid)).fetchone()
+        if row is None:
+            result.append({"package_id":pid,"status":"unregistered"}); continue
+        qid=row["request_id"]; body=json.loads(row["body"])
+        try:
+            if qid not in runs: runs[qid]=runs_for(row)
+            run=runs[qid]
+            complete=package_artifacts(packages[pid],body["delivery_mode"],run)[1]
+            reason=recovery_reason(c,rid,packages[pid],row,run)
+            generation=int(body.get("recovery_generation",0))
+            status=("verify_now" if complete else "dispatch_recovery" if body.get("recovery_of") and not row["commit_sha"]
+                    else "reexport" if reason and generation<MAX_SUCCESSOR_REQUESTS else "waiting")
+            result.append({"package_id":pid,"request_id":qid,"status":status,"run_status":run["status"],
+                "generation":generation,"reason":reason})
+        except (ProtocolError,subprocess.SubprocessError,OSError,KeyError,ValueError):
+            result.append({"package_id":pid,"request_id":qid,"status":"lookup_error"})
+    return result
+
+
+def recover_checked(c,rid,aid,session):
+    with c.snapshot():
+        a=c.db.execute("SELECT epoch FROM authors WHERE round_id=? AND author_id=?",(rid,aid)).fetchone()
+        need(a is not None,"unknown author")
+        held=c.resource_wait(rid,aid)
+    if held:
+        candidates=recovery_candidates(c,rid,aid)
+        need(candidates and all(x["status"] in ("verify_now","dispatch_recovery","reexport") for x in candidates),
+             "shared resource wait: no complete actionable package set; continue other work")
+    return c.recover_author(rid,aid,session,expected_epoch=a[0])
+
+
+def requeue_package(c,rid,session,aid,epoch,pid,previous,task=None):
+    """Create an immutable successor for one failed package. Never overwrite the original request."""
+    def authority():
+        if task:
+            t=resource_hold(c,rid,task,session,epoch)
+            need(t["author_id"]==aid,"recovery author mismatch")
+            return t
+        return c.owned_author(rid,aid,session,epoch)
+    a=authority()
+    need(pid in json.loads(a["scope"])["package_ids"],"package outside recovery scope")
+    def mapped():
+        return c.db.execute("""SELECT q.* FROM coordinator_requests q JOIN coordinator_package_requests p USING(request_id)
+            WHERE p.round_id=? AND p.package_id=?""",(rid,pid)).fetchone()
+    old=mapped()
+    need(old is not None,"no original request")
+    if old["request_id"]!=previous:
+        body=json.loads(old["body"])
+        need(body.get("recovery_of")==previous,"original request changed; inspect current mapping")
+        return dispatch_recovery(c,rid,session,aid,epoch,old["request_id"],task)
+    need(old["commit_sha"],"dispatch existing request instead of replacing it")
+    packages={p["package_id"]:p for p in manifest(c.source) if p["package_id"]==pid}
+    pkg=packages[pid]; body=json.loads(old["body"]); run=runs_for(old)
+    reason=recovery_reason(c,rid,pkg,old,run)
+    need(reason,"original export is still active, usable, or not confirmed missing")
+    generation=int(body.get("recovery_generation",0))+1
+    need(generation<=MAX_SUCCESSOR_REQUESTS,"recovery generation limit; inspect external failure")
+    if body.get("recovery_of"):
+        last=c.db.execute("SELECT max(at) FROM events WHERE round_id=? AND entity=? AND action='recovery_request'",
+                          (rid,previous)).fetchone()[0]
+        need(last is None or c.clock()-last>=RECOVERY_GRACE,"recovery cooldown; continue other work")
+    qid="v2-recovery-"+hashlib.sha256(obj([rid,pid,previous]).encode()).hexdigest()[:24]
+    new={"mode":"coordinator_prefetch","request_id":qid,"coordinator_session_id":session,
+         "round_id":rid,"batch_id":qid,"manifest_sha256":MANIFEST_SHA,"author_ids":[aid],
+         "package_ids":[pid],"delivery_mode":body["delivery_mode"],"recovery_of":previous,
+         "recovery_generation":generation}
+    with c.tx():
+        c.assert_session_open(rid,session)
+        authority()
+        cur=mapped()
+        if cur["request_id"]!=previous:
+            need(cur["request_id"]==qid,"request concurrently replaced")
+        else:
+            c.db.execute("INSERT INTO coordinator_requests VALUES(?,?,?,?,?,NULL)",(qid,rid,session,qid,obj(new)))
+            c.db.execute("""UPDATE coordinator_package_requests SET request_id=? WHERE round_id=? AND package_id=?
+                AND request_id=?""",(qid,rid,pid,previous))
+            c.event(rid,session,"recovery_request",qid,{"package_id":pid,"previous":previous,
+                "generation":generation,"reason":reason,"author_id":aid})
+    return dispatch_recovery(c,rid,session,aid,epoch,qid,task)
+
 
 def runs_for(row):
     if not row["commit_sha"]:
@@ -362,6 +512,7 @@ def window_id(rid, session, slot):
 
 
 def next_window(c, rid, session, slot, window):
+    """Reserve new work without reclaiming shared resource holds blindly."""
     op=window_id(rid,session,slot)
     terminal=c.db.execute("SELECT entity FROM events WHERE round_id=? AND actor=? AND action='session_terminal' ORDER BY seq DESC LIMIT 1",(rid,session)).fetchone()
     need(terminal is None or terminal["entity"] == op, "Coordinator session already has a terminal receipt")
@@ -379,15 +530,28 @@ def next_window(c, rid, session, slot, window):
         return {"status":"pending","round_id":rid,"session":session,"slot":slot,"active_authors":held}
     plan=batch_plan(c,rid,session,op,window,recover_preparing=True)
     empty=not (plan["authors"] or plan["excluded_or_blocked"])
-    status="no_claimable_author" if empty else "prepared"
-    if empty:
-        with c.tx():
-            c.active(rid)
-            c.assert_session_open(rid,session)
-            prior=c.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='session_terminal' AND entity=?",(rid,session,op)).fetchone()
-            if not prior:
-                c.event(rid,session,"session_terminal",op,{"role":"coordinator","reason":"no_claimable_author","slot":slot})
-    return {**plan,"slot":slot,"status":status}
+    if not empty:
+        return {**plan,"slot":slot,"status":"prepared"}
+    with c.tx():
+        c.active(rid);c.assert_session_open(rid,session)
+        previous=c.db.execute("""SELECT action,detail FROM events WHERE round_id=? AND actor=? AND entity=?
+             AND action IN ('session_terminal','session_window_waiting') ORDER BY seq DESC LIMIT 1""",
+             (rid,session,op)).fetchone()
+        if previous:
+            receipt=json.loads(previous["detail"])
+            status="waiting_resources" if previous["action"]=="session_window_waiting" else "no_claimable_author"
+        else:
+            shared_wait=sum(c.resource_wait(rid,r[0]) for r in c.db.execute(
+                "SELECT author_id FROM authors WHERE round_id=? AND status='preparing' AND lease<=?",
+                (rid,c.clock())))
+            status="waiting_resources" if shared_wait else "no_claimable_author"
+            receipt={"role":"coordinator","reason":status,"slot":slot}
+            if shared_wait:
+                receipt["shared_resource_wait"]=shared_wait
+            c.event(rid,session,"session_window_waiting" if shared_wait else "session_terminal",op,receipt)
+    return {**plan,"slot":slot,"status":status,
+            **({"shared_resource_wait":receipt["shared_resource_wait"],"next_action":"progress_recoverable",
+                "next_slot":slot+1} if status=="waiting_resources" else {})}
 
 
 def progress(c, rid, session, local_only=False, recoverable=False):
@@ -404,11 +568,9 @@ def progress(c, rid, session, local_only=False, recoverable=False):
         if recoverable:
             backlog=list(c.db.execute("""SELECT a.author_id,a.epoch,a.lease,a.scope,a.reason FROM authors a
                 WHERE a.round_id=? AND a.status='preparing' AND a.lease<=?
-                AND NOT EXISTS(SELECT 1 FROM events e WHERE e.round_id=a.round_id AND e.actor=?
-                    AND e.entity=CAST(a.author_id AS TEXT) AND e.action IN ('coordinator_deferred','cache_deferred'))
                 AND NOT EXISTS(SELECT 1 FROM json_each(a.scope,'$.package_ids') p WHERE NOT EXISTS
                     (SELECT 1 FROM coordinator_package_requests q WHERE q.round_id=a.round_id AND q.package_id=p.value))
-                ORDER BY a.author_id""",(rid,c.clock(),session)))
+                ORDER BY a.author_id""",(rid,c.clock())))
         own_pids={pid for a in current for pid in json.loads(a["scope"])["package_ids"]}
         pids=own_pids | {pid for a in backlog for pid in json.loads(a["scope"])["package_ids"]}
         refs=list(c.db.execute("""SELECT p.package_id,q.* FROM coordinator_package_requests p
@@ -439,6 +601,7 @@ def progress(c, rid, session, local_only=False, recoverable=False):
     pkgs={p["package_id"]:p for p in manifest(c.source) if p["package_id"] in request_for} if refs and not local_only else {}
     authors=[]
     adopt=[]
+    repair=[]
     own_ids={a["author_id"] for a in current}
     for a in [*current,*backlog]:
         scope=json.loads(a["scope"])
@@ -453,14 +616,57 @@ def progress(c, rid, session, local_only=False, recoverable=False):
         if a["author_id"] not in own_ids:
             if state=="verify_now":
                 adopt.append({"author_id":a["author_id"],"pages":scope["static_page_count"]})
+            elif not local_only:
+                actions=[]
+                for pid in missing:
+                    qid=request_for.get(pid)
+                    if not qid: break
+                    mode,run=runs[qid]; q=requests[qid]; body=json.loads(q["body"])
+                    if body.get("recovery_of") and not q["commit_sha"]:
+                        actions.append({"package_id":pid,"request_id":qid,"action":"dispatch_recovery"})
+                    elif int(body.get("recovery_generation",0))<MAX_SUCCESSOR_REQUESTS and recovery_reason(c,rid,pkgs[pid],q,run):
+                        actions.append({"package_id":pid,"request_id":qid,"action":"reexport"})
+                    else: break
+                if actions and len(actions)==len(missing):
+                    repair.append({"author_id":a["author_id"],"pages":scope["static_page_count"],"packages":actions})
             continue
         authors.append({"author_id":a["author_id"],"epoch":a["epoch"],"lease":a["lease"],"pages":scope["static_page_count"],
                         "status":state,"request_ids":sorted({request_for[p] for p in ids if p in request_for}),
                         **({"missing_packages":missing} if missing else {})})
+    pending_recovery=[{"package_id":q["package_id"],"request_id":q["request_id"],
+                       "author_id":a["author_id"],"epoch":a["epoch"]}
+        for q in refs for a in current if q["package_id"] in json.loads(a["scope"])["package_ids"]
+        and not q["commit_sha"] and json.loads(q["body"]).get("recovery_of")]
+    needs_prepare=[op["op_id"] for op in ops if op["result"] is None]
+    current_repair=[]
+    if not local_only:
+        for a in authors:
+            for pid in a.get("missing_packages",[]):
+                qid=request_for.get(pid)
+                if qid:
+                    mode,run=runs[qid];q=requests[qid]
+                    if recovery_reason(c,rid,pkgs[pid],q,run):
+                        current_repair.append({"author_id":a["author_id"],"epoch":a["epoch"],
+                            "package_id":pid,"previous_request":qid})
+    terminal=c.db.execute("SELECT detail FROM events WHERE round_id=? AND actor=? AND action='session_terminal' ORDER BY seq DESC LIMIT 1",(rid,session)).fetchone()
+    verified_now=[a for a in authors if a["status"]=="verify_now"]
+    if needs_prepare: cursor={"action":"prepare","op":needs_prepare[0]}
+    elif send_ops: cursor={"action":"dispatch","op":send_ops[0]}
+    elif pending_recovery: cursor={"action":"dispatch_recovery",**pending_recovery[0]}
+    elif verified_now: cursor={"action":"verify_author","author_id":verified_now[0]["author_id"],"epoch":verified_now[0]["epoch"]}
+    elif current_repair: cursor={"action":"inspect_retry_or_requeue",**current_repair[0]}
+    elif current: cursor={"action":"poll_progress"}
+    elif terminal: cursor={"action":"stop","reason":json.loads(terminal[0])["reason"]}
+    elif adopt: cursor={"action":"recover_verify","author_id":adopt[0]["author_id"]}
+    elif repair: cursor={"action":"recover_repair","author_id":repair[0]["author_id"]}
+    else:
+        last_wait=c.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='session_window_waiting' AND entity=?",(rid,session,window_id(rid,session,max(1,next_slot-1)))).fetchone()
+        cursor={"action":"poll_recoverable"} if last_wait and recoverable else {"action":"next_window","slot":next_slot}
     return {"round_id":rid,"session":session,"next_slot":next_slot,
-            "needs_prepare":[op["op_id"] for op in ops if op["result"] is None],
-            "needs_dispatch":send_ops,"authors":authors,"requests":summaries,
-            "inactive_preparing":len(rows)-len(current),"recoverable_verify_now":adopt}
+            "needs_prepare":needs_prepare,"needs_dispatch":send_ops,"authors":authors,"requests":summaries,
+            "inactive_preparing":len(rows)-len(current),"recoverable_verify_now":adopt,
+            "recoverable_repair":repair,"pending_recovery_dispatch":pending_recovery,
+            "current_repair":current_repair,"continuation":cursor}
 
 
 def renew_session(c, rid, session):
@@ -473,8 +679,9 @@ def renew_session(c, rid, session):
         return {"round_id":rid,"session":session,"renewed":count,"lease_until":at+LEASE if count else None}
 
 
-def defer_author(c, rid, session, aid, epoch, reason):
+def defer_author(c, rid, session, aid, epoch, reason, *, kind="handoff"):
     need(isinstance(reason,str) and reason.strip(),"concrete handoff reason required")
+    need(kind in ("handoff","resource_wait"),"invalid defer disposition")
     with c.tx():
         c.active(rid)
         c.assert_session_open(rid,session)
@@ -483,17 +690,18 @@ def defer_author(c, rid, session, aid, epoch, reason):
             (rid,session,str(aid),epoch)).fetchone()
         if old:
             receipt=json.loads(old[0])
-            need(receipt["reason"]==reason,"conflicting handoff replay")
+            need(receipt["reason"]==reason and receipt.get("kind","resource_wait")==kind,
+                 "conflicting handoff replay")
             return receipt
         c.owned_author(rid,aid,session,epoch)
-        receipt={"status":"deferred","author_id":aid,"epoch":epoch,"reason":reason}
+        receipt={"status":"deferred","author_id":aid,"epoch":epoch,"reason":reason,"kind":kind}
         c.db.execute("UPDATE authors SET lease=0,reason=? WHERE round_id=? AND author_id=?",
                      (reason,rid,aid))
         c.event(rid,session,"coordinator_deferred",aid,receipt)
         return receipt
 
 
-def defer_window(c, rid, session, op, reason):
+def defer_window(c, rid, session, op, reason, *, kind="handoff"):
     row=c.db.execute("SELECT result FROM reservations WHERE round_id=? AND session=? AND op_id=?",
                      (rid,session,op)).fetchone()
     need(row,"unknown window")
@@ -501,7 +709,7 @@ def defer_window(c, rid, session, op, reason):
     for e in json.loads(row[0]):
         aid=e["author_id"]
         try:
-            receipts.append(defer_author(c,rid,session,aid,e["epoch"],reason))
+            receipts.append(defer_author(c,rid,session,aid,e["epoch"],reason,kind=kind))
         except ProtocolError:
             # Completed, expired and transferred authors already need no release from this epoch.
             a=c.db.execute("SELECT status,owner,epoch,lease FROM authors WHERE round_id=? AND author_id=?",
@@ -887,6 +1095,15 @@ def main():
     p.add_argument("--epoch",type=int,required=True)
     p.add_argument("--decision",choices=("clear","exclude"),required=True)
     p.add_argument("--reason",required=True)
+    for name in ("requeue-package","dispatch-recovery"):
+        p=sub.add_parser(name)
+        p.add_argument("--round",required=True);p.add_argument("--session",required=True)
+        p.add_argument("--author",type=int,required=True);p.add_argument("--epoch",type=int,required=True)
+        p.add_argument("--task",help="held published task, if recovering an already published author")
+        if name=="requeue-package":
+            p.add_argument("--package",required=True);p.add_argument("--previous-request",required=True)
+        else:
+            p.add_argument("--request",required=True)
     for name in ("prepare","next-window","progress","dispatch","status","plan","publish","recover","renew","renew-session","defer","defer-window","retry-job","block"):
         p=sub.add_parser(name);p.add_argument("--round",required=True);p.add_argument("--session",required=name!="status")
         if name in ("prepare","dispatch","defer-window"):p.add_argument("--op",required=True)
@@ -902,6 +1119,8 @@ def main():
         if name in ("plan","publish","recover","renew","defer","retry-job","block"):p.add_argument("--author",type=int,required=True)
         if name in ("plan","publish","renew","defer","retry-job","block"):p.add_argument("--epoch",type=int,required=True)
         if name in ("defer","defer-window","block"):p.add_argument("--reason",required=True)
+        if name in ("defer","defer-window"):
+            p.add_argument("--handoff",action="store_true",help="ordinary handoff, not shared resource wait")
         if name=="block":p.add_argument("--excluded",action="store_true")
     a=parser.parse_args();c=Core(a.db)
     try:
@@ -922,14 +1141,16 @@ def main():
         elif a.command=="progress":r=progress(c,a.round,a.session,a.local_only,a.recoverable)
         elif a.command=="renew-session":r=renew_session(c,a.round,a.session)
         elif a.command=="retry-job":r=retry_job(c,a.round,a.session,a.author,a.epoch,a.package,a.job)
-        elif a.command=="defer-window":r=defer_window(c,a.round,a.session,a.op,a.reason)
-        elif a.command=="defer":r=defer_author(c,a.round,a.session,a.author,a.epoch,a.reason)
+        elif a.command=="requeue-package":r=requeue_package(c,a.round,a.session,a.author,a.epoch,a.package,a.previous_request,a.task)
+        elif a.command=="dispatch-recovery":r=dispatch_recovery(c,a.round,a.session,a.author,a.epoch,a.request,a.task)
+        elif a.command=="defer-window":r=defer_window(c,a.round,a.session,a.op,a.reason,kind="handoff" if a.handoff else "resource_wait")
+        elif a.command=="defer":r=defer_author(c,a.round,a.session,a.author,a.epoch,a.reason,kind="handoff" if a.handoff else "resource_wait")
         elif a.command=="prepare":r=batch_plan(c,a.round,a.session,a.op,a.window)
         elif a.command=="dispatch":r=dispatch(c,a.round,a.session,a.op)
         elif a.command=="status":r=status(c,a.round,a.session)
         elif a.command=="plan":r=verification_plan(c,a.round,a.author,a.session,a.epoch)
         elif a.command=="publish":r=publish(c,a.round,a.author,a.session,a.epoch,json.load(sys.stdin))
-        elif a.command=="recover":r={"epoch":c.recover_author(a.round,a.author,a.session)}
+        elif a.command=="recover":r={"epoch":recover_checked(c,a.round,a.author,a.session)}
         elif a.command=="renew":c.renew_author(a.round,a.author,a.session,a.epoch);r={"renewed":True}
         elif a.command=="block":c.block_author(a.round,a.author,a.session,a.epoch,a.reason,a.excluded);r={"blocked":True}
         print(obj(r))

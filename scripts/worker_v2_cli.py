@@ -217,7 +217,42 @@ def verified(c,rid,tid,session,epoch,e):
 def has_verification(c,rid,tid,session,epoch):
     return bool(c.db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND action='worker_resource_verified' AND entity=? AND json_extract(detail,'$.epoch')=? LIMIT 1",(rid,session,tid,epoch)).fetchone())
 
-def checkpoint(c,rid,tid,session,epoch,payload,complete):
+def annotation_payload(c,rid,tid,session,epoch,payload,complete):
+    """Expand optional concise pages using immutable identity fields only.
+    All visual semantics, including the observed original image SHA, remain caller-supplied.
+    """
+    need(isinstance(payload,dict),"annotation payload must be an object")
+    if "pages" not in payload:
+        return payload
+    need("records" not in payload and set(payload)<= {"pages","report"},"use pages or records, not both")
+    t=task(c,rid,tid,session,epoch,submitted=True)
+    fixed=c.active(rid)
+    pages=payload["pages"]
+    need(isinstance(pages,list),"pages list required")
+    scope=scope_keys(json.loads(t["scope"]))
+    records=[]
+    for page in pages:
+        need(isinstance(page,dict) and set(page)=={"work_id","page","image_sha256","refined","normalized_tags","search_tags_zh"},
+             "concise page requires work_id,page,image_sha256,refined,normalized_tags,search_tags_zh")
+        k=key(page);need(k in scope,"outside task scope")
+        proof=c.db.execute("SELECT sha256 FROM verified_pages WHERE round_id=? AND work_id=? AND page=?",(rid,*k)).fetchone()
+        need(proof and page["image_sha256"]==proof[0],"observed image SHA must match verified original")
+        ident={"work_id":k[0],"page":k[1],"author_id":t["author_id"],"image_sha256":proof[0]}
+        deterministic={**ident,"schema_version":"1.2","vocabulary_version":fixed["vocab"],"source_run_id":fixed["raw_run"]}
+        refined=page["refined"];need(isinstance(refined,dict),"refined object required")
+        need(all(k not in refined or refined[k]==v for k,v in deterministic.items()),"conflicting deterministic annotation field")
+        records.append({"refined":{**refined,**deterministic},
+                        "normalized":{**ident,"normalized_tags":page["normalized_tags"]},
+                        "search_zh":{**ident,"search_tags_zh":page["search_tags_zh"]}})
+    report=payload.get("report")
+    if complete and report is None:
+        # Deterministic coverage receipt, not a synthetic visual observation or quality claim.
+        report="Task "+tid+"; submitted scope: "+str(len(scope))+" pages. Visual annotations are recorded in the three page outputs."
+    return {"records":records,"report":report}
+
+
+def checkpoint(c,rid,tid,session,epoch,payload,complete,*,validate_only=False):
+    payload=annotation_payload(c,rid,tid,session,epoch,payload,complete)
     t=task(c,rid,tid,session,epoch,submitted=True)
     need(has_verification(c,rid,tid,session,epoch),"independent resource verification required")
     records=payload.get("records");need(isinstance(records,list),"records list required")
@@ -239,7 +274,10 @@ def checkpoint(c,rid,tid,session,epoch,payload,complete):
             tags=n.get("normalized_tags");need(isinstance(tags,list) and all(isinstance(x,str) and x for x in tags) and len(tags)==len(set(tags)),"invalid normalized tags")
             for name in tags:
                 m=lookup(name);need(m.get("match")=="exact" and m.get("canonical")==name and m["tag"]["category"]!=4,"noncanonical or character training tag: "+name)
-            for ch in r.get("characters",{}).values():
+            characters=r.get("characters")
+            need(isinstance(characters,dict) and all(isinstance(ch,dict) for ch in characters.values()),
+                 "characters must be an object of role objects")
+            for ch in characters.values():
                 tag=ch.get("canonical_tag")
                 if tag:
                     m=lookup(tag);need(m.get("match")=="exact" and m.get("canonical")==tag and m["tag"]["category"]==4,"invalid character tag")
@@ -248,10 +286,12 @@ def checkpoint(c,rid,tid,session,epoch,payload,complete):
                     need(tag not in tags,"role-bound copyright must stay in characters")
             for caption in (r.get("caption",""),r.get("caption_zh","")):
                 for ref in re.findall(r"\[([a-zA-Z0-9_]+)\|[^\]]+\]",caption):
-                    need(r["characters"].get(ref,{}).get("status")=="confirmed","unconfirmed caption role reference")
+                    ch=characters.get(ref,{})
+                    need(ch.get("status")=="confirmed","unconfirmed caption role reference: "+ref)
+                    need(ch.get("canonical_tag"),"dangling character reference: "+ref)
             need(isinstance(z.get("search_tags_zh"),list) and all(isinstance(x,str) for x in z["search_tags_zh"]),"invalid Chinese tags")
     finally:vocab.close()
-    return c.save(rid,tid,session,epoch,records,complete,payload.get("report"))
+    return c.save(rid,tid,session,epoch,records,complete,payload.get("report"),validate_only=validate_only)
 
 def resume(c, rid, tid, session, epoch, *, keys_only=False):
     # Keep ownership, page keys and records in the same read snapshot during concurrent saves/takeovers.

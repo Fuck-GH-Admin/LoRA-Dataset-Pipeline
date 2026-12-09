@@ -152,3 +152,17 @@ class CacheCoordinatorTests(unittest.TestCase):
             next_task = self.c.claim(RID, "replacement")
             self.assertGreater(next_task["epoch"], epoch)
             self.assertEqual(restore_cached_task.restore(*args), result)
+
+
+    def test_expired_artifact_can_use_independently_verified_original_cache(self):
+        self.add(1);self.inputs()
+        with redirect_stdout(io.StringIO()):
+            cache.run(self.c,RID,"cache-A",self.root,16,1)
+        task=self.c.claim(RID,"worker")
+        tid,epoch=task["id"],task["epoch"]
+        self.c.release(RID,tid,"worker",epoch,"artifact unavailable",unavailable=True)
+        self.c.db.execute("UPDATE verified_packages SET evidence=json_set(evidence,'$.mode','package_artifact')")
+        with patch.object(restore_cached_task,"manifest",return_value=self.packages),patch("server_cache.CACHE_ROOT",self.root):
+            receipt=restore_cached_task.restore(self.c,RID,tid,"cache-A",epoch)
+        self.assertEqual(receipt["mode"],"server_cache")
+        self.assertEqual(json.loads(self.c.db.execute("SELECT evidence FROM verified_packages").fetchone()[0])["mode"],"server_cache")
