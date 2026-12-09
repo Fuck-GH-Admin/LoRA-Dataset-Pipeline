@@ -1,0 +1,1 @@
+Four actual pages observed, all explicitly AI-generated originals. Two male portrait variants individually recorded and distinguished by title overlay. Fixed vocabulary and bilingual tags/captions. 0 inherited, 4 new, 0 remaining.
