@@ -1,0 +1,1 @@
+Observed 1 native page; source explicitly names Nachoneko. Corrected unsupported secondary character and bell tags. Cat-themed dress, paw gesture, pocket plush and sunset window lighting documented. One new page, no inherited pages.
