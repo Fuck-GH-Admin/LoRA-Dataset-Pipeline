@@ -1,0 +1,1 @@
+1/1 original visually observed. Confirmed Sakura Miku variant using explicit metadata, two model results and visible cherry ornaments/01 mark. Corrected seated-on-branch pose and spring depth-of-field composition. Exact fixed vocabulary validation. Small lower-right signature noted separately.
