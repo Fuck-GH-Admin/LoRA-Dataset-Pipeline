@@ -1,0 +1,2 @@
+# Author 34290163 — visual refinement
+Original work 103470202 p0; 1 verified and actually observed page, 0 inherited. Native view job f2c152687d8b4327a5323d4e82c7b4cb. Landscape-dominant composition, anonymous original figure, falling pose, city skyline, starry sky, luminous water and distorted reflection. Discarded unsupported swimsuit and multiple-character predictions; deprecated night_sky excluded. No large watermark. Fixed vocabulary danbooru-vocab-2026-12-03-v1.
