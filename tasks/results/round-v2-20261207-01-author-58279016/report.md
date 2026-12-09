@@ -1,0 +1,1 @@
+Slot 19: original metadata and both raw models read; actual original observed. Sakura Miku variant mapped to one character, base identity retained in tags; irrelevant model candidates removed. Spring setting, clothing, gesture and depth of field refined. Inherited 0/new 1.
