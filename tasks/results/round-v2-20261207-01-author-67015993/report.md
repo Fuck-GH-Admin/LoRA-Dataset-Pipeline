@@ -1,0 +1,1 @@
+Observed actual landscape after SHA verification. Corrected character-dominant and false sensitive predictions; preserved source Arknights copyright separately without inventing a named character. Scene-centered bilingual tags and captions include leaning ruined towers, stone arch bridge, reflections, flying craft and fog.
