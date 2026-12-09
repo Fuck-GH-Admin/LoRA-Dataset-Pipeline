@@ -1,0 +1,1 @@
+One actual verified page observed. Corrected unsupported franchise/character and sensitive candidates; annotated male subject, Valentine's tea service, decorated tiered stand, desserts, tea tins and visible artist signature. Canonical vocab checked.
