@@ -1,0 +1,1 @@
+Slot 2; author 119996243 (unagi); 1/1 page independently verified and observed via native image job f4b120e968944e2ea27c8d78d571fde6. Completed bilingual tags and captions, role mapping, fixed vocabulary validation, watermark review. Inherited 0, newly annotated 1, remaining 0. Deprecated style candidates omitted from training tags and retained as unresolved audit entries.
