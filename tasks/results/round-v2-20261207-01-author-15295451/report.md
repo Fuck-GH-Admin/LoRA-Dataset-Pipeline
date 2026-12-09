@@ -1,0 +1,1 @@
+1/1 original visually observed; Hatsune Miku confirmed by original tags and visual design; unsupported concert variant removed. Described falling pose, flowing hair, dress, roses, title and signature; retained integrated lettering rather than treating it as obstructive watermark. Fixed vocabulary checked; deprecated text and black_footwear omitted.
