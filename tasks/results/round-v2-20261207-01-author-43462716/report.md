@@ -1,0 +1,1 @@
+Observed 1/1. Corrected scenery weight; accepted source Wuthering Waves attribution and verified Lily candidate in vocabulary but did not invent per-figure identity under backlighting. Removed unsupported Homura/other franchise and relationship guesses. 0 inherited, 1 new, 0 remaining.
