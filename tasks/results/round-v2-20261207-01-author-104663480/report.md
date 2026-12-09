@@ -1,0 +1,3 @@
+# Worker visual refinement — author 104663480
+
+One in-scope page 140646272_p0 verified and observed through native image job 99bbae63b5a74220a9dbf2c8c533112a. One newly refined page, zero inherited, zero remaining. Metadata, both raw outputs and visual evidence consulted; canonical vocabulary checked. Kaguya identified by Pixiv metadata, PixAI result and distinctive visible design; Camie did not provide a matching character candidate. Warm sunset and backlit portrait foregrounded, no conspicuous watermark or explicit/graphic content observed. Unmapped amber_eyes and rim_lighting excluded from normalized tags.
