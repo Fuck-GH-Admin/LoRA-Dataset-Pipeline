@@ -1,0 +1,1 @@
+Slot 22: original metadata and both models read before verified native visual observation. Confirmed Usada Pekora and Hololive; refined red kimono, golden obi, held sandals, sparklers, waves, footprints and painterly lighting. Canonical holding_unworn_sandals resolved from alias. No exact costume variant asserted. Inherited 0/new 1.
