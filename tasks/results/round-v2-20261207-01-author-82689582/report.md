@@ -1,0 +1,1 @@
+Slot 16 / author 82689582: original SHA verified; read metadata and two raw predictions; native view 0ccb944404c04fb58ff5e2d1fc79c464 observed. Single Frieren reading while kneeling; removed unsupported boy, instrument, quill and magic candidates. Warm backlighting, stacked books and trailing leaves described. Fixed vocab checked. 0 inherited, 1 new, 0 remaining.
