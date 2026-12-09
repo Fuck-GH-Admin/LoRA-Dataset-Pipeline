@@ -1,0 +1,1 @@
+Slot 9 / author tsuiru: verified and visually observed 93466332_p0, inherited 0 newly refined 1. Resolved one character as Musicart Destiny; Cosette association recorded as evidence, not a second character. Excluded unsupported Nijisanji/VTuber guesses.
