@@ -1,0 +1,1 @@
+Slot 4, author 90890905 (Lychee), 1/1 original page SHA verified and actually observed. Hatsune Miku/VOCALOID confirmed from source, both models, visual evidence and fixed vocabulary. Character identity separated from general tags with explicit bilingual c1 references. Small corner signature is not a prominent watermark. View job eae4d07b3b6949e0b1c21ceb704c106f.
