@@ -1,0 +1,1 @@
+Actually observed three verified original works 81181095/0, 93892674/0 and 95498997/0. Individually refined angel and Mont Blanc spoon scene, cold-air breath and plaid shawl, and snowy striped-scarf portrait. All original characters, no unsupported named franchise. Fixed vocabulary and original SHA checked. Three new pages, no inherited pages.
