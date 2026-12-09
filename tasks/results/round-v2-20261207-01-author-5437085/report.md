@@ -1,0 +1,1 @@
+Observed one native page. Original source and visible SENDAI STATION lettering confirm location. Rejected Camie idolmaster character guess; scenery dominates. Recorded two unnamed foreground girls, city architecture, pedestrian deck, flock of birds, taxis, residual snow, drink cups. One new page.
