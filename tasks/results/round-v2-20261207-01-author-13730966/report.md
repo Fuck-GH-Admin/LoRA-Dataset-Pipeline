@@ -1,0 +1,1 @@
+1/1 original visually observed. Corrected false character/copyright guesses from Camie; no humans, commuter train on steel railway bridge, overhead wires, spring cherry blossoms and bright sky. Verified fixed vocabulary and small signature.
