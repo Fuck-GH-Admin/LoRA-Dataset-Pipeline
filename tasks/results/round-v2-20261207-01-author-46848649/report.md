@@ -1,0 +1,2 @@
+# ゆもらん (46848649) — visual refinement
+Round round-v2-20261207-01; session worker-20261210-0333-085e054f; slot 4; epoch 1. Page 94354089:0 independently resource-verified and actually observed through native view job cd753851bd6840149ecbfd76d40024d2. Inherited 0, new 1, remaining 0. Dog-eared original girl holding a cat plush; rejected cat-girl and live-cat predictions. Minor artist signature not an overlay watermark. Title Umi retained as an unconfirmed name candidate. Bilingual annotations and fixed vocabulary verified.
