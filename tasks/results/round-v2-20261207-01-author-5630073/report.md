@@ -1,0 +1,1 @@
+Actually observed verified page 132196255/0. Confirmed Cartethyia/Wuthering Waves identity, source-declared AI-generated status, cyan luminous sword, dynamic cape and concentric magical rings; removed unsupported competing copyright and weapon guesses. One new page.
