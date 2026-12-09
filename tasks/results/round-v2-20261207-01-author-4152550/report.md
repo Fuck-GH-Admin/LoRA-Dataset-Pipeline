@@ -1,0 +1,1 @@
+Slot 6, author 4152550 (米っち): two independently verified and visually observed pages, 32879791_p0 and 33770026_p0. Native jobs 714c75dc54e04865b99f1c06bde3e522 and 838efdb45c0744e483481502928e3f64. Bilingual refinement, fixed vocabulary, role-specific character references, scene weighting and watermark checks. Inherited 0, new 2, remaining 0.
