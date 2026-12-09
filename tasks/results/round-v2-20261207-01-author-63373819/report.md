@@ -1,0 +1,1 @@
+Native image view b8969979ef5b42478b42f92921553aaa, exact source SHA; metadata and both raw models read. Everyday nonsexual stairwell scene. Original unnamed character; Blue Archive source tags retained, no unsupported identity. Architecture/light dominant composition; subtle integrated signatures noted separately. Original is page-level copyright, not a role-bound franchise.
