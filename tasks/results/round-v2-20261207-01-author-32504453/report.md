@@ -1,0 +1,1 @@
+Actually observed native image 93219257b0084816b57ee6de791e667a and exact source SHA. Reviewed source and both raw models before observation. Unnamed lilac portrait, conflicting identity guesses rejected without asserting an unsupported copyright; flower-like overlay distinguished from actual flower accessory. No visible watermark.
