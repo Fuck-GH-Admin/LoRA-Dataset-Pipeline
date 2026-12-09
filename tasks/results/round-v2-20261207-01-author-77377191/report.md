@@ -1,0 +1,1 @@
+Both source pages independently SHA-verified and observed. Confirmed Hu Tao, Qiqi and Boo Tao. Page zero square crop with Chinese New Year lettering; page one taller wider costume/lantern scene without prominent lettering. No inferred or unobserved pages. Deprecated headwear color candidate not normalized.
