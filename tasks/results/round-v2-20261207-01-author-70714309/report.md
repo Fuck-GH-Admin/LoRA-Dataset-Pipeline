@@ -1,0 +1,1 @@
+Actual observation of 99913456 p0 via native view 39714d2ebf434097a22d840f1bebf086 after independent verified SHA. Confirmed Anya Forger and school uniform, corrected unsupported age-up and expression candidates, annotated nonsexual portrait, background circles and border. No large watermark. 0 inherited, 1 new, 0 remaining.
