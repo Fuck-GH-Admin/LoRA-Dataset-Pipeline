@@ -1,0 +1,1 @@
+Author 85844088, slot 4 epoch 1. Independently verified complete cache package, observed work 120367803 p0 native image and matched original SHA. Inherited 0, new 1, remaining 0. Creature-led dual-subject composition; Wuthering Waves identity corrected, Jinhsi and Jue explicitly mapped, both captions and tags validated, small signature distinguished from major watermark.
