@@ -1,0 +1,1 @@
+Author 12555106: observed actual original; scenery dominant, small seated original character secondary; Gothic arcade, overgrowth, pixel art and lighting confirmed. Distant silhouette and luminous shape left unidentified. Bottom commission/do-not-use notice recorded; no substantial visual obstruction. Inherited 0, newly annotated 1, remaining 0.
