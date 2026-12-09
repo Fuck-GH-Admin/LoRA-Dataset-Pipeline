@@ -1,0 +1,1 @@
+Slot 7, author 54867079 (HKcutie): 2/2 independently verified and visually observed, native jobs 3eff3ea13231439aa91a4b0be7809a5a and 07baf36f935343439d7cec2cd0ea7174. Both scenery-dominant; conflicting weak named-character candidates omitted. Small corner signatures noted separately. Inherited 0, new 2, remaining 0.
