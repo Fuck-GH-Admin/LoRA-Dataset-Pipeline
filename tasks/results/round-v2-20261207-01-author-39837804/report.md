@@ -1,0 +1,1 @@
+1/1 observed. Both model Alice Margatroid/Touhou candidates rejected based on explicit artwork lettering, source caption and visual details. Two separate confirmed identities in split portrait, no forced person-count tag. 0 inherited, 1 new, 0 remaining.
