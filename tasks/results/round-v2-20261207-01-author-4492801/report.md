@@ -1,0 +1,1 @@
+All four source pages and dual raw models reviewed; four actual native views with exact source hashes. Source original scenery; first page has a tiny unidentified silhouetted person, other three are unoccupied landscapes. Removed unsupported Touhou, named character and human predictions; described distinct settings and lighting. Small unobtrusive signatures noted separately.
