@@ -1,0 +1,1 @@
+Slot 21 / author 14538670: original SHA verified, metadata and both raw models read, native view 9e6d71b1af524aa286274a09c2b2c56e observed. Rem confirmed; neutral character, costume, gesture and scene annotations, no explicit content. Fixed vocab checked. 0 inherited, 1 new, 0 remaining.
