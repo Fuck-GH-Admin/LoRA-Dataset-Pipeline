@@ -1,0 +1,1 @@
+Both pages visually inspected. Page 0 is character fan illustration; page 1 is explicitly indicated photographic reference, not same character; no identity inferred for photographed person. Both retain separate scene and medium descriptions. Fixed vocabulary checked.
