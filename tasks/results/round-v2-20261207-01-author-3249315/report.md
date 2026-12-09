@@ -1,0 +1,1 @@
+One real original page inspected through native view job 8aced37ec61c477584d1db9d9a422353, bound to original SHA256 7902c0880edc8df9dc838d005e9f5de84112c627f28b209f825587c8263dc516. Reviewed Pixiv metadata and both raw models; original identity supported, rejected unsupported Asakura Toru/Idolmaster candidate. Visible signature recorded. Inherited 0, new 1, remaining 0.
