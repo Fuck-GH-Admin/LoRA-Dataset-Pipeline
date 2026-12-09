@@ -1,0 +1,1 @@
+实际观察 2 页，继承 0，新增 2，剩余 0。缓存验证 Job 79e00fdb5971473d8dd27514a8edbd9f；原图视图 Job 5a50856373cb4e1d83eed6ba1f56fb0a、62edbd0ee3c04891a74cbe8f837c8508；词表 Job d4101a6b8c1d499ab755cb7796cb0b3d。根据作者原始说明、PixAI 与两页原图确认星街彗星及 Hololive，删除 Camie 错误版权。区分独立人物插画与演出应援广告版式；p0 二维码及署名作为水印独立记录，p1 演出日期与标题作为版式正文而非水印。poster 为废弃未映射，仅使用有效 advertisement 标签。
