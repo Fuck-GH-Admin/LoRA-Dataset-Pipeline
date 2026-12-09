@@ -1,0 +1,1 @@
+2/2 observed and refined. Seeker: unnamed original astronaut, mechanical cat-ear helmet rather than biological ears, space and floral composition. KAF: confirmed illustrated avatar via source, raw models and official copyright line; coat rather than kimono, reclining on white with roses. 0 inherited, 2 new, 0 remaining.
