@@ -1,0 +1,1 @@
+Both original pages directly observed after resource verification, checked against Pixiv and both models and fixed vocabulary. Page 134541180:0 has explicit no-AI-training/no-reupload notice recorded separately.
