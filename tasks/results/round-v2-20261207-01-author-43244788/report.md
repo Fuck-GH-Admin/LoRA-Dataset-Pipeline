@@ -1,0 +1,1 @@
+Verified and viewed 92521072_p0 via native image job 5967b3a623184e3dbc5ddc54d9a41398. Confirmed Rosmontis and Arknights, corrected sitting pose and large equipment; added crystals, cracked ground and directional light; excluded unobserved blood and hammer predictions.
