@@ -1,0 +1,1 @@
+Slot 10 hiyori, one independently observed SHA-verified page. Castorice identity confirmed by metadata and visible design; source explicitly marks AI-generated, preserved as source metadata rather than inferred from style. Purple/white flower dress and butterfly composition annotated. No visible watermark or explicit content.
