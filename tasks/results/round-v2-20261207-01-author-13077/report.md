@@ -1,0 +1,1 @@
+Verified and actually viewed 1719875_p0 via native image job c55b9c641dfa47f3ad3943a03a0f57ff. Corrected Camie false human, character, weapon and Vocaloid predictions; no humans, empty character mapping, scenery focus; Tokyo Tower confirmed by original Pixiv metadata and image. Normalized tokyo_(city) alias to tokyo, omitted deprecated night_sky and used night+sky.
