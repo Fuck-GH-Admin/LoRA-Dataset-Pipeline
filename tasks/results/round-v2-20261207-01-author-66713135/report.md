@@ -1,0 +1,1 @@
+Slot 14 MiaoMiao, one independently observed SHA-verified page. Author names original character 苏侧柏; verified original name retained, canonical tag unresolved. First submit rejected dangling role reference because canonical ID is absent; removed role refs and retained name evidence in characters, no bypass. Stylized blood marks without graphic injury. No visible watermark.
