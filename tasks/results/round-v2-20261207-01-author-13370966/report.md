@@ -1,0 +1,1 @@
+One original page visually observed after metadata and both models. Unknown identity rather than unsupported franchise. Chinese-inspired costume, flowers, dynamic diagonal lighting; conspicuous commission sample watermark recorded separately. Fixed vocabulary checked.
