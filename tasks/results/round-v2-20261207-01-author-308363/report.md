@@ -1,0 +1,1 @@
+十矢 (308363), 36536114 p0: one independently verified original actually observed, bilingual refinement complete. Rejected unsupported Touhou character/copyright and blood/swimsuit predictions; scenery dominant, original anonymous secondary character. View 30dac2be1e4f42ce89ebe9a9d1021494. Zero inherited, one new.
