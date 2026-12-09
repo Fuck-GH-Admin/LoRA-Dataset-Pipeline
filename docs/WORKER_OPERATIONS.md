@@ -11,25 +11,29 @@
 | prepare-next --round ROUND --session SESSION --slot SLOT --source server-cache | 认领或重放一项，恢复页键、读取计划/输入、独立核验缓存资源并返回当前状态。 |
 | prepare-task --round ROUND --task TASK --session SESSION --epoch EPOCH | 恢复已拥有任务，不另行认领。 |
 | save-page --round ROUND --task TASK --session SESSION --epoch EPOCH | 从 stdin 保存新记录，可加 --view-job JOB 回收对应原生视图，可加 --submit 完成提交。 |
-| finish-next --round ROUND --task TASK --session SESSION --epoch EPOCH --next-slot SLOT --source server-cache | 从 stdin 提交剩余记录、确认归档，然后领取并准备下一 slot。已提交时可用 --submitted，不读取 stdin。 |
+| finish-current --round ROUND --task TASK --session SESSION --epoch EPOCH | 提交或确认当前任务已提交，回收指定视图并归档当前 slot；**不会领取下一项**。已提交时可用 --submitted，不读取 stdin。 |
+| finish-next --round ROUND --task TASK --session SESSION --epoch EPOCH --next-slot SLOT --source server-cache | 旧版兼容组合：提交、归档，然后领取并准备下一 slot。新 Worker 正常循环不要使用它。 |
 
-prepare-next 与 finish-next 的 --source 可选 server-cache、artifact、any，应与实际客户端能力一致。只有全部包均为 server_cache 的任务才在组合入口内执行服务器独立核验；Artifact 或混合任务返回 needs_client_verification，继续既有真实资源取回、验证、resource-verified 流程。已有当前 epoch 的独立验证凭据时不会重复验证或回退标注阶段。对大量输入可加 --no-inputs，再用 inputs --work WORK 按作品读取。它不免除阅读实际 metadata 和双模型原始结果的职责。
+prepare-next 与旧版兼容 finish-next 的 --source 可选 server-cache、artifact、any，应与实际客户端能力一致。finish-current 不接收资源来源参数，因为它只处理当前已拥有的任务。只有全部包均为 server_cache 的任务才在组合入口内执行服务器独立核验；Artifact 或混合任务返回 needs_client_verification，继续既有真实资源取回、验证、resource-verified 流程。已有当前 epoch 的独立验证凭据时不会重复验证或回退标注阶段。对大量输入可加 --no-inputs，再用 inputs --work WORK 按作品读取。它不免除阅读实际 metadata 和双模型原始结果的职责。
 
-组合入口返回一个 JSON 对象。外层 status=ok 指本次组合调用成功；result.status、result.next_action 与 before/after 是业务状态，不等于整个会话完成。result.claim 提供当前身份，result.resume 提供已保存和剩余页键，result.plan 是资源计划，result.inputs 是实际粗标及元数据，result.verification 是验证回执。只有 actual claim.reason=no_claimable_task 才是空池终态；finish-next 的下一项回执位于 result.next.claim。旧单项命令的返回结构不变。
+组合入口返回一个 JSON 对象。外层 status=ok 指本次组合调用成功；result.status、result.next_action 与 before/after 是业务状态，不等于整个会话完成。result.claim 提供当前身份，result.resume 提供已保存和剩余页键，result.plan 是资源计划，result.inputs 是实际粗标及元数据，result.verification 是验证回执。只有 actual claim.reason=no_claimable_task 才是空池终态；finish-next 的下一项回执位于 result.next.claim。finish-current 的 result.next_action=claim_next 表示当前任务已归档、当前会话没有预领下一项；这不是空池终态。旧单项命令的返回结构不变。
 
 ## 保存、归档与原图证据
 
 观察图片仍使用既有 worker_cache_chat.py view 和 MCP image_output；不能用渲染、回收、资源哈希或模拟结果代替模型真实观察。遇到明确的安全检查拒绝，遵从结果，不更换路径获取同一被拒图像。
 
-save-page 的 stdin 和原 checkpoint 相同：对象含 records 数组，每项是原有 refined、normalized、search_zh 三记录。只提交真实已观察的新增记录。需要最终提交时带实际 report；已有全部检查点则 records 可为空。最后一页可直接用 finish-next 保存并提交，不必再重传旧页。可重复提供 --view-job 进行已交付图像的精确回收，也可单独及时 ack-view，尤其在磁盘压力下。不要等待整份任务结束才释放所有临时图片。
+save-page 的 stdin 和原 checkpoint 相同：对象含 records 数组，每项是原有 refined、normalized、search_zh 三记录。只提交真实已观察的新增记录。需要最终提交时带实际 report；已有全部检查点则 records 可为空。最后一页可直接用 finish-current 保存并提交，不必再重传旧页；它只归档当前任务，不会预领下一项。可重复提供 --view-job 进行已交付图像的精确回收，也可单独及时 ack-view，尤其在磁盘压力下。不要等待整份任务结束才释放所有临时图片。
 
-finish-next 按保存/确认提交、视图回收（若指定）、原 GitHub 归档校验及确认、下一 slot 认领/准备的顺序执行。跨 SQLite 与 GitHub 的过程不是一个全局事务。若当前作者尚有其他未提交分任务，原 archive 返回 submitted_waiting_for_full_author，确认本 slot 的归档责任后才允许续领。真实作者级归档仍要求全覆盖及远端读回验证。
+正常连续执行使用 finish-current：它按保存/确认提交、视图回收（若指定）、原 GitHub 归档校验及确认的顺序执行，然后返回 next_action=claim_next。Worker 应在自己准备好观察下一项时，再单独调用 prepare-next --slot NEXT_SLOT。这样即使模型在当前任务归档后结束，也不会把下一项锁在无人持有的会话里。
+
+finish-next 保留给已经开始的旧版会话及明确需要一次性完成“归档+预领”的恢复流程；不要把它作为新 Worker 的常规循环接口。跨 SQLite 与 GitHub 的过程不是一个全局事务。若当前作者尚有其他未提交分任务，archive 返回 submitted_waiting_for_full_author，表示当前 slot 的归档责任已确认；真实作者级归档仍要求全覆盖及远端读回验证。
 
 失败时返回非零退出码和 status=partial_error，steps 给出已完成步骤/错误阶段，after 是当前会话状态。部分业务步骤可能已经提交成功。先检查原 Job 的完整结果以及 session-state，再选择：
 - 领取成功但准备失败：使用原 slot 的 prepare-next 或原身份的 prepare-task。
 - 保存成功但回收失败：重放原 save-page 或按原 view job 单独回收。
-- 已提交但归档失败：重试归档，或用同一 task/epoch/next-slot 的 finish-next --submitted；不得盲目创建重复的 GitHub 写请求。
-- 已归档且下一项已领取：按 after 中实际 slot/task/epoch 恢复下一项；不要重新领取另一项来掩盖状态。
+- 已提交但归档失败：用同一 task/epoch 的 finish-current --submitted 重试；旧版会话若已经预领下一项，则沿用原 task/epoch/next-slot 的 finish-next --submitted。不得盲目创建重复的 GitHub 写请求。
+- 已归档但尚未领取下一项：按原 session-state 的 slot 计算下一 slot，再调用 prepare-next；不要创建新 session。
+- 旧版流程已归档且下一项已领取：按 after 中实际 slot/task/epoch 恢复下一项；不要重新领取另一项来掩盖状态。
 - 被接管或租约失效：停止旧 epoch 写入，按已有释放/接管机制恢复。
 
 会话停止、局部释放、人工复核及 Artifact 路径继续遵循角色契约；组合入口不改变这些状态机规则。
@@ -43,6 +47,9 @@ finish-next 按保存/确认提交、视图回收（若指定）、原 GitHub �
 只读入口：
 
     python3 scripts/worker_performance.py --round ROUND --session SESSION --summary
+    python3 scripts/session_audit.py --round ROUND --session SESSION
+
+session_audit 默认把 30 分钟没有任何 Worker 审计活动、但租约仍有效的任务标记为 stale_*，并报告 inactive_seconds。可用 --stale-after-seconds 调整阈值。stale 只是失联风险提示，不证明模型已经停止，也不会释放或接管租约；实际接管仍遵循租约到期和 epoch fencing。
 
 省略 --summary 可取得逐操作、逐隧道 Job 的记录。新组合操作持久化 started/finished 尝试回执、步骤耗时、状态变化及错误类型，不保存标注文本或原始输入。无 finished 回执表示尚无完成证据，可能仍在执行，不能直接判定客户端死机。可同时用 session_audit.py 及原 Job 状态核对。性能报告只关联保留的、命令中明确包含 round/session 的 Worker CLI Job；未记录的工具往返、真实看图时间和模型推理不能由服务器推断。
 

@@ -186,6 +186,75 @@ class WorkerOpsTests(unittest.TestCase):
             self.assertEqual(out["resume"]["remaining"],new["remaining"])
             self.assertEqual(out["resume"]["completed"],new["completed"])
 
+    def test_finish_current_archives_without_preclaiming_next(self):
+        with Lab() as l:
+            cur=self.prepare(l); claim=cur["claim"]
+            records=[]; jobs=[]
+            for key in cur["resume"]["remaining"]:
+                view,b=self.fixture_page(l,claim,key)
+                records.append(b); jobs.append(view["job_id"])
+            args=[*self.task_args(claim)]
+            for job in jobs:
+                args.extend(["--view-job",job])
+            out=self.cli(l,"finish-current",*args,payload={"records":records,"report":REPORT})["result"]
+            self.assertEqual(out["archive"]["status"],"archived")
+            self.assertEqual(out["next_action"],"claim_next")
+            state=l.c.session_state(RID,SESSION)
+            self.assertEqual((state["slot"],state["status"],state["has_active_lease"]),(1,"submitted",False))
+            self.assertEqual(l.c.db.execute("SELECT count(*) FROM worker_batch_slots WHERE session=?",(SESSION,)).fetchone()[0],1)
+            l.acknowledged.update(jobs)
+            next_task=worker.claim_next(l.c,RID,"replacement-session",1,True,include_artifacts=False)
+            self.assertNotEqual(next_task["id"],claim["id"])
+            self.assertEqual(next_task["epoch"],1)
+
+    def test_finish_current_then_prepare_next_reaches_terminal_with_same_export(self):
+        baseline=run_case()
+        with Lab() as l:
+            slot=1
+            current=self.prepare(l,slot)
+            while "id" in current["claim"]:
+                claim=current["claim"]
+                remaining=current["resume"]["remaining"]
+                for index,key in enumerate(remaining):
+                    view,b=self.fixture_page(l,claim,key)
+                    args=self.task_args(claim)
+                    if index == len(remaining)-1:
+                        result=self.cli(l,"finish-current",*args,"--view-job",view["job_id"],
+                                        payload={"records":[b],"report":REPORT})["result"]
+                        self.assertEqual(result["archive"]["status"],"archived")
+                    else:
+                        self.cli(l,"save-page",*args,"--view-job",view["job_id"],payload={"records":[b]})
+                    l.acknowledged.add(view["job_id"])
+                slot += 1
+                current=self.cli(l,"prepare-next","--source","server-cache","--slot",slot)["result"]
+            self.assertEqual(current["claim"]["reason"],"no_claimable_task")
+            self.assertEqual(l.finish_result()["hashes"],baseline["hashes"])
+
+    def test_finish_current_archive_retry_does_not_duplicate_remote_write(self):
+        with Lab() as l:
+            cur=self.prepare(l); claim=cur["claim"]
+            records=[]; jobs=[]
+            for key in cur["resume"]["remaining"]:
+                view,b=self.fixture_page(l,claim,key)
+                records.append(b); jobs.append(view["job_id"])
+            args=[*self.task_args(claim)]
+            for job in jobs:
+                args.extend(["--view-job",job])
+            l.git.fail_after_ref=True
+            out=self.cli(l,"finish-current",*args,payload={"records":records,"report":REPORT},code=1)
+            self.assertEqual(out["steps"][-1]["step"],"archive")
+            self.assertEqual(out["after"]["task_status"],"submitted")
+            self.assertFalse(out["after"]["archive_handled"])
+            head=l.git.head()
+            retry=self.cli(l,"finish-current",*self.task_args(claim),"--submitted")["result"]
+            self.assertEqual(retry["archive"]["status"],"archived")
+            self.assertEqual(retry["next_action"],"claim_next")
+            self.assertEqual(l.git.head(),head)
+            self.assertEqual(l.git.counts["PATCH"],1)
+            state=l.c.session_state(RID,SESSION)
+            self.assertFalse(state["has_active_lease"])
+            self.assertEqual(l.c.db.execute("SELECT count(*) FROM worker_batch_slots WHERE session=?",(SESSION,)).fetchone()[0],1)
+
     def test_no_claimable_is_real_terminal_and_replayable(self):
         with Lab() as l:
             result=self.cli(l,"prepare-next","--source","artifact","--slot",1)["result"]

@@ -40,6 +40,30 @@ class SessionAuditTests(unittest.TestCase):
     def test_valid_terminal_receipt(self):
         self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,NULL,NULL,0,0,'no_claimable_task')")
         self.assertEqual(audit_worker(self.db,'r','w',100)['classification'],'normal_terminal')
+    def test_stale_resource_verified_no_view_is_not_reported_as_active(self):
+        self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
+        self.db.execute("INSERT INTO tasks VALUES('t',7,'running','visual_refinement','w',200,'{\"pages\":[[101,0]]}')")
+        self.db.execute("INSERT INTO events VALUES(1,40,'r','w','worker_resource_verified','t','{}')")
+        result=audit_worker(self.db,'r','w',100,30)
+        self.assertEqual(result['classification'],'stale_resource_verified_no_view')
+        self.assertEqual(result['inactive_seconds'],60)
+
+    def test_stale_viewed_task_is_distinguished_from_fresh_active_task(self):
+        self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
+        self.db.execute("INSERT INTO tasks VALUES('t',7,'running','visual_refinement','w',200,'{\"pages\":[[101,0]]}')")
+        self.db.execute("INSERT INTO events VALUES(1,50,'r','w','worker_cache_view','t','{}')")
+        self.assertEqual(audit_worker(self.db,'r','w',100,30)['classification'],'stale_mid_task')
+        self.assertEqual(audit_worker(self.db,'r','w',100,60)['classification'],'active_task')
+
+    def test_stale_claimed_task_is_reported_without_stealing_lease(self):
+        self.db.execute("INSERT INTO worker_batch_slots VALUES('r','w',1,'t',1,1,0,NULL)")
+        self.db.execute("INSERT INTO tasks VALUES('t',7,'claimed','claimed','w',200,'{\"pages\":[[101,0]]}')")
+        self.db.execute("INSERT INTO events VALUES(1,40,'r','w','claim','t','{}')")
+        result=audit_worker(self.db,'r','w',100,30)
+        self.assertEqual(result['classification'],'stale_claimed_no_resume')
+        self.assertEqual(result['inactive_seconds'],60)
+        self.assertEqual(self.db.execute("SELECT lease FROM tasks WHERE id='t'").fetchone()[0],200)
+
     def test_old_coordinator_history_is_not_recent_interruption(self):
         self.db.execute("INSERT INTO coordinator_plans VALUES('r','c','op','{}')")
         self.db.execute("INSERT INTO events VALUES(1,1,'r','c','publish','1','{}')")
