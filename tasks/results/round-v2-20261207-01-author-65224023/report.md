@@ -1,0 +1,1 @@
+作者 65224023，实际原生图像观察完成 96059424_p0 单页；原包、页 SHA、元数据及双粗标已读取并核验。确认无人原创风景，排除 Camie 的 1girl、kirisame_marisa、touhou 等误报；突出星空、巨月、星云、镜面水体及树木剪影。弃用 night_sky，reflective_water 规范化为 reflective_liquid。中英文 Caption、标签、空角色字典与无大面积水印结论均来自实际图像；无 R18/R18G。固定词表验证，无继承页。
