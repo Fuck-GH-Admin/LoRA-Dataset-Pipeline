@@ -1,0 +1,1 @@
+1/1 page observed. Hikari from Arcaea identified using explicit source tags and visible eye lettering; corrected raw identity and crying candidates. Bilingual annotations and pinned vocabulary checked.
