@@ -1,0 +1,1 @@
+Visually refined verified original page 138242127/0. Corrected franchise guesses, brown neckerchief and tearful expression; preserved strong rooftop cloudscape as secondary context. One newly observed and annotated page, no inherited pages.
