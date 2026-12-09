@@ -1,0 +1,2 @@
+# Author 7280222 — visual refinement
+Original work 110087876 p0; 1 verified and actually observed page, 0 inherited. Cache archive and image SHA verified through current lease. Native view job 8505a71546a7412295b0794c0c63384e. Corrected false multi-person, wings and Fate predictions; confirmed Seele Vollerei (Herrscher of Rebirth), deer, forest and water composition. Fixed vocabulary danbooru-vocab-2026-12-03-v1. No large watermark observed.
