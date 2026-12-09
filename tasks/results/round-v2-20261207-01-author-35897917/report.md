@@ -1,0 +1,1 @@
+Verified and actually viewed 96156345_p0. Identified original konpeito candy personification with cat ears, witch hat, geometric star lantern, glass candy jar and tail bow; preserved artist signature; excluded unsupported virtual-youtuber and franchise identities. Fixed vocabulary validated.
