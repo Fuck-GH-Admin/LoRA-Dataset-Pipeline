@@ -1,0 +1,1 @@
+Slot 21: original metadata and both model outputs read, native original observed. Castorice and Honkai: Star Rail verified from original tags and visual design; removed incorrect Vocaloid/Touhou guesses. Preserved character role, floral sweep, glowing butterflies, star-speckled space and depth. Inherited 0/new 1.
