@@ -1,0 +1,1 @@
+Four actual native views after independent verification; metadata and both raw models reviewed; all four have explicit source AI-generated tags. Rosmontis confirmed on one page; three unresolved identities. Fixed vocabulary resolved per page with unmatched candidates audited.
