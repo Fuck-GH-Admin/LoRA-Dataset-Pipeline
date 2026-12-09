@@ -1,0 +1,3 @@
+# Worker visual refinement
+
+Author 109294397 (みたらし), slot 2, epoch 1. Cached source verified and original image 142273266 p0 observed via native view job fd072fe8945348c2b72e7a3d51ccb730. Inherited 0, newly annotated 1, remaining 0. Original character according to the author metadata and actual image. Rejected unsupported Arknights, Vocaloid, Miku, horns, insect wings and literal halo; retained visible cyan/black hair, red pupils, shoulder-baring garment, abstract arcs and painterly contrast. All normalized tags resolved exactly in fixed vocabulary. No large watermark or explicit content observed.
