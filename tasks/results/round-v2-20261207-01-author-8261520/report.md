@@ -1,0 +1,1 @@
+yeurei (8261520), 117849894 p0: verified native page actually observed, bilingual annotation complete; Aventurine confirmed from metadata, visual design and both raw models. Cropped peripheral hands left unidentified; corrected false microphone, mirror, female predictions. Small signature not covering watermark. View b96badb170464e4c80113dc60e3f6321. Inherited 0, new 1.
