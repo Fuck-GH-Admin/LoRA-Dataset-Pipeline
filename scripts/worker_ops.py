@@ -196,10 +196,51 @@ def save(op, tid, epoch, payload, *, complete=False, jobs=()):
             "next_action": "archive" if saved["status"] == "submitted" else "observe_remaining"}
 
 
+def validate_current_slot(op, tid, epoch):
+    c, rid, session = op.c, op.rid, op.session
+    with c.snapshot():
+        c.active(rid)
+        c.assert_session_open(rid, session)
+        require(c._continuous_session(rid, session),
+                "finish-current requires continuous claim-next session")
+        row = c.db.execute("""SELECT slot,task_id,epoch FROM worker_batch_slots
+                              WHERE round_id=? AND session=? ORDER BY slot DESC LIMIT 1""",
+                           (rid, session)).fetchone()
+        require(row is not None and row["task_id"] == tid and row["epoch"] == epoch,
+                "current slot/task/epoch mismatch; query session-state")
+    return row["slot"]
+
+
+def finalize_current(op, tid, epoch, payload=None, *, submitted=False, jobs=()):
+    c, rid, session = op.c, op.rid, op.session
+    require(submitted == (payload is None), "use payload or --submitted, not both")
+    if submitted:
+        current = op.step("confirm_submission",
+                          lambda: worker.resume(c, rid, tid, session, epoch, keys_only=True), progress)
+        require(current["status"] == "submitted",
+                "--submitted requires an actual completed submission")
+        saved = {"status": "submitted", "save": current,
+                 "acks": ack_jobs(op, tid, epoch, jobs)}
+    else:
+        saved = save(op, tid, epoch, payload, complete=True, jobs=jobs)
+    archived = op.step("archive", lambda: worker.archive(c, rid, tid, session, epoch), summary)
+    require(archived["status"] in ("archived", "submitted_waiting_for_full_author"),
+            "archive not confirmed; do not claim another task")
+    return saved, archived
+
+
+def finish_current(op, tid, epoch, payload=None, *, submitted=False, jobs=()):
+    """Submit and archive only the current slot; never preclaim the next task."""
+    validate_current_slot(op, tid, epoch)
+    saved, archived = finalize_current(op, tid, epoch, payload,
+                                       submitted=submitted, jobs=jobs)
+    return {"status": archived["status"], "previous": saved, "archive": archived,
+            "next_action": "claim_next"}
+
+
 def finish_next(op, tid, epoch, next_slot, source, payload=None, *, submitted=False, jobs=(), include_inputs=True):
     c, rid, session = op.c, op.rid, op.session
     require(type(next_slot) is int and next_slot >= 2, "next slot must follow current slot")
-    require(submitted == (payload is None), "use payload or --submitted, not both")
     with c.snapshot():
         c.active(rid)
         c.assert_session_open(rid, session)
@@ -212,19 +253,11 @@ def finish_next(op, tid, epoch, next_slot, source, payload=None, *, submitted=Fa
         require(previous is not None and previous["task_id"] == tid and previous["epoch"] == epoch,
                 "previous slot/task/epoch mismatch")
         require(latest in (next_slot-1, next_slot), "stale finish-next; query session-state")
-    if submitted:
-        current = op.step("confirm_submission", lambda: worker.resume(c, rid, tid, session, epoch, keys_only=True), progress)
-        require(current["status"] == "submitted", "--submitted requires an actual completed submission")
-        saved = {"status": "submitted", "save": current, "acks": ack_jobs(op, tid, epoch, jobs)}
-    else:
-        saved = save(op, tid, epoch, payload, complete=True, jobs=jobs)
-    archived = op.step("archive", lambda: worker.archive(c, rid, tid, session, epoch), summary)
-    require(archived["status"] in ("archived", "submitted_waiting_for_full_author"),
-            "archive not confirmed; do not claim next slot")
+    saved, archived = finalize_current(op, tid, epoch, payload,
+                                       submitted=submitted, jobs=jobs)
     nxt = claim_prepare(op, next_slot, source, include_inputs)
     return {"status": nxt["status"], "previous": saved, "archive": archived, "next": nxt,
             "next_action": nxt.get("next_action")}
-
 
 def add_parsers(sub):
     def common(q):
@@ -244,13 +277,17 @@ def add_parsers(sub):
     q = sub.add_parser("save-page", help="save new records, optionally submit, then acknowledge native view jobs")
     assigned(q); q.add_argument("--submit", action="store_true")
     q.add_argument("--view-job", action="append", default=[])
-    q = sub.add_parser("finish-next", help="submit or confirm submitted, archive, then claim/prepare next slot")
+    q = sub.add_parser("finish-current", help="submit or confirm submitted and archive only the current task")
+    assigned(q)
+    q.add_argument("--submitted", action="store_true", help="already submitted; do not read stdin or rewrite records")
+    q.add_argument("--view-job", action="append", default=[])
+    q = sub.add_parser("finish-next", help="legacy composite: archive current, then claim/prepare next slot")
     assigned(q); sources(q); q.add_argument("--next-slot", type=int, required=True)
     q.add_argument("--submitted", action="store_true", help="already submitted; do not read stdin or rewrite records")
     q.add_argument("--view-job", action="append", default=[])
 
 
-COMMANDS = ("prepare-next", "prepare-task", "save-page", "finish-next")
+COMMANDS = ("prepare-next", "prepare-task", "save-page", "finish-current", "finish-next")
 
 
 def dispatch(c, a):
@@ -265,6 +302,10 @@ def dispatch(c, a):
         return op.run(lambda o: prepare(o, a.task, a.epoch, include_inputs=not a.no_inputs))
     if a.command == "save-page":
         return op.run(lambda o: save(o, a.task, a.epoch, worker.read_input(), complete=a.submit, jobs=a.view_job))
+    if a.command == "finish-current":
+        return op.run(lambda o: finish_current(o, a.task, a.epoch,
+                      None if a.submitted else worker.read_input(), submitted=a.submitted,
+                      jobs=a.view_job))
     return op.run(lambda o: finish_next(o, a.task, a.epoch, a.next_slot, a.source,
                   None if a.submitted else worker.read_input(), submitted=a.submitted,
                   jobs=a.view_job, include_inputs=not a.no_inputs))

@@ -15,11 +15,14 @@
 - CLI：`python3 scripts/worker_v2_cli.py`
 - 使用已连接的 Bash-MCP-Tunnel。ROUND、SESSION、SLOT、TASK、EPOCH 和原始 job_id 必须在同一会话内连续沿用；断线或上下文压缩时先查 `session-state` 和原 job，再决定恢复方式。
 - GitHub Artifact 与服务器缓存均是合法资源来源。根据本会话实际可用能力，自主选择可行来源；不得因为偏好某一种来源而拒绝已发布任务。
-- 工具使用说明见 [会话工具交接说明](../docs/SESSION_TOOL_HANDOFF.md) 和 [聊天工具工作流](../docs/CHAT_TOOL_WORKFLOW.md)；[Worker 组合操作与恢复](../docs/WORKER_OPERATIONS.md) 提供可选的 prepare-next、prepare-task、save-page、finish-next 及性能审计入口。按真实资源来源和当前状态优先使用能减少往返的组合接口，原单项命令仍可用于恢复。
+- 工具使用说明见 [会话工具交接说明](../docs/SESSION_TOOL_HANDOFF.md) 和 [聊天工具工作流](../docs/CHAT_TOOL_WORKFLOW.md)；[Worker 组合操作与恢复](../docs/WORKER_OPERATIONS.md) 提供 prepare-next、prepare-task、save-page、finish-current、旧版 finish-next 及性能审计入口。按真实资源来源和当前状态优先使用能减少往返的组合接口，原单项命令仍可用于恢复。
 
 ## 自主执行原则
 
 你负责理解任务状态并自行规划执行方式，不需要机械照抄预设步骤。可以调整观察顺序、分批处理作品、组合工具、恢复检查点或切换可用资源来源。遇到局部阻塞时先完成仍可执行的页并保存真实成果，再按影响范围释放或请求复核。释放后必须核对 `task_id`、`epoch`、剩余页和 `continue_session=true` 等实际回执，再决定续领。
+
+- **正常循环必须分离归档和下一项认领。** 当前任务最后一页完成后，使用 `finish-current` 提交并归档当前 slot；确认 `archive` 回执后，只有在准备好继续观察时，才使用 `prepare-next --slot NEXT_SLOT` 认领并准备下一项。不要在正常循环中使用 `finish-next`，因为它会在同一次操作中提前领取下一项；`finish-next` 只用于兼容旧会话或明确的恢复场景。
+- 如果会话在当前任务归档后中断，服务器应处于 `archived_no_next_slot`，没有下一项租约。恢复时沿用原 SESSION，直接调用下一 slot 的 `prepare-next`。
 
 隧道 Job 是异步的。`queued`、`running`、预览成功或取得 job_id 都不是完成。必须查询原 job 到终态，检查退出码和错误，并按 offset 完整读取 stdout/stderr，直到 `eof=true`。不得因一次空输出、工具调用返回或某个阶段成功就结束整个任务。
 

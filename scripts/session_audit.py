@@ -14,7 +14,10 @@ def _latest_event(db, round_id, session):
     return dict(row) if row else None
 
 
-def audit_worker(db, round_id, session, now=None):
+STALE_AFTER_SECONDS = 30 * 60
+
+
+def audit_worker(db, round_id, session, now=None, stale_after_seconds=STALE_AFTER_SECONDS):
     now = time.time() if now is None else now
     row = db.execute("""SELECT s.*,t.author_id,t.status task_status,t.stage task_stage,t.owner,t.lease,
         json_array_length(t.scope,'$.pages') total_pages,
@@ -22,8 +25,11 @@ def audit_worker(db, round_id, session, now=None):
         FROM worker_batch_slots s LEFT JOIN tasks t ON t.id=s.task_id
         WHERE s.round_id=? AND s.session=? ORDER BY s.slot DESC LIMIT 1""", (round_id, session)).fetchone()
     last = _latest_event(db, round_id, session)
+    inactive_seconds = None if last is None else max(0, int(now - last["at"]))
+    stale = inactive_seconds is not None and inactive_seconds >= stale_after_seconds
     if row is None:
-        return {"role":"worker","session":session,"classification":"not_started","last_event":last}
+        return {"role":"worker","session":session,"classification":"not_started",
+                "inactive_seconds":inactive_seconds,"last_event":last}
     r = dict(row)
     if r["stop_reason"]:
         classification = "normal_terminal" if r["stop_reason"] == "no_claimable_task" else "explicit_batch_stop"
@@ -32,19 +38,30 @@ def audit_worker(db, round_id, session, now=None):
     elif r["task_status"] == "submitted" and r["archive_handled"]:
         classification = "archived_no_next_slot"
     elif r["task_status"] == "claimed":
-        classification = "claimed_no_resume" if (r["lease"] or 0) <= now else "active_task"
+        if (r["lease"] or 0) <= now:
+            classification = "claimed_no_resume"
+        else:
+            classification = "stale_claimed_no_resume" if stale else "active_task"
     elif r["task_status"] == "running" and r["task_stage"] == "visual_refinement" and not r["saved_pages"]:
         verified = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_resource_verified' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
         viewed = db.execute("SELECT 1 FROM events WHERE round_id=? AND actor=? AND entity=? AND action='worker_cache_view' LIMIT 1", (round_id,session,r["task_id"])).fetchone()
-        classification = "resource_verified_no_view" if verified and not viewed else ("expired_mid_task" if (r["lease"] or 0) <= now else "active_task")
+        if verified and not viewed:
+            classification = "stale_resource_verified_no_view" if stale else "resource_verified_no_view"
+        elif (r["lease"] or 0) <= now:
+            classification = "expired_mid_task"
+        else:
+            classification = "stale_mid_task" if stale else "active_task"
     elif r["task_status"] in ("claimed", "running") and (r["lease"] or 0) <= now:
         classification = "expired_mid_task"
+    elif r["task_status"] in ("claimed", "running"):
+        classification = "stale_mid_task" if stale else "active_task"
     else:
         classification = "active_task"
     return {"role":"worker","session":session,"slot":r["slot"],"task_id":r["task_id"],"author_id":r["author_id"],
             "task_status":r["task_status"],"stage":r["task_stage"],"saved_pages":r["saved_pages"],"total_pages":r["total_pages"],
-            "archive_handled":bool(r["archive_handled"]),"stop_reason":r["stop_reason"],"classification":classification,"last_event":last}
-
+            "archive_handled":bool(r["archive_handled"]),"stop_reason":r["stop_reason"],
+            "classification":classification,"inactive_seconds":inactive_seconds,
+            "stale_after_seconds":stale_after_seconds,"last_event":last}
 
 def audit_coordinator(db, round_id, session, now=None):
     now = time.time() if now is None else now
@@ -86,14 +103,14 @@ def audit_coordinator(db, round_id, session, now=None):
             "terminal_receipt":dict(terminal) if terminal else None,"latest_event":latest}
 
 
-def audit_all(db, round_id, now=None):
+def audit_all(db, round_id, now=None, stale_after_seconds=STALE_AFTER_SECONDS):
     sessions = set(r[0] for r in db.execute("SELECT DISTINCT session FROM worker_batch_slots WHERE round_id=?",(round_id,)))
     sessions.update(r[0] for r in db.execute("SELECT DISTINCT session FROM reservations WHERE round_id=?",(round_id,)))
     sessions.update(r[0] for r in db.execute("SELECT DISTINCT session FROM coordinator_plans WHERE round_id=?",(round_id,)))
     results=[]
     for session in sorted(sessions):
         worker = db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",(round_id,session)).fetchone()
-        results.append(audit_worker(db,round_id,session,now) if worker else audit_coordinator(db,round_id,session,now))
+        results.append(audit_worker(db,round_id,session,now,stale_after_seconds) if worker else audit_coordinator(db,round_id,session,now))
     return results
 
 
@@ -102,16 +119,20 @@ def main():
     p.add_argument('--db',type=Path,default=DB)
     p.add_argument('--round',required=True)
     p.add_argument('--session')
+    p.add_argument('--stale-after-seconds',type=int,default=STALE_AFTER_SECONDS,
+                   help='classify active Worker leases with no audit activity beyond this age as stale (default: 1800)')
     a=p.parse_args()
+    if a.stale_after_seconds < 0:
+        p.error('--stale-after-seconds must be non-negative')
     uri='file:'+str(a.db.resolve())+'?mode=ro'
     with sqlite3.connect(uri,uri=True) as db:
         db.row_factory=sqlite3.Row
         if a.session:
             worker=db.execute("SELECT 1 FROM worker_batch_slots WHERE round_id=? AND session=? LIMIT 1",(a.round,a.session)).fetchone()
-            result=audit_worker(db,a.round,a.session) if worker else audit_coordinator(db,a.round,a.session)
+            result=audit_worker(db,a.round,a.session,stale_after_seconds=a.stale_after_seconds) if worker else audit_coordinator(db,a.round,a.session)
             print(json.dumps(result,ensure_ascii=False,sort_keys=True))
         else:
-            for result in audit_all(db,a.round): print(json.dumps(result,ensure_ascii=False,sort_keys=True))
+            for result in audit_all(db,a.round,stale_after_seconds=a.stale_after_seconds): print(json.dumps(result,ensure_ascii=False,sort_keys=True))
 
 if __name__ == '__main__':
     main()
