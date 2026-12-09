@@ -1,0 +1,1 @@
+Slot 1; author 40317874 RIKO. Observed 125106054_p0 through verified server cache, view job 4cf79ea2f1b04971aa16964e30fa118b. Inherited 0; newly annotated 1; remaining 0. Original identity retained; unsupported franchise prediction and ambiguous character name excluded. 31 exact general tags; original copyright independent. No large watermark. Actual original SHA verified.
