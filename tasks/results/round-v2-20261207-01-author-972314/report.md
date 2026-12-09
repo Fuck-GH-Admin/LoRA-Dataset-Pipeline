@@ -1,0 +1,1 @@
+实际观察 3 页，继承 0，新增 3，剩余 0。资源独立校验通过。视图 Job e2fa403978864b7897a7a6b7f70d755a、7ff17262f5124c548520504909de71fb、ba9c8ecfe27f43a682611d9e833ab8c7。角色与作品通过 Pixiv 原始标签、观察与模型证据确认；灵梦的 PixAI 身份低置信不作为肯定证据。三页均按实际画面修订，虎形纹身不标为实际老虎，剔除废弃词条 beige_background、white_footwear、silver_hair、sling；相关细节保留于 Caption。无明显覆盖水印。
