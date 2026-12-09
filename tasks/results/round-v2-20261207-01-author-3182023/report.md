@@ -1,0 +1,1 @@
+Five original pages visually observed; first two checkpointed, last three submitted. Fixed vocabulary and bilingual captions; unresolved role records retained without unconfirmed caption references. 0 inherited, 5 new, 0 remaining.
