@@ -1,0 +1,3 @@
+# Worker visual refinement
+
+Author 34269055 (MM86), slot 4, epoch 1. Verified source archive and page identity; directly observed 94433788 p0 via native view job 6df231f76dd54d2a87b9ab79a7a5f949. Inherited 0, newly annotated 1, remaining 0. Confirmed Asahi Serizawa using metadata and both models; removed erroneous Nijisanji candidate. The partial curved handle does not support an unambiguous bicycle classification, so it is described without an object identity guess. Neutral garment, expression, pose, sky and light details recorded; no large watermark or explicit content observed. Fixed vocabulary validation required by submission.
