@@ -1,0 +1,3 @@
+# Worker visual refinement — author 42753600
+
+Observed 79910212_p0 via native image output job 8abf3ff1c4af4b4a9be92602ae4984ab following cache verification. One page in scope, one newly observed and refined, zero inherited, zero remaining. Character identity supported by visual evidence, Pixiv metadata and two raw model candidates. Canonical tags checked against danbooru-vocab-2026-12-03-v1; role-bound identity separate. No conspicuous overlay watermark. No explicit or graphic content observed. The deprecated unmapped bangs candidate was omitted from training tags; the visible hairstyle remains described in caption.
