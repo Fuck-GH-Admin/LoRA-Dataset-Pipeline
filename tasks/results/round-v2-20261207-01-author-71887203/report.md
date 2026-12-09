@@ -1,0 +1,1 @@
+Slot 14: verified and actually observed one original page. Both source-tagged characters mapped separately, with Hoshino's cropped head explicitly noted. Refined numbered unworn masks, sewing supplies, sleeping pose and overhead composition; removed unrelated predictions. Inherited 0/new 1.
