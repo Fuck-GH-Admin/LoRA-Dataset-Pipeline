@@ -1,0 +1,1 @@
+Actually observed original 117673312_p0.jpg after cache verification. Corrected subject identity and gender-tag category, separated Dark World Kris and the red SOUL symbol, described the armor, scarf, red threads, abstract pixelated disks and graphic texture. Fixed vocabulary and original SHA checked. One new page; no inherited pages.
