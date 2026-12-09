@@ -1,0 +1,1 @@
+Slot 8 / author あいら: verified and observed 4290861_p0, inherited 0 newly refined 1. Confirmed Miku and VOCALOID; scenery-led wide composition with rusted musical electronics and digital glitches. Excluded unsupported gun, rifle, mecha and aircraft predictions. In-scene warning text is not a watermark.
