@@ -1,0 +1,1 @@
+Observed original image through native job b2a6a6949dab4afe924131f85f87c1cf; verified SHA 394908a642146c2d3ca57facdf3367680a9462d39ffbe3c58fdbfcc9274c2ec7. Metadata and two raw models reviewed, confirmed depicted VTuber avatar and casual costume, corrected pose/sky/clothing tags based on image. No visible watermark. Inherited 0, newly refined 1, remaining 0.
