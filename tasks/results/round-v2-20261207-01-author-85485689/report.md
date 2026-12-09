@@ -1,0 +1,1 @@
+Slot 13: one original page observed, SHA and fixed vocabulary verified. Confirmed Subaru from original tags and visual evidence. Corrected wings/angel false positives: wings are chalkboard art. Scenery-focused wide shot and small artist stamp preserved. Inherited 0/new 1.
