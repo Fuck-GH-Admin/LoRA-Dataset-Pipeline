@@ -1,0 +1,1 @@
+1/1 original observed. Confirmed Frieren and copyright from metadata and visible design, removed erroneous Touhou/witch-hat/blonde candidates. Scenery-dominant composition corrected; fixed vocabulary exact canonical validation. No large watermark.
