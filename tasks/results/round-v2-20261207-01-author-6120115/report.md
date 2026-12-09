@@ -1,0 +1,1 @@
+Dervin (6120115), work 82360113 page 0, one independently verified original page actually observed and refined; zero inherited, full coverage. Shinobu Kocho confirmed using metadata, both raw models, visual evidence and fixed canonical vocabulary. Bilingual tags and captions, separate role/copyright identity and no large watermark. Native view aa27aaba984141c2badf1eaedfa27180.
