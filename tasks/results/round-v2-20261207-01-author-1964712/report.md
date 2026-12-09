@@ -1,0 +1,1 @@
+Slot 10: observed the verified original image; confirmed Nilou, separated decorative horns from biological horns, retained dance motion, water and fabric, and recorded actual central artist overlays and lower English typography. No explicit content.
