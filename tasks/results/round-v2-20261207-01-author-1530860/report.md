@@ -1,0 +1,1 @@
+Slot 5 / author AJIGO: page 59470234_p0 independently verified and visually observed through job 91b6df2a44954747bd18607dda11f374; inherited 0, newly refined 1. Fixed-vocabulary labels validated; red skirt, striped stockings, smartphone, guitar case and outdoor architecture visually confirmed. Unsupported transparent-background and official-art predictions excluded.
