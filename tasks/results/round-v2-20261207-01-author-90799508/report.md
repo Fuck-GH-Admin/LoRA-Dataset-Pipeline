@@ -1,0 +1,1 @@
+1/1 original observed. Scenery-dominant dark fantasy square, dragon statue (not a living flying dragon), small armored figure, stone architecture, warm lamps and mist; no unsupported identity/gender claims from low-confidence model predictions. Fixed vocabulary validation; deprecated night_sky excluded. No large watermark.
