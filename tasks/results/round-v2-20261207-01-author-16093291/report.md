@@ -1,0 +1,1 @@
+All 5 pages independently observed; 0 inherited, 5 new, 0 remaining after these last records. Separate lineart, flat-color, rendered cyan and floral-frame variants; Sakura verified via source and visual consistency, not BB. Companion identity not inferred.
