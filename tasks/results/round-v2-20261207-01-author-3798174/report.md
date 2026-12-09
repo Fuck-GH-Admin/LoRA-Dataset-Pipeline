@@ -1,0 +1,1 @@
+Native image observed, SHA verified. KAF source and visual identity corroborate both models. Rain droplets rather than unsupported snow, geometric hood and jacket accurately described. Original metadata explicitly declares AI-generated and NovelAI; preserved source metadata without adding a nonvisual training label or rejecting the published task. One new page.
