@@ -1,0 +1,1 @@
+Both native image views actually observed, original hashes verified. Firefly identity corroborated by explicit Pixiv metadata, both raw models, visible features and exact fixed vocabulary. Separate page-specific captions and character references; source explicitly labels AI-generated. No covering watermark observed.
