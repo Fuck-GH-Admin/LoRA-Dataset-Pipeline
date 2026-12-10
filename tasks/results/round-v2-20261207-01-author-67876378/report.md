@@ -1,0 +1,1 @@
+Observed the verified original through native view. Identified four characters independently from visual features, Pixiv metadata and model candidates, confirmed canonical vocabulary, and preserved bilingual four-role references and visual tags. No prominent watermark.
