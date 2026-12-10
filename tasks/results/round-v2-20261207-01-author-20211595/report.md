@@ -1,0 +1,1 @@
+Native image viewed and original SHA matched. Lucy and partial POV David identified using visual evidence and Pixiv metadata. All normalized tags exact fixed-vocabulary matches; title integrated in art, no obstructive watermark.
