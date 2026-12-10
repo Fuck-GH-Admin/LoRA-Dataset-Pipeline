@@ -1,0 +1,1 @@
+Observed actual original via native view f6eef4721e8e4a6ab4663e9458ccf1b3. Confirmed separate Becky (left) and Anya (right) mappings, matching school uniforms and different bags; neutral school scene. Small artist credit not a large overlay watermark.
