@@ -1,0 +1,1 @@
+Observed 108176490 p0 through native image job 963f5c101d23414588b79d9604a5c5a0; independently verified original SHA, bilingual visual caption and canonical tags. Uncertain character identity kept separate; no prominent watermark. One of one pages completed.
