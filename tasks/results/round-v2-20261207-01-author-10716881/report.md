@@ -1,0 +1,1 @@
+Verified original page observed via native image job 925b6d4788bc468997b0fd093da67d93; corrected primary focus to scenery with greenhouse, overgrowth, and lighting, not a character portrait. Rejected unsupported Arknights character and blood/animal-ear predictions. No large watermark visible.
