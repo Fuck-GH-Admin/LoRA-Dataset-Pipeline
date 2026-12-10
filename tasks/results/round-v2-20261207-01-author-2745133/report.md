@@ -1,0 +1,1 @@
+Native actual image viewed; original hash verified. Original unnamed character; removed unsupported Girls' Frontline candidate, retained airborne character and cityscape as balanced primary content. No large watermark. Replaced deprecated brown_footwear with exact brown_shoes per fixed vocabulary.
