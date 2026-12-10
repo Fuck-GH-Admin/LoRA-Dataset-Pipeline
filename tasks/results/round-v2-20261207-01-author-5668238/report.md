@@ -1,0 +1,1 @@
+Verified and directly observed 78486250 p0. Named SOUND VOLTEX character is supported by the original Pixiv tags and exact frozen category-4 vocabulary. Corrected unrelated character and copyright predictions. Classified sensitive due to swimwear context; no explicit nudity or R18/R18G imagery. Neutral visual annotation with no inferred age or unverified Chinese name.
