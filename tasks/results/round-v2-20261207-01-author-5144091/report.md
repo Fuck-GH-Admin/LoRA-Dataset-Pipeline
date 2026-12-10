@@ -1,0 +1,1 @@
+Observed actual image via native view 41498b449dc44638b443e16f5f6a34fc. Corrected Camie's sword/weapon misclassification to violin and music bow; treated the overlapping portrayals as character multiple views rather than independent unrelated subjects. Named identity corroborated by original Pixiv metadata, PixAI and visual evidence.
