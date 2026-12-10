@@ -1,0 +1,1 @@
+Actually observed all three verified pages: finished shaded color, flat-color version, and mostly uncolored line art with cyan halos. Independently annotated the visual differences and retained two-character identity mappings supported by Pixiv metadata, observed costumes and model candidates. Fixed vocabulary queried, no prominent watermarks.
