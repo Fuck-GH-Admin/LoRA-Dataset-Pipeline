@@ -1,0 +1,1 @@
+Observed verified page through native view; Pixiv names, costume, and PixAI identify Cure Arcana Shadow, with canonical character and copyright tags checked against the fixed vocabulary. Saved independent character mapping and bilingual role references; no prominent watermark.
