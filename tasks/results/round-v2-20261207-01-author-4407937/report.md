@@ -1,0 +1,1 @@
+Observed the complete single-page scope, verified original SHA, prioritized scenery and monumental architecture, rejected unsupported franchise/character candidates, and recorded the unresolved identity separately. Faint marginal copyright/signature text is not a visually obstructive watermark.
