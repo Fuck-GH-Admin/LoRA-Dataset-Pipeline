@@ -1,0 +1,1 @@
+Observed the verified original page through the native view. Corrected false person and copyright candidates; retained the original fantasy architectural landscape, with no visible human figures or prominent watermark. Final canonical tag validation is performed by the Worker CLI.
