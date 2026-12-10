@@ -1,0 +1,1 @@
+Both original pages observed via native image jobs cb1bfe61f41a4ea78effbcc983835b04 and fb6a7147ff9e4de8b5d0d2a02827e254. Verified separate Touhou character mappings Reimu and Chen, shrine broom scene and wooded stone steps with cats, and environmental lighting; removed unsupported torii and water predictions. All normalized tags verified against fixed vocabulary.
