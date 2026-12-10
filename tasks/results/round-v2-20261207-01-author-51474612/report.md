@@ -1,0 +1,1 @@
+Observed both verified original-image views natively: 94315550 p0 is an unoccupied shrine landscape, rejecting Camie person and Touhou false positives; 95868215 p0 is a celestial twilight cityscape with an unnamed secondary girl. Both captions are bilingual and tags are canonical against the fixed vocabulary. Neither has a large obscuring watermark or R18/R18G content.
