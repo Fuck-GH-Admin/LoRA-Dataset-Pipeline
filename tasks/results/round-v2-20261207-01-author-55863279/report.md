@@ -1,0 +1,1 @@
+Both original illustrations by author 55863279 were independently verified and visually observed. Corrected false franchise and character associations, distinguished the painted demon motif and goldfish from living human characters, restored important composition and palette details, and recorded both English and Chinese captions with canonical vocabulary and no large watermark.
