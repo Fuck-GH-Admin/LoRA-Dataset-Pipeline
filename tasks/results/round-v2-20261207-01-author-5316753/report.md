@@ -1,0 +1,1 @@
+Actual original observed via native view 8e712a1eaa4245d7af9113e7102dbe21. Character corroborated by metadata and both models; decorative balloons, dynamic pose and outfit verified visually. Small artist signature is not an overlay watermark.
