@@ -1,0 +1,1 @@
+Native view job 1e8dd51fe8b5469492368f3ccc00d107 displayed the verified original page. Confirmed female Rover via explicit Pixiv identification and visual identity cues; corrected nautical costume and side-portrait composition. Small artist signature is not a large watermark. Neutral sensitive-content classification, no explicit content.
