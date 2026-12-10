@@ -1,0 +1,1 @@
+Verified original 71596963 p0 actually observed through job a5fda3e8c09b45c39bf83f6dcc1dee24. Full one-page scope. Rejected unsupported Camie identity, kept the actual bag strap grip, outfit, ginkgo leaves and portrait composition.
