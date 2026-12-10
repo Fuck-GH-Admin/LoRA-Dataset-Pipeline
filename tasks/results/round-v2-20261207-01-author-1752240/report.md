@@ -1,0 +1,1 @@
+Observed both verified original JPEG pages via their native view jobs. Corrected false character/copyright candidates against Pixiv original-work metadata and the actual illustrations, refined primary focus, clothing, environment and light/composition; both are non-explicit and have no prominent watermark. Normalized tags checked against the fixed vocabulary.
