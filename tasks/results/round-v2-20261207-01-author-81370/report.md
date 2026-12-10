@@ -1,0 +1,1 @@
+Actual native image view observed and original SHA verified. Amiya identity confirmed using visible character/name/logo, metadata and both raw predictions. Birthday text and clothing logo are integral illustration elements, not a covering watermark.
