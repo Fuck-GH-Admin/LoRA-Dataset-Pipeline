@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_commit": "5b97e2fde1138739466b782f55b23e396a6801ad",
+  "source_commit": "b9007d518d76dbbcc7d913ceea27e92d294c64c3",
   "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
   "submission_count": 965,
   "page_count": 1858,
@@ -44660,7 +44660,7 @@
       },
       "output_path": "tasks/results/round-v2-20261207-01-author-15440727/",
       "output_sha256": {
-        "refined.jsonl": "2e9aa918d5b536d50492196aef343ff204bc0e421d0ff79dcbb2302338fa3e88",
+        "refined.jsonl": "b84c848b7319e3a1511b35a573ec4ccf530fb733806fa704bd480239d930c817",
         "normalized.jsonl": "4c9df775aebf1ac42bdc6a1d169cee4578f64e4ece58ac0ba158048e62781da2",
         "search_zh.jsonl": "b11ea9c9bb8987cf94bbe3519bd56712fb154c890effbeffde4fd768ec4d2d5c",
         "checkpoint.json": "7b7a1c4e0ef6d96829e505b6f3e754931474e5e7d7bcc80d49c4734d4bbb92d2",
@@ -44757,7 +44757,7 @@
       },
       "output_path": "tasks/results/round-v2-20261207-01-author-39901056/",
       "output_sha256": {
-        "refined.jsonl": "6da98818693a1c43b5b81430142e6791136b21a2cab0a8353a7bd3bef40dd7a0",
+        "refined.jsonl": "3aee9f24e47792cc1fecbb8d617e363b7b41220ff07dcb4796ac093cb2e0a2ff",
         "normalized.jsonl": "4a5b19e3c4aeb054614b3b42001de36093fb8165d8984be386fa5d7345f69b1d",
         "search_zh.jsonl": "53358b07e5000b2be4804bcfafc3fadc9eefb2dc5d740f50286ae51c8e8b27b5",
         "checkpoint.json": "23a34f9f4d0724d66ac780db5ca63e2b04ea0dd7e0ade2fae716883457334e1e",
@@ -44943,7 +44943,7 @@
       },
       "output_path": "tasks/results/round-v2-20261207-01-author-4437/",
       "output_sha256": {
-        "refined.jsonl": "b6a08437952d71278c497766fc3fb0d419f2173fab60f1af2f9dd0d746f7f427",
+        "refined.jsonl": "3405dbf251656edc6b1fed39bad13316924984137a07988da2846fc9737c9d5c",
         "normalized.jsonl": "3681751a516d9298720f4bc52c552f357432580e932305a4d8f47f2928406cac",
         "search_zh.jsonl": "a29ff9c4fbc66fbc2d3ae65e75cdaff952334bfee5afd4644cf5acb7c4b5f9c4",
         "checkpoint.json": "7b7a1c4e0ef6d96829e505b6f3e754931474e5e7d7bcc80d49c4734d4bbb92d2",
@@ -45398,7 +45398,7 @@
       },
       "output_path": "tasks/results/round-v2-20261207-01-author-15141389/",
       "output_sha256": {
-        "refined.jsonl": "1b7eb00f20adcdfd255c9a90f2509b99e31f4e4bbf25d3740d3ecf1307a7a668",
+        "refined.jsonl": "2b0d9466c998fb994ac35b1341b2c0cc52f9b3d9d34def21c194db35fde022b5",
         "normalized.jsonl": "59a0fe90eec247f357eb891d445957bb5efab4ef6f556cb29e343afa7b632246",
         "search_zh.jsonl": "37ceda9d20d17e7e8f406e04be4613bad79ec7ae97b784e2459da74ab00e9006",
         "checkpoint.json": "23a34f9f4d0724d66ac780db5ca63e2b04ea0dd7e0ade2fae716883457334e1e",
