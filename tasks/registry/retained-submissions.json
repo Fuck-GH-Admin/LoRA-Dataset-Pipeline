@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "source_commit": "ac8deb6bef8bfa4c3e2842df17a11262c0f02b0b",
+  "source_commit": "03e1c9c8dbd9665c95dd71261d20ebb8853d7635",
   "policy": "Retain only complete static authors with exact full-author coverage across refined, normalized and search_zh; submitted pending independent quality acceptance. Never reuse retired task IDs. Exclude retained authors from future ordinary visual rounds.",
-  "submission_count": 936,
-  "page_count": 1818,
+  "submission_count": 937,
+  "page_count": 1820,
   "submissions": [
     {
       "task_id": "round-20261205-1821-vg7k7m-a01",
@@ -45306,6 +45306,55 @@
         "checkpoint.json": "7b7a1c4e0ef6d96829e505b6f3e754931474e5e7d7bcc80d49c4734d4bbb92d2",
         "report.md": "3ae08b51e8d41ed61f9486b4284abc877e2917d46c76e8bafe589441bfbc84aa",
         "task.json": "14c8bde882f2e64485d81c35d2aace4ca66264d3703427a8e3c692712f3a676d"
+      },
+      "result_commit": null,
+      "result_commit_lookup": "Git history at output_path/task.json"
+    },
+    {
+      "task_id": "round-v2-20261207-01-author-84828080",
+      "author_id": 84828080,
+      "original_round_id": "round-v2-20261207-01",
+      "status": "submitted",
+      "scope": {
+        "author_ids": [
+          84828080
+        ],
+        "work_ids": [
+          100543890,
+          101330736
+        ],
+        "package_ids": [
+          "84828080-de3923c55a43-0001"
+        ],
+        "pages": [
+          {
+            "work_id": 100543890,
+            "page": 0
+          },
+          {
+            "work_id": 101330736,
+            "page": 0
+          }
+        ],
+        "complete_author": true,
+        "asset_types": [
+          "image_zip"
+        ]
+      },
+      "inputs": {
+        "manifest_sha256": "1b0278c673440d25b2c760b9c4f89acf6f271f89706bd4b9a10fea934db5fef5",
+        "source_run_id": "pixiv-dual-20261203",
+        "vocabulary_version": "danbooru-vocab-2026-12-03-v1",
+        "schema_version": "1.2"
+      },
+      "output_path": "tasks/results/round-v2-20261207-01-author-84828080/",
+      "output_sha256": {
+        "refined.jsonl": "558d69104c0808788c07facc087af7ad879700ad22350e9c87c810b36e5b0996",
+        "normalized.jsonl": "07125544d4a4de92684d2e2a8a8944cb12111ad1997280af5927a93c16a9577b",
+        "search_zh.jsonl": "6f6dea31a2b23a64d72b43a2c471868146c27bebec7a4b1e5b0e6218374ddb25",
+        "checkpoint.json": "23a34f9f4d0724d66ac780db5ca63e2b04ea0dd7e0ade2fae716883457334e1e",
+        "report.md": "ed8baf31b294cceb8dea8694a6918e0a64d652da4b4be5851f9b284f35945ed4",
+        "task.json": "9de6c27ded7b2007939ef71f06466e4aeb525c6fd419571edd384f425f7102a2"
       },
       "result_commit": null,
       "result_commit_lookup": "Git history at output_path/task.json"
