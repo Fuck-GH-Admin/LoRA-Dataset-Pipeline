@@ -74,3 +74,9 @@ scripts/worker_job_collector.mjs 是经过回归测试的可选客户端库，�
 refined 是原有语义字段对象，包括 caption、caption_zh、characters、watermark 和其他真实标注字段；由调用者提供实际观察结果。服务器填入 author_id、schema_version、vocabulary_version、source_run_id 等确定性身份，已提供的冲突值一律拒绝。image_sha256 必须是调用者从实际观察原图得到的匹配 SHA，而非由程序假装观察。最终提交时 report 可提供；仅 pages 格式省略 report 时生成确定性任务覆盖说明，不生成视觉结论。旧 records 保持严格 report 及原契约。
 
 `validate-page --round ROUND --session SESSION --task TASK --epoch EPOCH [--submit]` 使用同一验证器，检查真实契约、角色引用、词表、原图 SHA、重复页、提交覆盖及保存冲突；不写业务输出、不更新租约。正常无需先额外调用一次 validate-page，直接 save-page/finish-current 同样校验。故障后可按返回的具体错误修正再提交。
+
+## 页级轻量入口（缓存路径）
+
+优先参考 [Worker Page SDK 1.0](WORKER_PAGE_SDK.md)。它在旧协议上封装当前页资料、
+实际原生视图回执、逐页上传和自动归档，非最后一页的回执直接包含同任务下一页。
+旧 CLI、Artifact 路径、人工复核和原有标注契约保持不变。
