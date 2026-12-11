@@ -59,7 +59,7 @@ export function makeWorker({call, emit, picture, session, cwd="/srv/lora-dataset
       review:"Exact authorized Worker page command, cwd, timeout, stdin and approval mode checked."}); }
     catch(err){throw Error("Execution response uncertain for plan "+p.plan_id+"; inspect the original job: "+String(err))}
     check(e.job_id===p.plan_id,"job identity mismatch");
-    for(let i=0;i<80;i++){
+    for(let i=0;i<6;i++){
       let s;try{s=await op("job_status",{job_id:e.job_id})}catch(err){throw Error("Status unavailable for job "+e.job_id+"; continue original job: "+String(err))}
       check(s.id===e.job_id&&s.digest===p.sha256,"job digest mismatch");
       if(!["queued","running"].includes(s.state)){
@@ -69,7 +69,7 @@ export function makeWorker({call, emit, picture, session, cwd="/srv/lora-dataset
         if(!detail)try{detail=await read(s,"stderr")}catch{}
         throw Error("Job "+s.id+" "+s.state+" / "+s.exit_code+": "+detail.slice(0,2000));
       }
-      await pause(500);
+      await pause(2000);
     }
     throw Error("Job still pending: "+e.job_id+"; resume the same job, do not submit another");
   }

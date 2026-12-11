@@ -5,7 +5,7 @@ const session="test-worker";
 const ticket={round_id:"round-test",session,task_id:"task-1",epoch:1,work_id:1,page:0,image_sha256:"a".repeat(64)};
 const planId="b".repeat(32), digest="c".repeat(64);
 const cwd="/srv/lora-dataset-pipeline/source";
-function harness({badPlan=false,approval=false,missingImage=false,mismatch=false,failed=false,split=false}={}){
+function harness({badPlan=false,approval=false,missingImage=false,mismatch=false,failed=false,split=false,pending=false}={}){
   const calls=[],emits=[],pics=[];let command="",poll=0;
   const response=()=>command.includes(" fetch ")?{status:"page",ticket,metadata:{Title:"中文测试"},raw:{predictions:{a:"b"}}}:
     {status:"saved",saved:true,next_page:{status:"page",ticket:{...ticket,page:1},metadata:{Title:"后续"}}};
@@ -15,7 +15,7 @@ function harness({badPlan=false,approval=false,missingImage=false,mismatch=false
     if(n==="preview_command"){command=a.command;poll=0;return {text:JSON.stringify({ok:true,executed:false,operator_approval_required:approval,
       plan_id:planId,sha256:digest,plan:{id:planId,command:badPlan?"false":command,cwd,timeout_seconds:a.timeout_seconds,input:null,effective_uid:0}})}}
     if(n==="execute_plan")return {text:JSON.stringify({job_id:planId})};
-    if(n==="job_status")return {text:JSON.stringify({id:planId,digest,state:poll++?"finished":"queued",exit_code:failed?1:0,
+    if(n==="job_status")return {text:JSON.stringify({id:planId,digest,state:pending?"queued":poll++?"finished":"queued",exit_code:failed?1:0,
       stdout_bytes:encoded().length,stderr_bytes:0,stdout_dropped:0,stderr_dropped:0})};
     if(n==="read_output"){const b=encoded(),end=split?Math.min(a.offset+7,b.length):b.length;return {text:JSON.stringify({
       job_id:planId,offset:mismatch?a.offset+1:a.offset,next_offset:end,available_bytes:b.length,dropped_bytes:0,
@@ -57,4 +57,10 @@ test("do not reexecute a failed job",async()=>{
 test("reject unscoped tickets before any command",async()=>{
   const h=harness();await assert.rejects(h.w.fetch({...ticket,session:"other"}));
   assert.equal(h.calls.length,0);
+});
+
+test("bounded polling preserves the original pending job",async()=>{
+  const h=harness({pending:true});await assert.rejects(h.w.fetch(),new RegExp("Job still pending: "+planId));
+  assert.equal(h.calls.filter(x=>x[0]==="execute_plan").length,1);
+  assert.equal(h.calls.filter(x=>x[0]==="job_status").length,6);
 });
